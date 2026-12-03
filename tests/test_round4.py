@@ -199,6 +199,8 @@ def test_q6_conflict_keys_cover_formality_person_and_limits(a, b):
 
 def test_warmer_and_casual_are_different_rules():
     assert cluster.canon_tokens("Make it warmer.") != cluster.canon_tokens("Make it more casual.")
+    assert cluster.canon_tokens("Make it friendlier.") != cluster.canon_tokens("Make it more casual.")
+    assert cluster.canon_tokens("Make it friendlier.") == cluster.canon_tokens("Make it warmer.")
 
 
 # ------------------------------------------------------------------ Q7: listed names are redacted everywhere
