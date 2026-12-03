@@ -382,7 +382,13 @@ def _guard_default_scope(
         keep: list[Rule] = []
         for r in groups[key]:
             ck = conflict_key(r.text)
-            clash = next((o for v, o in others.get(ck[0], []) if v != ck[1]), None) if ck else None
+            clash = None
+            if ck:
+                rivals = [(v, o) for v, o in others.get(ck[0], []) if v != ck[1] and v != "tone"]
+                if (
+                    ck[1] != "tone" or len({v for v, _ in rivals}) >= 2
+                ):  # "too long" only clashes with disagreeing limits
+                    clash = rivals[0][1] if rivals else None
             if r.kind in ("signoff", "greeting", "opener"):
                 note = f"left out of the {default_scope} skill (a greeting or sign-off belongs to one scope): {r.text}"
             elif clash is not None:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 
 from .config import UNSCOPED, Config
 from .models import Conversation
@@ -72,7 +73,7 @@ def classify_task(conv: Conversation) -> str:
     return best
 
 
-# words that make a capitalised or lower-case keyword a business name ("Kettle crew", "kettle catering")
+# words that make a capitalised or lower-case keyword a business name ("Acorn crew", "acorn catering")
 _BUSINESS_AFTER = re.compile(
     r"\s+(?:team|crew|staff|gang|ltd|limited|co\b|company|studio|catering|caterers|services|group|hq|shop|store)",
     re.I,
@@ -80,11 +81,17 @@ _BUSINESS_AFTER = re.compile(
 _SENTENCE_END = re.compile(r"(?:^|[.!?:]\s*|\n\s*(?:[-*\u2022]\s*)?|[\"'(\u201c]\s*)$")
 
 
+def _plain(s: str) -> str:
+    """Accents dropped one character at a time, so offsets stay the same ("Železný" matches "Zelezny")."""
+    return "".join(unicodedata.normalize("NFD", c)[0] for c in s)
+
+
 def keyword_hits(kw: str, text: str, title: str, proper: bool = False) -> int:
     """How often a scope keyword counts in a chat: whole words, case-insensitive, the title three times. With
-    `proper` (the keyword is also an ordinary word, like "Kettle"), only a use as a name counts: capitalised as
-    written and not just starting a sentence, or followed by a business word ("Kettle crew", "kettle catering"),
+    `proper` (the keyword is also an ordinary word, like "Acorn"), only a use as a name counts: capitalised as
+    written and not just starting a sentence, or followed by a business word ("Acorn crew", "acorn catering"),
     or in the title in its written case."""
+    kw, text, title = _plain(kw), _plain(text), _plain(title)
     if not proper:
         pat = re.compile(r"(?<!\w)" + re.escape(kw) + r"(?!\w)", re.I)
         return len(pat.findall(text)) + 3 * len(pat.findall(title))
@@ -95,6 +102,16 @@ def keyword_hits(kw: str, text: str, title: str, proper: bool = False) -> int:
         if _BUSINESS_AFTER.match(text[m.end() :]) or (written and not _SENTENCE_END.search(text[: m.start()][-4:])):
             n += 1
     return n
+
+
+def matching_scopes(conv: Conversation, cfg: Config) -> set[str]:
+    """Every configured scope whose keywords appear in the chat (a chat can name more than one business)."""
+    text = _text(conv)
+    return {
+        name
+        for name, kws in cfg.scopes.items()
+        if any(keyword_hits(kw, text, conv.title, name in cfg.proper_scopes) for kw in kws)
+    }
 
 
 def assign_scope(conv: Conversation, cfg: Config) -> str:

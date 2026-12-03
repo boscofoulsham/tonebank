@@ -59,14 +59,18 @@ def parse_ts(value: Any) -> datetime | None:
     return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
-def _clean_turns(turns: list[Turn]) -> list[Turn]:
-    """Drop empty turns and merge consecutive turns from the same role."""
+def _clean_turns(turns: list[Turn], last_reply: bool = False) -> list[Turn]:
+    """Drop empty turns and merge consecutive turns from the same role. With `last_reply` consecutive assistant
+    turns are one reply and only the last is kept: in Claude Code the earlier ones are "Let me check ..." notes
+    written between tool calls, not the draft the user then corrects."""
     out: list[Turn] = []
     for t in turns:
         text = t.text.strip()
         if not text:
             continue
-        if out and out[-1].role == t.role:
+        if out and out[-1].role == t.role == "assistant" and last_reply:
+            out[-1] = Turn(t.role, text, t.ts)
+        elif out and out[-1].role == t.role:
             out[-1].text += "\n\n" + text
         else:
             out.append(Turn(t.role, text, t.ts))
@@ -285,7 +289,7 @@ def parse_claude_code_lines(lines: list[str], origin: str) -> tuple[Conversation
                 continue
             role = "assistant"
         turns.append(Turn(role, text, parse_ts(ev.get("timestamp"))))
-    turns = _clean_turns(turns)
+    turns = _clean_turns(turns, last_reply=True)
     if not turns:
         return None, bad
     stem = Path(origin).stem

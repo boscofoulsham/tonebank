@@ -276,6 +276,14 @@ _SPOKEN_BLOCK = re.compile(
     r"time|same|long|short|per|during|over|within|for|in|on|at|full)\s+$",
     re.I,
 )
+_SPOKEN_WEAK_BLOCK = re.compile(
+    r"\b(?:free|time|long|short|per|for|in|on|at|over|within|during|after|before|between)\s+$", re.I
+)
+_SPOKEN_RULE_START = re.compile(
+    r"^(?:sign|open|start|begin|end|never|always|no|don'?t|dont|keep|use|make|more|less|under|max|ban|and|also|"
+    r"remove|drop|skip|stop|too|good|dear|hi|hello|hey|write|say|call|please|ok|okay|only|at most)\b",
+    re.I,
+)
 _SPOKEN_AFTER_BLOCK = re.compile(r"^\s+(?:splices?|splicing|rules?|usage|of|and|or|instead|before)\b", re.I)
 
 
@@ -307,12 +315,18 @@ def despeak(text: str) -> str:
     if not hits:
         return text
     lead_no = _SPOKEN_LEAD_NO.match(text) if len(hits) >= 2 or _SPOKEN_NO_CLAUSE.match(text) else None
-    real = [
-        m
-        for m in hits
-        if not _SPOKEN_BLOCK.search(text[max(0, m.start() - 16) : m.start()])
-        or (lead_no is not None and m.start() == lead_no.end())
-    ]
+
+    def blocked(m: re.Match[str]) -> bool:
+        before = text[max(0, m.start() - 16) : m.start()]
+        if not _SPOKEN_BLOCK.search(before):
+            return False
+        if m.group(0).lower() in ("period", "full stop") and _SPOKEN_WEAK_BLOCK.search(before):
+            after = text[m.end() :].strip()
+            # "never say hassle free period": a period that ends the turn or the clause before a new rule
+            return bool(after) and not _SPOKEN_RULE_START.match(after)
+        return True
+
+    real = [m for m in hits if not blocked(m) or (lead_no is not None and m.start() == lead_no.end())]
     if len(real) < 2:
         keep = []
         for m in real:
@@ -800,6 +814,9 @@ _ALWAYS_NEVER = re.compile(r"\b(?:always|never)\b", re.I)
 _TOO_MANY = re.compile(r"^Avoid too (?:many|much) (?P<n>.+)\.$", re.I)
 
 
+_BARE_VERB = re.compile(r"^(?:don'?t|dont|do not|never|please)\s+(?:use|say|write|do|type)\.?$", re.I)
+
+
 def is_standing(sentence: str) -> bool:
     """A sentence that says it is for good: "always ... from now on", "from now on never ...". Together with the
     "my rules" list, the only way a single mention is trusted enough to be pre-ticked."""
@@ -852,6 +869,8 @@ def _extract(sents: list[SentenceScore], prev: str = "") -> tuple[list[tuple[str
             r = normalise_rule(s.text) or None
         if r:
             covered.append(s.text)
+        if r and _BARE_VERB.match(r):
+            r = None  # "Dont use.": the object was in a clause that was cut off
         if r and r not in [t for t, _, _ in out]:
             out.append((r, False, is_standing(s.text)))
     # "too many hashtags, max 3": the limit says it; "Avoid too many hashtags." would only repeat it as a tone rule
@@ -945,6 +964,24 @@ def analyse(conv: Conversation, threshold: int = 3) -> tuple[list[TurnCorrection
                 [True] * len(listed),
             )
         )
+    if turns and turns[0].role == "human" and not listed:  # "From now on always ..." inside the opening request
+        stand = [x for x in split_sentences(clean_turn(turns[0].text)) if is_standing(x)]
+        if stand:
+            ex0, _ = _extract(score_turn(" ".join(stand), "")[1], "")
+            ex0 = [e for e in ex0 if e[2]]
+            if ex0:
+                found.append(
+                    TurnCorrection(
+                        0,
+                        6,
+                        ["standing"],
+                        [t for t, _, _ in ex0],
+                        [None] * len(ex0),
+                        [f for _, f, _ in ex0],
+                        None,
+                        [True] * len(ex0),
+                    )
+                )
     for i, (total, sents) in scores.items():
         if total < threshold:
             continue

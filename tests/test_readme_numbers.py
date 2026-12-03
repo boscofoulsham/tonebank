@@ -38,10 +38,12 @@ def _cell(d, key="precision"):
 def test_the_readme_has_measured_rows_for_the_sets_it_names():
     names = {(n, s) for n, s, _ in _rows()}
     assert ("eighth", "corrected") in names and ("eighth", "literal") in names
+    assert ("rev8", "corrected") in names and ("rev8", "literal") in names
+    assert ("tenth", "corrected") in names and ("tenth", "literal") in names
     assert ("rev6", "corrected") in names and ("rev5", "literal") in names
     assert ("ninth", "corrected") in names and ("ninth", "literal") in names
     assert ("rev7", "corrected") in names and ("rev7", "literal") in names
-    assert len(names) >= 14
+    assert len(names) >= 18
 
 
 @pytest.mark.parametrize("name,scopes", sorted({(n, s) for n, s, _ in _rows()}))
@@ -58,10 +60,13 @@ def test_min_seen_range_in_the_readme_is_the_observed_one():
         "fifth": "fifth",
         "sixth": "sixth",
         "seventh": "seventh",
-        "rev5": "round-5 reviewer",
-        "rev6": "round-6 reviewer",
-        "rev7": "round-7 reviewer",
-        "ninth": "ninth, blind",
+        "rev4": "review 4",
+        "rev5": "review 5",
+        "rev6": "review 6",
+        "rev7": "review 7",
+        "rev8": "review 8",
+        "ninth": "ninth",
+        "tenth": "tenth",
         "eighth": "eighth",
     }
     seen = []
@@ -120,6 +125,8 @@ def test_the_pre_ticked_recall_cap_the_readme_states_is_what_the_truth_files_say
     r = evalset.measure("rev7")["pre"]
     assert f"{r['found']} of {r['planted']} rules ({r['recall']:.1%})" in README
     assert "35 of 52 rules (67.3%)" in README
+    r8 = evalset.measure("rev8")["pre"]
+    assert (r8["found"], r8["planted"]) == (34, 50) and "34 of 50 rules (68.0%)" in README
     truth = json.loads((ROOT / "tests/realistic/ninth_truth.json").read_text(encoding="utf-8"))
     pairs = [n for it in truth["items"] for sc, n in it["scopes"].items() if sc != "unscoped"]
     assert len(pairs) == 52 and sum(n >= 2 for n in pairs) == 29
@@ -128,8 +135,15 @@ def test_the_pre_ticked_recall_cap_the_readme_states_is_what_the_truth_files_say
     assert pytest.approx(0.635, abs=0.001) == (4 + 29) / 52
 
 
+def test_the_hand_checked_rev8_rules_are_what_the_literal_quickstart_pre_ticks():
+    """The 29 rules (30 claims) the README says were hand-checked against the reviewer's TRUTH.md."""
+    r = evalset.measure("rev8", literal=True)["pre"]
+    assert r["claims"] == 30 and r["correct"] == 30 and not r["wrong"]
+    assert "29 rules in five skills (30 claims" in README
+
+
 def test_the_hand_checked_rev7_rules_are_what_the_literal_quickstart_pre_ticks():
-    """The 32 pre-ticked rules the README says were hand-checked against TRUTH.md: 6 + 3 + 9 + 9 + 5 per skill."""
+    """The 32 pre-ticked rules the README says were hand-checked against TRUTH.md; the 32nd is not planted."""
     r = evalset.measure("rev7", literal=True)["pre"]
-    assert r["claims"] == 32 and r["correct"] == 32 and not r["wrong"]
-    assert "(the literal Quickstart path, 32 rules)" in README and "31/32 (96.9%)" in README
+    assert r["claims"] == 32 and r["correct"] == 31 and r["wrong"] == [("kettle", "Make it shorter.")]
+    assert "(32 rules, literal path) finds 31 correct" in README

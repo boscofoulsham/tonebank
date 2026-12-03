@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
 from . import candidates as cand
-from .classify import assign_scope, classify_task
+from .classify import assign_scope, classify_task, matching_scopes
 from .cluster import cluster_all
 from .config import Config
 from .detect import analyse, fallback_rule, rule_sentences, sentence_key
@@ -70,6 +70,7 @@ def harvest(
             raise UserError(f"--scope: unknown scope {', '.join(unknown)} (available: {', '.join(cfg.scope_order())})")
     occurrences: list[Occurrence] = []
     seen_ids: set[str] = set()
+    chat_scopes: list[set[str]] = []
     metas: list[tuple[Conversation, str, str, str, str, set[str]]] = []  # chat, title, date, scope, task, covered keys
     for conv in convs:
         if conv.id in seen_ids:
@@ -86,6 +87,7 @@ def harvest(
             res.skipped_scope += 1
             continue
         task = classify_task(conv)
+        chat_scopes.append(matching_scopes(conv, cfg))
         res.conversations += 1
         res.by_source[conv.source] = res.by_source.get(conv.source, 0) + 1
         found, long_n = analyse(conv, cfg.threshold)
@@ -109,7 +111,7 @@ def harvest(
                         title,
                         date,
                         scope,
-                        task,
+                        "general" if stand and tc.cues[:1] in (["rules_list"], ["standing"]) else task,
                         tc.score,
                         tc.cues,
                         pair,
@@ -119,7 +121,9 @@ def harvest(
                     )
                 )
     occurrences += _recurring_sentences(metas, names)
-    found_c = cluster_all(occurrences, cfg.default_scope, cfg.similarity, promote=promote)
+    found_c = cluster_all(
+        occurrences, cfg.default_scope, cfg.similarity, promote=promote, linked=linked_scopes(chat_scopes)
+    )
     res.candidates += [c for c in found_c if c.seen >= min_seen]
     order = cfg.scope_order()
     res.candidates.sort(
@@ -172,6 +176,25 @@ def _recurring_sentences(metas, names) -> list[Occurrence]:  # noqa: ANN001
                 )
             )
     return out
+
+
+LINK_SHARE = 0.25  # scopes whose chats overlap by this share of the smaller one's chats may be one business
+
+
+def linked_scopes(chat_scopes: list[set[str]]) -> list[frozenset[str]]:
+    """Pairs of scopes that co-occur: at least two chats name both, and they are at least a quarter of the chats of
+    the scope with fewer. A product and its company split in two scopes look like this; a rule both of them state
+    says nothing about other businesses."""
+    counts: dict[str, int] = {}
+    both: dict[frozenset[str], int] = {}
+    for sc in chat_scopes:
+        for a in sc:
+            counts[a] = counts.get(a, 0) + 1
+        for a in sc:
+            for b in sc:
+                if a < b:
+                    both[frozenset((a, b))] = both.get(frozenset((a, b)), 0) + 1
+    return [pair for pair, n in both.items() if n >= 2 and n / min(counts[x] for x in pair) >= LINK_SHARE]
 
 
 def today() -> str:

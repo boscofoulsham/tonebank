@@ -100,3 +100,40 @@ Accountants Accounting Bookkeeping Payroll Bindery Florist Florals Flowers Plumb
 Cleaning Catering Events Photography Films Records Music Theatre Dental Vets Veterinary Pharmacy Salon Spa Hotel
 Bikes Cycles Walks Walking Kayak Marketing Digital Creative Interiors Gardens Landscaping Laundry Printing Logistics
 """)
+
+
+# Ordinary English words that people also use as business names ("Kettle", "Wren", "Lantern"). Only these are
+# matched as names when `proper_noun` is set; an invented name ("Zentrova") is never in this list, so it matches
+# in any case. Written from general knowledge: common nouns, animals, birds, plants, materials, colours, places in
+# nature, household objects and everyday verbs and adjectives. Not complete: a rarer word is treated as a name.
+DICTIONARY = _words("""
+acorn alder amber anchor angel apple apron arrow ash aspen atlas autumn badger baker balloon bamboo banner barley
+barn basket beacon bear beaver bell berry birch bird biscuit blossom bluebell boat bold bonnet bottle bough bramble
+branch brave bread breeze brick bridge bright brook broom brush bubble bucket button cabin cactus candle canvas
+canyon cape card castle cedar chalk charm cherry chestnut chimney circle clay clever clock cloud clover coast cobble
+cobweb comet compass copper coral cotton cottage cove crane cricket crow crown crystal curlew daisy dandelion dawn
+deer delta desk diamond dolphin dove dragon drift drum duck eagle ember emerald engine falcon feather fern field
+finch fire fisher flame flint flour flower forest forge fox frost garden garnet gate ginger glacier glass globe goose
+gorse grain granite grape grass grove gull hammer harbor harbour harvest hawk hazel heart heath hedge heron hill
+hive holly honey horizon horse hound iris iron island ivory ivy jade jasper jay jewel journey juniper kestrel kettle
+key kind kite knot ladder lagoon lake lamp lantern lark laurel lavender leaf lemon lily linen lion lotus lucky
+magnet magpie maple marble marsh meadow mellow mill mint mirror mist moon moss mountain mulberry needle nest net
+nettle north oak oasis ocean olive orbit orchard orchid otter owl oyster paddle palm paper parrot pearl pebble
+pepper petal pheasant pigeon pine pioneer pixel plain planet plum pocket pond poppy port prairie primrose pulse
+quail quarry quartz quill rabbit rain raven reed ribbon ridge river robin rocket rose rowan ruby saddle saffron
+sage sail salt sand sapphire scarlet sea seed shell shore signal silk silver sky slate snow sparrow spark spindle
+spire spoon spring spruce star stone storm stream summer sun swallow swan swift sword tailor tangle teapot thimble
+thistle thorn thread thunder tide tiger timber tin torch tower trail tree trout tulip turtle valley velvet vine
+violet walnut wander water wave wheat whistle willow wind window wing winter wolf wood wool wren yarn yew zebra
+bank bay beam bird blue book bridge cafe cart city coach cook craft cross dock dream drop dust eden east edge fair
+farm fleet flow forge fresh gold good grand green grey harbour home house jewel light line link loft long main
+market mason north park path peak pier pilot plate point pure red road rock roof round row royal ruby rush safe
+sharp ship shop silver simple smart solid south spot square steady stock stream street sure sweet table team
+thrive true twin union vale view village vista watch way well west white wild wise yellow young
+""")
+
+
+def is_dictionary_word(word: str) -> bool:
+    """True if `word` (any case, one word) is an ordinary English word from DICTIONARY, allowing a plural."""
+    w = word.lower().strip()
+    return w in DICTIONARY or (w.endswith("s") and w[:-1] in DICTIONARY) or (w.endswith("es") and w[:-2] in DICTIONARY)

@@ -11,12 +11,17 @@ How a name is judged (all of it a heuristic, listed under Limits in the README):
 - Not suggested: common first names, well-known places, the first word of a closing line ("Roll well, ..."), calendar
   and sentence words, apps and websites, and any word that is mostly written in lower case elsewhere in your chats.
 - The shortest form that covers a longer one is kept ("Marlow" for "Marlow Kayak Tours"), and names that turn
-  up in the same chats are one business ("Zephyra" with its product "Zingo").
+  up in the same chats are one business ("Zephyra" with its product "Zingo"): both in one message, or together in
+  at least a quarter of the smaller name's chats.
+- Names are read as Unicode words ("Železný", "Novák Bakery"); "Zelezny" and "Železný" are one name, written as aliases.
+- `proper_noun` is suggested only when a name is an ordinary English word (wordlists.DICTIONARY): an invented name
+  matches in any case.
 """
 
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -26,10 +31,90 @@ from .config import Config, slug
 from .errors import UserError
 from .models import Conversation
 from .stamp import atomic_write
-from .wordlists import BUSINESS_NOUNS, CLOSINGS, COMMON_CAPS, FIRST_NAMES, PLACES, PRODUCTS
+from .wordlists import BUSINESS_NOUNS, CLOSINGS, COMMON_CAPS, FIRST_NAMES, PLACES, PRODUCTS, is_dictionary_word
 
-# a capitalised word or run of them ("Saffron & Sage", "Acme Pottery")
-_NAME = re.compile(r"\b[A-Z][a-z][A-Za-z'’-]{1,}(?:[ ]+(?:&[ ]+)?[A-Z][a-z][A-Za-z'’-]{1,}){0,2}\b")
+# a capitalised word or run of up to three ("Saffron & Sage", "Acme Pottery", "Železný Ceramics"), any script with case
+_WORD = re.compile(r"[^\W\d_](?:[^\W\d_]|['’-])+")
+_GAP = re.compile(r"^[ ]+(?:&[ ]+)?$")
+# a capitalised word that opens a rule ("Use British", "Keep it short"), never a business
+_RULE_OPENERS = frozenset(
+    [
+        "use",
+        "keep",
+        "never",
+        "always",
+        "open",
+        "sign",
+        "start",
+        "end",
+        "avoid",
+        "make",
+        "no",
+        "don't",
+        "dont",
+        "write",
+        "say",
+        "drop",
+        "stop",
+        "skip",
+        "lose",
+        "cut",
+        "add",
+        "ban",
+        "replace",
+        "change",
+        "remove",
+        "delete",
+        "please",
+        "try",
+        "only",
+        "max",
+        "maximum",
+        "under",
+        "over",
+        "give",
+        "put",
+        "turn",
+        "call",
+    ]
+)
+
+
+class _Run:
+    """A run of capitalised words in a line, shaped like a regex match for the code that reads it."""
+
+    def __init__(self, text: str, start: int) -> None:
+        self._text, self._start = text, start
+
+    def group(self, _n: int = 0) -> str:
+        return self._text
+
+    def end(self) -> int:
+        return self._start + len(self._text)
+
+
+def _is_cap(w: str) -> bool:
+    return len(w) >= 3 and w[0].isupper() and w[1].islower()
+
+
+def _name_runs(line: str) -> list[_Run]:
+    toks = [m for m in _WORD.finditer(line) if _is_cap(m.group(0))]
+    runs: list[_Run] = []
+    i = 0
+    while i < len(toks):
+        j = i
+        while j + 1 < len(toks) and j - i < 2 and _GAP.match(line[toks[j].end() : toks[j + 1].start()]):
+            j += 1
+        runs.append(_Run(line[toks[i].start() : toks[j].end()], toks[i].start()))
+        i = j + 1
+    return runs
+
+
+def fold(s: str) -> str:
+    """Lower-case without accents: "Železný" and "Zelezny" are the same name."""
+    return "".join(c for c in unicodedata.normalize("NFKD", s.lower()) if not unicodedata.combining(c))
+
+
 _PERSON_BEFORE = re.compile(
     r"(?:\b(?:hi|hello|hey|dear|dr|mr|mrs|ms|mx|miss|from|thanks|thank you|cheers|regards|love|with love)[,:]?[ ]+|"
     r"^\s*[-–—@]\s*)$",
@@ -47,9 +132,9 @@ _LEAD_WORDS = frozenset(
 _CLOSING_LEAD = re.compile(r"^\s+[a-z]+(?:\s+[a-z]+){0,2}(?:,|\s+comma\b)")
 _AFTER_COMMA = re.compile(r"[A-Z][\w'’-]*(?:\s+[A-Za-z'’-]+){0,4},\s*$")
 _CONTRACTION = re.compile(r"n['’]t$|['’](?:s|re|ve|ll|d|m)$", re.I)
-_TOKEN = re.compile(r"[A-Za-z][A-Za-z'’-]+")
+_TOKEN = re.compile(r"[^\W\d_](?:[^\W\d_]|['’-])+")
 MAX_SHARE = 0.6  # a name in more than this share of the chats is the user's own name or a common word
-SHARED_CHATS = 0.5  # names that turn up in at least this share of the smaller name's chats are one business
+SHARED_CHATS = 0.25  # names that turn up in at least this share of the smaller name's chats are one business
 
 
 @dataclass
@@ -86,7 +171,7 @@ def _scan(
                 if tok.islower():
                     lower[tok] += 1
             for line in text.split("\n"):
-                for m in _NAME.finditer(line):
+                for m in _name_runs(line):
                     words = m.group(0).split()
                     while words and (words[0].lower() in COMMON_CAPS or words[0].lower() in _LEAD_WORDS):
                         words = words[1:]
@@ -144,10 +229,41 @@ def _is_listed(words: list[str]) -> bool:
     )
 
 
+def _merge_accents(stats: dict[str, _Stats]) -> tuple[dict[str, _Stats], dict[str, set[str]]]:
+    """Names that differ only by accents ("Železný", "Zelezny") become one entry, shown with its accents; the other
+    spellings seen are returned as aliases."""
+    groups: dict[str, list[str]] = {}
+    for name in stats:
+        groups.setdefault(fold(name), []).append(name)
+    out: dict[str, _Stats] = {}
+    aliases: dict[str, set[str]] = {}
+    for forms in groups.values():
+        shown = max(forms, key=lambda f: (any(ord(ch) > 127 for ch in f), len(stats[f].chats), f))
+        merged = _Stats(set())
+        for f in forms:
+            st = stats[f]
+            merged.chats |= st.chats
+            merged.total += st.total
+            merged.person += st.person
+            merged.org += st.org
+            merged.lead += st.lead
+            merged.titles += st.titles
+            merged.body += st.body
+            if st.body_chats:
+                merged.body_chats = (merged.body_chats or set()) | st.body_chats
+        out[shown] = merged
+        aliases[shown] = {f for f in forms if f != shown}
+    return out, aliases
+
+
 def _coverage(texts: list[str], form: str) -> set[int]:
-    low = form.lower()
+    low = fold(form)
     pat = re.compile(r"(?<!\w)" + re.escape(low) + r"(?!\w)")
     return {i for i, t in enumerate(texts) if low in t and pat.search(t)}
+
+
+def _has(text: str, folded_name: str) -> bool:
+    return re.search(r"(?<!\w)" + re.escape(folded_name) + r"(?!\w)", text) is not None
 
 
 def _owned_by(product: str, company: str, texts: list[str]) -> bool:
@@ -157,19 +273,14 @@ def _owned_by(product: str, company: str, texts: list[str]) -> bool:
     return any(pat.search(t) for t in texts)
 
 
-def _is_common_word(keyword: str, texts: list[str]) -> bool:
-    """True if the keyword also appears in these chats in a form other than the capitalised name ("kettle")."""
-    pat = re.compile(r"(?<!\w)" + re.escape(keyword) + r"(?!\w)", re.I)
-    return any(m.group(0) != keyword for t in texts for m in pat.finditer(t))
-
-
 def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: int = 8) -> list[ScopeSuggestion]:
     """Names that recur in several chats, grouped when they turn up in the same chats."""
     n = len(convs)
     if n < 4:
         return []
     stats, lower, cap_mid = _scan(convs)
-    texts = [(c.title + "\n" + "\n".join(t.text for t in c.turns)).lower() for c in convs]
+    stats, aliases = _merge_accents(stats)
+    texts = [fold(c.title + "\n" + "\n".join(t.text for t in c.turns)) for c in convs]
     title_floor = 2
 
     def common_word(w: str) -> bool:
@@ -189,6 +300,10 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
             continue
         if len(words) == 1 and words[0].lower() in BUSINESS_NOUNS:
             continue
+        if words[0].lower() in _RULE_OPENERS:
+            continue  # "Use British", "Keep it short": the start of a rule, not a business
+        if st.org == 0 and all(is_dictionary_word(w) for w in words) and len(st.chats) < 3:
+            continue  # an ordinary word in a couple of chats is a word
         if (
             len(words) == 1
             and st.body == 0
@@ -237,16 +352,23 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
         else:
             chosen[form] = set(fc)
 
-    # names in (nearly) the same chats are one business: a product beside its company, or a name that sits next to
-    # another in the text ("Pocketroster by Orrin Labs", "Orrin's Pocketroster")
+    # names that sit together are one business: a product beside its company. Linked when one text says "<product> by
+    # <company>" or "<company>'s <product>", when both are in one message in two or more chats, or when they share a
+    # quarter of the smaller name's chats (below, in the grouping)
     raw = [c.title + "\n" + "\n".join(t.text for t in c.turns) for c in convs]
+    messages = [[fold(c.title)] + [fold(t.text) for t in c.turns] for c in convs]
     company: dict[str, str] = {}  # product -> the company it is said to belong to
     links: set[frozenset[str]] = set()
     for a in chosen:
         for b in chosen:
-            if a != b and _owned_by(a, b, raw):
+            if a == b:
+                continue
+            fa, fb = fold(a), fold(b)
+            if _owned_by(fa, fb, texts):
                 links.add(frozenset((a, b)))
                 company.setdefault(a, b)
+            elif a < b and sum(any(_has(m, fa) and _has(m, fb) for m in ms) for ms in messages) >= 2:
+                links.add(frozenset((a, b)))
     forms = sorted(chosen, key=lambda k: (-len(chosen[k]), len(k.split()), k))
     groups: list[tuple[set[int], list[str]]] = []
     for form in forms:
@@ -254,7 +376,8 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
         for gs, names in groups:
             small, big = sorted((ks, gs), key=len)
             if (
-                len(ks & gs) / max(len(small), 1) >= SHARED_CHATS
+                len(ks & gs) >= 2
+                and len(ks & gs) / max(len(small), 1) >= SHARED_CHATS
                 or any(frozenset((form, o)) in links for o in names)
                 or any(
                     o.lower().startswith(form.lower() + " ") or form.lower().startswith(o.lower() + " ") for o in names
@@ -286,7 +409,9 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
             continue
         taken.add(name)
         kws = _shortest(names)
-        proper = any(_is_common_word(k, raw) for k in kws)
+        kws += [al for nm in names if nm in kws for al in sorted(aliases.get(nm, ())) if al not in kws]
+        singles = [k for k in kws if len(k.split()) == 1]
+        proper = bool(singles) and all(is_dictionary_word(k) for k in singles)
         mentions = sum(
             1 for c, t in zip(convs, raw, strict=True) if any(keyword_hits(k, t, c.title, proper) for k in kws)
         )

@@ -6,6 +6,7 @@ import functools
 import hashlib
 import math
 import re
+from collections.abc import Iterable
 
 from .config import UNSCOPED
 from .models import Candidate, Occurrence
@@ -351,20 +352,41 @@ def cluster_task(
     return _rank(result)
 
 
+def _independent(scopes: list[str], links: list[set[str]]) -> int:
+    """How many businesses the scopes are, when linked scopes count as one."""
+    parent = {s: s for s in scopes}
+
+    def root(x: str) -> str:
+        while parent[x] != x:
+            x = parent[x]
+        return x
+
+    for pair in links:
+        inside = [s for s in pair if s in parent]
+        if len(inside) == 2:
+            parent[root(inside[0])] = root(inside[1])
+    return len({root(s) for s in scopes})
+
+
 def cluster_all(
     occs: list[Occurrence],
     default_scope: str,
     threshold: float = 0.5,
     max_examples: int = 2,
     promote: bool = True,
+    linked: Iterable[frozenset[str]] = (),
 ) -> list[Candidate]:
     """Cluster every occurrence across task types and scopes.
+
+    `linked` lists pairs of scopes whose chats overlap (see harvest.linked_scopes): they may be one business split in
+    two, so together they count as a single scope when deciding whether a rule is shared.
 
     The same rule corrected in an email chat and in a social-post chat is one rule: its task is that
     task when all its occurrences share one, else "general". A rule seen in two or more scopes is promoted
     to `default_scope` (with `promoted` listing the scopes), except sign-offs, which stay in their scope.
     """
     result: list[Candidate] = []
+    links = [set(p) for p in linked]
     values: dict[str, dict[str, set[str]]] = {}  # conflict group -> value -> scopes that state it
     for o in occs:
         if (ck := conflict_key(o.text)) is not None:
@@ -379,9 +401,12 @@ def cluster_all(
         named = [sc for sc in scopes if sc not in (default_scope, UNSCOPED)]
         ck = conflict_key(members[0].text)
         contested = ck is not None and any(v != ck[1] for v in values.get(ck[0], {}))
+        if contested and ck is not None and ck[1] == "tone":
+            # "too long" only clashes when the scopes' own word limits disagree with each other
+            contested = len({v for v in values.get(ck[0], {}) if v != "tone"}) >= 2
         if not contested and len(values.get("spelling", {})) > 1 and has_spelling_variant(members[0].text):
             contested = True  # a rule worded in one spelling, while the scopes disagree on spelling
-        if promote and not contested and not ident.startswith(NEVER_PROMOTED) and len(named) >= 2:
+        if promote and not contested and not ident.startswith(NEVER_PROMOTED) and _independent(named, links) >= 2:
             result.append(
                 _candidate(seed, [m for m in members if m.scope in named], default_scope, task, max_examples, named)
             )

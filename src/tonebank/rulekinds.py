@@ -216,7 +216,16 @@ _OPENER = re.compile(
     r"(?:(?:your|the|any)\s+)?(?:emails?\s+|messages?\s+|replies\s+|it\s+|them\s+|posts?\s+)?with\s+(?P<p>.+)$",
     re.I,
 )
-_WORD_OF = re.compile(r"\b(?:the\s+)?(?:words?|phrases?|terms?)\s+(?P<p>[A-Za-z][\w'-]*)\b", re.I)
+_WORD_STOP = (
+    r"(?:and|or|but|because|it|its|is|are|was|please|pls|thanks|we|i|again|ever|in|on|at|for|with|to|when|from|"
+    r"anymore|anywhere|everywhere|always|ok|okay|period|comma|stop)"
+)
+_WORD_OF = re.compile(
+    r"\b(?:the\s+)?(?:words?|phrases?|terms?)\s+(?P<p>[A-Za-z][\w'-]*(?:\s+(?!"
+    + _WORD_STOP
+    + r"\b)[A-Za-z][\w'-]*){0,2})\b",
+    re.I,
+)
 _SAY_UNQUOTED = re.compile(
     r"\b(?:(?:can'?t stand|cannot stand|sick of|tired of|loathe)(?:\s+the\s+(?:words?|phrases?))?|"
     r"(?:(?:can|could|shall|should)\s+(?:we|you)\s+(?:please\s+)?(?:not|stop)|let'?s\s+not)\s+(?:ever\s+)?(?:say|saying|use|using|write|writing)|"
@@ -568,10 +577,21 @@ def _trailing_items(s: str, start: int) -> list[Structured]:
     return out
 
 
+_BAD_WORD = re.compile(
+    r"^(?:and\s+)?(?P<p>[A-Za-z][\w'-]*(?:\s+(?!is\b|are\b)[A-Za-z][\w'-]*)?)\s+(?:(?:is|are)\s+)?(?:not|no)\s+(?:a\s+)?(?:good|ok|okay)\s+"
+    r"(?:words?|phrases?)\b",
+    re.I,
+)
+
+
 def _bans_raw(s: str, in_ban: bool, prev: str = "", context: bool = False) -> list[Structured]:
     got = _replace(s, prev)
     if got:
         return got
+    if (bw := _BAD_WORD.match(s)) is not None:  # "artisanal is not good word"
+        p = clean_phrase(bw.group("p"))
+        if p:
+            return [Structured("ban", "", ban_rule(p), p, False)]
     listed = _postfix_bans(s) or _ban_list(s)
     if listed:
         return [Structured("ban", "", ban_rule(p), p) for p in dict.fromkeys(listed)]
@@ -619,7 +639,11 @@ def _bans_raw(s: str, in_ban: bool, prev: str = "", context: bool = False) -> li
         elif (m := _WORD_OF.search(s)) is not None:
             phrases = [clean_phrase(m.group("p"))]
         if not phrases and (m := _SAY_UNQUOTED.search(s)) is not None:
-            phrases = _items(m.group("p")) or []
+            tail = m.group("p")
+            head, _, reason = tail.partition(",")
+            if reason.strip() and len(reason.split()) >= 3 and len(head.split()) <= 3:
+                tail = head  # "dont say magical, every photographer says magical": the reason is not the phrase
+            phrases = _items(tail) or []
             sure = len(phrases) == 1 and re.fullmatch(r"[A-Za-z][A-Za-z-]{3,}", phrases[0]) is not None
         if not phrases:
             flat = re.sub(r"[-‐-―]", " ", s)
@@ -754,7 +778,7 @@ _CLOSING = re.compile(
     re.I,
 )
 _SIGNOFF_A = re.compile(
-    r"\bsign(?:ing)?(?:[\s-]*(?:it\s+|them\s+)?off|\s+(?:it|them)(?=\s+(?:with|as)\b|\s+['\"‘“])|(?=\s+with\b))(?:\s+(?:(?-i:with)|as|using|is|must be|should be|has to be|needs to be|will be|to be)\b|\s*[:=-])?\s*(?P<v>.+)$",
+    r"\bsign(?:ing)?(?:[\s-]*(?:it\s+|them\s+)?off|\s+(?:it|them)(?=\s+(?:with|as)\b|\s+['\"‘“])|(?=\s+with\b))(?:\s+(?:(?-i:with)|as|using|is|(?:must|should|shoud|shld|shuld|has to|needs to|will)\s+be|to be)\b|\s*[:=-])?\s*(?P<v>.+)$",
     re.I,
 )
 _SIGNOFF_D = re.compile(
@@ -796,7 +820,7 @@ def _signoff(s: str) -> list[Structured]:
         if q is None or q.start() > 12:
             v = strip_filler_tail(v, thanks=False)  # "Cheers, Sam always": only a quoted value is kept as typed
         if _CLOSING.match(v) and v[:1].islower():
-            v = v[0].upper() + v[1:]  # dictation: "regards, Cobaltline Freight Operations"
+            v = v[0].upper() + v[1:]  # dictation: "regards, Acme Freight Operations"
         if is_neg:  # "never sign off with 'Best'" is not "sign off with 'Best'": it is a ban on that closing
             if v and len(v.split()) <= 3:
                 return [Structured("opener", "", f"Never end with '{v}'.", f"end with:{v}", q is not None)]
@@ -898,7 +922,11 @@ _MAXWORD = r"(?:max(?:imum)?|at most|or (?:fewer|less)|tops|limit)"
 _LIMIT_PRE = re.compile(
     r"(?:\b(?:keep|hold|stick|limit|cap)\s+(?:it|this|them|each\s+\w+|posts?|captions?|emails?|replies|messages?)"
     r"\s+(?:to|at|under|below|within)|\bcap(?:ped)?\s+(?:it\s+|them\s+)?(?:at|to)|\b(?:under|below|max(?:imum)?(?:\s+of)?|at most|no more than|within|"
-    r"less than|fewer than|up to|limit(?:ed)?\s+to|capped\s+at|only))\s+(?P<n>" + _NUM + r")\s+" + _UNIT + r"\b",
+    r"less than|fewer than|up to|limit(?:ed)?\s+to|capped\s+at|only|not\s+more\s+than))\s+(?P<n>"
+    + _NUM
+    + r")\s+"
+    + _UNIT
+    + r"\b",
     re.I,
 )
 _LIMIT_NOUN_NUM_MAX = re.compile(  # "hashtags two max"
@@ -907,7 +935,11 @@ _LIMIT_NOUN_NUM_MAX = re.compile(  # "hashtags two max"
 _LIMIT_POST = re.compile(r"\b(?P<n>" + _NUM + r")\s+" + _UNIT + r"\s+" + _MAXWORD + r"\b", re.I)
 _LIMIT_POST_ANY = re.compile(r"\b(?P<n>" + _NUM + r")\s+" + _ANY_UNIT + r"\s+" + _MAXWORD + r"\b", re.I)
 _LIMIT_MAX_PRE_ANY = re.compile(
-    r"\b(?:max(?:imum)?(?:\s+of)?|at most|no more than)\s+(?P<n>" + _NUM + r")\s+" + _ANY_UNIT + r"(?=\s*[.,;!]|\s*$)",
+    r"\b(?:max(?:imum)?(?:\s+of)?|at most|no(?:t)? more than)\s+(?P<n>"
+    + _NUM
+    + r")\s+"
+    + _ANY_UNIT
+    + r"(?=\s*[.,;!]|\s*$)",
     re.I,
 )
 _LIMIT_TAIL = re.compile(
@@ -1024,7 +1056,8 @@ def _limit(s: str, turn: str = "") -> list[Structured]:
 _SPELL = re.compile(
     r"\b(?P<v>british|uk|american|(?-i:US))\b(?:\s+english)?\s+spell(?:ing|ings)?\b|"
     r"\bspell(?:ing)?\s+(?:it\s+|things\s+)?(?:in\s+|the\s+)?(?P<w>british|american|uk)\b|"
-    r"\b(?P<x>british|american|uk|(?-i:US))\s+english\b",
+    r"\b(?P<x>british|american|uk|(?-i:US))\s+english\b|"
+    r"\benglish\s+spell(?:ing)?\b[^.]{0,30}?\bnot\s+(?P<y>american|british|uk|(?-i:US))\b",
     re.I,
 )
 
@@ -1033,8 +1066,11 @@ def _spelling(s: str) -> list[Structured]:
     m = _SPELL.search(s)
     if not m:
         return []
-    v = (m.group("v") or m.group("w") or m.group("x")).lower()
+    v = (m.group("v") or m.group("w") or m.group("x") or m.group("y")).lower()
     v = "british" if v in ("british", "uk") else "american"
+    if m.group("y"):  # "english spelling please, not american"
+        v = "american" if v == "british" else "british"
+        return [Structured("spelling", "spelling", f"Use {v.capitalize()} spelling.", v)]
     if negated(s[: m.start()], r"use|using|write|writing|spell|spelling|go|with"):
         v = "american" if v == "british" else "british"  # "don't use American spelling" means the other one
         return [Structured("spelling", "spelling", f"Use {v.capitalize()} spelling.", v, sure=False)]
@@ -1073,7 +1109,7 @@ def _person(s: str) -> list[Structured]:
 
 
 NOX_NOUN = (
-    r"(?:emojis?|emoticons?|exclamation(?:\s+marks?|\s+points?)?|exclamations|em[\s-]?dash(?:es)?|"
+    r"(?:emojis?|emoticons?|exclamation(?:\s+marks?|\s+points?)?|exclamations|em[\s-]?dash(?:es)?|long\s+dash(?:es)?|"
     r"dashes|jargon|buzzwords?|hashtags?|bullet(?:\s+points?|s)?|headings?|headers?|bold|italics|"
     r"caps|all caps|ellipsis|ellipses|filler|fluff|preamble|intro(?:duction)?|apolog(?:y|ies)|"
     r"pleasantries|small talk|sign-?off|greeting|salutation|disclaimers?|caveats?|hedging|adverbs|"
@@ -1157,6 +1193,34 @@ def _style(s: str) -> list[Structured]:
 _POLITE_START = re.compile(r"^(?:(?:can|could|would|will)\s+you\s+)(?:please\s+)?", re.I)
 
 
+_SHORTHAND_WITH = re.compile(r"\bw/\s*", re.I)  # "open w/ Hey there"
+_START_ALWAYS = re.compile(r"\b((?:start|begin|open)\w*)\s+always\b(?!\s+with\b)", re.I)  # "start always Dear friends"
+_BARE_COUNT = re.compile(r"^(?P<n>" + _NUM + r")\s+words?\s*[.!]*$", re.I)
+_WORD_AGAIN = re.compile(r"^(?:ugh\s+|and\s+)?(?P<w>[A-Za-z][A-Za-z-]{4,})\s+again\s*[.!]*$", re.I)
+_AGAIN_SKIP = frozenset(
+    ["thanks", "sorry", "please", "again", "really", "maybe", "still", "stuff", "things", "sentence", "draft", "email"]
+)
+
+
+def _bare_count(s: str, prev: str) -> list[Structured]:
+    """ "80 words." said to a draft that is longer than that: a word limit."""
+    m = _BARE_COUNT.match(s)
+    if m is None:
+        return []
+    n = _num(m.group("n"))
+    if n < 10 or len(prev.split()) <= n * 1.2:
+        return []
+    return [Structured("limit", "limit:words", limit_rule(n, "words"), str(n))]
+
+
+def _word_again(s: str, prev: str) -> list[Structured]:
+    """ "seamless again.": a single word of the draft that the user has complained about before, a ban."""
+    m = _WORD_AGAIN.match(s)
+    if m is None or m.group("w").lower() in _AGAIN_SKIP or not _in_text(m.group("w"), prev):
+        return []
+    return [Structured("ban", "", ban_rule(m.group("w")), m.group("w"), False)]
+
+
 def structured_rules(
     sentence: str, in_ban: bool = False, prev: str = "", context: bool = False, turn: str = ""
 ) -> list[Structured]:
@@ -1167,8 +1231,12 @@ def structured_rules(
     clause (it names the thing a bare "max 2 please" counts, or the words "both of those words" mean)."""
     s = strip_fillers(" ".join(sentence.split()))
     s = _POLITE_START.sub("", s).strip()
+    s = _SHORTHAND_WITH.sub("with ", s)
+    s = _START_ALWAYS.sub(lambda m: m.group(1) + " with", s)
     if not s or suspends(s):
         return []
+    if (got := _bare_count(s, prev)) or (got := _word_again(s, prev)):
+        return got
     if got := _please_not(" ".join(sentence.split()), prev):
         return got
     if not re.search(r"\bsign", s, re.I):
@@ -1213,6 +1281,12 @@ _FORMAL = re.compile(
 _COUNTED_NOUNS = ("emojis", "exclamation marks", "hashtags")
 
 
+_TONE_LENGTH = re.compile(
+    r"^(?:avoid being too (?:long|short|wordy|brief|lengthy|verbose)|make it (?:shorter|longer|more concise|briefer|tighter))\.?$",
+    re.I,
+)
+
+
 def conflict_key(text: str) -> tuple[str, str] | None:
     """(group, value) for rules that contradict each other when their values differ: spelling variant, person,
     greeting, length and count limits, formality. "No emojis" is the limit "0 emojis", so it conflicts with
@@ -1226,6 +1300,8 @@ def conflict_key(text: str) -> tuple[str, str] | None:
             for noun in _COUNTED_NOUNS:
                 if r.value == noun or r.value.startswith(noun + " "):
                     return f"limit:{noun}", "0"
+    if _TONE_LENGTH.match(text.strip()):
+        return "limit:words", "tone"  # "too long" is about the length that a scope's own word limit sets
     if _INFORMAL.search(text) and not _FORMAL.search(text):
         return "formality", "informal"
     if _FORMAL.search(text) and not _INFORMAL.search(text):
