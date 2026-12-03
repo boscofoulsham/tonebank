@@ -343,8 +343,17 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
         form, fc = name, cover
         for k in range(1, len(words)):
             head = " ".join(words[:k])
+            distinctive = (
+                k == 1
+                and len(head) >= 4
+                and head[:1].isupper()
+                and not is_dictionary_word(head)
+                and fold(head) not in FIRST_NAMES
+                and fold(head) not in BUSINESS_NOUNS
+                and not common_word(head)
+            )  # an invented name followed by a descriptor ("Acme Signs"): the name alone is the keyword
             if (
-                head not in stats
+                (head not in stats and not distinctive)
                 or _is_listed(words[:k])
                 or all(common_word(w) for w in words[:k])
                 or words[k - 1] == "&"
@@ -353,6 +362,10 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
             hc = _coverage(texts, head)
             if len(hc) <= max(len(cover) + 2, len(cover) * 1.25) and len(hc) <= n * MAX_SHARE:
                 form, fc = head, hc | cover
+                for al in aliases.get(name, ()):  # an accented "Acme Tailoring" gives its alias
+                    short = " ".join(al.split()[:k])
+                    if short != head:
+                        aliases.setdefault(head, set()).add(short)
                 break
         if form in chosen:
             chosen[form] |= fc
@@ -422,6 +435,9 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
         taken.add(name)
         kws = _shortest(names)
         kws += [al for nm in names if nm in kws for al in sorted(aliases.get(nm, ())) if al not in kws]
+        named = [k for k in kws if not _generic(k)]
+        if named:  # "Supper Club" beside "Acme" only pulls in other supper clubs; one with an organisation clue is kept
+            kws = [k for k in kws if k in named or k in company.values() or (k in stats and stats[k].org > 0)]
         singles = [k for k in kws if len(k.split()) == 1]
         proper = bool(singles) and all(is_dictionary_word(k) for k in singles)
         mentions = sum(
@@ -431,6 +447,12 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
         if len(out) >= limit:
             break
     return out
+
+
+def _generic(keyword: str) -> bool:
+    """A keyword made only of ordinary words and business nouns ("Supper Club", "Print Shop")."""
+    words = keyword.replace("&", " ").split()
+    return len(words) > 1 and all(w.lower() in BUSINESS_NOUNS or is_dictionary_word(w) for w in words)
 
 
 def _shortest(names: list[str]) -> list[str]:

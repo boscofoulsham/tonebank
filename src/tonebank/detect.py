@@ -256,9 +256,11 @@ _AND_SPLIT = re.compile(
     r"\s+and\s+(?=(?:more|less|shorter|longer|simpler|warmer|friendlier|punchier|tighter|snappier|too)\b)|"
     r",\s+(?=(?:more|less|shorter|longer|simpler|keep|make|no|don'?t|stop|avoid|sign|"
     r"sound|be|max|at most|lose|drop|ditch|skip|imperative|active voice|plain english)\b)|"
-    r"(?<!['\"\u2019\u201d]),\s+(?=never\b)|,\s+(?=never\b)(?!never\s+['\"\u2018\u201c])|"
+    r"(?<!['\"\u2019\u201d]),\s+(?=never\b)(?!never\s+again\b)|,\s+(?=never\b)(?!never\s+['\"\u2018\u201c]|never\s+again\b)|"
     r",\s+(?=(?:\d+|one|two|three|four|five|six)\s+(?:hashtags?|emojis?|words?|sentences?)\b)|"
     r",?\s+and\s+(?=(?:call|sign|open|start|begin|close|end|keep|put|make)\b)|"
+    r",?\s+and\s+(?=you\s+(?:can|may|could|should|must)\b)|"
+    r",\s+(?=(?:we|i)\s+(?:always|only)\s+(?:use|write|sign|open|start|end)\b)|"
     r",?\s+and\s+(?=(?:only\s+)?(?:\d+|one|two|three|four|five|six|ten)\s+[a-z]+(?:\s+(?:marks?|points?))?\s+(?:max|maximum|tops|at most)\b)|"
     r",\s+(?!(?:those|these|they|that|it|this)\s)(?=(?:['\"\u2018\u201c][^'\"\u2019\u201d]{2,40}['\"\u2019\u201d]|[\w-]+(?:\s+[\w-]+){0,3})\s+(?:is|are)\s+(?:now\s+)?"
     r"(?:banned|forbidden|off[- ]limits|a no[- ]no|verboten)\b)",
@@ -507,6 +509,21 @@ _GERUND = {"sounds": "sounding", "reads": "reading", "feels": "feeling", "seems"
 _EMPTY_OBJECT = re.compile(
     r"^(?:never|do not|don'?t|stop|avoid)\s+\w+\s+(?:it|that|this|them|those|these|him|her)(?:\s+again)?$", re.I
 )
+
+
+_TONE_ADJ = (
+    r"(?:formal|casual|informal|professional|polite|chatty|friendly|warm|stiff|stuffy|corporate|relaxed|conversational)"
+)
+_TONE_REASON = re.compile(
+    rf"(?P<h>\b(?:(?:a bit|a little|much|way|slightly)\s+)?(?:more|less|too)\s+{_TONE_ADJ})\b[\s,;]*(?:(?:please|pls)\b[\s,;]*)?"
+    r"(?:given|as|since|because|cos|seeing|considering|he'?s|she'?s|hes|shes|they'?re|theyre|it'?s|its|these\s+are|those\s+are)\b.*$",
+    re.I,
+)
+
+
+def strip_tone_reason(s: str) -> str:
+    """ "More formal please, given these are corporate bookings." -> "More formal please": the reason is not the rule."""
+    return _TONE_REASON.sub(r"\g<h>", s)
 
 
 def _cap(s: str) -> str:
@@ -901,10 +918,11 @@ def _extract(sents: list[SentenceScore], prev: str = "") -> tuple[list[tuple[str
             continue
         in_ban = False
         r = None
-        if refers_to_earlier_words(s.text) or is_content_edit(s.text):
+        reasonless = strip_tone_reason(s.text)
+        if refers_to_earlier_words(s.text) or is_content_edit(reasonless):
             continue
         if s.action >= 2:
-            r = normalise_rule(s.text)
+            r = normalise_rule(reasonless)
         elif s.score == 0 and _IMPERATIVE.match(s.text) and len(s.text.split()) >= 3 and not s.text.endswith("?"):
             r = normalise_rule(s.text) or None
         if r:
@@ -1026,6 +1044,9 @@ def analyse(conv: Conversation, threshold: int = 3) -> tuple[list[TurnCorrection
         if total < threshold:
             continue
         ex, covered = _extract(sents, turns[i - 1].text)
+        accepted = turns[i + 1].text if i + 1 < len(turns) and turns[i + 1].role == "assistant" else ""
+        if accepted:  # a dictated or lower-case sign-off or greeting takes the casing of the draft that used it
+            ex = [(_draft_case(t, accepted), a, b) for t, a, b in ex]
         rules = [t for t, _, _ in ex]
         cues = sorted({c for s in sents for c in s.cues})
         pairs: list[Pair | None] = [None] * len(rules)

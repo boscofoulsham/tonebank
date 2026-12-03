@@ -21,6 +21,7 @@ from .redact import redact
 from .rulekinds import ban_key, conflict_key, has_signoff, kind_of, structured_rules
 from .skillcheck import validate_skill
 from .stamp import PLACEHOLDER, after_stamp, atomic_write, is_unedited, stamp
+from .termclash import ban_list_phrases, mentions, term_key, term_use
 
 STATE_FILE = ".tonebank-state.json"
 CHANGELOG = "BUILD-CHANGELOG.md"
@@ -78,6 +79,9 @@ class BuildReport:
     changes: list[str] = field(default_factory=list)  # changelog lines
     skills: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)  # rules deliberately left out, and why
+    clashes: list[str] = field(
+        default_factory=list
+    )  # a word banned in one skill and asked for in another it loads with
     dry_run: bool = False
 
     @property
@@ -494,6 +498,50 @@ def plan_build(
     return plans
 
 
+def _bans_of(rule: Rule) -> list[str]:
+    if rule.kind == "ban" and rule.phrases:
+        return [p for p, _ in rule.phrases]
+    return ban_list_phrases(rule.text) or list(term_use(rule.text)[0])
+
+
+def find_clashes(plans: list[SkillPlan], default_scope: str, examples: bool = True) -> list[str]:
+    """Words one rule bans and another asks for, in the rules Claude would read together.
+
+    A skill is read together with the default-scope skill, so the rules that count for a skill are its own and the
+    shared ones. A ban against a replacement's target, a sign-off or greeting, or a quoted "use X" is a clash, and so
+    is a worked example whose "Write" text contains a banned word."""
+    shared = [p for p in plans if p.scope == default_scope]
+    out: list[str] = []
+    for p in plans:
+        group = [p] if p.scope == default_scope else [p, *shared]
+        for banner in group:
+            for br in banner.rules:
+                for phrase in _bans_of(br):
+                    key = term_key(phrase)
+                    if len(key.strip()) <= 2:
+                        continue
+                    for user in group:
+                        for ur in user.rules:
+                            if ur is not br and any(mentions(term_key(u), key) for u in term_use(ur.text)[1]):
+                                msg = (
+                                    f"'{phrase}' is banned in {banner.name} but asked for in {user.name} "
+                                    f"({ur.text}); {p.name} reads both"
+                                )
+                                if msg not in out:
+                                    out.append(msg)
+                    if examples:
+                        for user in group:
+                            shown = list(dict.fromkeys(e for r in user.rules for e in r.examples))[:MAX_EXAMPLES]
+                            if any(mentions(term_key(after), key) for _, after in shown):
+                                msg = (
+                                    f"'{phrase}' is banned in {banner.name} but an example in {user.name} writes it; "
+                                    f"{p.name} reads both"
+                                )
+                                if msg not in out:
+                                    out.append(msg)
+    return out
+
+
 def load_state(out_dir: Path) -> dict:
     p = out_dir / STATE_FILE
     if not p.is_file():
@@ -563,6 +611,7 @@ def build(
     notes: list[str] = []
     plans = plan_build(items, cfg, skills_dir, polish, split_by_task, notes)
     report = BuildReport(dry_run=dry_run, skills=[p.name for p in plans], notes=notes)
+    report.clashes = find_clashes(plans, cfg.default_scope, examples)
     if not plans:
         raise UserError("no accepted rules: tick at least one `- [x]` in candidates.md first")
     state = load_state(out_dir)

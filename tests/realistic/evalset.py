@@ -32,6 +32,7 @@ SETS = {
     "ninth": ("ninth_make.py", "ninth_score", "cc"),
     "rev5": ("rev5_make.py", "rev5_score", "claude-projects"),
     "rev8": ("rev8_make.py", "rev8_score", "home/.claude/projects"),
+    "rev10": ("rev10_make.py", "rev10_score", "home/.claude/projects"),
     "rev9": ("rev9_make.py", "rev9_score", "home/.claude/projects"),
     "rev7": ("rev7_make.py", "rev7_score", "home/.claude/projects"),
     "rev6": ("rev6_make.py", "rev6_score", "cc"),
@@ -98,6 +99,18 @@ def remap(skills: dict[str, list[str]], lit: dict, truth_cfg: dict) -> dict[str,
                 break
         out.setdefault(target, []).extend(rules)
     return out
+
+
+def skills_of(name: str, literal: bool = True, min_seen: int = 1, mode: str = "pre") -> dict[str, list[str]]:
+    """The skills a set builds, as {scope: [rule text]}, with literal scopes renamed to the truth scopes."""
+    script, mod_name, cc = SETS[name]
+    mod = importlib.import_module(mod_name)
+    with tempfile.TemporaryDirectory() as d:
+        convs = make(script, Path(d) / "x", cc)
+    if not literal:
+        return skills_for(convs, mod.TRUTH["config"], mode, min_seen)
+    lit = literal_config(convs)
+    return remap(skills_for(convs, lit, mode, min_seen), lit, mod.TRUTH["config"])
 
 
 def measure(name: str, min_seen: int = 1, cfg_dict: dict | None = None, literal: bool = False) -> dict:

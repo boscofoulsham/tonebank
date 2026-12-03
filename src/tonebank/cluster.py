@@ -12,6 +12,7 @@ from .config import UNSCOPED
 from .models import Candidate, Occurrence
 from .rulekinds import conflict_key, has_spelling_variant
 from .rulekinds import identity as _identity
+from .termclash import term_key, term_use
 
 # Concept maps: different wordings of the same correction land on the same token.
 _CONCEPTS: list[tuple[re.Pattern[str], str]] = [
@@ -368,6 +369,47 @@ def _independent(scopes: list[str], links: list[set[str]]) -> int:
     return len({root(s) for s in scopes})
 
 
+class _TermClash:
+    """Does promoting a rule to the shared scope collide with a word another scope forbids or needs?
+
+    A ban on X clashes when any scope outside the rule's own has a rule that asks for X (a replacement that writes
+    it, a sign-off or greeting that contains it, "use 'X'") or drafts that use X. A rule that asks for X clashes when
+    a scope outside its own bans X. Unscoped chats count as scopes here."""
+
+    def __init__(self, occs: list[Occurrence]) -> None:
+        self.banned: dict[str, set[str]] = {}
+        self.used: dict[str, set[str]] = {}
+        self._occs = occs
+        self._blobs: dict[str, str] | None = None
+        for o in occs:
+            banned, used = term_use(o.text)
+            for k, sink in ((banned, self.banned), (used, self.used)):
+                keys = {t for t in map(term_key, k) if len(t.strip()) > 2}
+                if keys:
+                    sink.setdefault(o.scope, set()).update(keys)
+
+    def _blob(self, scope: str) -> str:
+        if self._blobs is None:
+            parts: dict[str, list[str]] = {}
+            for o in self._occs:
+                if o.pair is not None and o.pair.after:
+                    parts.setdefault(o.scope, []).append(term_key(o.pair.after))
+            self._blobs = {s: " ".join(v) for s, v in parts.items()}
+        return self._blobs.get(scope, "")
+
+    def clashes(self, text: str, own: list[str]) -> bool:
+        banned, used = term_use(text)
+        for term in (t for t in map(term_key, banned) if len(t.strip()) > 2):
+            if any(term in k for keys in self.used.values() for k in keys):
+                return True
+            if any(term in self._blob(s) for s in {o.scope for o in self._occs} if s not in own):
+                return True
+        for term in (t for t in map(term_key, used) if len(t.strip()) > 2):
+            if any(k in term for s, keys in self.banned.items() if s not in own for k in keys):
+                return True
+        return False
+
+
 def cluster_all(
     occs: list[Occurrence],
     default_scope: str,
@@ -391,6 +433,7 @@ def cluster_all(
     for o in occs:
         if (ck := conflict_key(o.text)) is not None:
             values.setdefault(ck[0], {}).setdefault(ck[1], set()).add(o.scope)
+    clash = _TermClash(occs)
     for seed, members in _group(occs, threshold):
         tasks = {m.task for m in members}
         task = next(iter(tasks)) if len(tasks) == 1 else "general"
@@ -406,7 +449,10 @@ def cluster_all(
             contested = len({v for v in values.get(ck[0], {}) if v != "tone"}) >= 2
         if not contested and len(values.get("spelling", {})) > 1 and has_spelling_variant(members[0].text):
             contested = True  # a rule worded in one spelling, while the scopes disagree on spelling
-        if promote and not contested and not ident.startswith(NEVER_PROMOTED) and _independent(named, links) >= 2:
+        shared = promote and not contested and not ident.startswith(NEVER_PROMOTED) and _independent(named, links) >= 2
+        if shared and clash.clashes(members[0].text, named):
+            shared = False  # another scope forbids or needs a word this rule is about
+        if shared:
             result.append(
                 _candidate(seed, [m for m in members if m.scope in named], default_scope, task, max_examples, named)
             )

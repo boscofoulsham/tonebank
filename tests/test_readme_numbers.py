@@ -148,18 +148,57 @@ def test_the_hand_checked_rev8_rules_are_what_the_literal_quickstart_pre_ticks()
     """The 29 rules (30 claims) the README says were hand-checked against the reviewer's TRUTH.md."""
     r = evalset.measure("rev8", literal=True)["pre"]
     assert r["claims"] == 30 and r["correct"] == 30 and not r["wrong"]
-    assert "29 rules in five skills (30 claims" in README
 
 
 def test_the_hand_checked_rev9_rules_are_what_the_literal_quickstart_pre_ticks():
     """The 21 rules (22 claims) the README says were hand-checked against the reviewer's TRUTH.md."""
     r = evalset.measure("rev9", literal=True)["pre"]
     assert r["claims"] == 22 and r["correct"] == 22 and not r["wrong"]
-    assert "21 rules in four skills (22 claims" in README
 
 
 def test_the_hand_checked_rev7_rules_are_what_the_literal_quickstart_pre_ticks():
     """The 32 pre-ticked rules the README says were hand-checked against TRUTH.md; the 32nd is not planted."""
     r = evalset.measure("rev7", literal=True)["pre"]
     assert r["claims"] == 32 and r["correct"] == 31 and r["wrong"] == [("kettle", "Make it shorter.")]
-    assert "(32 rules, literal path) finds 31 correct" in README
+    assert "Of 32 pre-ticked rules (literal path), 31 are planted rules" in README
+
+
+# ------------------------------------------------------------------ round 10: prose about one export is regenerated
+
+
+def _everywhere_cell(name):
+    rules = evalset.skills_of(name, literal=True).get("everywhere", [])
+    return "<br>".join(f"`{r}`" for r in rules)
+
+
+def _everywhere_rows():
+    out = {}
+    for m in _ROW.finditer(README):
+        cells = [c.strip() for c in m.group("cells").split("|")]
+        tag = re.search(r"`(rev\d+)_make\.py`", cells[0])
+        if tag and len(cells) == 2:
+            out[tag.group(1)] = cells[1]
+    return out
+
+
+@pytest.mark.parametrize("name", ["rev7", "rev8", "rev9", "rev10"])
+def test_the_readme_lists_what_everywhere_holds_on_each_reviewer_export(name):
+    rows = _everywhere_rows()
+    assert name in rows, rows
+    assert rows[name] == _everywhere_cell(name)
+
+
+@pytest.mark.parametrize("name", ["rev7", "rev8", "rev9", "rev10"])
+def test_no_sign_off_greeting_limit_spelling_or_person_reaches_everywhere(name):
+    from tonebank.rulekinds import kind_of
+
+    for rule in evalset.skills_of(name, literal=True).get("everywhere", []):
+        if rule.startswith("Never use"):
+            continue
+        assert kind_of(rule)[0] not in ("signoff", "greeting", "opener", "limit", "spelling", "person"), rule
+
+
+def test_the_readme_has_no_hand_counted_sentences_about_one_export():
+    """A sentence like "21 rules in four skills" describes one run of the code and goes stale: regenerate or remove."""
+    assert not re.search(r"\b\d+ rules in (?:\w+) skills", README)
+    assert "I hand-checked every pre-ticked rule" not in README

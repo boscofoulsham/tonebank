@@ -26,7 +26,7 @@ from .stamp import atomic_write
 DEFAULT_OUT = "tonebank"
 EXIT_HELP = """exit codes:
   0  success
-  1  build refused (files would be overwritten; use --force) or --check found drift
+  1  build refused (files would be overwritten; use --force), --check found drift, or --strict found a clash
   2  usage or input error (bad path, bad config, nothing to do)
 """
 
@@ -124,6 +124,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     b.add_argument("--dry-run", action="store_true", help="show what would be written, write nothing")
     b.add_argument("--check", action="store_true", help="like --dry-run, and exit 1 if anything would change (for CI)")
+    b.add_argument(
+        "--strict",
+        action="store_true",
+        help="exit 1 when a word is banned in one skill and asked for in another that loads with it",
+    )
     b.add_argument("--force", action="store_true", help="overwrite files even if you edited them")
     b.add_argument(
         "--prune",
@@ -415,7 +420,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         split_by_task=args.split_by_task,
     )
     code = 0
-    if rep.conflicts or args.check and rep.would_change:
+    if rep.conflicts or args.check and rep.would_change or args.strict and rep.clashes:
         code = 1
     if args.json:
         print(
@@ -429,6 +434,7 @@ def cmd_build(args: argparse.Namespace) -> int:
                     "conflicts": rep.conflicts,
                     "changes": rep.changes,
                     "notes": rep.notes,
+                    "clashes": rep.clashes,
                     "dry_run": dry,
                 },
                 indent=2,
@@ -443,6 +449,8 @@ def cmd_build(args: argparse.Namespace) -> int:
         return 1
     for n in rep.notes:
         _err(f"note: {n}")
+    for c in rep.clashes:
+        _err(f"warning: {c}")
     verb = "Would write" if dry else "Wrote"
     for w in rep.written:
         print(f"{verb} {w}")
@@ -460,6 +468,8 @@ def cmd_build(args: argparse.Namespace) -> int:
         print("Dry run: nothing written.")
     if args.check and rep.would_change:
         _err("check failed: skills are out of date with candidates.md (run `tonebank build`)")
+    if args.strict and rep.clashes:
+        _err(f"--strict: {len(rep.clashes)} word(s) are banned in one skill and asked for in another it loads with")
     return code
 
 

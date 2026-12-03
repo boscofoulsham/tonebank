@@ -68,8 +68,8 @@ def test_accented_names_are_one_scope_with_an_unaccented_alias():
         + FILLER
     )
     got = suggest_scopes(_convs(rows), Config())
-    assert len(got) == 1 and "Zelezny Pottery" in got[0].keywords and "Železný Pottery" in got[0].keywords
-    cfg = parse_config({"scopes": {"zelezny": {"keywords": ["Železný Pottery"]}}})
+    assert len(got) == 1 and "Zelezny" in got[0].keywords and "Železný" in got[0].keywords
+    cfg = parse_config({"scopes": {"zelezny": {"keywords": ["Železný"]}}})
     conv = _convs([("Order", "Write to a Zelezny Pottery customer.")])[0]
     assert classify.assign_scope(conv, cfg) == "zelezny"
 

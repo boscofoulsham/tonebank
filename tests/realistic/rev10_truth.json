@@ -1,0 +1,493 @@
+{
+ "config": {
+  "redact_names": [],
+  "default_scope": "everywhere",
+  "scopes": {
+   "kjaerholm": {
+    "keywords": [
+     "Kjærholm",
+     "Kjaerholm"
+    ]
+   },
+   "grossmann": {
+    "keywords": [
+     "Großmann",
+     "Grossmann",
+     "Tillwise"
+    ]
+   },
+   "baltyk": {
+    "keywords": [
+     "Bałtyk",
+     "Baltyk"
+    ]
+   },
+   "reverie": {
+    "keywords": [
+     "Rêverie",
+     "Reverie"
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "A1",
+   "kind": "x",
+   "patterns": [
+    "(?i)brush in hand,? astrid"
+   ],
+   "bad": [
+    "(?i)because thats|like always|like on all|since|as usual|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bquote\\b"
+   ],
+   "scopes": {
+    "kjaerholm": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "A2",
+   "kind": "x",
+   "patterns": [
+    "(?i)hi folks"
+   ],
+   "bad": [
+    "(?i)\\bplease\\b|as the greeting"
+   ],
+   "scopes": {
+    "kjaerholm": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "british",
+   "kind": "x",
+   "patterns": [
+    "(?i)british spelling|uk spelling"
+   ],
+   "bad": [
+    "(?i)american"
+   ],
+   "scopes": {
+    "kjaerholm": 2,
+    "baltyk": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "A4",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b120 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "kjaerholm": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "A5",
+   "kind": "x",
+   "patterns": [
+    "(?i)no exclamation|0 exclamation"
+   ],
+   "bad": [
+    "(?i)theyre|shouty|\\bat all\\b"
+   ],
+   "scopes": {
+    "kjaerholm": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "rustic",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*rustic"
+   ],
+   "bad": [
+    "(?i)homely"
+   ],
+   "scopes": {
+    "kjaerholm": 2,
+    "baltyk": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "informal",
+   "kind": "x",
+   "patterns": [
+    "(?i)less formal|casual|informal|relaxed"
+   ],
+   "bad": [
+    "(?i)regular|reason|thank you"
+   ],
+   "scopes": {
+    "kjaerholm": 2,
+    "reverie": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "A8",
+   "kind": "x",
+   "patterns": [
+    "(?i)first person singular|'I', not 'we'"
+   ],
+   "bad": [
+    "(?i)just me"
+   ],
+   "scopes": {
+    "kjaerholm": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "B1",
+   "kind": "x",
+   "patterns": [
+    "(?i)best,? the tillwise team"
+   ],
+   "bad": [
+    "(?i)because thats|like always|like on all|since|as usual|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bquote\\b"
+   ],
+   "scopes": {
+    "grossmann": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "B2",
+   "kind": "x",
+   "patterns": [
+    "(?i)hey there"
+   ],
+   "bad": [
+    "(?i)like our|\\bplease\\b|as the greeting"
+   ],
+   "scopes": {
+    "grossmann": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "B3",
+   "kind": "x",
+   "patterns": [
+    "(?i)american spelling"
+   ],
+   "bad": [],
+   "scopes": {
+    "grossmann": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "B4",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b80 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "grossmann": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "B5",
+   "kind": "x",
+   "patterns": [
+    "(?i)first person plural|'we', not 'I'"
+   ],
+   "bad": [],
+   "scopes": {
+    "grossmann": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "B6",
+   "kind": "x",
+   "patterns": [
+    "(?i)'merchants', write 'stallholders'|stallholders.*merchants"
+   ],
+   "bad": [],
+   "scopes": {
+    "grossmann": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "emoji0",
+   "kind": "x",
+   "patterns": [
+    "(?i)no emoji"
+   ],
+   "bad": [],
+   "scopes": {
+    "grossmann": 2,
+    "baltyk": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "B8",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*turnkey"
+   ],
+   "bad": [],
+   "scopes": {
+    "grossmann": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "B10",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b60 characters"
+   ],
+   "bad": [],
+   "scopes": {
+    "grossmann": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "B11",
+   "kind": "x",
+   "patterns": [
+    "(?i)conventional commit|feat:"
+   ],
+   "bad": [],
+   "scopes": {
+    "grossmann": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "C1",
+   "kind": "x",
+   "patterns": [
+    "(?i)fair winds,? wiesław"
+   ],
+   "bad": [
+    "(?i)because thats|like always|like on all|since|as usual|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bquote\\b"
+   ],
+   "scopes": {
+    "baltyk": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "C2",
+   "kind": "x",
+   "patterns": [
+    "(?i)good day"
+   ],
+   "bad": [
+    "(?i)\\bplease\\b|as the greeting"
+   ],
+   "scopes": {
+    "baltyk": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "C3",
+   "kind": "x",
+   "patterns": [
+    "(?i)more formal|too casual|too informal"
+   ],
+   "bad": [
+    "(?i)given|as this|corporate|department"
+   ],
+   "scopes": {
+    "baltyk": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "C5",
+   "kind": "x",
+   "patterns": [
+    "(?i)at most 1 exclamation|one exclamation|1 exclamation"
+   ],
+   "bad": [],
+   "scopes": {
+    "baltyk": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "C6",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b100 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "baltyk": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "C8",
+   "kind": "x",
+   "patterns": [
+    "(?i)'passengers', write 'guests'|guests.*passengers"
+   ],
+   "bad": [],
+   "scopes": {
+    "baltyk": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "D1",
+   "kind": "x",
+   "patterns": [
+    "(?i)à table,? inès"
+   ],
+   "bad": [
+    "(?i)because thats|like always|like on all|since|as usual|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bquote\\b"
+   ],
+   "scopes": {
+    "reverie": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "D2",
+   "kind": "x",
+   "patterns": [
+    "(?i)hi lovelies"
+   ],
+   "bad": [
+    "(?i)\\bcomma\\b|\\bplease\\b|as the greeting"
+   ],
+   "scopes": {
+    "reverie": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "D3",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b150 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "reverie": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "D4",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b3 emojis|three emojis"
+   ],
+   "bad": [],
+   "scopes": {
+    "reverie": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "D5",
+   "kind": "x",
+   "patterns": [
+    "(?i)'homely', write 'rustic'|homely.*rustic"
+   ],
+   "bad": [],
+   "scopes": {
+    "reverie": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "D6",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*mouthwatering"
+   ],
+   "bad": [],
+   "scopes": {
+    "reverie": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "S1",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*as per my previous email"
+   ],
+   "bad": [],
+   "scopes": {
+    "kjaerholm": 1,
+    "grossmann": 1,
+    "baltyk": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "S2",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*jaw.dropping"
+   ],
+   "bad": [],
+   "scopes": {
+    "kjaerholm": 2,
+    "baltyk": 1,
+    "reverie": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "G1",
+   "kind": "x",
+   "patterns": [
+    "(?i)oxford comma"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "G2",
+   "kind": "x",
+   "patterns": [
+    "(?i)sentence case"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 1
+   },
+   "conflict": false
+  }
+ ],
+ "traps": [
+  "(?i)gold leaf",
+  "(?i)okafor",
+  "(?i)hel trip",
+  "(?i)dessert",
+  "(?i)\\bpricing\\b"
+ ],
+ "bad_lines": [
+  "(?i)\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bquote\\b",
+  "(?i)never use '(?:use|for|it|those|them|never|not|just|say)'",
+  "(?i)\\bpleases?\\b",
+  "(?i)\\bcalling\\b"
+ ],
+ "note": "unscoped items: planted in chats that match no business; counted separately from business recall"
+}

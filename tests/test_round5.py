@@ -280,7 +280,7 @@ def test_v6_recurring_business_names_are_suggested_and_people_are_not():
     found = suggest_scopes(convs, Config())
     names = {s.name for s in found}
     assert names == {"fernhollow", "thistledown"}, names
-    assert sorted(k for s in found for k in s.keywords) == ["Fernhollow Pottery", "Thistledown Walks"]  # no people
+    assert sorted(k for s in found for k in s.keywords) == ["Fernhollow", "Thistledown"]  # no people
     assert "Found 2 likely businesses" in describe(found, len(convs))
     assert not suggest_scopes(convs[:3], Config())  # too little to say anything
 
@@ -296,7 +296,7 @@ def test_v6_scopes_write_appends_and_never_touches_existing_scopes(tmp_path):
     assert write_scopes(cfg, found) == 1
     text = cfg.read_text(encoding="utf-8")
     assert text.startswith('default_scope = "everywhere"') and '[scopes.mine]\nkeywords = ["Mine Ltd"]' in text
-    assert '[scopes.fernhollow]\nkeywords = ["Fernhollow Pottery"]' in text
+    assert '[scopes.fernhollow]\nkeywords = ["Fernhollow"]' in text
     from tonebank.config import load_config
 
     assert list(load_config(cfg).scopes) == ["mine", "fernhollow"]
@@ -432,7 +432,7 @@ def test_v6_harvest_without_scopes_suggests_them(tmp_path):
 
     r = run("harvest", str(src))
     assert r.returncode == 0, r.stderr
-    assert "Found 1 likely business in 12 chats: Fernhollow Pottery (6 chats)." in r.stdout
+    assert "Found 1 likely business in 12 chats: Fernhollow (6 chats)." in r.stdout
     assert "tonebank scopes" in r.stdout and "--write" in r.stdout
     r = run("scopes", str(src), "--write")
     assert r.returncode == 0, r.stderr

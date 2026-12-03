@@ -33,7 +33,7 @@ _SMALL = rf"(?:(?:{_TENS})(?:[\s-]+(?:{_ONES}))?|{_ONES})"
 NUM = rf"(?:\d+|(?:(?:{_ONES}|a)\s+hundred(?:\s+(?:and\s+)?{_SMALL})?|hundred|{_SMALL}))"
 _NUM = NUM
 _REASON_TAIL = re.compile(
-    r",\s+(?:is|it'?s|its|it(?=\s+(?:looks?|sounds?|reads?|feels?|makes?|seems?|comes?|just|always|never|really|doesn|isn|is|was))|this|that|because|since|we|i(?!\s+(?:hate|loathe|can'?t stand|am sick|'?m sick))|they|she|he|as|so|which|cos)\b.*$",
+    r",\s+(?:is|it'?s|its|it(?=\s+(?:looks?|sounds?|reads?|feels?|makes?|seems?|comes?|just|always|never|really|doesn|isn|is|was))|this|that|because|since|we|i(?!\s+(?:hate|loathe|can'?t stand|am sick|'?m sick))|they|theyre|thats|hes|shes|youre|she|he|as|so|which|cos|given)\b.*$",
     re.I,
 )
 _FILLER_START = re.compile(
@@ -423,9 +423,15 @@ _NOT_WORD = re.compile(
 
 
 def _in_text(phrase: str, text: str) -> bool:
-    """True if `phrase` occurs in `text` as whole words (case and hyphens ignored)."""
+    """True if `phrase` occurs in `text` as whole words (case and hyphens ignored; a plural matches its singular)."""
     flat = lambda t: " " + " ".join(re.findall(r"[a-z0-9À-ɏ']+", re.sub(r"[-‐-―]", " ", t.lower()))) + " "  # noqa: E731
-    return bool(phrase.strip()) and flat(phrase) in flat(text)
+    words = flat(phrase).split()
+    if not words:
+        return False
+    haystack = flat(text)
+    last = words[-1]
+    other = last[:-1] if last.endswith("s") and len(last) > 3 else last + "s"
+    return any(" " + " ".join([*words[:-1], w]) + " " in haystack for w in (last, other))
 
 
 _BRIT_TO_AM = [
@@ -735,6 +741,20 @@ def _named_earlier(s: str, turn: str) -> list[str]:
     return []
 
 
+_BARE_NOT_WORD = re.compile(r"^(?:(?:and|also|ok|okay)\s+)*not\s+(?P<w>[A-Za-z][A-Za-z'-]{3,24})\s*[.!]*$", re.I)
+
+
+def _bare_not_word(s: str, prev: str) -> list[Structured]:
+    """ "Not rustic.": one word of the draft that the user rejects."""
+    m = _BARE_NOT_WORD.match(s)
+    if m is None or m.group("w").lower() in _AGAIN_SKIP_WORDS or not _in_text(m.group("w"), prev):
+        return []
+    return [Structured("ban", "", ban_rule(m.group("w")), m.group("w"), False)]
+
+
+_AGAIN_SKIP_WORDS = frozenset(["this", "that", "quite", "really", "sure", "yet", "now", "here", "much", "good", "bad"])
+
+
 def _please_not(raw: str, prev: str) -> list[Structured]:
     """ "please not 'must-have', I not like this word": a quoted phrase after a bare "not" is a ban when the user
     asks nicely or says they dislike it."""
@@ -976,6 +996,9 @@ _LIMIT_TAIL = re.compile(
     r"\b(?P<u>hashtags?|emojis?)\b[^.!?]{0,20}?,\s*(?P<n>" + _NUM + r")\s+(?:max(?:imum)?|tops|or (?:fewer|less))\b",
     re.I,
 )
+_LIMIT_BUT = re.compile(  # "you can use emojis but three at most"
+    r"\b(?P<u>hashtags?|emojis?)\s+but\s+(?:only\s+)?(?P<n>" + _NUM + r")\s+" + _MAXWORD + r"\b", re.I
+)
 _LIMIT_COLON = re.compile(
     r"\b(?P<u>hashtags?|emojis?)\s*[:=]\s*(?:max(?:imum)?\s*|at most\s*|up to\s*)?(?P<n>\d{1,2})\b", re.I
 )
@@ -1063,6 +1086,7 @@ def _limit(s: str, turn: str = "") -> list[Structured]:
         _LIMIT_PRE.search(s)
         or _LIMIT_POST.search(s)
         or _LIMIT_COLON.search(s)
+        or _LIMIT_BUT.search(s)
         or _LIMIT_TAIL.search(s)
         or _LIMIT_BARE.search(s)
         or _LIMIT_NOUN_MAX.search(s)
@@ -1084,11 +1108,17 @@ def _limit(s: str, turn: str = "") -> list[Structured]:
 
 
 _SPELL = re.compile(
-    r"\b(?P<v>british|uk|american|(?-i:US))\b(?:\s+english)?\s+spell(?:ing|ings)?\b|"
+    r"\b(?P<v>british|uk|american|(?-i:US))\b(?:\s+english)?\s+spel{1,2}(?:ing|ings|ng)?\b|"
     r"\bspell(?:ing)?\s+(?:it\s+|things\s+)?(?:in\s+|the\s+)?(?P<w>british|american|uk)\b|"
     r"\b(?P<x>british|american|uk|(?-i:US))\s+english\b|"
-    r"\benglish\s+spell(?:ing)?\b[^.]{0,30}?\bnot\s+(?P<y>american|british|uk|(?-i:US))\b",
+    r"\benglish\s+spell(?:ing)?\b[^.]{0,30}?\bnot\s+(?P<y>american|british|uk|(?-i:US))\b|"
+    r"\b(?:we'?re|we\s+are|i'?m|i\s+am)\s+(?:a\s+|an\s+)?(?P<z>american|british|uk|(?-i:US))\s+(?:company|business|firm|brand|studio|shop)\b[^.]{0,6}\bso\b",
     re.I,
+)
+
+
+_COMPANY_SPELLING = re.compile(
+    r"\b(?:we'?re|we\s+are|i'?m|i\s+am)\s+(?:a\s+|an\s+)?(?:american|british|uk|(?-i:US))\s+\w+", re.I
 )
 
 
@@ -1096,7 +1126,7 @@ def _spelling(s: str) -> list[Structured]:
     m = _SPELL.search(s)
     if not m:
         return []
-    v = (m.group("v") or m.group("w") or m.group("x") or m.group("y")).lower()
+    v = (m.group("v") or m.group("w") or m.group("x") or m.group("y") or m.group("z")).lower()
     v = "british" if v in ("british", "uk") else "american"
     if m.group("y"):  # "english spelling please, not american"
         v = "american" if v == "british" else "british"
@@ -1211,6 +1241,18 @@ _STYLE: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"\bplain[\s-]english\b", re.I), "Use plain English.", "plain english"),
     (
         re.compile(
+            r"\bsentence[\s-]case\b(?:\s+(?:for|in|on)\s+(?:all\s+|the\s+|my\s+|our\s+)?headings?|\s+headings?)?", re.I
+        ),
+        "Use sentence case for headings.",
+        "sentence case",
+    ),
+    (
+        re.compile(r"\bconventional[\s-]commits?\b", re.I),
+        "Use conventional commit prefixes (fix:, feat:).",
+        "conventional commits",
+    ),
+    (
+        re.compile(
             r"\b(?:no|avoid|stop|never(?:\s+use|\s+ask)?|(?:don'?t|do\s+not)\s+(?:use|ask)|drop)\s+(?:any\s+)?rhetorical\s+questions?\b",
             re.I,
         ),
@@ -1244,6 +1286,7 @@ _POLITE_START = re.compile(r"^(?:(?:can|could|would|will)\s+you\s+)(?:please\s+)
 _JUSTIFY = re.compile(
     r"[,;]?\s+(?:same\s+as\s+(?:always|usual|before|last\s+time|the\s+\w+(?:\s+\w+)?)|like\s+(?:always|usual|before)|"
     r"like\s+(?:i|we|you)\s+(?:always|usually|normally|did|do)\b(?:\s+\w+){0,2}|like\s+(?:in\s+)?(?:the|my|our|last)\s+\w+(?:\s+\w+)?|"
+    r"like\s+(?:on|in|for|with)\s+(?:all|every|each)\s+(?:(?:of\s+)?(?:our|my|the)\s+)?\w+|"
     r"as\s+(?:always|usual|before|per\s+usual))(?:\s+(?:please|pls|thanks))?\s*[.!]*$",
     re.I,
 )  # "open with Hi Sam, same as always": the value stops before the justification
@@ -1290,6 +1333,10 @@ def structured_rules(
     clause (it names the thing a bare "max 2 please" counts, or the words "both of those words" mean)."""
     s = strip_fillers(" ".join(sentence.split()))
     s = _POLITE_START.sub("", s).strip()
+    if _REPL_WRONG.match(s) and (rep := _replace(s, prev)):
+        return rep  # "Customers is wrong, it is clients": the ", it is ..." is the rule, not a reason
+    if _COMPANY_SPELLING.search(s) and (sp := _spelling(s)):
+        return sp  # "We're a US company so optimized and favorite": the clause before "so" is the rule
     if (rf := _REASON_FIRST.match(s)) is not None:
         s = rf.group("r")
     if _JUSTIFY_HEAD.search(s) and (j := _JUSTIFY.sub("", s)) != s and len(j.split()) >= 2:
@@ -1301,6 +1348,8 @@ def structured_rules(
     if (got := _bare_count(s, prev)) or (got := _word_again(s, prev)):
         return got
     if got := _please_not(" ".join(sentence.split()), prev):
+        return got
+    if got := _bare_not_word(s, prev):
         return got
     if not re.search(r"\bsign", s, re.I):
         s = _REASON_TAIL.sub("", s).strip()

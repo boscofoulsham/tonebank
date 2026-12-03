@@ -330,7 +330,7 @@ def test_l3_a_product_named_beside_its_company_is_one_scope_with_aliases():
         + [(f"Misc {i}", "Explain compound interest simply.") for i in range(8)]
     )
     got = suggest_scopes(_named(texts), Config())
-    assert len(got) == 1 and got[0].name == "orrin" and got[0].keywords == ["Orrin Labs", "Pocketroster"]
+    assert len(got) == 1 and got[0].name == "orrin" and got[0].keywords == ["Orrin", "Pocketroster"]
 
 
 def test_l3_the_literal_quickstart_on_the_reviewer_export_makes_one_orrin_scope():

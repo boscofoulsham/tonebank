@@ -107,7 +107,7 @@ Bikes Cycles Walks Walking Kayak Marketing Digital Creative Interiors Gardens La
 """)
 
 
-# Ordinary English words that people also use as business names ("Kettle", "Wren", "Lantern"). Only these are
+# Ordinary English words that people also use as business names ("Acorn", "Heron", "Anchor"). Only these are
 # matched as names when `proper_noun` is set; an invented name ("Quillby") is never in this list, so it matches
 # in any case. Written from general knowledge: common nouns, animals, birds, plants, materials, colours, places in
 # nature, household objects and everyday verbs and adjectives. Not complete: a rarer word is treated as a name.
@@ -135,6 +135,7 @@ farm fleet flow forge fresh gold good grand green grey harbour home house jewel 
 market mason north park path peak pier pilot plate point pure red road rock roof round row royal ruby rush safe
 sharp ship shop silver simple smart solid south spot square steady stock stream street sure sweet table team
 thrive true twin union vale view village vista watch way well west white wild wise yellow young
+supper dinner lunch brunch breakfast tea coffee cake bread pie club circle guild society sign signs
 """)
 
 

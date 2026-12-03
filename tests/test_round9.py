@@ -79,8 +79,8 @@ def test_scopes_suggests_the_unaccented_alias_of_an_o_slash_name_and_a_clean_slu
         for i, (t, x) in enumerate(rows)
     ]
     got = suggest_scopes(convs, Config())
-    assert len(got) == 1 and got[0].name == "sondergard-tailoring"
-    assert {"Søndergård Tailoring", "Sondergard Tailoring"} <= set(got[0].keywords)
+    assert len(got) == 1 and got[0].name == "sondergard"
+    assert {"Søndergård", "Sondergard"} <= set(got[0].keywords)
 
 
 def test_the_readme_claim_about_accents_is_true_for_o_slash_and_l_stroke():
