@@ -45,3 +45,69 @@ def test_each_ban_list_is_one_rule_per_skill(result):
     _, r = result
     for rules in r["skills"].values():
         assert sum(x.startswith("Never use these words") for x in rules) <= 1
+
+
+# ------------------------------------------------------------------ round 4: pattern-scored exports
+
+import hashlib  # noqa: E402
+import re  # noqa: E402
+import tempfile  # noqa: E402
+
+from realistic import fifth_score, fourth_score, rev4_score  # noqa: E402
+
+from tonebank import candidates as cand  # noqa: E402
+from tonebank.build import build  # noqa: E402
+from tonebank.config import parse_config  # noqa: E402
+from tonebank.harvest import harvest  # noqa: E402
+from tonebank.parsers import load_claude_ai  # noqa: E402
+
+ROUND4 = {
+    "fourth": ("fourth_make.py", fourth_score),
+    "rev4": ("rev4_make.py", rev4_score),
+    "fifth": ("fifth_make.py", fifth_score),
+}
+
+
+def _skills(script, mod, min_seen):
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        z = H.make_export(script, d / "x")
+        cfg = parse_config(mod.TRUTH["config"])
+        convs, _ = load_claude_ai(z)
+        res = harvest(convs, cfg, None, None, min_seen)
+        items = [cand.item_from_candidate(c, checked=True) for c in res.candidates]
+        out = d / "out"
+        build(items, cfg, out, out / "skills", today="2026-12-03")
+        skills = {}
+        for p in sorted((out / "skills").glob("*/SKILL.md")):
+            body = p.read_text(encoding="utf-8").split("## Instead of", 1)[0].split("## Source note", 1)[0]
+            skills[p.parent.name.removesuffix("-style")] = re.findall(r"^\d+\. (.+)$", body, re.M)
+        return mod.score(skills)
+
+
+@pytest.fixture(scope="module", params=sorted(ROUND4))
+def r4(request):
+    script, mod = ROUND4[request.param]
+    return request.param, _skills(script, mod, 1), _skills(script, mod, 2)
+
+
+def test_round4_sets_recall_and_precision_floors(r4):
+    name, r1, _ = r4
+    assert r1["recall"] >= 0.90, (name, r1["missed"])
+    assert r1["precision"] >= 0.95, (name, r1["wrong"])
+
+
+def test_round4_sets_with_min_seen_2_keep_most_repeated_rules(r4):
+    name, _, r2 = r4
+    assert r2["precision"] >= 0.90, (name, r2["wrong"])
+    if name != "rev4":  # rev4's per-scope counts are not recorded in its truth file
+        assert r2["recall_repeated"] >= 0.80, (name, r2["missed"])
+
+
+@pytest.mark.parametrize("prefix", ["fourth", "fifth"])
+def test_frozen_generators_truth_and_scorers_are_unchanged(prefix):
+    """fourth_* and fifth_* were written before the code they measure was tuned; their hashes are recorded."""
+    here = Path(__file__).parent / "realistic"
+    for line in (here / f"{prefix}_frozen.sha256").read_text().splitlines():
+        digest, name = line.split()
+        assert hashlib.sha256((here / name).read_bytes()).hexdigest() == digest, name

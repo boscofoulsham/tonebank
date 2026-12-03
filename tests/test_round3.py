@@ -226,12 +226,13 @@ def test_r6_polish_skips_rules_redaction_would_change_and_warns():
     assert sent == [["Make it shorter."]] and out[0] == "Sign off as Sam." and warned
 
 
-def test_r6_literal_ban_and_signoff_values_are_not_rewritten_by_name_redaction():
+def test_q7_listed_names_are_redacted_in_signoffs_and_bans_too():
     from tonebank.harvest import redact_rule
 
-    assert redact_rule("Sign off with 'Cheers, Sam'.", ["Sam"]) == "Sign off with 'Cheers, Sam'."
-    assert redact_rule("Never use 'Sam'.", ["Sam"]) == "Never use 'Sam'."
+    assert redact_rule("Sign off with 'Cheers, Sam'.", ["Sam"]) == "Sign off with 'Cheers, [name]'."
+    assert redact_rule("Never use 'Sam'.", ["Sam"]) == "Never use '[name]'."
     assert redact_rule("Always cc Sam Jones.", ["Sam"]) == "Always cc [name] Jones."
+    assert redact_rule("Sign off with 'Cheers, Sam'.", []) == "Sign off with 'Cheers, Sam'."
 
 
 # ------------------------------------------------------------------ R7: email-shaped chats

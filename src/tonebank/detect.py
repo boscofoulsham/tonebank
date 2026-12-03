@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass
 
 from .models import Conversation, Pair, Turn
-from .rulekinds import has_signoff, kind_of, strip_signoff, structured_rules
+from .rulekinds import Structured, ban_rule, has_signoff, kind_of, strip_fillers, strip_signoff, structured_rules
 
 MAX_TURN_CHARS = 1500  # longer human turns are treated as pasted material / new tasks
 
@@ -234,10 +234,12 @@ _SPLIT = re.compile(
     r"\s+(?=[A-Za-z0-9\"'\u201c\u2018(\[])|\n+"
 )
 _AND_SPLIT = re.compile(
-    r",?\s+and\s+(?=(?:no|don'?t|do not|never|without|stop|avoid)\b)|"
+    r",?\s+and\s+(?=(?:no|don'?t|do not|never|without|stop|avoid|lose|drop|cut|ditch|skip)\b)|"
     r"\s+also\s+(?=(?:no|don'?t|never|use|keep|avoid|sign|write|make)\b)|"
     r"\s+and\s+(?=(?:more|less|shorter|longer|simpler|warmer|friendlier|punchier|tighter|snappier|too)\b)|"
-    r",\s+(?=(?:more|less|shorter|longer|simpler|keep|make|no|don'?t|never|stop|avoid|sign|sound|be)\b)",
+    r",\s+(?=(?:more|less|shorter|longer|simpler|keep|make|no|don'?t|never|stop|avoid|sign|sound|be|max|at most|"
+    r"lose|drop|ditch|skip)\b)|"
+    r",\s+(?=(?:\d+|one|two|three|four|five|six)\s+(?:hashtags?|emojis?|words?|sentences?)\b)",
     re.I,
 )
 _LIST_HEAD = re.compile(r"^[^:\"\u201c]{3,60}:\s*(?=(?:no|never|don'?t|avoid|stop|drop)\b)", re.I)
@@ -311,7 +313,19 @@ _LEADING = re.compile(
     r"good|nice|perfect|hi|hey|well|so|and|but|also|please|just|again|still|right|alright)\b)[,.!:;\s\u2014-]*",
     re.I,
 )
-_TRAILING = re.compile(r"[,;\s]*(?:please|pls|plz|thanks|thank you|thx)\s*[.!]*$", re.I)
+_TRAILING = re.compile(
+    r"[,;\s]*(?:please|pls|plz|thanks|thank you|thx|hm+|lol|haha|btw|though|like always|as always|as usual|"
+    r"like usual|here or anywhere|everywhere|anywhere|remember|ok|okay)\s*[.!]*$",
+    re.I,
+)
+_CMP_WORDS = (
+    r"(?:(?:a bit|a little|much|way|slightly)\s+)?(?:shorter|longer|briefer|simpler|punchier|warmer|friendlier|"
+    r"snappier|tighter|plainer|softer|more\s+\w+|less\s+\w+)"
+)
+_ADJ_THEN_CMP = re.compile(
+    rf"^(?:(?:way|a bit|a little|much|so|really)\s+)*(?:too\s+)?\w[\w-]*(?:\s+for\s+[\w ]{{1,30}})?,\s*(?P<c>{_CMP_WORDS})$",
+    re.I,
+)
 _SAID = re.compile(
     r"^(?:as |like )?i\s+(?:just |already |specifically )?(?:said|asked(?: you)?(?: to| for)?|told you(?: to)?|"
     r"meant)\s*[,:]?\s*",
@@ -347,7 +361,7 @@ _CMP = (
 )
 _TWO_COMPARATIVES = re.compile(rf"^({_CMP})(?:,?\s+and\s+|,\s*)({_CMP})$", re.I)
 _REASON_TAIL = re.compile(
-    r"[,;]?\s*(?:because|since)\s+.*$|,\s*(?:she|he|they|it|we)(?:'s|'re|'ve|\s+is|\s+are)\b.*$|"
+    r"[,;]?\s*(?:because|since)\s+.*$|,\s*(?:this|that)\s+(?:is|isn'?t|'s)\b.*$|,\s*(?:she|he|they|it|we)(?:'s|'re|'ve|\s+is|\s+are)\b.*$|"
     r"[,;]?\s*(?:cut it |trim it )?(?:in half|by half)\b.*$|\s+at the same time$",
     re.I,
 )
@@ -370,6 +384,9 @@ def normalise_rule(sentence: str) -> str | None:
     s = _TRAILING.sub("", s).strip().rstrip(".!? ")
     s = _SAID.sub("", s).strip()
     s = _REASON_TAIL.sub("", s).strip().rstrip(".!? ")
+    s = _TRAILING.sub("", s).strip().rstrip(".!? ")
+    if (m := _ADJ_THEN_CMP.match(s)) is not None and not _TWO_COMPARATIVES.match(s):
+        s = "Make it " + m.group("c")
     if _TOO_MUCH_ALONE.match(s):
         return None
     s = _POLITE.sub("", s).strip().rstrip("?").strip()
@@ -508,9 +525,9 @@ def _removed_pair(before: str, after: str, found: re.Pattern[str] | list[str]) -
         return None
     mapped = _map_sentence(b_sents, i, a_sents)
     if (
-        not isinstance(found, list)  # feature bans (!, #, emoji) rewrite the same sentence; phrase bans replace it
-        and len(b_sents) > 1
+        len(b_sents) > 1  # a deleted sentence maps to an unrelated one: show whole drafts instead
         and _jac(_words(b_sents[i]), _words(mapped)) < _MIN_SENTENCE_SIMILARITY
+        and (not isinstance(found, list) or len(mapped.split()) > max(6, 2 * len(b_sents[i].split())))
     ):
         return Pair(
             _truncate(before), _truncate(after)
@@ -610,9 +627,68 @@ def build_pair(before: str, after: str, rule_text: str) -> Pair | None:
     return Pair(_truncate(before), _truncate(after))
 
 
+_CONTENT_CHANGE = re.compile(
+    r"^(?:change|replace|swap|switch|make)\s+(?:['\"‘“].{1,40}?['\"’”]|the\s+[\w ]{1,30}?)\s+(?:to|into|with|for)\b",
+    re.I,
+)
+_CONTENT_REMOVE = re.compile(
+    r"^(?:remove|delete|cut|drop|take out|lose)\s+(?:the\s+|that\s+|this\s+)?(?:bit|part|line|paragraph|sentence|"
+    r"section|mention|reference|bullet|point|last|first)\b.*\b(?:about|on|where|with|saying|that|of)\b",
+    re.I,
+)
+_ONE_OFF = re.compile(
+    r"\b(?:yet|for now|this time|just this once|right now|today|tomorrow|tonight|this week|next week)\b|"
+    r"[£$€]\s?\d|\b\d{1,2}(?:st|nd|rd|th)\b|\b(?:january|february|march|april|may|june|july|august|september|october|"
+    r"november|december)\s+\d{1,2}\b|\brename\b|\bfile ?names?\b",
+    re.I,
+)
+
+
+def is_content_edit(sentence: str) -> bool:
+    """A one-off edit to the draft in hand ("Change 'Mum' to 'Mam'", "Don't mention the price yet"), not a style rule."""
+    s = strip_fillers(" ".join(sentence.split()))
+    return bool(_CONTENT_CHANGE.match(s) or _CONTENT_REMOVE.match(s) or _ONE_OFF.search(s))
+
+
 _IMPERATIVE = re.compile(
     r"^(?:always|use|keep|stick to|go with|prefer|address|refer to|mention|include|add|sound)\b", re.I
 )
+
+
+_BARE_NO = re.compile(
+    r"^(?:and\s+|also\s+)?no\s+(?P<p>[A-Za-z][\w'-]*(?:\s+[A-Za-z][\w'-]*){0,2})"
+    r"(?:\s+(?:either|please|ever|anymore|any more))?(?:,\s+(?:nobody|no one|everyone|i|we|it|that|they)\b.*)?[.!]*$",
+    re.I,
+)
+_NOT_BANNABLE = re.compile(
+    r"^(?:worr(?:y|ies)|problem|changes?|need|thanks|rush|idea|way|more|less|better|worse|good|bad|it|one|"
+    r"changes needed|need to)$",
+    re.I,
+)
+
+
+def _bare_no_ban(phrase: str) -> list[Structured]:
+    p = re.sub(r"\s+(?:either|please|ever|anymore|any more)$", "", phrase.strip(), flags=re.I)
+    if _NOT_BANNABLE.match(p) or re.match(r"^(?:the|a|an|my|our|this|that|more|less)\b", p, re.I):
+        return []
+    known = structured_rules(f"no {p}")  # "no emojis" is a formatting rule, not a banned word
+    return known or [Structured("ban", "", ban_rule(p), p)]
+
+
+_SHORT_NO = re.compile(
+    r"^(?:no|never|not)[,\s]+(?:more\s+)?(?P<p>[A-Za-z][\w'-]*(?:\s+[A-Za-z][\w'-]*){0,2})\s*[.!]*$", re.I
+)
+
+
+def _short_ban(turn_text: str, previous: str) -> list[str]:
+    """A reply that is only "no synergy" is a ban if that phrase is in the draft it answers."""
+    t = turn_text.strip()
+    if len(t) > 40 or (m := _SHORT_NO.match(t)) is None:
+        return []
+    got = _bare_no_ban(m.group("p"))
+    if len(got) != 1 or got[0].kind != "ban" or got[0].value.lower() not in previous.lower():
+        return []
+    return [got[0].text]
 
 
 def extract_turn_rules(sents: list[SentenceScore]) -> list[str]:
@@ -621,14 +697,20 @@ def extract_turn_rules(sents: list[SentenceScore]) -> list[str]:
     carries no corrective wording is kept too, because the turn as a whole is already a correction."""
     out: list[str] = []
     in_ban = False
+    structured = [structured_rules(s.text, False) for s in sents]
+    context = any(structured)  # a turn that already states a rule: its bare "no X" clauses are rules too
     for s in sents:
         found = structured_rules(s.text, in_ban)
+        if not found and context and (m := _BARE_NO.match(s.text.strip())) is not None:
+            found = _bare_no_ban(m.group("p"))
         if found:
             in_ban = any(r.kind == "ban" for r in found)
             out += [r.text for r in found if r.text not in out]
             continue
         in_ban = False
         r = None
+        if is_content_edit(s.text):
+            continue
         if s.action >= 2:
             r = normalise_rule(s.text)
         elif s.score == 0 and _IMPERATIVE.match(s.text) and len(s.text.split()) >= 3 and not s.text.endswith("?"):
@@ -638,11 +720,33 @@ def extract_turn_rules(sents: list[SentenceScore]) -> list[str]:
     return out
 
 
+_RULES_HEAD = re.compile(r"\b(?:rules|guidelines|style guide|house style|preferences|ground rules)\b", re.I)
+_RULE_BULLET = re.compile(r"^\s*(?:[-*\u2022]|\d{1,2}[.)])\s+(?P<t>.+?)\s*$")
+
+
+def _rules_list(turn: Turn) -> list[str]:
+    """Rules a user states up front: a message with a "my rules" head and bullet lines. Only unambiguous
+    structured rules (bans, sign-offs, limits, spelling, person, formatting) are taken from the bullets."""
+    text = turn.text
+    if len(text) > MAX_TURN_CHARS or not _RULES_HEAD.search(text):
+        return []
+    bullets = [m.group("t") for line in text.split("\n") if (m := _RULE_BULLET.match(line))]
+    if len(bullets) < 2:
+        return []
+    out: list[str] = []
+    for b in bullets:
+        for r in structured_rules(b):
+            if r.text not in out:
+                out.append(r.text)
+    return out
+
+
 def analyse(conv: Conversation, threshold: int = 3) -> tuple[list[TurnCorrection], int]:
     """Find correcting turns in a conversation. Returns (corrections, long turns skipped)."""
     turns: list[Turn] = conv.turns
     scores: dict[int, tuple[int, list[SentenceScore]]] = {}
     skipped_long = 0
+    short_bans: dict[int, list[str]] = {}
     for i, t in enumerate(turns):
         if t.role != "human" or i == 0 or turns[i - 1].role != "assistant":
             continue
@@ -650,11 +754,17 @@ def analyse(conv: Conversation, threshold: int = 3) -> tuple[list[TurnCorrection
         if too_long:
             skipped_long += 1
         scores[i] = (total, sents)
+        if total < threshold and (short := _short_ban(t.text, turns[i - 1].text)):
+            scores[i] = (threshold, [SentenceScore(t.text, threshold, 2, ["short_ban"])])
+            short_bans[i] = short
     found: list[TurnCorrection] = []
+    listed = _rules_list(turns[0]) if turns and turns[0].role == "human" else []
+    if listed:
+        found.append(TurnCorrection(0, 6, ["rules_list"], listed, [None] * len(listed)))
     for i, (total, sents) in scores.items():
         if total < threshold:
             continue
-        rules = extract_turn_rules(sents)
+        rules = short_bans.get(i) or extract_turn_rules(sents)
         cues = sorted({c for s in sents for c in s.cues})
         pairs: list[Pair | None] = [None] * len(rules)
         after_i = i + 1

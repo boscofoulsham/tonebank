@@ -14,7 +14,6 @@ from .errors import UserError
 from .models import Candidate, Conversation, Occurrence, Pair
 from .parsers import parse_ts
 from .redact import compile_names, redact
-from .rulekinds import kind_of
 
 
 @dataclass
@@ -49,9 +48,10 @@ def parse_since(value: str) -> datetime:
 
 
 def redact_rule(text: str, names) -> str:  # noqa: ANN001
-    """Redact a rule. A banned phrase or sign-off is a literal value the user wrote as a rule, so listed
-    names are kept in it (emails, URLs and phone numbers are still replaced)."""
-    return redact(text) if kind_of(text)[0] in ("ban", "signoff") else redact(text, names)
+    """Redact a rule exactly like every other harvested text: emails, URLs, phone numbers, money-like
+    numbers and the names you list. A listed name inside a sign-off or banned phrase becomes [name], so
+    type the literal value into candidates.md yourself if you want it in the skill."""
+    return redact(text, names)
 
 
 def harvest(

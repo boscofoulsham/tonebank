@@ -213,7 +213,10 @@ def description_for(scope: str, task: str, cfg: Config, tasks: list[str] | None 
     else:
         nouns = [TASK_NOUN[t] for t in tasks if t in TASK_NOUN]
         uses = (", ".join(nouns[:-1]) + " or " + nouns[-1] if len(nouns) > 1 else nouns[0]) if nouns else ""
-        uses = f"{uses} or other text" if uses else "any text"
+        if not uses:
+            uses = "any text"
+        elif "general" in tasks:
+            uses = f"{uses} or other text"
         if default:
             d = f"Style rules learned from the user's own corrections. Use when writing {uses}, for any business or topic."
             return _clean(d)[:MAX_DESCRIPTION]
@@ -232,7 +235,8 @@ def description_for(scope: str, task: str, cfg: Config, tasks: list[str] | None 
 
 
 def _section_title(task: str, first: bool, single: bool) -> str:
-    if single or task == "general":
+    """A rule that came from one kind of writing stays under that heading, even when it is the only section."""
+    if task == "general":
         return "Rules" if single or first else "General rules"
     return f"{TASK_LABEL.get(task, task.capitalize())} rules"
 

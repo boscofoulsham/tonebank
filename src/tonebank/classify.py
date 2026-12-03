@@ -31,7 +31,7 @@ _TASK_WORDS: dict[str, re.Pattern[str]] = {
     ),
     "docs": re.compile(
         r"\b(?:documentation|readme|report|proposal|memo|policy|document|guide|white ?paper|spec|"
-        r"handbook|manual|faq|sop|procedure|contract|terms|agreement)\b",
+        r"handbook|manual|faq|sop|procedure|contract|terms|agreement|engagement letter|legal|clause|clauses)\b",
         re.I,
     ),
 }

@@ -80,8 +80,8 @@ def claims(rule: str) -> list[str]:
         out.append(f"limit:{m.group(2).rstrip('s')}s:{m.group(1)}")
     elif m := re.match(r"Use (\w+) spelling\.$", t):
         out.append("spelling:" + m.group(1).lower())
-    elif m := re.match(r"Write in the (\w+) person\.$", t):
-        out.append("person:" + m.group(1).lower())
+    elif m := re.match(r"Write in the (\w+) person(?: (plural|singular) \(.*\))?\.$", t):
+        out.append("person:" + m.group(1).lower() + (" " + m.group(2) if m.group(2) else ""))
     elif m := re.match(r"No (emojis|exclamation marks)\.$", t):
         out.append("fmt:" + m.group(1))
     elif m := re.match(r"Open with '(\w+)", t):
@@ -128,7 +128,7 @@ def score(skills: dict[str, list[str]], truth: dict[str, set[str]]) -> dict:
         for c in cl:
             total += 1
             if name == DEFAULT:
-                ok = sum(c in v for v in truth.values()) >= 2
+                ok = c in truth.get("general", set()) or sum(c in v for v in truth.values()) >= 2
             else:
                 ok = c in truth.get(name, set()) or c in truth.get("general", set())
             ok = ok and c not in seen
@@ -177,7 +177,7 @@ REVIEW3_TRUTH = {
     },
     "lettings": {
         "fmt:exclamation marks", "ban:hope-well", "ban:leverage", "ban:seamless", "ban:delve", "ban:elevate",
-        "signoff:kind regards, sam okafor", "limit:words:120", "tone:salesy", "tone:short", "tone:ai",
+        "signoff:kind regards, sam [name]", "limit:words:120", "tone:salesy", "tone:short", "tone:ai",
         "spelling:british",
     },
     "studio": {
@@ -204,7 +204,7 @@ SECOND_TRUTH = {
     },
     "tutors": {
         "tone:formal", "greeting:dear", "signoff:many thanks, priya shah", "ban:journey", "ban:unlock potential",
-        "spelling:british", "fmt:emojis", "limit:words:150", "ban:utilise", "ban:circle back", "person:first",
+        "spelling:british", "fmt:emojis", "limit:words:150", "ban:utilise", "ban:circle back", "person:first plural",
         "fmt:exclamation marks", "ban:passionate",
     },
     "kiln": {

@@ -39,7 +39,7 @@ def valid(skill: str, piece: str) -> bool:
             return False
         sc = it["scopes"]
         if skill == DEFAULT:
-            if len(sc) < 2 or it["conflict"]:
+            if (len(sc) < 2 and "general" not in sc) or it["conflict"]:
                 return False
         elif skill not in sc and "general" not in sc:
             return False

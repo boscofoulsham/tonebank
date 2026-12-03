@@ -8,6 +8,7 @@ import math
 import re
 
 from .models import Candidate, Occurrence
+from .rulekinds import conflict_key
 from .rulekinds import identity as _identity
 
 # Concept maps: different wordings of the same correction land on the same token.
@@ -21,7 +22,7 @@ _CONCEPTS: list[tuple[re.Pattern[str], str]] = [
         re.compile(
             r"\b(?:(?:less|too|overly|so)\s+)?(?:formal|stiff|stuffy|corporate|starchy|businesslike)\b|"
             r"\bless\s+(?:professional|polite)\b|\b(?:casual|casually|relaxed|conversational|informal|"
-            r"chatty|friendlier|friendly)\b"
+            r"chatty)\b"
         ),
         " c_informal ",
     ),
@@ -42,7 +43,7 @@ _CONCEPTS: list[tuple[re.Pattern[str], str]] = [
         re.compile(r"\b(?:ai|robotic|robot|chattergen|generic|template|templated|boilerplate|canned)\b"),
         " c_robotic ",
     ),
-    (re.compile(r"\b(?:warmer|warm|personal|human|natural)\b"), " c_warm "),
+    (re.compile(r"\b(?:warmer|warm|friendlier|friendly|personal|human|natural|upbeat)\b"), " c_warm "),
     (re.compile(r"\b(?:avoid|never|don't|do not|dont|stop|no|without)\b"), " c_not "),
 ]
 _STOP = set(
@@ -348,6 +349,10 @@ def cluster_all(
     to `default_scope` (with `promoted` listing the scopes), except sign-offs, which stay in their scope.
     """
     result: list[Candidate] = []
+    values: dict[str, dict[str, set[str]]] = {}  # conflict group -> value -> scopes that state it
+    for o in occs:
+        if (ck := conflict_key(o.text)) is not None:
+            values.setdefault(ck[0], {}).setdefault(ck[1], set()).add(o.scope)
     for seed, members in _group(occs, threshold):
         tasks = {m.task for m in members}
         task = next(iter(tasks)) if len(tasks) == 1 else "general"
@@ -356,7 +361,9 @@ def cluster_all(
             task = "email"
         scopes = sorted({m.scope for m in members})
         named = [sc for sc in scopes if sc != default_scope]
-        if promote and not ident.startswith(NEVER_PROMOTED) and len(named) >= 2:
+        ck = conflict_key(members[0].text)
+        contested = ck is not None and any(v != ck[1] for v in values.get(ck[0], {}))
+        if promote and not contested and not ident.startswith(NEVER_PROMOTED) and len(named) >= 2:
             result.append(_candidate(seed, members, default_scope, task, max_examples, named))
         else:
             for sc in scopes:

@@ -96,11 +96,11 @@ def test_min_seen_and_redaction():
     assert all(c.seen >= 2 for c in res.candidates)
     res = harvest(convs_from(data), cfg)
     text = " ".join(c.text for c in res.candidates)
-    assert "Sign off with 'Cheers, Sam'." in text  # a sign-off is a literal value the user wrote as a rule
+    assert "Sign off with 'Cheers, [name]'." in text  # listed names are redacted in sign-offs too
     from tonebank.harvest import redact_rule
 
     assert redact_rule("Avoid being too formal with Sam.", ["Sam"]) == "Avoid being too formal with [name]."
-    assert redact_rule("Sign off with 'Cheers, Sam'.", ["Sam"]) == "Sign off with 'Cheers, Sam'."
+    assert redact_rule("Sign off with 'Cheers, Sam'.", ["Sam"]) == "Sign off with 'Cheers, [name]'."
     assert redact_rule("Never use 'mail me at a@b.example.com'.", ["Sam"]) == "Never use 'mail me at [email]'."
 
 

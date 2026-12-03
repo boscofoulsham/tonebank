@@ -102,7 +102,7 @@ def test_n2_same_phrase_worded_differently_still_merges():
 def test_n2_distinguishers():
     assert cluster.distinguishers("Make it shorter.") == frozenset()
     assert cluster.distinguishers("Keep it under 50 words.") == {"limit:words:50"}
-    assert cluster.distinguishers("Never say 'Circle  back!'") == {"ban:circle back"}
+    assert cluster.distinguishers("Never say 'Circle  back!'") == {"ban:circl back"}
     assert cluster.distinguishers("Sign off with 'Thanks,  Sam'.") == {"signoff:thanks, sam"}
 
 

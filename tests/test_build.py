@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -61,7 +62,7 @@ def test_build_writes_valid_skills(tmp_path):
         y = yaml.safe_load(p.read_text().split("---\n")[1])  # real YAML parse of the frontmatter
         assert y == {"name": name, "description": meta["description"]}
         assert 1 <= len(y["description"]) <= 1024
-        assert "## Rules" in body and "## Source note" in body
+        assert re.search(r"^## (?:\w+ )*[Rr]ules$", body, re.M) and "## Source note" in body
     text = (tmp_path / "out" / "skills" / "bakery-email-style" / "SKILL.md").read_text()
     assert "1. Make it shorter." in text and "2. No emojis." in text
     assert "circle back" not in text and "Keep it brief" not in text
