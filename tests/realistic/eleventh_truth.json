@@ -1,0 +1,462 @@
+{
+ "config": {
+  "redact_names": [],
+  "default_scope": "everywhere",
+  "scopes": {
+   "bjornvik": {
+    "keywords": [
+     "Bjørnvik",
+     "Bjornvik"
+    ]
+   },
+   "kolodziej": {
+    "keywords": [
+     "Kołodziej",
+     "Kolodziej"
+    ]
+   },
+   "pellwick": {
+    "keywords": [
+     "Pellwick",
+     "Dashly"
+    ]
+   },
+   "ostrander": {
+    "keywords": [
+     "Ostrander"
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "b:signoff",
+   "kind": "x",
+   "patterns": [
+    "(?i)smoke on,? the bj[øo]rnvik crew"
+   ],
+   "bad": [
+    "(?i)\\blike i always|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bquote\\b|\\bend\\b"
+   ],
+   "scopes": {
+    "bjornvik": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "b:greet",
+   "kind": "x",
+   "patterns": [
+    "(?i)evening all"
+   ],
+   "bad": [
+    "(?i)\\bplease\\b|as the greeting"
+   ],
+   "scopes": {
+    "bjornvik": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "b:british",
+   "kind": "x",
+   "patterns": [
+    "(?i)british spelling"
+   ],
+   "bad": [],
+   "scopes": {
+    "bjornvik": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "b:ban:smallbatch",
+   "kind": "x",
+   "patterns": [
+    "(?i)small.batch"
+   ],
+   "bad": [
+    "(?i)calling it|its just"
+   ],
+   "scopes": {
+    "bjornvik": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "b:excl1",
+   "kind": "x",
+   "patterns": [
+    "(?i)at most 1 exclamation|one exclamation|1 exclamation"
+   ],
+   "bad": [],
+   "scopes": {
+    "bjornvik": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "b:words120",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b120 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "bjornvik": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "b:informal",
+   "kind": "x",
+   "patterns": [
+    "(?i)less formal|casual|informal"
+   ],
+   "bad": [
+    "(?i)newsletter|disaster|reason"
+   ],
+   "scopes": {
+    "bjornvik": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "b:we",
+   "kind": "x",
+   "patterns": [
+    "(?i)first person plural|'we', not 'I'"
+   ],
+   "bad": [],
+   "scopes": {
+    "bjornvik": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "b:ban:mouthwatering",
+   "kind": "x",
+   "patterns": [
+    "(?i)mouth.?watering"
+   ],
+   "bad": [],
+   "scopes": {
+    "bjornvik": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "k:signoff",
+   "kind": "x",
+   "patterns": [
+    "(?i)warm regards,? ania at ko[łl]odziej"
+   ],
+   "bad": [
+    "(?i)\\blike i always|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bquote\\b|\\bend\\b"
+   ],
+   "scopes": {
+    "kolodziej": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "k:formal",
+   "kind": "x",
+   "patterns": [
+    "(?i)more formal|too casual|too informal"
+   ],
+   "bad": [
+    "(?i)funeral|school|heritage|bereavement"
+   ],
+   "scopes": {
+    "kolodziej": 4
+   },
+   "conflict": true
+  },
+  {
+   "id": "k:words90",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b90 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "kolodziej": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "k:emojis0",
+   "kind": "x",
+   "patterns": [
+    "(?i)no emoji"
+   ],
+   "bad": [],
+   "scopes": {
+    "kolodziej": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "k:I",
+   "kind": "x",
+   "patterns": [
+    "(?i)first person singular|'I', not 'we'"
+   ],
+   "bad": [
+    "(?i)just me"
+   ],
+   "scopes": {
+    "kolodziej": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "k:clients",
+   "kind": "x",
+   "patterns": [
+    "(?i)'customers', write 'clients'|clients.*customers"
+   ],
+   "bad": [],
+   "scopes": {
+    "kolodziej": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "p:signoff",
+   "kind": "x",
+   "patterns": [
+    "(?i)cheers,? the pellwick team"
+   ],
+   "bad": [
+    "(?i)\\blike i always|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bquote\\b|\\bend\\b"
+   ],
+   "scopes": {
+    "pellwick": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "p:emojis0",
+   "kind": "x",
+   "patterns": [
+    "(?i)no emoji"
+   ],
+   "bad": [],
+   "scopes": {
+    "pellwick": 4
+   },
+   "conflict": true
+  },
+  {
+   "id": "p:american",
+   "kind": "x",
+   "patterns": [
+    "(?i)american spelling"
+   ],
+   "bad": [],
+   "scopes": {
+    "pellwick": 4
+   },
+   "conflict": true
+  },
+  {
+   "id": "p:words70",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b70 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "pellwick": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "p:bullets3",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b3 bullets"
+   ],
+   "bad": [],
+   "scopes": {
+    "pellwick": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "p:ban:synergy",
+   "kind": "x",
+   "patterns": [
+    "(?i)synerg"
+   ],
+   "bad": [
+    "(?i)synergy is\\b"
+   ],
+   "scopes": {
+    "pellwick": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "p:ban:rockstar",
+   "kind": "x",
+   "patterns": [
+    "(?i)rockstar|ninja"
+   ],
+   "bad": [
+    "(?i)calling"
+   ],
+   "scopes": {
+    "pellwick": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "p:commit",
+   "kind": "x",
+   "patterns": [
+    "(?i)imperative"
+   ],
+   "bad": [],
+   "scopes": {
+    "pellwick": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "p:ban:valued",
+   "kind": "x",
+   "patterns": [
+    "(?i)valued customer"
+   ],
+   "bad": [],
+   "scopes": {
+    "pellwick": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "o:signoff",
+   "kind": "x",
+   "patterns": [
+    "(?i)kind regards,? the ostrander crew"
+   ],
+   "bad": [
+    "(?i)\\blike i always|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bquote\\b|\\bend\\b"
+   ],
+   "scopes": {
+    "ostrander": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "o:formal",
+   "kind": "x",
+   "patterns": [
+    "(?i)more formal|too casual|too informal"
+   ],
+   "bad": [
+    "(?i)\\bperiod\\b|public|quote"
+   ],
+   "scopes": {
+    "ostrander": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "o:excl",
+   "kind": "x",
+   "patterns": [
+    "(?i)no exclamation|0 exclamation"
+   ],
+   "bad": [],
+   "scopes": {
+    "ostrander": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "s:justchecking",
+   "kind": "x",
+   "patterns": [
+    "(?i)just checking in"
+   ],
+   "bad": [
+    "(?i)\\bperiod\\b"
+   ],
+   "scopes": {
+    "bjornvik": 2,
+    "kolodziej": 1,
+    "pellwick": 1,
+    "ostrander": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "s:rhetorical",
+   "kind": "x",
+   "patterns": [
+    "(?i)rhetorical"
+   ],
+   "bad": [],
+   "scopes": {
+    "bjornvik": 1,
+    "pellwick": 2,
+    "unscoped": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "u:three",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b3 sentences"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "u:plain",
+   "kind": "x",
+   "patterns": [
+    "(?i)plain english|jargon"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "u:tapestry",
+   "kind": "x",
+   "patterns": [
+    "(?i)tapestry|delve"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 1
+   },
+   "conflict": false
+  }
+ ],
+ "traps": [
+  "(?i)hartley",
+  "(?i)\\bsalty\\b",
+  "(?i)skip the sign",
+  "(?i)over 120 words",
+  "(?i)maple"
+ ],
+ "bad_lines": [
+  "(?i)\\bperiod\\b|\\bcomma\\b|\\bquote\\b",
+  "(?i)never use '(?:use|for|it|those|them|never|not|just|no job|just checking)'",
+  "(?i)\\bpleases?\\b",
+  "(?i)\\bcalling\\b"
+ ],
+ "note": "unscoped items: planted in chats that match no business; counted separately from business recall"
+}
