@@ -58,7 +58,7 @@ branch = true
 [tool.ruff]
 line-length = 120
 # generators written by reviewers or frozen before the detector changed: keep byte-for-byte
-extend-exclude = ["tests/realistic/fourth_make.py", "tests/realistic/rev4_make.py", "tests/realistic/fifth_make.py"]
+extend-exclude = ["tests/realistic/fourth_make.py", "tests/realistic/rev4_make.py", "tests/realistic/fifth_make.py", "tests/realistic/sixth_make.py"]
 target-version = "py310"
 
 [tool.ruff.lint]

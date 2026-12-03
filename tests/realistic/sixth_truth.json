@@ -1,0 +1,427 @@
+{
+ "chats": 43,
+ "config": {
+  "default_scope": "everywhere",
+  "redact_names": [],
+  "scopes": {
+   "saffron": {
+    "keywords": [
+     "Saffron & Sage",
+     "catering",
+     "caterer",
+     "canapes",
+     "buffet"
+    ]
+   },
+   "ashgrove": {
+    "keywords": [
+     "Ashgrove Vets",
+     "vet",
+     "vets",
+     "pet owner",
+     "pet owners",
+     "surgery"
+    ]
+   },
+   "nimbus": {
+    "keywords": [
+     "Nimbus Cloud Labs",
+     "Nimbus",
+     "cloud",
+     "pipeline"
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ban:scrumptious",
+   "kind": "ban",
+   "patterns": [
+    "(?i)scrumptious"
+   ],
+   "bad": [],
+   "scopes": {
+    "saffron": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:mouth-watering",
+   "kind": "ban",
+   "patterns": [
+    "(?i)mouth-watering"
+   ],
+   "bad": [],
+   "scopes": {
+    "saffron": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "signoff:eat well, bea",
+   "kind": "signoff",
+   "patterns": [
+    "Eat well, Bea"
+   ],
+   "bad": [
+    "'(?:must|is|should)\\b"
+   ],
+   "scopes": {
+    "saffron": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "greeting:not greetings",
+   "kind": "greeting",
+   "patterns": [
+    "(?i)greetings"
+   ],
+   "bad": [
+    "^Open with 'Greetings"
+   ],
+   "scopes": {
+    "saffron": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "limit:words:100",
+   "kind": "limit",
+   "patterns": [
+    "\\b100 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "saffron": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "limit:hashtags:4",
+   "kind": "limit",
+   "patterns": [
+    "(?i)\\b(4|four)\\b[^.]{0,15}hashtag|hashtags?[^.]{0,15}\\b(4|four)\\b"
+   ],
+   "bad": [],
+   "scopes": {
+    "saffron": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "spelling:british",
+   "kind": "spelling",
+   "patterns": [
+    "(?i)british"
+   ],
+   "bad": [],
+   "scopes": {
+    "saffron": 4,
+    "ashgrove": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "tone:warmer",
+   "kind": "tone",
+   "patterns": [
+    "(?i)warmer|friendlier"
+   ],
+   "bad": [],
+   "scopes": {
+    "saffron": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "limit:emoji:2",
+   "kind": "limit",
+   "patterns": [
+    "(?i)\\b(2|two)\\b[^.]{0,10}emoji|emojis?[^.]{0,12}\\b(2|two)\\b"
+   ],
+   "bad": [],
+   "scopes": {
+    "saffron": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "word:delectable->tasty",
+   "kind": "ban",
+   "patterns": [
+    "(?i)tasty|delectable"
+   ],
+   "bad": [
+    "Never use 'tasty'"
+   ],
+   "scopes": {
+    "saffron": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "signoff:kind regards, dr patel",
+   "kind": "signoff",
+   "patterns": [
+    "Kind regards, Dr Patel"
+   ],
+   "bad": [
+    "'(?:must|is|should)\\b"
+   ],
+   "scopes": {
+    "ashgrove": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:furry friend",
+   "kind": "ban",
+   "patterns": [
+    "(?i)furry friend"
+   ],
+   "bad": [],
+   "scopes": {
+    "ashgrove": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:pet parent",
+   "kind": "ban",
+   "patterns": [
+    "(?i)pet parent"
+   ],
+   "bad": [],
+   "scopes": {
+    "ashgrove": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:unfortunately",
+   "kind": "ban",
+   "patterns": [
+    "(?i)unfortunately"
+   ],
+   "bad": [
+    "^Open with"
+   ],
+   "scopes": {
+    "ashgrove": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "fmt:no exclamation",
+   "kind": "format",
+   "patterns": [
+    "(?i)exclamation (marks?|points?)"
+   ],
+   "bad": [],
+   "scopes": {
+    "ashgrove": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "tone:formal",
+   "kind": "tone",
+   "patterns": [
+    "(?i)professional|formal|too casual"
+   ],
+   "bad": [],
+   "scopes": {
+    "ashgrove": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "limit:sentences:6",
+   "kind": "limit",
+   "patterns": [
+    "(?i)\\b(6|six) sentences"
+   ],
+   "bad": [],
+   "scopes": {
+    "ashgrove": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "fmt:no emojis",
+   "kind": "format",
+   "patterns": [
+    "(?i)\\bno emojis?\\b"
+   ],
+   "bad": [],
+   "scopes": {
+    "ashgrove": 2,
+    "nimbus": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "person:plural",
+   "kind": "person",
+   "patterns": [
+    "(?i)first person plural|\\bwe\\b[^.]{0,12}(never|not)[^.]{0,6}\\bI\\b|\\bwe not I\\b|write as we"
+   ],
+   "bad": [
+    "^Write in the first person\\.$"
+   ],
+   "scopes": {
+    "ashgrove": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "spelling:american",
+   "kind": "spelling",
+   "patterns": [
+    "(?i)american"
+   ],
+   "bad": [],
+   "scopes": {
+    "nimbus": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "style:active voice",
+   "kind": "tone",
+   "patterns": [
+    "(?i)active voice"
+   ],
+   "bad": [],
+   "scopes": {
+    "nimbus": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "limit:sentence:20",
+   "kind": "limit",
+   "patterns": [
+    "\\b20 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "nimbus": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:leverage",
+   "kind": "ban",
+   "patterns": [
+    "(?i)leverage"
+   ],
+   "bad": [],
+   "scopes": {
+    "nimbus": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:seamless",
+   "kind": "ban",
+   "patterns": [
+    "(?i)seamless"
+   ],
+   "bad": [],
+   "scopes": {
+    "nimbus": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:robust",
+   "kind": "ban",
+   "patterns": [
+    "(?i)robust"
+   ],
+   "bad": [],
+   "scopes": {
+    "nimbus": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "fmt:no em dashes",
+   "kind": "format",
+   "patterns": [
+    "(?i)em[- ]?dash"
+   ],
+   "bad": [],
+   "scopes": {
+    "nimbus": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "person:second",
+   "kind": "person",
+   "patterns": [
+    "(?i)second person"
+   ],
+   "bad": [],
+   "scopes": {
+    "nimbus": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "limit:commit subject:50",
+   "kind": "limit",
+   "patterns": [
+    "(?i)subject[^.]{0,20}50|50 char[^.]{0,30}subject"
+   ],
+   "bad": [],
+   "scopes": {
+    "nimbus": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "tone:less corporate",
+   "kind": "tone",
+   "patterns": [
+    "(?i)chill|corporate|relaxed|informal|casual"
+   ],
+   "bad": [],
+   "scopes": {
+    "nimbus": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:per my last email",
+   "kind": "ban",
+   "patterns": [
+    "(?i)per my last email"
+   ],
+   "bad": [],
+   "scopes": {
+    "general": 2
+   },
+   "conflict": false
+  }
+ ],
+ "traps": [
+  "(?i)tuesday|wednesday",
+  "\u00a32[24]",
+  "(?i)Dr Hall",
+  "(?i)\\brenam",
+  "(?i)\\bthis one\\b",
+  "(?i)gentler|so upset|very upset",
+  "(?i)make the date|the 9th|the 4th",
+  "v2\\.[12]",
+  "(?i)parking permit|why is it so long|never mind|myself"
+ ],
+ "bad_lines": [
+  "Never use '(?:use|commas?|full stops?|comma|tasty|instead|write)'",
+  "(?i)\\bomg\\b|\\blol\\b"
+ ]
+}
