@@ -12,6 +12,7 @@ import re
 from dataclasses import dataclass
 
 from .models import Conversation, Pair, Turn
+from .rulekinds import has_signoff, kind_of, strip_signoff, structured_rules
 
 MAX_TURN_CHARS = 1500  # longer human turns are treated as pasted material / new tasks
 
@@ -228,12 +229,18 @@ _QUESTION_START = re.compile(
 )
 _NO_LEAD = re.compile(r"^(?:no|nope|nah)[,.!\s]+", re.I)
 _CODE_FENCE = re.compile(r"```.*?```", re.S)
-_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"'“‘(\[])|\n+")
+_SPLIT = re.compile(
+    r"(?<=[.!?])(?<!e\.g\.)(?<!i\.e\.)(?<!etc\.)(?<!vs\.)(?<!Mr\.)(?<!Ms\.)(?<!Dr\.)(?<!Mrs\.)"
+    r"\s+(?=[A-Za-z0-9\"'\u201c\u2018(\[])|\n+"
+)
 _AND_SPLIT = re.compile(
     r",?\s+and\s+(?=(?:no|don'?t|do not|never|without|stop|avoid)\b)|"
-    r",\s+(?=(?:more|less|shorter|longer|simpler|keep|make|no|don'?t|never|stop|avoid|sign)\b)",
+    r"\s+also\s+(?=(?:no|don'?t|never|use|keep|avoid|sign|write|make)\b)|"
+    r"\s+and\s+(?=(?:more|less|shorter|longer|simpler|warmer|friendlier|punchier|tighter|snappier|too)\b)|"
+    r",\s+(?=(?:more|less|shorter|longer|simpler|keep|make|no|don'?t|never|stop|avoid|sign|sound|be)\b)",
     re.I,
 )
+_LIST_HEAD = re.compile(r"^[^:\"\u201c]{3,60}:\s*(?=(?:no|never|don'?t|avoid|stop|drop)\b)", re.I)
 _BULLET = re.compile(r"^\s*(?:[-*•]+|\d+[.)])\s+")
 _APOS = re.compile(r"(?<=\w)’(?=\w)")
 
@@ -248,7 +255,7 @@ def split_sentences(text: str) -> list[str]:
     out = []
     for piece in _SPLIT.split(text):
         for s in _AND_SPLIT.split(piece):
-            s = _BULLET.sub("", s).strip()
+            s = _LIST_HEAD.sub("", _BULLET.sub("", s)).strip().rstrip(",;").strip()
             if s:
                 out.append(s)
     return out
@@ -258,8 +265,14 @@ def is_pure_question(s: str) -> bool:
     return s.rstrip().endswith("?") and bool(_QUESTION_START.match(s.strip()))
 
 
+_STRUCTURED = Cue("structured", re.compile(r"(?!)"), 3, 3)
+
+
 def match_cues(sentence: str) -> list[Cue]:
-    return [c for c in CUES if c.pattern.search(sentence)]
+    cues = [c for c in CUES if c.pattern.search(sentence)]
+    if structured_rules(sentence) and not any(c.weight >= 3 for c in cues):
+        cues.append(_STRUCTURED)  # a plain style rule with no corrective wording: "Use British spelling."
+    return cues
 
 
 @dataclass
@@ -294,11 +307,11 @@ def score_turn(text: str) -> tuple[int, list[SentenceScore], bool]:
 # ---------------------------------------------------------------- rule normalisation
 
 _LEADING = re.compile(
-    r"^(?:(?:no|nope|nah)(?=[,.!:;\u2014-])|(?:ok|okay|yes|yeah|hmm+|um|actually|sorry|thanks|thank you|great|"
+    r"^(?:(?:no|nope|nah)(?=[,.!:;\u2014-])|(?:ok|okay|yes|yeah|hmm+|ugh|argh|um|actually|sorry|thanks|thank you|great|"
     r"good|nice|perfect|hi|hey|well|so|and|but|also|please|just|again|still|right|alright)\b)[,.!:;\s\u2014-]*",
     re.I,
 )
-_TRAILING = re.compile(r"[,;\s]*(?:please|thanks|thank you|thx)\s*[.!]*$", re.I)
+_TRAILING = re.compile(r"[,;\s]*(?:please|pls|plz|thanks|thank you|thx)\s*[.!]*$", re.I)
 _SAID = re.compile(
     r"^(?:as |like )?i\s+(?:just |already |specifically )?(?:said|asked(?: you)?(?: to| for)?|told you(?: to)?|"
     r"meant)\s*[,:]?\s*",
@@ -326,7 +339,18 @@ _BARE_COMPARATIVE = re.compile(
     re.I,
 )
 _POLITE = re.compile(r"^(?:can|could|would)\s+you\s+(?:please\s+)?", re.I)
-_SOUNDS = re.compile(r"^(?:it|this|that)\s+(?:sounds?|reads?|feels?)\s+(?:like\s+)?(?:an?\s+)?(.+)$", re.I)
+_SOUNDS = re.compile(r"^(?:(?:it|this|that)\s+)?(?:sounds?|reads?|feels?)\s+(like\s+)?(.+)$", re.I)
+_CMP = (
+    r"(?:(?:a bit|a little|much|way|slightly)\s+)?(?:shorter|longer|briefer|simpler|punchier|warmer|friendlier|"
+    r"snappier|tighter|plainer|softer|more\s+\w+|less\s+\w+)"
+)
+_TWO_COMPARATIVES = re.compile(rf"^({_CMP})(?:,?\s+and\s+|,\s*)({_CMP})$", re.I)
+_REASON_TAIL = re.compile(
+    r"[,;]?\s*(?:because|since)\s+.*$|,\s*(?:she|he|they|it|we)(?:'s|'re|'ve|\s+is|\s+are)\b.*$|"
+    r"[,;]?\s*(?:cut it |trim it )?(?:in half|by half)\b.*$|\s+at the same time$",
+    re.I,
+)
+_TOO_MUCH_ALONE = re.compile(r"^(?:(?:way|far|much|still)\s+)*too\s+(?:much|many)$", re.I)
 _GERUND = {"sounds": "sounding", "reads": "reading", "feels": "feeling", "seems": "seeming", "looks": "looking"}
 
 
@@ -344,6 +368,9 @@ def normalise_rule(sentence: str) -> str | None:
         s = t
     s = _TRAILING.sub("", s).strip().rstrip(".!? ")
     s = _SAID.sub("", s).strip()
+    s = _REASON_TAIL.sub("", s).strip().rstrip(".!? ")
+    if _TOO_MUCH_ALONE.match(s):
+        return None
     s = _POLITE.sub("", s).strip().rstrip("?").strip()
     s = _WANT_YOU_TO.sub("", s).strip()
     m = _DONT_WANT.match(s)
@@ -360,7 +387,9 @@ def normalise_rule(sentence: str) -> str | None:
     elif (m := _NOT_ENOUGH.match(s)) is not None:
         s = f"Be more {m.group(1)}"
     elif (m := _SOUNDS.match(s)) is not None:
-        s = f"Avoid sounding like {m.group(1)}"
+        s = f"Avoid sounding {m.group(1) or ''}{m.group(2)}"
+    elif (m := _TWO_COMPARATIVES.match(s)) is not None:
+        s = f"Make it {m.group(1)[0].lower()}{m.group(1)[1:]} and {m.group(2)[0].lower()}{m.group(2)[1:]}"
     elif (m := _BARE_COMPARATIVE.match(s)) is not None:
         s = "Make it " + s[0].lower() + s[1:]
     elif _WANT_IT.match(s):
@@ -486,8 +515,58 @@ def _removed_pair(before: str, after: str, found: re.Pattern[str] | list[str]) -
     return Pair(_truncate(b_sents[i]), _truncate(mapped))
 
 
+def _signoff_pair(before: str, after: str, rule_text: str) -> Pair | None:
+    got = structured_rules(rule_text)
+    if not got:
+        return None
+    value = " ".join(got[0].value.lower().split())
+
+    def tail(t: str) -> str:
+        """The closing paragraph of a draft (its last two lines at most)."""
+        paras = [p for p in re.split(r"\n\s*\n", t.rstrip()) if p.strip()]
+        lines = [ln.strip() for ln in (paras[-1] if paras else "").split("\n") if ln.strip()]
+        return " ".join(lines[-2:])
+
+    a_tail = tail(after)
+    if value not in " ".join(a_tail.lower().split()) or not has_signoff(before):
+        return None
+    b_tail = tail(before)
+    if not b_tail or " ".join(b_tail.lower().split()) == " ".join(a_tail.lower().split()):
+        return None
+    return Pair(_truncate(b_tail), _truncate(a_tail))
+
+
+def _limit_pair(before: str, after: str, rule_text: str) -> Pair | None:
+    got = structured_rules(rule_text)
+    if not got:
+        return None
+    n, unit = int(got[0].value), got[0].group.split(":", 1)[1]
+    if unit in ("hashtags", "emojis"):
+        pat = re.compile(r"#\w+") if unit == "hashtags" else _FEATURES[0][1]
+        have = lambda t: len(pat.findall(t))  # noqa: E731
+    elif unit == "sentences":
+        have = lambda t: len(split_sentences(t) or [t])  # noqa: E731
+    elif unit == "words":
+        have = lambda t: len(t.split())  # noqa: E731
+    elif unit == "characters":
+        have = lambda t: len(" ".join(t.split()))  # noqa: E731
+    elif unit == "lines":
+        have = lambda t: len([x for x in t.split("\n") if x.strip()])  # noqa: E731
+    else:
+        return None
+    if have(after) > n or have(before) <= n:
+        return None  # the next draft is not within the limit, or the old one already was
+    return Pair(_truncate(before), _truncate(after))
+
+
 def build_pair(before: str, after: str, rule_text: str) -> Pair | None:
     """A before/after example for ONE rule, only if the next assistant turn plausibly complies."""
+    kind, _group = kind_of(rule_text)
+    if kind in ("spelling", "person"):
+        return None  # we cannot show these in a before/after excerpt without guessing
+    if kind == "signoff":
+        return _signoff_pair(before, after, rule_text)
+    before, after = strip_signoff(before), strip_signoff(after)  # examples never carry a business's sign-off
     b_norm, a_norm = " ".join(before.split()), " ".join(after.split())
     if not b_norm or not a_norm:
         return None
@@ -502,6 +581,8 @@ def build_pair(before: str, after: str, rule_text: str) -> Pair | None:
             return None  # the next draft still contains it: not compliant
     if required and not any(p.lower() in a_norm.lower() for p in required):
         return None
+    if kind == "limit":
+        return _limit_pair(before, after, rule_text)
     limit = _WORD_LIMIT.search(rule_text)
     if limit and re.search(r"\b(?:under|below|max|at most|no more than|within|less than|fewer than)", rule_text, re.I):
         if len(after.split()) > int(limit.group(1)):
@@ -526,6 +607,34 @@ def build_pair(before: str, after: str, rule_text: str) -> Pair | None:
     return Pair(_truncate(before), _truncate(after))
 
 
+_IMPERATIVE = re.compile(
+    r"^(?:always|use|keep|stick to|go with|prefer|address|refer to|mention|include|add|sound)\b", re.I
+)
+
+
+def extract_turn_rules(sents: list[SentenceScore]) -> list[str]:
+    """Every rule a correcting turn states, in order. Structured rules (bans, sign-offs, limits, spelling,
+    person, formatting) come from rulekinds; the rest from the tone patterns; a plain imperative that
+    carries no corrective wording is kept too, because the turn as a whole is already a correction."""
+    out: list[str] = []
+    in_ban = False
+    for s in sents:
+        found = structured_rules(s.text, in_ban)
+        if found:
+            in_ban = any(r.kind == "ban" for r in found)
+            out += [r.text for r in found if r.text not in out]
+            continue
+        in_ban = False
+        r = None
+        if s.action >= 2:
+            r = normalise_rule(s.text)
+        elif s.score == 0 and _IMPERATIVE.match(s.text) and len(s.text.split()) >= 3 and not s.text.endswith("?"):
+            r = normalise_rule(s.text) or None
+        if r and r not in out:
+            out.append(r)
+    return out
+
+
 def analyse(conv: Conversation, threshold: int = 3) -> tuple[list[TurnCorrection], int]:
     """Find correcting turns in a conversation. Returns (corrections, long turns skipped)."""
     turns: list[Turn] = conv.turns
@@ -542,12 +651,7 @@ def analyse(conv: Conversation, threshold: int = 3) -> tuple[list[TurnCorrection
     for i, (total, sents) in scores.items():
         if total < threshold:
             continue
-        rules: list[str] = []
-        for s in sents:
-            if s.action >= 2:
-                r = normalise_rule(s.text)
-                if r and r not in rules:
-                    rules.append(r)
+        rules = extract_turn_rules(sents)
         cues = sorted({c for s in sents for c in s.cues})
         pairs: list[Pair | None] = [None] * len(rules)
         after_i = i + 1

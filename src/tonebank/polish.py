@@ -3,7 +3,7 @@
 API reference: https://docs.anthropic.com/en/api/messages (POST /v1/messages, headers x-api-key and
 anthropic-version: 2023-06-01). Tested here only against a mocked HTTP layer, never the live API.
 
-What is sent, exactly: the list of rule sentences of ONE skill (already redacted), as JSON, and
+What is sent, exactly: the list of rule sentences of ONE skill (only rules that contain no email, URL, phone, amount or listed name), as JSON, and
 a short fixed instruction. No conversation titles, examples, sources or file paths.
 """
 
@@ -78,7 +78,17 @@ def make_polisher(
     sender = post or _post
 
     def polish(skill_name: str, rules: list[str]) -> list[str]:
-        sent = [redact(r, names) for r in rules]  # rules you typed or edited are redacted too
+        # A rule that redaction would change (an email, a name, a number that looks like money) is
+        # neither sent nor rewritten: polishing is permanent, and "[name]" would replace your value.
+        safe = [i for i, r in enumerate(rules) if redact(r, names) == r]
+        if len(safe) < len(rules):
+            warn(
+                f"polish: {len(rules) - len(safe)} rule(s) in {skill_name} contain a name, email, number or "
+                "URL and were not sent; they keep your wording"
+            )
+        if not safe:
+            return rules
+        sent = [rules[i] for i in safe]
         payload = {
             "model": model,
             "max_tokens": 2000,
@@ -90,10 +100,13 @@ def make_polisher(
         except (urllib.error.URLError, OSError, ValueError) as e:
             warn(f"polish failed for {skill_name} ({e}); keeping your wording")
             return rules
-        out = parse_reply(reply, len(rules))
+        out = parse_reply(reply, len(sent))
         if out is None:
             warn(f"polish reply for {skill_name} was not a matching JSON array; keeping your wording")
             return rules
-        return out
+        result = list(rules)
+        for i, text in zip(safe, out, strict=True):
+            result[i] = text
+        return result
 
     return polish

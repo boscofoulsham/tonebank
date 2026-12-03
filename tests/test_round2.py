@@ -39,6 +39,7 @@ def item(scope, task, text, checked=True, seen=2, examples=(), promoted=""):
 
 def build(tmp_path, items, cfg=None, **kw):
     out = tmp_path / "out"
+    kw.setdefault("split_by_task", True)
     return B.build(items, cfg or Config(), out, out / "skills", today="2026-12-03", **kw)
 
 
@@ -100,8 +101,9 @@ def test_n2_same_phrase_worded_differently_still_merges():
 
 def test_n2_distinguishers():
     assert cluster.distinguishers("Make it shorter.") == frozenset()
-    assert cluster.distinguishers("Keep it under 50 words.") == {"n:50"}
-    assert cluster.distinguishers("Never say 'Circle  back!'") == {"q:circle back"}
+    assert cluster.distinguishers("Keep it under 50 words.") == {"limit:words:50"}
+    assert cluster.distinguishers("Never say 'Circle  back!'") == {"ban:circle back"}
+    assert cluster.distinguishers("Sign off with 'Thanks,  Sam'.") == {"signoff:thanks, sam"}
 
 
 def test_n2_two_banned_words_across_scopes_are_not_promoted_together():
@@ -156,10 +158,10 @@ def test_n2_1400_chats_with_20_different_banned_words(tmp_path):
     r = cli("harvest", str(export), "--json", cwd=tmp_path)
     assert r.returncode == 0, r.stderr
     data = json.loads(r.stdout)
-    bans = [c for c in data["candidates"] if "the word" in c["text"]]
+    bans = [c for c in data["candidates"] if c["text"].startswith("Never use 'word")]
     assert len(bans) == 20
     assert all(c["seen"] == 70 for c in bans)
-    assert {re.search(r'"(\w+)"', c["text"]).group(1) for c in bans} == set(words)
+    assert {re.search(r"'(\w+)'", c["text"]).group(1) for c in bans} == set(words)
 
 
 def test_n2_build_does_not_collapse_two_ticked_ban_rules(tmp_path):
@@ -316,7 +318,7 @@ def test_n6_single_scope_rules_keep_their_examples(tmp_path):
 
 def test_n6_demo_everywhere_skill_names_no_business(tmp_path):
     assert cli("demo", cwd=tmp_path).returncode == 0
-    text = (tmp_path / "tonebank-demo" / "skills" / "everywhere-email-style" / "SKILL.md").read_text(encoding="utf-8")
+    text = (tmp_path / "tonebank-demo" / "skills" / "everywhere-style" / "SKILL.md").read_text(encoding="utf-8")
     assert "Crumb" not in text and "Spoke" not in text
 
 
@@ -363,22 +365,24 @@ def test_n8_promotion_goes_to_the_configured_default_scope():
     assert c.scope == "general" and c.promoted == ["bakery", "bike-shop"]
 
 
-def test_n9_polish_redacts_typed_rules_before_sending():
+def test_n9_polish_never_sends_or_rewrites_rules_that_redaction_would_change():
     from tonebank import polish
 
-    sent = []
+    sent, warned = [], []
 
     def post(payload, key):
         sent.append(json.loads(payload["messages"][0]["content"]))
-        return {"content": [{"type": "text", "text": json.dumps(sent[0])}]}
+        return {"content": [{"type": "text", "text": json.dumps(["Be brief."])}]}
 
     os.environ["ANTHROPIC_API_KEY"] = "k"
     try:
-        p = polish.make_polisher("m", print, post, names=["Rosa"])
-        p("s", ["Always cc rosa@example.com.", "Sign off as Rosa.", "Make it shorter."])
+        p = polish.make_polisher("m", warned.append, post, names=["Rosa"])
+        out = p("s", ["Always cc rosa@example.com.", "Sign off as Rosa.", "Make it shorter."])
     finally:
         del os.environ["ANTHROPIC_API_KEY"]
-    assert sent == [["Always cc [email].", "Sign off as [name].", "Make it shorter."]]
+    assert sent == [["Make it shorter."]]
+    assert out == ["Always cc rosa@example.com.", "Sign off as Rosa.", "Be brief."]
+    assert warned and "2 rule(s)" in warned[0]
 
 
 # ------------------------------------------------------------------ N10 / N11 / N12

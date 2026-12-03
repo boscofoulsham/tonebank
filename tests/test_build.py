@@ -32,6 +32,7 @@ def make_base():
 
 def run(tmp_path, its=None, cfg=None, **kw):
     its = make_base() if its is None else its
+    kw.setdefault("split_by_task", True)  # these tests are about one skill per (scope, task)
     return B.build(its, cfg or Config(), tmp_path / "out", tmp_path / "out" / "skills", today="2026-12-03", **kw)
 
 
@@ -204,7 +205,7 @@ def test_polish_callback_is_applied(tmp_path):
         return [r.replace("Make it shorter", "Be brief") for r in rules]
 
     run(tmp_path, polish=polish)
-    assert ("bakery-email-style", ["Make it shorter.", "No emojis."]) in calls
+    assert ("bakery-email-style", ["Make it shorter."]) in calls  # only free-text rules are polished
     assert "1. Be brief." in (tmp_path / "out" / "skills" / "bakery-email-style" / "SKILL.md").read_text()
 
 

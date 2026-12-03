@@ -54,6 +54,7 @@ def build(tmp_path, items, **kw):
     from tonebank import build as B
 
     out = tmp_path / "out"
+    kw.setdefault("split_by_task", True)
     return B.build(items, kw.pop("cfg", Config()), out, kw.pop("skills_dir", out / "skills"), today="2026-12-03", **kw)
 
 
@@ -90,8 +91,7 @@ def test_f1_bundled_data_has_no_longer_example_for_too_long(tmp_path):
     r = cli("harvest", str(EX / "claude-export.zip"), "--config", str(EX / "tonebank.toml"), cwd=tmp_path)
     assert r.returncode == 0, r.stderr
     text = (tmp_path / "tonebank" / "candidates.md").read_text(encoding="utf-8")
-    block = text.split("Avoid being too long.", 1)[1].split("\n- [", 1)[0]
-    assert "Light rain jacket" not in block
+    assert "Light rain jacket" not in text
 
 
 # ------------------------------------------------------------------ F2
@@ -176,7 +176,7 @@ def test_f4_edit_is_protected_even_when_the_state_file_is_missing_or_elsewhere(t
     other = tmp_path / "other"
     from tonebank import build as B
 
-    rep = B.build(items, Config(), other, skills, today="2026-12-03")
+    rep = B.build(items, Config(), other, skills, today="2026-12-03", split_by_task=True)
     assert rep.conflicts == [str(skill)] and not rep.written
     assert "my hand edit" in skill.read_text(encoding="utf-8")
     # deleting the state file changes nothing either
@@ -196,6 +196,7 @@ def test_f4_unedited_file_from_another_folder_is_regenerated(tmp_path):
         tmp_path / "other",
         skills,
         today="2026-12-03",
+        split_by_task=True,
     )
     assert rep.conflicts == [] and "2. No emojis." in (skills / "bakery-email-style" / "SKILL.md").read_text()
 
@@ -493,8 +494,8 @@ def test_f13_stats_lists_the_scope_and_task_of_each_repeated_rule(tmp_path):
     cli("harvest", str(EX / "claude-export.zip"), "--config", str(EX / "tonebank.toml"), "--no-promote", cwd=tmp_path)
     r = cli("stats", cwd=tmp_path)
     assert r.returncode == 0
-    lines = [ln for ln in r.stdout.splitlines() if "Make it shorter." in ln]
-    assert len(lines) >= 2 and all(re.search(r"\[[\w-]+/\w+\]", ln) for ln in lines)
+    lines = [ln for ln in r.stdout.splitlines() if ln.strip().startswith("seen in")]
+    assert len(lines) >= 3 and all(re.search(r"\[[\w-]+/\w+\]", ln) for ln in lines)
     assert len(set(lines)) == len(lines)
 
 
@@ -592,12 +593,10 @@ def test_promotion_end_to_end_one_everywhere_skill_instead_of_duplicates(tmp_pat
     assert text.count("] Make it shorter.") == 1
     tick_all(path)
     assert cli("build", "--config", str(EX / "tonebank.toml"), cwd=tmp_path).returncode == 0
-    skill = (tmp_path / "tonebank" / "skills" / "everywhere-email-style" / "SKILL.md").read_text(encoding="utf-8")
+    skill = (tmp_path / "tonebank" / "skills" / "everywhere-style" / "SKILL.md").read_text(encoding="utf-8")
     assert "Make it shorter." in skill
     for biz in ("bakery", "bike-shop"):
-        assert (
-            "Make it shorter." not in (tmp_path / "tonebank" / "skills" / f"{biz}-email-style" / "SKILL.md").read_text()
-        )
+        assert "Make it shorter." not in (tmp_path / "tonebank" / "skills" / f"{biz}-style" / "SKILL.md").read_text()
 
 
 def test_promotion_no_promote_flag_keeps_per_scope_copies(tmp_path):

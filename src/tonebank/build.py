@@ -12,10 +12,12 @@ from pathlib import Path
 
 from . import __version__
 from .candidates import Item
+from .classify import TASKS
 from .cluster import canon_tokens, distinguishers, jaccard
 from .config import Config, slug
 from .errors import UserError
 from .redact import redact
+from .rulekinds import ban_key, has_signoff, kind_of, structured_rules
 from .skillcheck import validate_skill
 from .stamp import PLACEHOLDER, after_stamp, atomic_write, is_unedited, stamp
 
@@ -47,15 +49,22 @@ class Rule:
     text: str
     seen: int | None
     examples: list[tuple[str, str]] = field(default_factory=list)
+    kind: str = "free"  # ban | signoff | limit | spelling | person | format | free
+    group: str = ""  # parameter group: only one rule per group is built (the most repeated value)
+    phrases: list[tuple[str, int]] = field(default_factory=list)  # banned phrases with their counts
 
 
 @dataclass
 class SkillPlan:
     name: str
     scope: str
-    task: str
-    rules: list[Rule]
+    task: str  # "" for a per-scope skill with one section per task type
+    sections: list[tuple[str, list[Rule]]]
     path: Path
+
+    @property
+    def rules(self) -> list[Rule]:
+        return [r for _, rs in self.sections for r in rs]
 
 
 @dataclass
@@ -67,6 +76,7 @@ class BuildReport:
     conflicts: list[str] = field(default_factory=list)
     changes: list[str] = field(default_factory=list)  # changelog lines
     skills: list[str] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)  # rules deliberately left out, and why
     dry_run: bool = False
 
     @property
@@ -87,10 +97,27 @@ def _sentence(text: str) -> str:
     return t if t[-1] in ".!?\"'”’)" else t + "."
 
 
+def _ban_rule(phrases: dict[str, list]) -> Rule:
+    """One rule listing every banned phrase, most repeated first."""
+    ranked = sorted(phrases.values(), key=lambda v: (-v[1], v[0].lower()))
+    shown = ", ".join(f"'{p}'" for p, _ in ranked)
+    text = f"Never use '{ranked[0][0]}'." if len(ranked) == 1 else f"Never use these words or phrases: {shown}."
+    return Rule(text, max(n for _, n in ranked), [], "ban", "", [(p, n) for p, n in ranked])
+
+
 def collect_rules(
-    items: list[Item], similarity: float, private_words: list[str] | None = None
+    items: list[Item],
+    similarity: float,
+    private_words: list[str] | None = None,
+    default_scope: str = "",
+    notes: list[str] | None = None,
+    scoped: bool = False,
 ) -> dict[tuple[str, str], list[Rule]]:
-    """Ticked items per (scope, task): ranked by recurrence, near-duplicates merged."""
+    """Ticked items per (scope, task): ranked by recurrence, near-duplicates merged.
+
+    Banned phrases are pooled into one rule per group. Rules that set a parameter (a word limit, a
+    sign-off, a spelling variant) keep only the most repeated value per group, never a blend.
+    """
     groups: dict[tuple[str, str], list[tuple[int, Item]]] = {}
     for n, it in enumerate(items):
         if it.checked and it.text.strip():
@@ -101,23 +128,54 @@ def collect_rules(
         rules: list[Rule] = []
         toks: list[frozenset[str]] = []
         sigs: list[frozenset[str]] = []
+        bans: dict[str, list] = {}
+        ban_examples: list[tuple[str, str]] = []
         for _, it in members:
+            ex = [(p.before, p.after) for p in it.examples]
+            if it.promoted and private_words:
+                # a rule shared by several businesses must not show one business's names
+                ex = [e for e in ex if not any(w.lower() in (e[0] + " " + e[1]).lower() for w in private_words)]
+            found = structured_rules(it.text)
+            if found and all(r.kind == "ban" for r in found):
+                for r in found:
+                    k = ban_key(r.value)
+                    cur = bans.setdefault(k, [r.value, 0])
+                    cur[1] = max(cur[1], it.seen or 1)
+                ban_examples += ex
+                continue
+            kind, group = kind_of(it.text)
+            if kind == "signoff" and scoped and key[0] == default_scope:
+                # a sign-off belongs to one business: from a chat that matched no scope it would end up in the
+                # skill for every business, so it is left out (it stays in candidates.md)
+                if notes is not None:
+                    notes.append(f"left out of the {default_scope} skill (a sign-off belongs to one scope): {it.text}")
+                continue
+            if kind != "signoff" and key[0] == default_scope:
+                ex = [e for e in ex if not has_signoff(e[0]) and not has_signoff(e[1])]
             t = canon_tokens(it.text)
             sig = distinguishers(it.text)
             dup = next(
                 (i for i, o in enumerate(toks) if jaccard(t, o) >= similarity and sigs[i] == sig),
                 None,
             )
-            ex = [(p.before, p.after) for p in it.examples]
-            if it.promoted and private_words:
-                # a rule shared by several businesses must not show one business's names or sign-offs
-                ex = [e for e in ex if not any(w.lower() in (e[0] + " " + e[1]).lower() for w in private_words)]
             if dup is not None:
                 rules[dup].examples += ex
                 continue
             toks.append(t)
             sigs.append(sig)
-            rules.append(Rule(_sentence(it.text), it.seen, ex))
+            rules.append(Rule(_sentence(it.text), it.seen, ex, kind, group))
+        if bans:
+            br = _ban_rule(bans)
+            br.examples = ban_examples
+            rules.append(br)
+        best: dict[str, int] = {}  # parameter group -> index of the value we keep
+        for i, r in enumerate(rules):
+            if r.group:
+                j = best.get(r.group)
+                if j is None or (r.seen or 0) > (rules[j].seen or 0):
+                    best[r.group] = i
+        rules = [r for i, r in enumerate(rules) if not r.group or best[r.group] == i]
+        rules.sort(key=lambda r: -(r.seen or 0))
         out[key] = rules
     return out
 
@@ -126,19 +184,42 @@ def _clean(t: str) -> str:
     return " ".join(t.replace("<", "").replace(">", "").split())
 
 
-def description_for(scope: str, task: str, cfg: Config) -> str:
+TASK_NOUN = {
+    "email": "emails",
+    "social": "social posts",
+    "code": "commit messages and code comments",
+    "docs": "documents",
+}
+
+
+def description_for(scope: str, task: str, cfg: Config, tasks: list[str] | None = None) -> str:
     """What the skill does and when to use it, in at most MAX_DESCRIPTION characters.
 
-    Scope keywords help Claude notice the right skill, but they are published in the description, so a
-    keyword that redaction would change (a listed name, an email, ...) is left out.
+    `task` names a single-task skill (--split-by-task); `tasks` lists the task types a per-scope skill
+    covers. Scope keywords help Claude notice the right skill, but they are published in the description,
+    so a keyword that redaction would change (a listed name, an email, ...) is left out.
     """
-    label = TASK_LABEL.get(task, task.capitalize())
-    use = TASK_USE.get(task, f"writing {task} content")
-    if scope == cfg.default_scope:
-        d = f"{label} style rules learned from the user's own corrections. Use when {use}, for any business or topic."
-        return _clean(d)[:MAX_DESCRIPTION]
+    default = scope == cfg.default_scope
     scope_c = _clean(redact(scope, cfg.redact_names))
-    head = f"{label} style rules for {scope_c}, learned from the user's own corrections. Use when {use} for {scope_c}"
+    if tasks is None:
+        label = TASK_LABEL.get(task, task.capitalize())
+        use = TASK_USE.get(task, f"writing {task} content")
+        if default:
+            d = f"{label} style rules learned from the user's own corrections. Use when {use}, for any business or topic."
+            return _clean(d)[:MAX_DESCRIPTION]
+        head = (
+            f"{label} style rules for {scope_c}, learned from the user's own corrections. Use when {use} for {scope_c}"
+        )
+    else:
+        nouns = [TASK_NOUN[t] for t in tasks if t in TASK_NOUN]
+        uses = (", ".join(nouns[:-1]) + " or " + nouns[-1] if len(nouns) > 1 else nouns[0]) if nouns else ""
+        uses = f"{uses} or other text" if uses else "any text"
+        if default:
+            d = f"Style rules learned from the user's own corrections. Use when writing {uses}, for any business or topic."
+            return _clean(d)[:MAX_DESCRIPTION]
+        head = (
+            f"Style rules for {scope_c}, learned from the user's own corrections. Use when writing {uses} for {scope_c}"
+        )
     kws = [k for k in map(_clean, cfg.scopes.get(scope, [])) if k and redact(k, cfg.redact_names) == k]
     chosen: list[str] = []
     for k in kws:
@@ -150,9 +231,20 @@ def description_for(scope: str, task: str, cfg: Config) -> str:
     return d
 
 
+def _section_title(task: str, first: bool, single: bool) -> str:
+    if single or task == "general":
+        return "Rules" if single or first else "General rules"
+    return f"{TASK_LABEL.get(task, task.capitalize())} rules"
+
+
 def render_skill(plan: SkillPlan, cfg: Config, examples: bool = True) -> str:
-    desc = description_for(plan.scope, plan.task, cfg)
-    title = f"{TASK_LABEL.get(plan.task, plan.task)} style: {plan.scope}"
+    per_scope = plan.task == ""
+    desc = (
+        description_for(plan.scope, "", cfg, [t for t, _ in plan.sections])
+        if per_scope
+        else description_for(plan.scope, plan.task, cfg)
+    )
+    title = f"Style: {plan.scope}" if per_scope else f"{TASK_LABEL.get(plan.task, plan.task)} style: {plan.scope}"
     lines = [
         "---",
         f"name: {plan.name}",
@@ -163,12 +255,16 @@ def render_skill(plan: SkillPlan, cfg: Config, examples: bool = True) -> str:
         f"# {title}",
         "",
         "These rules come from corrections the user made again and again. Apply every rule in every draft, "
-        "without announcing that you are doing so.",
-        "",
-        "## Rules",
-        "",
+        "without announcing that you are doing so."
+        + (
+            " A section named after a kind of writing applies only to that kind of writing."
+            if len(plan.sections) > 1
+            else ""
+        ),
     ]
-    lines += [f"{i}. {r.text}" for i, r in enumerate(plan.rules, 1)]
+    for n, (task, rules) in enumerate(plan.sections):
+        lines += ["", f"## {_section_title(task, n == 0, len(plan.sections) == 1)}", ""]
+        lines += [f"{i}. {r.text}" for i, r in enumerate(rules, 1)]
     shown = list(dict.fromkeys(e for r in plan.rules for e in r.examples))[:MAX_EXAMPLES] if examples else []
     if shown:
         lines += ["", "## Instead of / Write", ""]
@@ -199,9 +295,10 @@ def render_style(plans: list[SkillPlan]) -> str:
     for scope in dict.fromkeys(p.scope for p in plans):
         lines += [f"## {scope}", ""]
         for p in (p for p in plans if p.scope == scope):
-            lines += [f"### {TASK_LABEL.get(p.task, p.task)}", ""]
-            lines += [f"{i}. {r.text}" for i, r in enumerate(p.rules, 1)]
-            lines.append("")
+            for task, rules in p.sections:
+                lines += [f"### {TASK_LABEL.get(task, task)}", ""]
+                lines += [f"{i}. {r.text}" for i, r in enumerate(rules, 1)]
+                lines.append("")
     return stamp("\n".join(lines).rstrip() + "\n")
 
 
@@ -229,32 +326,67 @@ def zip_is_ours_and_unedited(path: Path) -> bool:
         return False
 
 
+def scope_skill_name(scope: str) -> str:
+    return f"{slug(scope, 58)}-style"
+
+
 def plan_build(
     items: list[Item],
     cfg: Config,
     skills_dir: Path,
     polish: Callable[[str, list[str]], list[str]] | None = None,
+    split_by_task: bool = False,
+    notes: list[str] | None = None,
 ) -> list[SkillPlan]:
     private = sorted({k for kws in cfg.scopes.values() for k in kws} | set(cfg.scopes))
-    groups = collect_rules(items, cfg.similarity, private)
+    groups = collect_rules(items, cfg.similarity, private, cfg.default_scope, notes, bool(cfg.scopes))
     order = cfg.scope_order()
+
+    def scope_key(scope: str) -> tuple[int, str]:
+        return (order.index(scope) if scope in order else len(order), scope)
+
     plans: list[SkillPlan] = []
     names: dict[str, tuple[str, str]] = {}
-    for (scope, task), rules in sorted(
-        groups.items(),
-        key=lambda kv: (order.index(kv[0][0]) if kv[0][0] in order else len(order), kv[0]),
-    ):
-        name = skill_name(scope, task)
+
+    def add(name: str, scope: str, task: str, sections: list[tuple[str, list[Rule]]]) -> None:
         if name in names:
             raise UserError(
                 f"scopes/tasks {names[name]} and {(scope, task)} both become the skill name '{name}'; rename one"
             )
         names[name] = (scope, task)
+        plan = SkillPlan(name, scope, task, sections, skills_dir / name / "SKILL.md")
         if polish:
-            new = polish(name, [r.text for r in rules])
-            for r, t in zip(rules, new, strict=False):
+            free = [r for r in plan.rules if r.kind == "free"]
+            new = polish(name, [r.text for r in free])
+            for r, t in zip(free, new, strict=False):
                 r.text = _sentence(t)
-        plans.append(SkillPlan(name, scope, task, rules, skills_dir / name / "SKILL.md"))
+        plans.append(plan)
+
+    if split_by_task:
+        for (scope, task), rules in sorted(groups.items(), key=lambda kv: (scope_key(kv[0][0]), kv[0][1])):
+            add(skill_name(scope, task), scope, task, [(task, rules)])
+        return plans
+    by_scope: dict[str, dict[str, list[Rule]]] = {}
+    for (scope, task), rules in groups.items():
+        by_scope.setdefault(scope, {})[task] = rules
+    for scope in sorted(by_scope, key=scope_key):
+        tasks = by_scope[scope]
+        bans: dict[str, list] = {}
+        for rules in tasks.values():  # banned phrases are not tied to a kind of writing: pool them
+            for r in rules:
+                for ph, n in r.phrases:
+                    cur = bans.setdefault(ban_key(ph), [ph, 0])
+                    cur[1] = max(cur[1], n)
+        examples = [e for rules in tasks.values() for r in rules if r.kind == "ban" for e in r.examples]
+        sections: dict[str, list[Rule]] = {t: [r for r in rules if r.kind != "ban"] for t, rules in tasks.items()}
+        if bans:
+            br = _ban_rule(bans)
+            br.examples = examples
+            sections.setdefault("general", []).append(br)
+            sections["general"].sort(key=lambda r: -(r.seen or 0))
+        ordered = [(t, sections[t]) for t in dict.fromkeys(["general", *TASKS]) if sections.get(t)]
+        ordered += [(t, rs) for t, rs in sections.items() if t not in {x for x, _ in ordered} and rs]
+        add(scope_skill_name(scope), scope, "", ordered)
     return plans
 
 
@@ -322,9 +454,11 @@ def build(
     polish: Callable[[str, list[str]], list[str]] | None = None,
     examples: bool = True,
     zips: bool = True,
+    split_by_task: bool = False,
 ) -> BuildReport:
-    plans = plan_build(items, cfg, skills_dir, polish)
-    report = BuildReport(dry_run=dry_run, skills=[p.name for p in plans])
+    notes: list[str] = []
+    plans = plan_build(items, cfg, skills_dir, polish, split_by_task, notes)
+    report = BuildReport(dry_run=dry_run, skills=[p.name for p in plans], notes=notes)
     if not plans:
         raise UserError("no accepted rules: tick at least one `- [x]` in candidates.md first")
     state = load_state(out_dir)

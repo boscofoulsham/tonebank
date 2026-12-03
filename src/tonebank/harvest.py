@@ -7,13 +7,14 @@ from datetime import datetime, timezone
 
 from . import candidates as cand
 from .classify import assign_scope, classify_task
-from .cluster import cluster_task
+from .cluster import cluster_all
 from .config import Config
 from .detect import analyse
 from .errors import UserError
 from .models import Candidate, Conversation, Occurrence, Pair
 from .parsers import parse_ts
 from .redact import compile_names, redact
+from .rulekinds import kind_of
 
 
 @dataclass
@@ -47,6 +48,12 @@ def parse_since(value: str) -> datetime:
     return dt
 
 
+def redact_rule(text: str, names) -> str:  # noqa: ANN001
+    """Redact a rule. A banned phrase or sign-off is a literal value the user wrote as a rule, so listed
+    names are kept in it (emails, URLs and phone numbers are still replaced)."""
+    return redact(text) if kind_of(text)[0] in ("ban", "signoff") else redact(text, names)
+
+
 def harvest(
     convs: list[Conversation],
     cfg: Config,
@@ -61,7 +68,7 @@ def harvest(
         unknown = [s for s in scopes if s not in cfg.scope_order()]
         if unknown:
             raise UserError(f"--scope: unknown scope {', '.join(unknown)} (available: {', '.join(cfg.scope_order())})")
-    groups: dict[str, list[Occurrence]] = {}
+    occurrences: list[Occurrence] = []
     seen_ids: set[str] = set()
     for conv in convs:
         if conv.id in seen_ids:
@@ -91,12 +98,11 @@ def harvest(
                 pair = None
                 if tpair:
                     pair = Pair(redact(tpair.before, names), redact(tpair.after, names))
-                groups.setdefault(task, []).append(
-                    Occurrence(redact(r, names), conv.id, title, date, scope, task, tc.score, tc.cues, pair)
+                occurrences.append(
+                    Occurrence(redact_rule(r, names), conv.id, title, date, scope, task, tc.score, tc.cues, pair)
                 )
-    for task, occs in groups.items():
-        found_c = cluster_task(occs, task, cfg.default_scope, cfg.similarity, promote=promote)
-        res.candidates += [c for c in found_c if c.seen >= min_seen]
+    found_c = cluster_all(occurrences, cfg.default_scope, cfg.similarity, promote=promote)
+    res.candidates += [c for c in found_c if c.seen >= min_seen]
     order = cfg.scope_order()
     res.candidates.sort(
         key=lambda c: (

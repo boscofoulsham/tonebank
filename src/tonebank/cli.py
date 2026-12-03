@@ -113,6 +113,11 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument(
         "--no-examples", action="store_true", help="leave the 'Instead of / Write' excerpts out of the skills"
     )
+    b.add_argument(
+        "--split-by-task",
+        action="store_true",
+        help="one skill per scope and task type (default: one skill per scope with a section per task type)",
+    )
     b.add_argument("--no-zip", action="store_true", help="do not write claude.ai upload zips to <out>/zips")
     b.add_argument(
         "--polish",
@@ -177,6 +182,13 @@ def _load_sources(args: argparse.Namespace) -> tuple[list[Conversation], list[st
     return convs, warnings
 
 
+def _out_dir(value: str) -> Path:
+    out = Path(value)
+    if out.exists() and not out.is_dir():
+        raise UserError(f"--out {value} is a file, not a folder; give a folder name such as ./tonebank-work")
+    return out
+
+
 def _print_warnings(warnings: list[str]) -> None:
     for w in warnings[:5]:
         _err(f"warning: {w}")
@@ -186,11 +198,11 @@ def _print_warnings(warnings: list[str]) -> None:
 
 def _summary(res: HarvestResult) -> str:
     src = ", ".join(
-        f"{n} {label}"
-        for label, n in (
-            ("claude.ai", res.by_source.get("claude.ai", 0)),
-            ("Claude Code", res.by_source.get("claude-code", 0)),
-            ("transcript", res.by_source.get("transcript", 0)),
+        f"{n} {label}{'s' if plural and n != 1 else ''}"
+        for label, plural, n in (
+            ("claude.ai", False, res.by_source.get("claude.ai", 0)),
+            ("Claude Code", False, res.by_source.get("claude-code", 0)),
+            ("transcript", True, res.by_source.get("transcript", 0)),
         )
         if n
     )
@@ -221,13 +233,15 @@ def cmd_harvest(args: argparse.Namespace) -> int:
     since = parse_since(args.since) if args.since else None
     if args.min_seen < 1:
         raise UserError("--min-seen must be 1 or more")
-    out = Path(args.out)
+    out = _out_dir(args.out)
     path = out / "candidates.md"
     convs, warnings = _load_sources(args)
     res = harvest(convs, cfg, since, args.scope, args.min_seen, promote=not args.no_promote)
     if not res.conversations:
         _print_warnings(warnings)
-        raise UserError("no conversations to read after filtering (check the source, --since and --scope)")
+        if since or args.scope:
+            raise UserError("no conversations left after applying --since/--scope (check those options and the source)")
+        raise UserError("the source has no conversations to read (check the path points at the right export)")
     items = _items_from(res)
     note = ""
     exists = path.is_file()
@@ -291,7 +305,7 @@ def _read_items(path: Path) -> tuple[list[cand.Item], dict[str, int]]:
 
 def cmd_build(args: argparse.Namespace) -> int:
     cfg: Config = load_config(args.config)
-    out = Path(args.out)
+    out = _out_dir(args.out)
     path = Path(args.candidates) if args.candidates else out / "candidates.md"
     items, _ = _read_items(path)
     skills_dir = Path(args.skills_dir).expanduser() if args.skills_dir else out / "skills"
@@ -311,6 +325,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         polish=polish,
         examples=not args.no_examples,
         zips=not args.no_zip,
+        split_by_task=args.split_by_task,
     )
     code = 0
     if rep.conflicts or args.check and rep.would_change:
@@ -326,6 +341,7 @@ def cmd_build(args: argparse.Namespace) -> int:
                     "retired": rep.retired,
                     "conflicts": rep.conflicts,
                     "changes": rep.changes,
+                    "notes": rep.notes,
                     "dry_run": dry,
                 },
                 indent=2,
@@ -338,6 +354,8 @@ def cmd_build(args: argparse.Namespace) -> int:
             _err(f"  {c}")
         _err("Nothing was written. Move them, or run again with --force to overwrite.")
         return 1
+    for n in rep.notes:
+        _err(f"note: {n}")
     verb = "Would write" if dry else "Wrote"
     for w in rep.written:
         print(f"{verb} {w}")
@@ -359,7 +377,7 @@ def cmd_build(args: argparse.Namespace) -> int:
 
 
 def cmd_stats(args: argparse.Namespace) -> int:
-    out = Path(args.out)
+    out = _out_dir(args.out)
     path = Path(args.candidates) if args.candidates else out / "candidates.md"
     items, hs = _read_items(path)
     state = load_state(out)
@@ -410,7 +428,7 @@ def _examples_dir() -> Path:
 
 
 def cmd_demo(args: argparse.Namespace) -> int:
-    out = Path(args.out)
+    out = _out_dir(args.out)
     if out.exists() and (not out.is_dir() or any(out.iterdir())):
         raise UserError(f"{out} already exists and is not empty; choose another --out or remove it")
     ex = _examples_dir()
@@ -445,11 +463,11 @@ def cmd_demo(args: argparse.Namespace) -> int:
     for w in rep.written:
         print(f"  {w}")
     print()
-    first = out / "skills" / "everywhere-email-style" / "SKILL.md"
+    first = out / "skills" / "everywhere-style" / "SKILL.md"
     print(f"== {first} ==")
     print(first.read_text(encoding="utf-8").rstrip())
     print()
-    zpath = out / "zips" / "everywhere-email-style.zip"
+    zpath = out / "zips" / "everywhere-style.zip"
     with zipfile.ZipFile(zpath) as zf:
         print(f"== {zpath} (upload it at claude.ai: Customize > Skills) ==")
         for n in zf.namelist():

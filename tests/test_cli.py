@@ -42,7 +42,7 @@ def test_e2e_harvest_build_flow(tmp_path):
     assert "Read 13 conversations (12 claude.ai, 1 Claude Code)." in r.stdout
     cand = tmp_path / "tonebank" / "candidates.md"
     text = cand.read_text(encoding="utf-8")
-    assert "- [ ] Stop using 'I hope this finds you well'." in text
+    assert "- [ ] Never use 'I hope this finds you well'." in text
     assert "## Scope: everywhere" in text and "promoted from: bakery, bike-shop" in text
     assert "## Scope: bakery" in text and "## Scope: bike-shop" in text
     assert not (tmp_path / "tonebank" / "skills").exists()  # nothing built until asked
@@ -52,21 +52,21 @@ def test_e2e_harvest_build_flow(tmp_path):
     tick_all(cand)
     r = cli("build", "--config", str(EX / "tonebank.toml"), cwd=tmp_path)
     assert r.returncode == 0, r.stderr
-    skill = tmp_path / "tonebank" / "skills" / "everywhere-email-style" / "SKILL.md"
+    skill = tmp_path / "tonebank" / "skills" / "everywhere-style" / "SKILL.md"
     assert skill.is_file() and "I hope this finds you well" in skill.read_text(encoding="utf-8")
     again = cli("build", "--config", str(EX / "tonebank.toml"), cwd=tmp_path)
     assert again.returncode == 0 and "No changes" in again.stdout
     r = cli("build", "--check", "--config", str(EX / "tonebank.toml"), cwd=tmp_path)
     assert r.returncode == 0
     s = cli("stats", cwd=tmp_path)
-    assert s.returncode == 0 and "Built skills: 7" in s.stdout
+    assert s.returncode == 0 and "Built skills: 3" in s.stdout
 
 
 def test_e2e_demo_output_and_files(tmp_path):
     r = cli("demo", cwd=tmp_path)
     assert r.returncode == 0, r.stderr
-    assert "== tonebank-demo/skills/everywhere-email-style/SKILL.md ==" in r.stdout
-    assert "name: everywhere-email-style" in r.stdout and "3. Stop using 'I hope this finds you well'." in r.stdout
+    assert "== tonebank-demo/skills/everywhere-style/SKILL.md ==" in r.stdout
+    assert "name: everywhere-style" in r.stdout and "Never use 'I hope this finds you well'." in r.stdout
     assert "\x1b[" not in r.stdout  # no colour codes when piped
     assert (tmp_path / "tonebank-demo" / "STYLE.md").is_file()
     again = cli("demo", cwd=tmp_path)
@@ -79,7 +79,7 @@ def test_e2e_json_outputs(tmp_path):
     assert data["stats"]["conversations"] == 12 and data["candidates"] and data["written"] is True
     tick_all(tmp_path / "tonebank" / "candidates.md")
     b = json.loads(cli("build", "--json", "--config", str(EX / "tonebank.toml"), cwd=tmp_path).stdout)
-    assert "bakery-email-style" in b["skills"] and b["conflicts"] == []
+    assert "bakery-style" in b["skills"] and b["conflicts"] == []
     st = json.loads(cli("stats", "--json", cwd=tmp_path).stdout)
     assert st["accepted"] == st["rules"] > 0
 
@@ -209,9 +209,9 @@ def test_build_conflict_exit_1_and_force(work, capsys):
     main(harvest_args())
     tick_all(work / "tonebank" / "candidates.md")
     skills = work / "mine"
-    (skills / "bakery-email-style").mkdir(parents=True)
-    keep = skills / "bakery-email-style" / "SKILL.md"
-    keep.write_text("---\nname: bakery-email-style\ndescription: mine\n---\nhand-made\n")
+    (skills / "bakery-style").mkdir(parents=True)
+    keep = skills / "bakery-style" / "SKILL.md"
+    keep.write_text("---\nname: bakery-style\ndescription: mine\n---\nhand-made\n")
     argv = ["build", "--config", str(EX / "tonebank.toml"), "--skills-dir", str(skills)]
     assert main(argv) == 1
     err = capsys.readouterr().err
@@ -280,8 +280,8 @@ def test_build_polish_with_mock(work, monkeypatch):
 
     monkeypatch.setattr(polish, "_post", fake)
     assert main(["build", "--polish", "--model", "test-model", "--config", str(EX / "tonebank.toml")]) == 0
-    assert len(sent) == 6  # one call per skill with 2+ rules  # one call per skill
-    assert "1. POLISHED " in (work / "tonebank" / "skills" / "bakery-email-style" / "SKILL.md").read_text()
+    assert len(sent) == 3  # one call per skill, free-text rules only  # one call per skill
+    assert "POLISHED " in (work / "tonebank" / "skills" / "bakery-style" / "SKILL.md").read_text()
 
 
 def test_no_network_without_polish(work, monkeypatch):
@@ -309,7 +309,7 @@ def test_stats_text_and_missing(work, capsys):
 
 def test_demo_in_process(work, capsys):
     assert main(["demo", "--out", "d"]) == 0
-    assert (work / "d" / "skills" / "everywhere-email-style" / "SKILL.md").is_file()
+    assert (work / "d" / "skills" / "everywhere-style" / "SKILL.md").is_file()
     assert main(["demo", "--out", "d"]) == 2
     (work / "file").write_text("x")
     assert main(["demo", "--out", "file"]) == 2

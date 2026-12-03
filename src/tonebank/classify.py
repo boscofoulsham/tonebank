@@ -6,6 +6,7 @@ import re
 
 from .config import Config
 from .models import Conversation
+from .rulekinds import has_signoff
 
 TEXT_CAP = 10000  # classify on the first 10,000 characters: enough signal, and keeps huge chats fast
 
@@ -40,6 +41,23 @@ def _text(conv: Conversation) -> str:
     return "\n".join(t.text for t in conv.turns)[:TEXT_CAP]
 
 
+_GREETING_START = re.compile(
+    r"^(?:hi|hello|hey|hiya|dear|good (?:morning|afternoon)|morning)\b[^\n]{0,40}[,!]?\s*$", re.I
+)
+
+
+def _email_shaped(conv: Conversation) -> int:
+    """Assistant drafts that open with a greeting line and close with a sign-off: email, whatever the words."""
+    n = 0
+    for t in conv.turns:
+        if t.role != "assistant":
+            continue
+        lines = [x.strip() for x in t.text.strip().split("\n") if x.strip()]
+        if len(lines) >= 3 and _GREETING_START.match(lines[0]) and has_signoff(t.text):
+            n += 1
+    return n
+
+
 def classify_task(conv: Conversation) -> str:
     """Pick the task type with most keyword hits (title counts triple); 'general' if fewer than 2."""
     text = _text(conv)
@@ -47,6 +65,8 @@ def classify_task(conv: Conversation) -> str:
     for task in ("email", "social", "code", "docs"):
         pat = _TASK_WORDS[task]
         n = len(pat.findall(text)) + 3 * len(pat.findall(conv.title))
+        if task == "email":
+            n += 3 * _email_shaped(conv)
         if n > best_n:
             best, best_n = task, n
     return best

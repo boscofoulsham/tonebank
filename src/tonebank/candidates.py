@@ -174,14 +174,14 @@ def merge(old: list[Item], new: list[Item], similarity: float) -> tuple[list[Ite
             from_scopes = {x.strip() for x in n.promoted.split(",") if x.strip()}
             best, best_sim = None, 0.0
             for o, ot in zip(old, old_tokens, strict=False):
-                if id(o) in used or o.task != n.task:
-                    continue
+                if id(o) in used:
+                    continue  # a rule's task can change between harvests (email -> general), so it is not matched on
                 # a rule promoted since the last harvest may still sit under one of its old scopes
                 if o.scope != n.scope and o.scope not in from_scopes:
                     continue
                 if distinguishers(o.text) != n_sig:
                     continue
-                sim = jaccard(n_tok, ot)
+                sim = jaccard(n_tok, ot) + (0.001 if o.task == n.task else 0.0)  # same task wins a tie
                 if sim >= similarity and sim > best_sim:
                     best, best_sim = o, sim
             hit = best

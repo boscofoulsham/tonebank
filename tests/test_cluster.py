@@ -81,7 +81,7 @@ def test_stable_under_shuffling():
 
 
 def test_threshold_changes_grouping():
-    occs = [occ("Avoid jargon and buzzwords.", "c1"), occ("Avoid jargon.", "c2")]
+    occs = [occ("Be more specific and concrete.", "c1"), occ("Be more specific.", "c2")]
     assert len(cluster.cluster(occs, "s", "email", 0.3)) == 1
     assert len(cluster.cluster(occs, "s", "email", 1.0)) == 2
 

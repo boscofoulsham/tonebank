@@ -2,14 +2,20 @@
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import math
 import re
 
 from .models import Candidate, Occurrence
+from .rulekinds import identity as _identity
 
 # Concept maps: different wordings of the same correction land on the same token.
 _CONCEPTS: list[tuple[re.Pattern[str], str]] = [
+    (  # "too chatty / too casual" asks for the opposite of "more casual"
+        re.compile(r"\b(?:(?:too|overly|so)\s+|less\s+)(?:chatty|casual|informal|relaxed|conversational|familiar)\b"),
+        " c_formal ",
+    ),
     (re.compile(r"\bmore\s+(?:formal|professional|polite|businesslike)\b"), " c_formal "),
     (
         re.compile(
@@ -135,7 +141,15 @@ def _stem(w: str) -> str:
     return w
 
 
+identity = functools.lru_cache(maxsize=65536)(_identity)
+_PRODUCTS = {"chattergen", "gpt", "claude", "sidekickbot", "twinbot", "ai", "llm", "plainsearch", "excel", "sheets"}
+NEVER_PROMOTED = ("signoff:",)  # a sign-off belongs to one business: it is never moved to the default scope
+
+
 def canon_tokens(text: str) -> frozenset[str]:
+    ident = identity(text)
+    if ident is not None:  # a structured rule (a banned phrase, a sign-off, a limit ...) is its own identity
+        return frozenset({ident})
     s = text.lower().replace("’", "'")
     for pat, tok in _CONCEPTS:
         s = pat.sub(tok, s)
@@ -157,13 +171,20 @@ def distinguishers(text: str) -> frozenset[str]:
     "Never use the word 'delve'" and "Never use the word 'synergy'" share every other token, so token
     similarity alone would merge them and lose one word. Two rules are only ever merged when these match.
     """
+    ident = identity(text)
+    if ident is not None:
+        return frozenset({ident})
     out: set[str] = set()
     for q in _QUOTED.findall(text):
         out.add("q:" + " ".join(re.findall(r"[a-z0-9]+", q.lower())))
     out.update("n:" + n for n in _NUMBER.findall(text))
     out.update("w:" + w.lower() for w in _NAMED.findall(text) if w.lower() not in _STOP)
     words = re.findall(r"[A-Za-z][\w'-]*", _QUOTED.sub(" ", text))
-    out.update("c:" + w.lower() for w in words[1:] if w[0].isupper() and w != "I" and not w.isupper())
+    out.update(
+        "c:" + w.lower()
+        for w in words[1:]
+        if w[0].isupper() and w != "I" and not w.isupper() and w.lower() not in _PRODUCTS
+    )
     return frozenset(out)
 
 
@@ -310,4 +331,34 @@ def cluster_task(
             result.append(_candidate(seed, members, default_scope, task, max_examples, scopes))
         else:
             result.append(_candidate(seed, members, scopes[0], task, max_examples, []))
+    return _rank(result)
+
+
+def cluster_all(
+    occs: list[Occurrence],
+    default_scope: str,
+    threshold: float = 0.5,
+    max_examples: int = 2,
+    promote: bool = True,
+) -> list[Candidate]:
+    """Cluster every occurrence across task types and scopes.
+
+    The same rule corrected in an email chat and in a social-post chat is one rule: its task is that
+    task when all its occurrences share one, else "general". A rule seen in two or more scopes is promoted
+    to `default_scope` (with `promoted` listing the scopes), except sign-offs, which stay in their scope.
+    """
+    result: list[Candidate] = []
+    for seed, members in _group(occs, threshold):
+        tasks = {m.task for m in members}
+        task = next(iter(tasks)) if len(tasks) == 1 else "general"
+        ident = next(iter(seed)) if len(seed) == 1 else ""
+        if ident.startswith("signoff:"):
+            task = "email"
+        scopes = sorted({m.scope for m in members})
+        named = [sc for sc in scopes if sc != default_scope]
+        if promote and not ident.startswith(NEVER_PROMOTED) and len(named) >= 2:
+            result.append(_candidate(seed, members, default_scope, task, max_examples, named))
+        else:
+            for sc in scopes:
+                result.append(_candidate(seed, [m for m in members if m.scope == sc], sc, task, max_examples, []))
     return _rank(result)
