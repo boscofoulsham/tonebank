@@ -18,7 +18,7 @@ from .cluster import canon_tokens, distinguishers, jaccard
 from .config import UNSCOPED, Config, slug
 from .errors import UserError
 from .redact import redact
-from .rulekinds import ban_key, conflict_key, has_greeting, has_signoff, kind_of, structured_rules
+from .rulekinds import ban_key, conflict_key, has_signoff, kind_of, structured_rules
 from .skillcheck import validate_skill
 from .stamp import PLACEHOLDER, after_stamp, atomic_write, is_unedited, stamp
 
@@ -143,9 +143,12 @@ def collect_rules(
         ban_examples: list[tuple[str, str]] = []
         for _, it in members:
             ex = [(p.before, p.after) for p in it.examples]
-            if key[0] == default_scope:
-                # no example in the default-scope skill may teach one business's greeting or sign-off
-                ex = [e for e in ex if not any(has_signoff(x) or (scoped and has_greeting(x)) for x in e)]
+            if key[0] == default_scope and scoped:
+                # the default-scope skill is loaded beside every business's skill and carries no examples: one
+                # business's drafts would teach its greeting, sign-off or spelling to all the others
+                ex = []
+            elif key[0] == default_scope:
+                ex = [e for e in ex if not any(has_signoff(x) for x in e)]
             if it.promoted and private_words:
                 # a rule shared by several businesses must not show one business's names
                 ex = [e for e in ex if not any(w.lower() in (e[0] + " " + e[1]).lower() for w in private_words)]
@@ -164,9 +167,6 @@ def collect_rules(
                 if notes is not None:
                     notes.append(f"left out of the {default_scope} skill (a sign-off belongs to one scope): {it.text}")
                 continue
-            if kind != "signoff" and key[0] == default_scope:
-                # no example in the default-scope skill may teach one business's greeting or sign-off
-                ex = [e for e in ex if not any(has_signoff(x) or (scoped and has_greeting(x)) for x in e)]
             t = canon_tokens(it.text)
             sig = distinguishers(it.text)
             dup = next(

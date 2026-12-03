@@ -26,7 +26,9 @@ from tonebank.harvest import harvest  # noqa: E402
 from tonebank.parsers import load_claude_ai, load_claude_code  # noqa: E402
 
 SETS = {
+    "ninth": ("ninth_make.py", "ninth_score", "cc"),
     "rev5": ("rev5_make.py", "rev5_score", "claude-projects"),
+    "rev7": ("rev7_make.py", "rev7_score", "home/.claude/projects"),
     "rev6": ("rev6_make.py", "rev6_score", "cc"),
     "eighth": ("eighth_make.py", "eighth_score", None),
     "seventh": ("seventh_make.py", "seventh_score", None),
@@ -70,7 +72,12 @@ def literal_config(convs) -> dict:
     from tonebank.config import Config
     from tonebank.scopes import suggest_scopes
 
-    return {"scopes": {s.name: {"keywords": s.keywords} for s in suggest_scopes(convs, Config())}}
+    return {
+        "scopes": {
+            s.name: {"keywords": s.keywords, **({"proper_noun": True} if s.proper_noun else {})}
+            for s in suggest_scopes(convs, Config())
+        }
+    }
 
 
 def remap(skills: dict[str, list[str]], lit: dict, truth_cfg: dict) -> dict[str, list[str]]:

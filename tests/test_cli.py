@@ -61,7 +61,7 @@ def test_e2e_harvest_build_flow(tmp_path):
     r = cli("build", "--check", "--config", str(EX / "tonebank.toml"), cwd=tmp_path)
     assert r.returncode == 0
     s = cli("stats", cwd=tmp_path)
-    assert s.returncode == 0 and "Built skills: 3" in s.stdout
+    assert s.returncode == 0 and "Built skills: 4" in s.stdout
 
 
 def test_e2e_demo_output_and_files(tmp_path):
@@ -282,7 +282,7 @@ def test_build_polish_with_mock(work, monkeypatch):
 
     monkeypatch.setattr(polish, "_post", fake)
     assert main(["build", "--polish", "--model", "test-model", "--config", str(EX / "tonebank.toml")]) == 0
-    assert len(sent) == 3  # one call per skill, free-text rules only  # one call per skill
+    assert len(sent) == 4  # one call per skill, free-text rules only
     assert "POLISHED " in (work / "tonebank" / "skills" / "bakery-style" / "SKILL.md").read_text()
 
 

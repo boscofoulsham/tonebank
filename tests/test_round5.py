@@ -215,7 +215,7 @@ def _occ(text, conv, sure):
     return Occurrence(text, conv, "t" + conv, "2026-01-01", "s", "email", 3, [], None, sure)
 
 
-def test_v1_a_rule_is_high_confidence_if_exact_or_seen_twice():
+def test_v1_a_rule_is_high_confidence_only_if_seen_in_two_chats():  # round 7: exact in one chat is not enough
     cs = cluster.cluster_all(
         [
             _occ("Never use 'leverage'.", "a", True),
@@ -226,7 +226,7 @@ def test_v1_a_rule_is_high_confidence_if_exact_or_seen_twice():
         "everywhere",
     )
     conf = {c.text: c.confidence for c in cs}
-    assert conf["Never use 'leverage'."] == "high"
+    assert conf["Never use 'leverage'."] == "low"
     assert conf["Make it warmer."] == "low"
     assert conf["Make it more punchy."] == "high"
 
@@ -353,8 +353,9 @@ def test_v6_cli_build_prints_the_dropped_rule(tmp_path):
         }
         for i, t in (
             (1, "Use British spelling please."),
-            (2, "Use American spelling please."),
+            (2, "Use British spelling please."),
             (3, "Use American spelling please."),
+            (4, "Use American spelling please."),
         )
     ]
     src = tmp_path / "export"
@@ -481,5 +482,5 @@ def test_pre_ticked_build_leaves_out_the_one_off_content_instructions():
     ]
     res = harvest(convs, parse_config({}), None, None, 1)
     by = {c.text: c.confidence for c in res.candidates}
-    assert by["Never use 'synergy'."] == "high" and by["Keep it under 50 words."] == "high"
+    assert by["Never use 'synergy'."] == "low" and by["Keep it under 50 words."] == "low"  # one chat each (round 7)
     assert by["Don't mention the kiln element actually, makes us look shoddy."] == "low"

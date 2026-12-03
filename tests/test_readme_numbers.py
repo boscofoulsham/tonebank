@@ -39,7 +39,9 @@ def test_the_readme_has_measured_rows_for_the_sets_it_names():
     names = {(n, s) for n, s, _ in _rows()}
     assert ("eighth", "corrected") in names and ("eighth", "literal") in names
     assert ("rev6", "corrected") in names and ("rev5", "literal") in names
-    assert len(names) >= 10
+    assert ("ninth", "corrected") in names and ("ninth", "literal") in names
+    assert ("rev7", "corrected") in names and ("rev7", "literal") in names
+    assert len(names) >= 14
 
 
 @pytest.mark.parametrize("name,scopes", sorted({(n, s) for n, s, _ in _rows()}))
@@ -58,15 +60,15 @@ def test_min_seen_range_in_the_readme_is_the_observed_one():
         "seventh": "seventh",
         "rev5": "round-5 reviewer",
         "rev6": "round-6 reviewer",
+        "rev7": "round-7 reviewer",
+        "ninth": "ninth, blind",
+        "eighth": "eighth",
     }
     seen = []
     for name, label in sets.items():
         v = evalset.measure(name, min_seen=2)["all"]["recall_repeated"]
         seen.append(v)
         assert f"{v:.1%} ({label})" in README, (name, v)
-    v = evalset.measure("eighth", min_seen=2)["all"]["recall_repeated"]
-    seen.append(v)
-    assert f"{v:.1%} (eighth, blind)" in README
     assert f"The observed range is {min(seen):.1%} to {max(seen):.1%}" in README
 
 
@@ -109,3 +111,25 @@ def test_readme_harvest_hint_is_the_real_line(tmp_path):
     for chunk in block.group(1).split("..."):
         assert chunk in line[pos:], (chunk, line)
         pos = line.index(chunk, pos) + len(chunk)
+
+
+def test_the_pre_ticked_recall_cap_the_readme_states_is_what_the_truth_files_say():
+    """35 of 52 on the round-7 reviewer set, and 29 of 52 planted in two or more chats on the ninth (63.5% = 33/52)."""
+    import json
+
+    r = evalset.measure("rev7")["pre"]
+    assert f"{r['found']} of {r['planted']} rules ({r['recall']:.1%})" in README
+    assert "35 of 52 rules (67.3%)" in README
+    truth = json.loads((ROOT / "tests/realistic/ninth_truth.json").read_text(encoding="utf-8"))
+    pairs = [n for it in truth["items"] for sc, n in it["scopes"].items() if sc != "unscoped"]
+    assert len(pairs) == 52 and sum(n >= 2 for n in pairs) == 29
+    assert "29 of 52 planted rules were said in two or more chats (55.8%)" in README
+    assert "at most 33 of 52 (63.5%)" in README
+    assert pytest.approx(0.635, abs=0.001) == (4 + 29) / 52
+
+
+def test_the_hand_checked_rev7_rules_are_what_the_literal_quickstart_pre_ticks():
+    """The 32 pre-ticked rules the README says were hand-checked against TRUTH.md: 6 + 3 + 9 + 9 + 5 per skill."""
+    r = evalset.measure("rev7", literal=True)["pre"]
+    assert r["claims"] == 32 and r["correct"] == 32 and not r["wrong"]
+    assert "(the literal Quickstart path, 32 rules)" in README and "31/32 (96.9%)" in README

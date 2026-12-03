@@ -42,6 +42,7 @@ class Occurrence:
     pair: Pair | None = None
     sure: bool = False  # the rule had an unambiguous shape (exact value, explicit phrasing)
     fallback: bool = False  # kept only because the same sentence recurs in other chats; no shape read it
+    standing: bool = False  # stated as a standing rule: in a "my rules" list, or "always ... from now on"
 
 
 @dataclass
@@ -55,4 +56,4 @@ class Candidate:
     sources: list[tuple[str, str]]  # (title, date)
     examples: list[Pair]
     promoted: list[str] = field(default_factory=list)  # business scopes this rule was seen in, if promoted
-    confidence: str = "low"  # high: exact structured wording, or seen in 2+ conversations
+    confidence: str = "low"  # high: stated as a standing rule, or the same value in 2+ conversations

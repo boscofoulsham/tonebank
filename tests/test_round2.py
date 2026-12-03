@@ -300,14 +300,14 @@ def test_n5_readme_states_the_remaining_limit():
 # ------------------------------------------------------------------ N6
 
 
-def test_n6_promoted_rules_drop_examples_that_name_a_business(tmp_path):
+def test_n6_promoted_rules_carry_no_examples_so_none_can_name_a_business(tmp_path):
     cfg = parse_config(
         {"scopes": {"bakery": {"keywords": ["Crumb & Co"]}, "bike-shop": {"keywords": ["Spoke & Chain"]}}}
     )
     ex = [Pair("Hello. Crumb & Co here", "Hi"), Pair("I hope this finds you well.", "Thanks for your order.")]
     build(tmp_path, [item("everywhere", "email", "Make it shorter.", examples=ex, promoted="bakery, bike-shop")], cfg)
     text = (tmp_path / "out" / "skills" / "everywhere-email-style" / "SKILL.md").read_text(encoding="utf-8")
-    assert "Crumb & Co" not in text and "I hope this finds you well." in text
+    assert "Crumb & Co" not in text and "I hope this finds you well." not in text  # round 7: no examples at all
 
 
 def test_n6_single_scope_rules_keep_their_examples(tmp_path):

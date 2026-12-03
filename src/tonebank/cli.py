@@ -161,8 +161,8 @@ def build_parser() -> argparse.ArgumentParser:
     d = sub.add_parser(
         "demo",
         help="run the whole flow on the bundled invented data",
-        description="Harvest the bundled invented export, tick every rule seen in 2+ conversations "
-        "(you would do this by hand), build, and print the result. Needs an empty or missing --out directory.",
+        description="Harvest the bundled invented export, build only the rules harvest pre-ticked (no edits), and "
+        "print the result. Needs an empty or missing --out directory.",
         epilog=EXIT_HELP,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -482,12 +482,13 @@ def cmd_stats(args: argparse.Namespace) -> int:
         print(json.dumps(data, indent=2))
         return 0
     if hs:
+        n_conv, n_corr = hs.get("conversations", 0), hs.get("corrections", 0)
         print(
-            f"Harvested {hs.get('conversations', 0)} conversations "
+            f"Harvested {n_conv} conversation{'s' if n_conv != 1 else ''} "
             f"(claude.ai {hs.get('claude_ai', 0)}, Claude Code {hs.get('claude_code', 0)}, "
-            f"transcripts {hs.get('transcripts', 0)}); {hs.get('corrections', 0)} correcting turns."
+            f"transcripts {hs.get('transcripts', 0)}); {n_corr} correcting turn{'s' if n_corr != 1 else ''}."
         )
-    print(f"Candidate rules: {len(items)} ({len(accepted)} accepted)")
+    print(f"Candidate rule{'s' if len(items) != 1 else ''}: {len(items)} ({len(accepted)} accepted)")
     for g, v in sorted(by_group.items()):
         print(f"  {g}: {v['rules']} rule{'s' if v['rules'] != 1 else ''}, {v['accepted']} accepted")
     if top:

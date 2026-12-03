@@ -21,6 +21,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
+from .classify import keyword_hits
 from .config import Config, slug
 from .errors import UserError
 from .models import Conversation
@@ -48,6 +49,7 @@ _AFTER_COMMA = re.compile(r"[A-Z][\w'’-]*(?:\s+[A-Za-z'’-]+){0,4},\s*$")
 _CONTRACTION = re.compile(r"n['’]t$|['’](?:s|re|ve|ll|d|m)$", re.I)
 _TOKEN = re.compile(r"[A-Za-z][A-Za-z'’-]+")
 MAX_SHARE = 0.6  # a name in more than this share of the chats is the user's own name or a common word
+SHARED_CHATS = 0.5  # names that turn up in at least this share of the smaller name's chats are one business
 
 
 @dataclass
@@ -55,6 +57,7 @@ class ScopeSuggestion:
     name: str
     keywords: list[str]
     conversations: int
+    proper_noun: bool = False  # a keyword is also an ordinary word in these chats: match it as a name only
 
 
 @dataclass
@@ -147,6 +150,19 @@ def _coverage(texts: list[str], form: str) -> set[int]:
     return {i for i, t in enumerate(texts) if low in t and pat.search(t)}
 
 
+def _owned_by(product: str, company: str, texts: list[str]) -> bool:
+    """True if some chat or title says "<product> by <company>", "<product> from <company>" or "<company>'s <product>"."""
+    p, c = re.escape(product), re.escape(company)
+    pat = re.compile(rf"(?<!\w){p}\s+(?:by|from|at|\()\s*(?:the\s+)?{c}(?!\w)|(?<!\w){c}(?:['’]s|['’])\s+{p}(?!\w)")
+    return any(pat.search(t) for t in texts)
+
+
+def _is_common_word(keyword: str, texts: list[str]) -> bool:
+    """True if the keyword also appears in these chats in a form other than the capitalised name ("kettle")."""
+    pat = re.compile(r"(?<!\w)" + re.escape(keyword) + r"(?!\w)", re.I)
+    return any(m.group(0) != keyword for t in texts for m in pat.finditer(t))
+
+
 def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: int = 8) -> list[ScopeSuggestion]:
     """Names that recur in several chats, grouped when they turn up in the same chats."""
     n = len(convs)
@@ -221,26 +237,44 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
         else:
             chosen[form] = set(fc)
 
-    # names in (nearly) the same chats are one business: a product beside its company
+    # names in (nearly) the same chats are one business: a product beside its company, or a name that sits next to
+    # another in the text ("Pocketroster by Orrin Labs", "Orrin's Pocketroster")
+    raw = [c.title + "\n" + "\n".join(t.text for t in c.turns) for c in convs]
+    company: dict[str, str] = {}  # product -> the company it is said to belong to
+    links: set[frozenset[str]] = set()
+    for a in chosen:
+        for b in chosen:
+            if a != b and _owned_by(a, b, raw):
+                links.add(frozenset((a, b)))
+                company.setdefault(a, b)
     forms = sorted(chosen, key=lambda k: (-len(chosen[k]), len(k.split()), k))
     groups: list[tuple[set[int], list[str]]] = []
     for form in forms:
         ks = chosen[form]
         for gs, names in groups:
             small, big = sorted((ks, gs), key=len)
-            if len(ks & gs) / max(len(small), 1) >= 0.75 or any(
-                o.lower().startswith(form.lower() + " ") or form.lower().startswith(o.lower() + " ") for o in names
+            if (
+                len(ks & gs) / max(len(small), 1) >= SHARED_CHATS
+                or any(frozenset((form, o)) in links for o in names)
+                or any(
+                    o.lower().startswith(form.lower() + " ") or form.lower().startswith(o.lower() + " ") for o in names
+                )
             ):
                 gs |= ks
                 names.append(form)
                 break
         else:
             groups.append((set(ks), [form]))
+    for _, names in groups:  # the company names the business, its product is an alias
+        owner = next((company[n] for n in names if n in company and company[n] in names), None)
+        if owner:
+            names.remove(owner)
+            names.insert(0, owner)
 
     taken = set(cfg.scopes) if cfg else set()
     known = {kw.lower() for kws in (cfg.scopes.values() if cfg else []) for kw in kws}
     out: list[ScopeSuggestion] = []
-    for gs, names in sorted(groups, key=lambda g: (-len(g[0]), g[1][0])):
+    for _gs, names in sorted(groups, key=lambda g: (-len(g[0]), g[1][0])):
         if any(nm.lower() in known for nm in names):
             continue
         base = names[0]
@@ -252,7 +286,11 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
             continue
         taken.add(name)
         kws = _shortest(names)
-        out.append(ScopeSuggestion(name, kws, len(gs)))
+        proper = any(_is_common_word(k, raw) for k in kws)
+        mentions = sum(
+            1 for c, t in zip(convs, raw, strict=True) if any(keyword_hits(k, t, c.title, proper) for k in kws)
+        )
+        out.append(ScopeSuggestion(name, kws, max(mentions, 1), proper))
         if len(out) >= limit:
             break
     return out
@@ -280,7 +318,10 @@ def toml_block(found: list[ScopeSuggestion]) -> str:
     lines: list[str] = []
     for s in found:
         kws = ", ".join('"' + k.replace("\\", "\\\\").replace('"', '\\"') + '"' for k in s.keywords)
-        lines += [f"[scopes.{s.name}]", f"keywords = [{kws}]", ""]
+        lines += [f"[scopes.{s.name}]", f"keywords = [{kws}]"]
+        if s.proper_noun:
+            lines.append("proper_noun = true  # also an ordinary word in your chats: only match it used as a name")
+        lines.append("")
     return "\n".join(lines)
 
 

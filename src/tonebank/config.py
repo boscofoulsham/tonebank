@@ -37,6 +37,9 @@ class Config:
     similarity: float = 0.5
     default_scope: str = "everywhere"
     polish_model: str = "claude-sonnet-5-5"
+    proper_scopes: set[str] = field(
+        default_factory=set
+    )  # scopes whose keywords match only as a name, not a common word
 
     def scope_order(self) -> list[str]:
         return [*self.scopes, self.default_scope, *([UNSCOPED] if self.scopes else [])]
@@ -85,6 +88,10 @@ def parse_config(data: dict[str, Any], where: str = DEFAULT_CONFIG) -> Config:
     seen: dict[str, str] = {slug(cfg.default_scope): cfg.default_scope, slug(UNSCOPED): UNSCOPED}
     for name, body in scopes.items():
         _expect(isinstance(body, dict), f"{where}: [scopes.{name}] must be a table")
+        extra = sorted(set(body) - {"keywords", "proper_noun"})
+        _expect(not extra, f"{where}: [scopes.{name}] has unknown key(s): {', '.join(extra)}")
+        proper = body.get("proper_noun", False)
+        _expect(isinstance(proper, bool), f"{where}: [scopes.{name}] proper_noun must be true or false")
         kws = body.get("keywords")
         _expect(
             isinstance(kws, list) and bool(kws) and all(isinstance(k, str) and k.strip() for k in kws),
@@ -97,6 +104,8 @@ def parse_config(data: dict[str, Any], where: str = DEFAULT_CONFIG) -> Config:
         )
         seen[s] = name
         cfg.scopes[name] = [k.strip() for k in kws]
+        if proper:
+            cfg.proper_scopes.add(name)
     return cfg
 
 

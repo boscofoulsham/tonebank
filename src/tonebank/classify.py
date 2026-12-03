@@ -72,6 +72,31 @@ def classify_task(conv: Conversation) -> str:
     return best
 
 
+# words that make a capitalised or lower-case keyword a business name ("Kettle crew", "kettle catering")
+_BUSINESS_AFTER = re.compile(
+    r"\s+(?:team|crew|staff|gang|ltd|limited|co\b|company|studio|catering|caterers|services|group|hq|shop|store)",
+    re.I,
+)
+_SENTENCE_END = re.compile(r"(?:^|[.!?:]\s*|\n\s*(?:[-*\u2022]\s*)?|[\"'(\u201c]\s*)$")
+
+
+def keyword_hits(kw: str, text: str, title: str, proper: bool = False) -> int:
+    """How often a scope keyword counts in a chat: whole words, case-insensitive, the title three times. With
+    `proper` (the keyword is also an ordinary word, like "Kettle"), only a use as a name counts: capitalised as
+    written and not just starting a sentence, or followed by a business word ("Kettle crew", "kettle catering"),
+    or in the title in its written case."""
+    if not proper:
+        pat = re.compile(r"(?<!\w)" + re.escape(kw) + r"(?!\w)", re.I)
+        return len(pat.findall(text)) + 3 * len(pat.findall(title))
+    exact = re.compile(r"(?<!\w)" + re.escape(kw) + r"(?!\w)")
+    n = 3 * len(exact.findall(title))
+    for m in re.finditer(r"(?<!\w)" + re.escape(kw) + r"(?!\w)", text, re.I):
+        written = m.group(0) == kw
+        if _BUSINESS_AFTER.match(text[m.end() :]) or (written and not _SENTENCE_END.search(text[: m.start()][-4:])):
+            n += 1
+    return n
+
+
 def assign_scope(conv: Conversation, cfg: Config) -> str:
     """The configured scope with most keyword hits in the title (x3) and text. With scopes configured, a chat
     that matches none is `unscoped`: its rules are never built into a business skill or the default scope unless
@@ -81,10 +106,7 @@ def assign_scope(conv: Conversation, cfg: Config) -> str:
     text = _text(conv)
     best, best_n = UNSCOPED, 0
     for name, kws in cfg.scopes.items():
-        n = 0
-        for kw in kws:
-            pat = re.compile(r"(?<!\w)" + re.escape(kw) + r"(?!\w)", re.I)
-            n += len(pat.findall(text)) + 3 * len(pat.findall(conv.title))
+        n = sum(keyword_hits(kw, text, conv.title, name in cfg.proper_scopes) for kw in kws)
         if n > best_n:
             best, best_n = name, n
     return best

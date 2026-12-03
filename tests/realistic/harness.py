@@ -127,7 +127,9 @@ def score(skills: dict[str, list[str]], truth: dict[str, set[str]]) -> dict:
         seen: set[str] = set()
         for c in cl:
             total += 1
-            if name == DEFAULT:
+            if name in (DEFAULT, "unscoped"):
+                # since round 7 chats that name no business build their own `unscoped` skill instead of leaking into
+                # everywhere; a rule there is right when it was planted in general chats or in two or more businesses
                 ok = c in truth.get("general", set()) or sum(c in v for v in truth.values()) >= 2
             else:
                 ok = c in truth.get(name, set()) or c in truth.get("general", set())

@@ -95,13 +95,28 @@ def harvest(
         metas.append((conv, title, date, scope, task, {sentence_key(x) for tc in found for x in (tc.covered or [])}))
         for tc in found:
             res.corrections += 1
-            for r, tpair, sure in zip(tc.rules, tc.pairs, tc.sure or [False] * len(tc.rules), strict=False):
+            sures = tc.sure or [False] * len(tc.rules)
+            standing = tc.standing or [False] * len(tc.rules)
+            for r, tpair, sure, stand in zip(tc.rules, tc.pairs, sures, standing, strict=False):
                 res.rules += 1
                 pair = None
                 if tpair:
                     pair = Pair(redact(tpair.before, names), redact(tpair.after, names))
                 occurrences.append(
-                    Occurrence(redact_rule(r, names), conv.id, title, date, scope, task, tc.score, tc.cues, pair, sure)
+                    Occurrence(
+                        redact_rule(r, names),
+                        conv.id,
+                        title,
+                        date,
+                        scope,
+                        task,
+                        tc.score,
+                        tc.cues,
+                        pair,
+                        sure,
+                        False,
+                        stand,
+                    )
                 )
     occurrences += _recurring_sentences(metas, names)
     found_c = cluster_all(occurrences, cfg.default_scope, cfg.similarity, promote=promote)

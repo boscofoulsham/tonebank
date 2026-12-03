@@ -9,7 +9,7 @@ import re
 
 from .config import UNSCOPED
 from .models import Candidate, Occurrence
-from .rulekinds import conflict_key
+from .rulekinds import conflict_key, has_spelling_variant
 from .rulekinds import identity as _identity
 
 # Concept maps: different wordings of the same correction land on the same token.
@@ -275,6 +275,8 @@ def _candidate(
         key=lambda m: (len(m.pair.before) + len(m.pair.after), m.conv_id),  # type: ignore[union-attr]
     )
     examples, used, used_before = [], set(), set()
+    if promoted:
+        max_examples = 0  # one business's drafts never illustrate a rule that every business loads
 
     def overlaps(b: str) -> bool:
         core = b.removesuffix("...").strip()
@@ -295,9 +297,18 @@ def _candidate(
         sources=sources,
         examples=[e for e in examples if e],
         promoted=promoted,
-        # a rule that only the recurrence guarantee kept (no shape read it) is never pre-ticked
-        confidence="high" if any(not m.fallback for m in members) and (len(convs) >= 2 or rep.sure) else "low",
+        confidence=_confidence(members, len(convs)),
     )
+
+
+def _confidence(members: list[Occurrence], chats: int) -> str:
+    """High (pre-ticked) only when the rule is supported by two or more independent chats whose extracted values
+    agree (members of one group share their value after normalisation), or was stated as a standing rule. A rule
+    said once, however exact, is low; so is a rule that only the recurrence guarantee kept (no shape read it)."""
+    real = [m for m in members if not m.fallback]
+    if not real:
+        return "low"
+    return "high" if chats >= 2 or any(m.standing for m in real) else "low"
 
 
 def _rank(out: list[Candidate]) -> list[Candidate]:
@@ -368,8 +379,14 @@ def cluster_all(
         named = [sc for sc in scopes if sc not in (default_scope, UNSCOPED)]
         ck = conflict_key(members[0].text)
         contested = ck is not None and any(v != ck[1] for v in values.get(ck[0], {}))
+        if not contested and len(values.get("spelling", {})) > 1 and has_spelling_variant(members[0].text):
+            contested = True  # a rule worded in one spelling, while the scopes disagree on spelling
         if promote and not contested and not ident.startswith(NEVER_PROMOTED) and len(named) >= 2:
-            result.append(_candidate(seed, members, default_scope, task, max_examples, named))
+            result.append(
+                _candidate(seed, [m for m in members if m.scope in named], default_scope, task, max_examples, named)
+            )
+            for sc in (x for x in scopes if x not in named):  # unscoped chats never count towards `everywhere`
+                result.append(_candidate(seed, [m for m in members if m.scope == sc], sc, task, max_examples, []))
         else:
             for sc in scopes:
                 result.append(_candidate(seed, [m for m in members if m.scope == sc], sc, task, max_examples, []))
