@@ -27,6 +27,7 @@ from tonebank.parsers import load_claude_ai, load_claude_code  # noqa: E402
 
 SETS = {
     "tenth": ("tenth_make.py", "tenth_score", "cc"),
+    "twelfth": ("twelfth_make.py", "twelfth_score", "cc"),
     "eleventh": ("eleventh_make.py", "eleventh_score", "cc"),
     "ninth": ("ninth_make.py", "ninth_score", "cc"),
     "rev5": ("rev5_make.py", "rev5_score", "claude-projects"),

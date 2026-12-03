@@ -124,7 +124,9 @@ def test_pre_ticked_rules_are_precise_and_all_candidates_are_found(r4):
 PRE_RECALL_FLOOR = {"fourth": 0.80, "rev4": 0.80, "fifth": 0.35, "sixth": 0.60, "seventh": 0.50}
 
 
-@pytest.mark.parametrize("prefix", ["fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh"])
+@pytest.mark.parametrize(
+    "prefix", ["fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"]
+)
 def test_frozen_generators_truth_and_scorers_are_unchanged(prefix):
     """These sets were written before the code they measure was tuned (or, for seventh, measured once); hashes are recorded."""
     here = Path(__file__).parent / "realistic"

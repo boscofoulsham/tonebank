@@ -1,0 +1,505 @@
+{
+ "config": {
+  "redact_names": [],
+  "default_scope": "everywhere",
+  "scopes": {
+   "hagglund": {
+    "keywords": [
+     "Hägglund",
+     "Hagglund"
+    ]
+   },
+   "zielinski": {
+    "keywords": [
+     "Zieliński",
+     "Zielinski"
+    ]
+   },
+   "quillfeather": {
+    "keywords": [
+     "Quillfeather",
+     "Ledgerly"
+    ]
+   },
+   "maelgwn": {
+    "keywords": [
+     "Maelgwn"
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "a:signoff",
+   "kind": "x",
+   "patterns": [
+    "(?i)spokes up,? linnea"
+   ],
+   "bad": [
+    "(?i)\\blike on|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bend\\b|\\bas the sign"
+   ],
+   "scopes": {
+    "hagglund": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "a:greet",
+   "kind": "x",
+   "patterns": [
+    "(?i)morning all"
+   ],
+   "bad": [
+    "(?i)\\bplease\\b|as the greeting"
+   ],
+   "scopes": {
+    "hagglund": 4
+   },
+   "conflict": false
+  },
+  {
+   "id": "bespoke:ban",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*bespoke"
+   ],
+   "bad": [
+    "(?i)tailor"
+   ],
+   "scopes": {
+    "hagglund": 2,
+    "zielinski": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "a:words100",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b100 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "hagglund": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "a:excl1",
+   "kind": "x",
+   "patterns": [
+    "(?i)at most 1 exclamation|one exclamation|1 exclamation"
+   ],
+   "bad": [],
+   "scopes": {
+    "hagglund": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "a:informal",
+   "kind": "x",
+   "patterns": [
+    "(?i)less formal|casual|informal"
+   ],
+   "bad": [
+    "(?i)cyclists|regular|reason"
+   ],
+   "scopes": {
+    "hagglund": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "a:I",
+   "kind": "x",
+   "patterns": [
+    "(?i)first person singular|'I', not 'we'"
+   ],
+   "bad": [
+    "(?i)just me"
+   ],
+   "scopes": {
+    "hagglund": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "a:ban:gamechanger",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*game.changer"
+   ],
+   "bad": [],
+   "scopes": {
+    "hagglund": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "z:signoff",
+   "kind": "x",
+   "patterns": [
+    "(?i)yours sincerely,? tomasz zieli[nń]ski"
+   ],
+   "bad": [
+    "(?i)\\blike on|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bend\\b|\\bas the sign"
+   ],
+   "scopes": {
+    "zielinski": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "z:formal",
+   "kind": "x",
+   "patterns": [
+    "(?i)more formal|too casual|too informal"
+   ],
+   "bad": [
+    "(?i)given|as this|corporate|finance|law firm"
+   ],
+   "scopes": {
+    "zielinski": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "z:words130",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b130 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "zielinski": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "z:emoji0",
+   "kind": "x",
+   "patterns": [
+    "(?i)no emoji"
+   ],
+   "bad": [],
+   "scopes": {
+    "zielinski": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "z:we",
+   "kind": "x",
+   "patterns": [
+    "(?i)first person plural|'we', not 'I'"
+   ],
+   "bad": [],
+   "scopes": {
+    "zielinski": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "z:clients",
+   "kind": "x",
+   "patterns": [
+    "(?i)'customers', write 'clients'|clients.*customers"
+   ],
+   "bad": [],
+   "scopes": {
+    "zielinski": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "british",
+   "kind": "x",
+   "patterns": [
+    "(?i)british spelling"
+   ],
+   "bad": [
+    "(?i)speling"
+   ],
+   "scopes": {
+    "hagglund": 2,
+    "zielinski": 2,
+    "maelgwn": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "goingforward:ban",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*going forward"
+   ],
+   "bad": [
+    "(?i)\\bperiod\\b"
+   ],
+   "scopes": {
+    "hagglund": 2,
+    "zielinski": 2,
+    "quillfeather": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "reachout:ban",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*reach out"
+   ],
+   "bad": [
+    "(?i)\\bfull stop\\b|recruiter"
+   ],
+   "scopes": {
+    "hagglund": 1,
+    "quillfeather": 1,
+    "maelgwn": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "c:signoff",
+   "kind": "x",
+   "patterns": [
+    "(?i)cheers,? the quillfeather team"
+   ],
+   "bad": [
+    "(?i)\\blike on|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bend\\b|\\bas the sign"
+   ],
+   "scopes": {
+    "quillfeather": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "c:american",
+   "kind": "x",
+   "patterns": [
+    "(?i)american spelling"
+   ],
+   "bad": [],
+   "scopes": {
+    "quillfeather": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "c:words60",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b60 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "quillfeather": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "c:bullets4",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b4 bullets"
+   ],
+   "bad": [],
+   "scopes": {
+    "quillfeather": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "c:ban:leverage",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*leverage"
+   ],
+   "bad": [],
+   "scopes": {
+    "quillfeather": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "c:excl0",
+   "kind": "x",
+   "patterns": [
+    "(?i)no exclamation|0 exclamation"
+   ],
+   "bad": [
+    "(?i)theyre|shouty|\\bat all\\b"
+   ],
+   "scopes": {
+    "quillfeather": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "c:emoji0",
+   "kind": "x",
+   "patterns": [
+    "(?i)no emoji"
+   ],
+   "bad": [],
+   "scopes": {
+    "quillfeather": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "c:conventional",
+   "kind": "x",
+   "patterns": [
+    "(?i)conventional commit|feat:"
+   ],
+   "bad": [],
+   "scopes": {
+    "quillfeather": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "c:subject60",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b60 characters"
+   ],
+   "bad": [],
+   "scopes": {
+    "quillfeather": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "m:greet",
+   "kind": "x",
+   "patterns": [
+    "(?i)bore da lovelies"
+   ],
+   "bad": [
+    "(?i)\\bfull stop\\b|\\bcomma\\b|\\bplease\\b"
+   ],
+   "scopes": {
+    "maelgwn": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "m:emoji2",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b(?:2|two) emoji"
+   ],
+   "bad": [],
+   "scopes": {
+    "maelgwn": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "m:signoff",
+   "kind": "x",
+   "patterns": [
+    "(?i)hwyl fawr,? cerys"
+   ],
+   "bad": [
+    "(?i)\\blike on|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bend\\b|\\bas the sign"
+   ],
+   "scopes": {
+    "maelgwn": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "m:replace",
+   "kind": "x",
+   "patterns": [
+    "(?i)instead of 'custom.made', write 'bespoke'|custom.made.*bespoke"
+   ],
+   "bad": [
+    "(?i)\\bfull stop\\b"
+   ],
+   "scopes": {
+    "maelgwn": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "m:words90",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b90 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "maelgwn": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "s:sentencecase",
+   "kind": "x",
+   "patterns": [
+    "(?i)sentence case"
+   ],
+   "bad": [],
+   "scopes": {
+    "zielinski": 1,
+    "quillfeather": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "u:rhetorical",
+   "kind": "x",
+   "patterns": [
+    "(?i)rhetorical"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "u:three",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b3 sentences"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "u:plain",
+   "kind": "x",
+   "patterns": [
+    "(?i)plain english|jargon"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 3
+   },
+   "conflict": false
+  }
+ ],
+ "traps": [
+  "(?i)leith",
+  "(?i)hartley",
+  "(?i)tailor",
+  "(?i)recruiter",
+  "(?i)shouty"
+ ],
+ "bad_lines": [
+  "(?i)\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bquote\\b",
+  "(?i)never use '(?:use|for|it|those|them|never|not|just|say)'",
+  "(?i)\\bpleases?\\b",
+  "(?i)\\bcalling\\b"
+ ],
+ "note": "unscoped items: planted in chats that match no business; counted separately from business recall"
+}
