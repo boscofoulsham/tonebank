@@ -807,7 +807,9 @@ _VALUE_CUT = re.compile(
     r"not\s+\w+(?:\s+\w+)?)\s*[.!]*$",
     re.I,
 )
-_SIGNOFF_B = re.compile(r"^(?P<v>.+?)\s+as\s+(?:the\s+|my\s+|your\s+)?sign[\s-]*off\s*[.!]*$", re.I)
+_SIGNOFF_B = re.compile(
+    r"^(?P<v>.+?)\s+as\s+(?:the\s+|my\s+|your\s+)?sign[\s-]*off(?:\s+(?:please|pls|thanks))?\s*[.!]*$", re.I
+)
 _SIGNOFF_C = re.compile(r"\b(?:end|close|finish)(?:ing)?\s+(?:\w+\s+){0,2}?with\s+(?P<v>.+)$", re.I)
 
 
@@ -855,7 +857,9 @@ def _signoff(s: str) -> list[Structured]:
 
 
 _GREETING = re.compile(r"\b(?:open|start|begin|greet)(?:ing)?\s+(?:\w+\s+){0,3}?(?:with|using)\s+(?P<v>.+)$", re.I)
-_GREETING_WORD = re.compile(r"^(?:hi|hello|hey|hiya|dear|good (?:morning|afternoon)|morning|greetings)\b", re.I)
+_GREETING_WORD = re.compile(
+    r"^(?:hi|hello|hey|hiya|dear|good (?:morning|afternoon|evening)|morning|evening|greetings)\b", re.I
+)
 
 
 _GREETING_NOT = re.compile(
@@ -1207,7 +1211,7 @@ _STYLE: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"\bplain[\s-]english\b", re.I), "Use plain English.", "plain english"),
     (
         re.compile(
-            r"\b(?:no|avoid|stop|never(?:\s+use|\s+ask)?|don'?t\s+(?:use|ask)|drop)\s+(?:any\s+)?rhetorical\s+questions?\b",
+            r"\b(?:no|avoid|stop|never(?:\s+use|\s+ask)?|(?:don'?t|do\s+not)\s+(?:use|ask)|drop)\s+(?:any\s+)?rhetorical\s+questions?\b",
             re.I,
         ),
         "Do not use rhetorical questions.",

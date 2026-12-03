@@ -40,10 +40,12 @@ def test_the_readme_has_measured_rows_for_the_sets_it_names():
     assert ("eighth", "corrected") in names and ("eighth", "literal") in names
     assert ("rev8", "corrected") in names and ("rev8", "literal") in names
     assert ("tenth", "corrected") in names and ("tenth", "literal") in names
+    assert ("rev9", "corrected") in names and ("rev9", "literal") in names
+    assert ("eleventh", "corrected") in names and ("eleventh", "literal") in names
     assert ("rev6", "corrected") in names and ("rev5", "literal") in names
     assert ("ninth", "corrected") in names and ("ninth", "literal") in names
     assert ("rev7", "corrected") in names and ("rev7", "literal") in names
-    assert len(names) >= 18
+    assert len(names) >= 22
 
 
 @pytest.mark.parametrize("name,scopes", sorted({(n, s) for n, s, _ in _rows()}))
@@ -65,6 +67,8 @@ def test_min_seen_range_in_the_readme_is_the_observed_one():
         "rev6": "review 6",
         "rev7": "review 7",
         "rev8": "review 8",
+        "rev9": "review 9",
+        "eleventh": "eleventh",
         "ninth": "ninth",
         "tenth": "tenth",
         "eighth": "eighth",
@@ -127,6 +131,11 @@ def test_the_pre_ticked_recall_cap_the_readme_states_is_what_the_truth_files_say
     assert "35 of 52 rules (67.3%)" in README
     r8 = evalset.measure("rev8")["pre"]
     assert (r8["found"], r8["planted"]) == (34, 50) and "34 of 50 rules (68.0%)" in README
+    r9 = evalset.measure("rev9", literal=True)["pre"]
+    r9c = evalset.measure("rev9")["pre"]
+    assert (r9["found"], r9c["found"], r9["planted"]) == (26, 31, 44)
+    assert "pre-ticks 26 of 44 (59.1%) on the literal path (31 of 44, 70.5%, with corrected scopes)" in README
+    assert "the cap is 35 of 44 (79.5%)" in README
     truth = json.loads((ROOT / "tests/realistic/ninth_truth.json").read_text(encoding="utf-8"))
     pairs = [n for it in truth["items"] for sc, n in it["scopes"].items() if sc != "unscoped"]
     assert len(pairs) == 52 and sum(n >= 2 for n in pairs) == 29
@@ -140,6 +149,13 @@ def test_the_hand_checked_rev8_rules_are_what_the_literal_quickstart_pre_ticks()
     r = evalset.measure("rev8", literal=True)["pre"]
     assert r["claims"] == 30 and r["correct"] == 30 and not r["wrong"]
     assert "29 rules in five skills (30 claims" in README
+
+
+def test_the_hand_checked_rev9_rules_are_what_the_literal_quickstart_pre_ticks():
+    """The 21 rules (22 claims) the README says were hand-checked against the reviewer's TRUTH.md."""
+    r = evalset.measure("rev9", literal=True)["pre"]
+    assert r["claims"] == 22 and r["correct"] == 22 and not r["wrong"]
+    assert "21 rules in four skills (22 claims" in README
 
 
 def test_the_hand_checked_rev7_rules_are_what_the_literal_quickstart_pre_ticks():

@@ -116,6 +116,8 @@ def test_a_formality_correction_with_a_reason_is_the_plain_rule():
         ("good morning as the greeting please", "Open with 'Good morning'."),
         ("It's just me, so use I not we.", "Write in the first person singular ('I', not 'we')."),
         ("please no long dash — em dash", "No em dashes."),
+        ("cheers, the Pellwick team as the signoff please", "Sign off with 'Cheers, the Pellwick team'."),
+        ("start with Evening all", "Open with 'Evening all'."),
     ],
 )
 def test_more_phrasings(said, rule):
@@ -178,6 +180,10 @@ def test_no_rhetorical_questions_is_a_style_rule_not_a_phrase_ban():
     assert found("no rhetorical questions", "Isn't it great? Who wouldn't want that?") == [
         "Do not use rhetorical questions."
     ]
+    from tonebank.rulekinds import structured_rules
+
+    got = structured_rules("Do not use rhetorical questions.")
+    assert [r.kind for r in got] == ["format"]  # so build does not pool it into a list of banned words
 
 
 # -------------------------------------------------------------- scopes: places and cafe names
