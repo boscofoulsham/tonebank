@@ -60,13 +60,30 @@ def test_example_export_shape_is_what_the_parser_documents():
 
 def test_no_forbidden_words_anywhere_in_the_repo():
     hits = []
-    for p in ROOT.rglob("*"):
-        if not p.is_file() or ".git" in p.parts or "__pycache__" in p.parts or p.suffix in (".zip", ".pyc"):
+    roots = [
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE",
+        "pyproject.toml",
+        ".gitignore",
+        "src",
+        "tests",
+        "examples",
+        ".github",
+    ]
+    for name in roots:
+        base = ROOT / name
+        if not base.exists():
             continue
-        if ".venv" in p.parts or ".pytest_cache" in p.parts or ".ruff_cache" in p.parts or p.name == ".coverage":
-            continue
-        text = p.read_text(encoding="utf-8", errors="ignore").lower()
-        hits += [(str(p.relative_to(ROOT)), w) for w in FORBIDDEN if w in text]
+        for p in [base] if base.is_file() else base.rglob("*"):
+            if not p.is_file() or "__pycache__" in p.parts or p.suffix in (".pyc",):
+                continue
+            if p.suffix == ".zip":
+                with zipfile.ZipFile(p) as zf:
+                    text = " ".join(zf.read(n).decode("utf-8", "ignore") for n in zf.namelist()).lower()
+            else:
+                text = p.read_text(encoding="utf-8", errors="ignore").lower()
+            hits += [(str(p.relative_to(ROOT)), w) for w in FORBIDDEN if w in text]
     assert hits == []
 
 
