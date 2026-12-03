@@ -1,0 +1,102 @@
+"""Run the pipeline on a generated export and score it: `python tests/realistic/evalset.py [set ...]`.
+
+Three numbers per set, as in the README: pre-ticked precision (what `build` writes with no edits), pre-ticked
+recall and all-candidates recall (what ticking every box would reach). The sets, their generators and their
+scorers are the `SETS` below. "Corrected scopes" means the scopes in the truth file's config; "literal" means the
+`tonebank scopes --write` output, unedited (only for sets that have chats naming businesses).
+"""
+
+from __future__ import annotations
+
+import importlib
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE))
+
+from tonebank import candidates as cand  # noqa: E402
+from tonebank.build import build  # noqa: E402
+from tonebank.cli import _items_from  # noqa: E402
+from tonebank.config import parse_config  # noqa: E402
+from tonebank.harvest import harvest  # noqa: E402
+from tonebank.parsers import load_claude_ai, load_claude_code  # noqa: E402
+
+SETS = {
+    "rev5": ("rev5_make.py", "rev5_score", "claude-projects"),
+    "rev6": ("rev6_make.py", "rev6_score", "cc"),
+    "eighth": ("eighth_make.py", "eighth_score", None),
+    "seventh": ("seventh_make.py", "seventh_score", None),
+    "sixth": ("sixth_make.py", "sixth_score", None),
+    "fifth": ("fifth_make.py", "fifth_score", None),
+    "fourth": ("fourth_make.py", "fourth_score", None),
+    "rev4": ("rev4_make.py", "rev4_score", None),
+}
+
+
+def make(script: str, workdir: Path, cc_dir: str | None):
+    r = subprocess.run([sys.executable, str(HERE / script), str(workdir)], capture_output=True, text=True, check=True)
+    assert r.returncode == 0, r.stderr
+    convs, _ = load_claude_ai(next(workdir.glob("*.zip")))
+    if cc_dir and (workdir / cc_dir).is_dir():
+        more, _ = load_claude_code(workdir / cc_dir)
+        convs += more
+    return convs
+
+
+def skills_for(convs, cfg_dict: dict, mode: str, min_seen: int = 1) -> dict[str, list[str]]:
+    """mode: "pre" (only what harvest pre-ticks) or "all" (every candidate ticked)."""
+    cfg = parse_config(cfg_dict)
+    res = harvest(convs, cfg, None, None, min_seen)
+    if mode == "pre":
+        items = _items_from(res)
+    else:
+        items = [cand.item_from_candidate(c, checked=True) for c in res.candidates]
+    with tempfile.TemporaryDirectory() as d:
+        out = Path(d) / "out"
+        try:
+            build(items, cfg, out, out / "skills", today="2026-12-04")
+        except Exception:  # noqa: BLE001 - "no accepted rules" is a legitimate empty result here
+            return {}
+        skills = {}
+        for p in sorted((out / "skills").glob("*/SKILL.md")):
+            body = p.read_text(encoding="utf-8").split("## Instead of", 1)[0].split("## Source note", 1)[0]
+            skills[p.parent.name.removesuffix("-style")] = re.findall(r"^\d+\. (.+)$", body, re.M)
+        return skills
+
+
+def measure(name: str, min_seen: int = 1, cfg_dict: dict | None = None) -> dict:
+    script, mod_name, cc = SETS[name]
+    mod = importlib.import_module(mod_name)
+    cfg = cfg_dict if cfg_dict is not None else mod.TRUTH["config"]
+    with tempfile.TemporaryDirectory() as d:
+        convs = make(script, Path(d) / "x", cc)
+    pre = mod.score(skills_for(convs, cfg, "pre", min_seen))
+    allr = mod.score(skills_for(convs, cfg, "all", min_seen))
+    return {"chats": len(convs), "pre": pre, "all": allr}
+
+
+def fmt(r: dict) -> str:
+    pre, allr = r["pre"], r["all"]
+    return (
+        f"chats={r['chats']}  pre-ticked precision {pre['correct']}/{pre['claims']} ({pre['precision']:.1%})  "
+        f"pre-ticked recall {pre['found']}/{pre['planted']} ({pre['recall']:.1%})  "
+        f"all-candidates recall {allr['found']}/{allr['planted']} ({allr['recall']:.1%})  "
+        f"tick-all precision {allr['correct']}/{allr['claims']} ({allr['precision']:.1%})"
+    )
+
+
+if __name__ == "__main__":
+    verbose = "-v" in sys.argv
+    names = [a for a in sys.argv[1:] if not a.startswith("-")] or ["rev5", "rev6"]
+    for n in names:
+        r = measure(n)
+        print(f"{n}: {fmt(r)}")
+        if verbose:
+            print("  pre wrong:", r["pre"]["wrong"])
+            print("  pre missed:", r["pre"]["missed"])
+            print("  all missed:", r["all"]["missed"])
+            print("  all wrong:", r["all"]["wrong"])
