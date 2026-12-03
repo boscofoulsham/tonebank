@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 
 from . import candidates as cand
 from .classify import assign_scope, classify_task
-from .cluster import cluster
+from .cluster import cluster_task
 from .config import Config
 from .detect import analyse
 from .errors import UserError
@@ -53,6 +53,7 @@ def harvest(
     since: datetime | None = None,
     scopes: list[str] | None = None,
     min_seen: int = 1,
+    promote: bool = True,
 ) -> HarvestResult:
     res = HarvestResult()
     names = compile_names(cfg.redact_names)
@@ -60,7 +61,7 @@ def harvest(
         unknown = [s for s in scopes if s not in cfg.scope_order()]
         if unknown:
             raise UserError(f"--scope: unknown scope {', '.join(unknown)} (available: {', '.join(cfg.scope_order())})")
-    groups: dict[tuple[str, str], list[Occurrence]] = {}
+    groups: dict[str, list[Occurrence]] = {}
     seen_ids: set[str] = set()
     for conv in convs:
         if conv.id in seen_ids:
@@ -90,11 +91,12 @@ def harvest(
                 pair = None
                 if tpair:
                     pair = Pair(redact(tpair.before, names), redact(tpair.after, names))
-                groups.setdefault((scope, task), []).append(
+                groups.setdefault(task, []).append(
                     Occurrence(redact(r, names), conv.id, title, date, scope, task, tc.score, tc.cues, pair)
                 )
-    for (scope, task), occs in groups.items():
-        res.candidates += [c for c in cluster(occs, scope, task, cfg.similarity) if c.seen >= min_seen]
+    for task, occs in groups.items():
+        found_c = cluster_task(occs, task, cfg.default_scope, cfg.similarity, promote=promote)
+        res.candidates += [c for c in found_c if c.seen >= min_seen]
     order = cfg.scope_order()
     res.candidates.sort(
         key=lambda c: (

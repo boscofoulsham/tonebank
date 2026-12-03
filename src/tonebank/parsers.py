@@ -30,6 +30,7 @@ from typing import Any
 from .errors import UserError
 from .models import Conversation, Turn
 
+MAX_TITLE = 200
 MAX_JSON_BYTES = 1024**3  # refuse a single conversations file bigger than 1 GiB
 _CONV_NAME = re.compile(r"^conversations(?:-\d+)?\.json$", re.I)
 
@@ -74,7 +75,8 @@ def _clean_turns(turns: list[Turn]) -> list[Turn]:
 
 def _title(title: Any, turns: list[Turn], fallback: str) -> str:
     if isinstance(title, str) and title.strip():
-        return " ".join(title.split())
+        t = " ".join(title.split())
+        return t if len(t) <= MAX_TITLE else t[:MAX_TITLE].rstrip() + "..."
     for t in turns:
         if t.role == "human":
             first = " ".join(t.text.split())
@@ -165,6 +167,8 @@ def _loads(raw: bytes, origin: str) -> Any:
 def load_claude_ai(path: Path) -> tuple[list[Conversation], list[str]]:
     """Load a claude.ai export from a .zip, an extracted folder, or a conversations.json file."""
     raws: list[tuple[str, bytes]] = []
+    if path.is_file() and path.suffix.lower() == ".zip" and not zipfile.is_zipfile(path):
+        raise UserError(f"{path}: not a valid zip file (is the download complete?)")
     if path.is_dir():
         files = sorted(p for p in path.rglob("*.json") if _CONV_NAME.match(p.name))
         for p in files:
@@ -311,6 +315,14 @@ def load_claude_code(path: Path) -> tuple[list[Conversation], list[str]]:
         files = [path]
     elif path.is_dir():
         files = sorted([*path.glob("*/*.jsonl"), *path.glob("*.jsonl")])
+        if not files and (path / "projects").is_dir():  # the user pointed at ~/.claude itself
+            path = path / "projects"
+            files = sorted([*path.glob("*/*.jsonl"), *path.glob("*.jsonl")])
+        if not files:
+            raise UserError(
+                f"no Claude Code sessions found under {path} (expected {path}/<project>/*.jsonl; "
+                "the default is ~/.claude/projects)"
+            )
     else:
         raise UserError(f"Claude Code directory not found: {path}")
     convs: list[Conversation] = []
@@ -331,7 +343,7 @@ def load_claude_code(path: Path) -> tuple[list[Conversation], list[str]]:
 
 # ---------------------------------------------------------------- plain transcripts
 
-_MARKER = re.compile(r"^\s*(?:[#>*_\s]*)(user|human|assistant|claude)\s*(?:\*\*|__)?\s*:\s*(?:\*\*|__)?\s*(.*)$", re.I)
+_MARKER = re.compile(r"^[#>*_\s]*(user|human|assistant|claude)(?:\s*(?:\*\*|__))?\s*:\s*(?:\*\*|__)?\s*(.*)$", re.I)
 _MARKER_HEADING = re.compile(r"^\s*#{1,6}\s*(user|human|assistant|claude)\s*$", re.I)
 
 

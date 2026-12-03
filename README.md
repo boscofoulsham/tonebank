@@ -1,6 +1,6 @@
 # tonebank
 
-Turn the corrections you keep giving Claude ("shorter", "less formal", "never say 'I hope this finds you well'") into a reusable skill that every chat and agent can use. It reads your claude.ai data export and your Claude Code sessions, you review the candidates, and it writes `SKILL.md` files. It runs entirely on your machine.
+Turn the corrections you keep giving Claude ("shorter", "less formal", "never say 'I hope this finds you well'") into a reusable skill that every chat and agent can use. It reads your claude.ai data export and your Claude Code sessions, you review the candidates, and it writes `SKILL.md` files, plus a ready-to-upload zip of each one for claude.ai. It runs entirely on your machine.
 
 ## Why
 
@@ -14,79 +14,87 @@ Those are about code. tonebank is aimed at writing style, and at claude.ai web c
 
 ## Real output
 
-This is `tonebank demo`, copied from a real run against the invented data in `examples/` (two made-up businesses, a bakery and a bike-repair shop). Lines I trimmed are marked `...`.
+This is `tonebank demo`, copied from a real run against the invented data in `examples/` (two made-up businesses, a bakery and a bike-repair shop). The demo trims its own long output and marks the cuts `...`.
 
 ```text
 Read 13 conversations (12 claude.ai, 1 Claude Code).
-Found 16 correcting turns, 30 rule sentences, grouped into 17 candidate rules.
-Demo only: ticked the 9 rules seen in 2+ conversations (you would do this by hand).
+Found 16 correcting turns, 30 rule sentences, grouped into 14 candidate rules.
+Demo only: ticked the 6 rules seen in 2+ conversations (you would do this by hand).
 
 == tonebank-demo/candidates.md (excerpt) ==
 # tonebank candidates
 
 <!-- tonebank:candidates v1 -->
-<!-- tonebank:harvest conversations=13 claude_ai=12 claude_code=1 transcripts=0 corrections=16 rules=30 candidates=17 -->
+<!-- tonebank:harvest conversations=13 claude_ai=12 claude_code=1 transcripts=0 corrections=16 rules=30 candidates=14 -->
 
 Tick the box (`- [x]`) on every rule you want in your skills. Edit the wording freely.
 Delete rules you do not want. Add your own as `- [x] Your rule.` under the right heading.
 Then run `tonebank build`. Nothing is written into skills until you do.
 
-## Scope: bakery
+...
+## Scope: everywhere
 
 ### Task: email
 
-- [x] Avoid being too formal. <!-- id:82648b9b -->
-  - seen in 3 conversations (4 corrections)
-  - sources: "[name] Cafe bread order reply" (2026-02-03); "Christmas order email to regulars" (2026-03-09); "Late cake apology email" (2026-04-21)
+- [x] Avoid being too formal. <!-- id:52fa33db -->
+  - seen in 5 conversations (6 corrections)
+  - promoted from: bakery, bike-shop
+  - sources: "[name] Cafe bread order reply" (2026-02-03); "Quote email for [name]" (2026-02-24); "Christmas order email to regulars" (2026-03-09); "Late cake apology email" (2026-04-21); "Booking confirmation email" (2026-07-14)
+  - instead of: Hi, Your bike repair is booked for Thursday at Spoke & Chain. Please arrive ten minutes early. Spoke & Chain
+  - write: Hi, You're booked in on Thursday at Spoke & Chain. Turn up ten minutes early if you can. Spoke & Chain
   - instead of: Hi all, Christmas orders at Crumb & Co open on 1 November. Reply to this email and we'll get you booked in. The Crumb & Co team
   - write: Hey all, Christmas orders open 1 November. Hit reply and we'll sort you out. Crumb & Co
-  - instead of: Dear Ms [name], I hope this finds you well. Thank you for your enquiry regarding a weekly standing order. We would be delighted to supply forty sourdough loaves each week and would welcome the...
-  - write: Hi [name], Thanks for getting in touch. Forty sourdough loaves a week works for us. Shall we say Tuesday and Friday deliveries? Cheers, Crumb & Co
-- [x] Don't open with 'I hope this finds you well'. <!-- id:d0c298b4 -->
-  - seen in 3 conversations (3 corrections)
-  - sources: "[name] Cafe bread order reply" (2026-02-03); "Flour supplier delay email" (2026-02-17); "Christmas order email to regulars" (2026-03-09)
-  - instead of: I hope this finds you well.
-  - write: Hello, Our flour delivery is three days late. Can you give me a firm delivery date today? Thanks, Crumb & Co
+- [x] Make it shorter. <!-- id:6fe4f058 -->
+  - seen in 5 conversations (5 corrections)
+  - promoted from: bakery, bike-shop
+  - sources: "Flour supplier delay email" (2026-02-17); "Quote email for [name]" (2026-02-24); "Parts delay email" (2026-03-30); "Late cake apology email" (2026-04-21); "Booking confirmation email" (2026-07-14)
+  - instead of: Hi [name], Sorry the cake was late, that's on us. Pop in for a free box of pastries next time. Crumb & Co
 ...
 
-== tonebank build: wrote 5 files ==
-  tonebank-demo/skills/bakery-email-style/SKILL.md
+== tonebank build: wrote 8 files ==
   tonebank-demo/skills/bakery-social-style/SKILL.md
+  tonebank-demo/zips/bakery-social-style.zip
   tonebank-demo/skills/bike-shop-email-style/SKILL.md
+  tonebank-demo/zips/bike-shop-email-style.zip
+  tonebank-demo/skills/everywhere-email-style/SKILL.md
+  tonebank-demo/zips/everywhere-email-style.zip
   tonebank-demo/STYLE.md
   tonebank-demo/BUILD-CHANGELOG.md
 
-== tonebank-demo/skills/bakery-email-style/SKILL.md ==
+== tonebank-demo/skills/everywhere-email-style/SKILL.md ==
 ---
-name: bakery-email-style
-description: "Email style rules for bakery, learned from the user's own repeated corrections. Use when drafting, rewriting or replying to emails for bakery (mentions of Crumb & Co, bakery, sourdough). Apply every rule before showing a draft."
+name: everywhere-email-style
+description: "Email style rules learned from the user's own corrections. Use when drafting, rewriting or replying to emails, for any business or topic."
 ---
-<!-- generated by tonebank 0.1.0; edit candidates.md and run `tonebank build` rather than editing this file -->
+<!-- generated by tonebank 0.1.0; sha256=fb8c46a9737899bea1280432e5188ade29cab4cbffab2937b7502427fc7edb98; edit candidates.md and run `tonebank build` rather than editing this file -->
 
-# Email style: bakery
+# Email style: everywhere
 
-These rules come from corrections the user made again and again. Follow them in every draft, without announcing that you are doing so.
+These rules come from corrections the user made again and again. Apply every rule in every draft, without announcing that you are doing so.
 
 ## Rules
 
 1. Avoid being too formal.
-2. Don't open with 'I hope this finds you well'.
-3. Make it shorter.
+2. Make it shorter.
+3. Stop using 'I hope this finds you well'.
 
 ## Instead of / Write
 
+- Instead of: Hi, Your bike repair is booked for Thursday at Spoke & Chain. Please arrive ten minutes early. Spoke & Chain
+  Write: Hi, You're booked in on Thursday at Spoke & Chain. Turn up ten minutes early if you can. Spoke & Chain
 - Instead of: Hi all, Christmas orders at Crumb & Co open on 1 November. Reply to this email and we'll get you booked in. The Crumb & Co team
   Write: Hey all, Christmas orders open 1 November. Hit reply and we'll sort you out. Crumb & Co
-- Instead of: Dear Ms [name], I hope this finds you well. Thank you for your enquiry regarding a weekly standing order. We would be delighted to supply forty sourdough loaves each week and would welcome the...
-  Write: Hi [name], Thanks for getting in touch. Forty sourdough loaves a week works for us. Shall we say Tuesday and Friday deliveries? Cheers, Crumb & Co
-- Instead of: I hope this finds you well.
-  Write: Hello, Our flour delivery is three days late. Can you give me a firm delivery date today? Thanks, Crumb & Co
-- Instead of: I hope this finds you well.
-  Write: Hi [name], Thanks for getting in touch. Forty sourdough loaves a week works for us. Shall we say Tuesday and Friday deliveries? Cheers, Crumb & Co
+- Instead of: Hi [name], Sorry the cake was late, that's on us. Pop in for a free box of pastries next time. Crumb & Co
+  Write: Hi [name], Sorry the cake was late. Free pastries on us next visit. Crumb & Co
+- Instead of: Dear customer, We regret to inform you that the chainring for your bicycle has been delayed by approximately one week due to supplier issues. We apologise for any inconvenience this may cause!...
+  Write: Hi, The chainring for your bike is a week late. I'll message you the day it arrives. Spoke & Chain
 
 ## Source note
 
-Built by tonebank 0.1.0 from 3 accepted rules. Counts only, no conversation content is stored here. Conversations in which each rule was corrected, in rule order: 3, 3, 2.
+Built by tonebank 0.1.0 from 3 accepted rules. This note is counts only: conversations in which each rule was corrected, in rule order: 5, 5, 5. The examples above are redacted excerpts from your own chats. Redaction is pattern-based and misses names you did not list, so read them before you share this skill.
+
+== tonebank-demo/zips/everywhere-email-style.zip (upload it at claude.ai: Customize > Skills) ==
+  everywhere-email-style/SKILL.md
 
 Note: the bundled Claude Code session contains one deliberately malformed line; it is skipped.
 ```
@@ -100,13 +108,18 @@ You need Python 3.10 or newer and [uv](https://docs.astral.sh/uv/).
 uvx tonebank demo
 
 # 2. Use it on your own chats: export from claude.ai (Settings > Privacy > Export data),
-#    then point harvest at the zip (add --claude-code to include ~/.claude/projects)
+#    then point harvest at the zip (add --claude-code to include ~/.claude/projects;
+#    if that folder does not exist you get a warning and the export is still read)
 uvx tonebank harvest ~/Downloads/your-export.zip --claude-code
 
 # 3. Open tonebank/candidates.md, change `- [ ]` to `- [x]` on the rules you want, edit wording
 # 4. Build the skills straight into Claude Code's personal skills folder
 uvx tonebank build --skills-dir ~/.claude/skills
 ```
+
+A large export produces many one-off candidates (a rule seen in a single chat is often a one-off instruction, not a habit). Add `--min-seen 2` to `harvest` to list only rules you repeated in at least two chats.
+
+**Using the skills in claude.ai (web).** `build` also writes `tonebank/zips/<skill-name>.zip`, one per skill. Each zip has `<skill-name>/SKILL.md` at its top level, which is the layout [Anthropic's skills guide](https://claude.com/docs/skills/how-to.md) describes. Upload it in claude.ai under Customize > Skills ([use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude.md)). I could not upload to claude.ai from this workspace, so the upload step is unverified. Anthropic's pages disagree on the description limit (the specification says 1,024 characters, an older help article says 200), so tonebank keeps every description to 200 characters or fewer. Skip the zips with `--no-zip`.
 
 **Try it before it's published.** tonebank is not on PyPI yet, so `uvx tonebank` will not resolve until it is. From a clone of this repository:
 
@@ -122,7 +135,7 @@ Replace `tonebank` with `--from dist/tonebank-0.1.0-py3-none-any.whl tonebank` i
 | Command | What it does |
 | --- | --- |
 | `tonebank harvest [SOURCE ...]` | Reads chats, detects corrections, writes `tonebank/candidates.md`. Writes nothing into skills. |
-| `tonebank build` | Writes `skills/<scope>-<task>-style/SKILL.md`, `STYLE.md` and `BUILD-CHANGELOG.md` from the rules you ticked. |
+| `tonebank build` | Writes `skills/<scope>-<task>-style/SKILL.md`, a `zips/<skill>.zip` for claude.ai, `STYLE.md` and `BUILD-CHANGELOG.md` from the rules you ticked. |
 | `tonebank stats` | Summarises the last harvest and build. |
 | `tonebank demo` | Runs the whole flow on the bundled invented data. |
 
@@ -134,12 +147,13 @@ Every command takes `--help` and `--version`.
 - `--claude-code` and `--claude-code-dir DIR`: include Claude Code sessions (default `~/.claude/projects`, or `$CLAUDE_CONFIG_DIR/projects`).
 - `--since YYYY-MM-DD`: only conversations created on or after that date. Undated conversations are skipped when this is set.
 - `--scope NAME` (repeatable): only conversations assigned to that scope.
-- `--min-seen N`: hide rules seen in fewer than N conversations (default 1).
+- `--min-seen N`: hide rules seen in fewer than N conversations (default 1; `2` is a good start for a large export).
+- `--no-promote`: keep a rule seen in two or more scopes under each scope instead of promoting it to `everywhere` (see How it works).
 - `--redact-name NAME` (repeatable): extra names to redact.
 - `--merge` / `--force` / `--dry-run`: what to do when `candidates.md` already exists (see Safety).
 - `--json`: machine-readable summary on stdout.
 
-**build** options: `--candidates FILE`, `--skills-dir DIR` (default `tonebank/skills`), `--dry-run`, `--check`, `--force`, `--prune`, `--polish`, `--model ID`, `--json`.
+**build** options: `--candidates FILE`, `--skills-dir DIR` (default `tonebank/skills`), `--dry-run`, `--check`, `--force`, `--prune`, `--polish`, `--model ID`, `--no-zip` (skip the claude.ai zips), `--no-examples` (rules only; leave the redacted before/after excerpts out of the skills), `--json`.
 
 Shared: `--config FILE` (default `./tonebank.toml`), `--out DIR` (default `tonebank`).
 
@@ -148,8 +162,9 @@ Shared: `--config FILE` (default `./tonebank.toml`), `--out DIR` (default `toneb
 ### Safety
 
 - `harvest` refuses to touch an existing `candidates.md` unless you pass `--merge` (keeps your ticks and edited wording; keeps ticked or hand-written rules even if they were not seen this time) or `--force` (replaces it). `--dry-run` shows what would happen and writes nothing.
-- `build` records a hash of every file it writes. It will not overwrite a file you edited, or a file it did not write, and if any file is in that state it writes nothing at all and exits `1`. `--force` overrides. `--dry-run` prints what it would write. `--check` is a dry run that exits `1` if anything would change, for CI.
-- Skills that no longer have ticked rules are kept and reported. `--prune` deletes them, and only if you have not edited them.
+- Every file `build` writes carries a content hash inside it (a `sha256=` stamp in the generated-by line; a zip is checked through the stamp in the `SKILL.md` inside it). `build` regenerates a file only if its content still matches its own stamp. It will not overwrite a file you edited, or a file it did not write, and if any file is in that state it writes nothing at all and exits `1`. The check lives in the file itself, so it still protects you if you move or copy the skills folder or delete `.tonebank-state.json`. `--force` overrides. `--dry-run` prints what it would write. `--check` is a dry run that exits `1` if anything would change, for CI.
+- Skills that no longer have ticked rules are kept and reported. `--prune` deletes them (and their zips), and only if you have not edited them.
+- Writes go to a temporary file and are renamed into place, so an interrupted run does not leave a half-written file. Ctrl-C exits with status 130.
 - No network access unless you pass `--polish`.
 
 ## Configuration
@@ -179,9 +194,11 @@ A conversation goes to the scope whose keywords appear most often in its title (
 3. **Extract.** Corrective sentences that state something reusable become short imperative rules ("It's too formal." becomes "Avoid being too formal."). If the next assistant draft plausibly complies (a banned phrase is gone, it is shorter, a required phrase is present, a word limit is met) and you did not correct it again, the before and after are kept as an example. Everything is redacted: emails, phone numbers, URLs, money-like numbers, and names you list.
 4. **Cluster.** Rules are mapped to concept tokens ("too long" and "shorter" both become one token), then merged by token Jaccard similarity at 0.5. A rule's rank is the number of distinct conversations it appeared in.
 5. **Review.** You tick `candidates.md`.
-6. **Build.** One `SKILL.md` per scope and task type (email, social, code, docs, general) with ticked rules, plus `STYLE.md` to paste into Project instructions, plus a changelog of what changed against the previous build.
+6. **Build.** One `SKILL.md` per scope and task type (email, social, code, docs, general) with ticked rules, a zip of each for claude.ai, `STYLE.md` to paste into Project instructions, and a changelog of what changed against the previous build.
 
-The generated `SKILL.md` frontmatter follows the [Agent Skills specification](https://agentskills.io/specification) (`name`: 1-64 characters, lowercase letters, digits and single hyphens, equal to the directory name; `description`: 1-1024 characters) and Claude Code's [skills documentation](https://code.claude.com/docs/en/skills). The tests check every generated file against those rules.
+**Promotion.** If the same rule (same task type, similar wording) is corrected in two or more scopes, it is moved to the `everywhere` scope, with its conversations counted together, and a `promoted from:` line lists the scopes. You get one `everywhere-email-style` skill instead of the same rule copied into every business. Rules seen in one scope stay in that scope. `--no-promote` turns this off.
+
+The generated `SKILL.md` frontmatter follows the [Agent Skills specification](https://agentskills.io/specification) (`name`: 1-64 characters, lowercase letters, digits and single hyphens, equal to the directory name; `description`: 1-1024 characters, though tonebank writes 200 or fewer) and Claude Code's [skills documentation](https://code.claude.com/docs/en/skills). The tests check every generated file against those rules.
 
 ### `--polish`
 
@@ -191,12 +208,13 @@ Optional, off by default. `tonebank build --polish` makes one `POST https://api.
 
 - **The claude.ai export format is not officially documented.** Anthropic's [export help article](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data) says how to export but gives no file schema. The parser follows the shape other open-source importers use (`conversations.json`: `uuid`, `name`, `created_at`, `chat_messages[]` with `sender` `human`/`assistant`, `text` and/or `content[]` text blocks), based on the export format as of 2026, and is deliberately tolerant. I could not test it against a real export, only against invented fixtures of that shape. If your export differs, `harvest` will tell you "no conversations.json found" or skip what it cannot read; please open an issue with the (redacted) field names.
 - **Claude Code's session JSONL is not officially documented either.** Field names (`type`, `message.content`, `isMeta`, `isSidechain` and so on) come from community write-ups and were not checked against an official source. Not run against a real `~/.claude/projects` here.
-- **Detection is lexical, English only.** It will count "Write a shorter follow-up email" as a correction, and miss a correction phrased without any cue ("Hmm, I'd have gone with something like..."). Questions are ignored even when they are really complaints ("Why is it so long?"). One-off content edits ("change the date to Friday") count as corrections but produce no rule. Expect to untick or reword some candidates; that is the point of the review step.
+- **Detection is lexical, English only.** It will count "Write a shorter follow-up email" as a correction, and miss a correction phrased without any cue ("Hmm, I'd have gone with something like..."). Questions are ignored even when they are really complaints ("Why is it so long?"). One-off content instructions are a larger source of false positives than I first claimed: "Avoid the M4 please, it's always jammed on Fridays", "Stop at route 5" or "Don't include prices" become candidate rules when phrased with don't, avoid or stop (a plain "change the date to Friday" does not). They rank below rules you repeat, and `--min-seen 2` removes most of them. Expect to untick or reword some candidates; that is the point of the review step.
+- **claude.ai artifacts are ignored.** Only plain text blocks are read. If Claude drafted an email inside an artifact, tonebank sees the surrounding chat text, not the draft, so before/after examples for that chat are missing or meaningless (the corrections themselves are still found). I have not confirmed how artifacts appear in a real export.
 - **Rules are not checked against a model.** The compliance check for before/after examples is a heuristic.
 - **Redaction is pattern-based.** Names are only redacted if you list them, and a draft quoted as an example can still contain details no pattern recognises, such as a street name. Read `candidates.md` before you share any skill. Money-like patterns also catch some non-money decimals (a price-shaped `4.50`).
-- **Scope and task type are keyword guesses.** A rule seen in two businesses appears once under each scope; there is no "promote to everywhere" step.
+- **Scope and task type are keyword guesses.** A rule seen in two or more scopes is promoted to `everywhere`; a rule that is really specific to one business but happened to be said in two can be promoted wrongly, so check the `promoted from:` lines. Your scope keywords are written into the skill description ("mentions of ..."), so do not put anything private there. A keyword that redaction would change (a name in `redact_names`, an email address) is left out of the description.
 - **Size.** `conversations.json` is loaded whole with the standard-library JSON parser, so memory grows with file size. One measurement, on a shared 2-CPU Linux box: a synthetic 39 MB export (1,400 chats) took about 6 seconds and peaked at about 160 MB of memory. I have not tried anything near the limit; files over 1 GiB are refused. Task type and scope are judged from the first 10,000 characters of each chat.
-- **Skills are validated, not run.** I validated generated skills against the specification rules and Claude Code's documented frontmatter; I could not load them into Claude Code or claude.ai from this Linux workspace. For claude.ai (web), skills are uploaded separately and I did not test that; `STYLE.md` is the paste-into-Project-instructions route.
+- **Skills are validated, not run.** I validated generated skills against the specification rules and Claude Code's documented frontmatter; I could not load them into Claude Code or claude.ai from this Linux workspace. For claude.ai (web), I built the zip to the documented layout but did not upload it; `STYLE.md` is the paste-into-Project-instructions route.
 - **`--polish` has only been tested against a mocked HTTP layer,** never the live API, and I have not confirmed that the default model ID `claude-sonnet-5-5` is available to your key; set `--model` or `polish_model` if not.
 - **Platforms.** Developed and tested on Linux with Python 3.10 and 3.13. The code uses only portable standard-library calls, but I have not run it on macOS or Windows.
 

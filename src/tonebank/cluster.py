@@ -157,10 +157,8 @@ def candidate_id(scope: str, task: str, tokens: frozenset[str]) -> str:
     return hashlib.sha1(key.encode("utf-8")).hexdigest()[:8]
 
 
-def cluster(
-    occs: list[Occurrence], scope: str, task: str, threshold: float = 0.5, max_examples: int = 2
-) -> list[Candidate]:
-    """Cluster occurrences of one (scope, task) group. Input order does not change the result."""
+def _group(occs: list[Occurrence], threshold: float) -> list[tuple[frozenset[str], list[Occurrence]]]:
+    """Greedy, order-independent grouping of occurrences by token similarity."""
     ordered = sorted(occs, key=lambda o: (o.text.lower(), o.conv_id, o.conv_date))
     tokens = [canon_tokens(o.text) for o in ordered]
     freq: dict[str, int] = {}
@@ -189,42 +187,89 @@ def cluster(
                 index.setdefault(t, []).append(len(clusters) - 1)
         else:
             clusters[best][1].append(o)
-    out: list[Candidate] = []
-    for seed, members in clusters:
-        convs: dict[str, Occurrence] = {}
-        for m in members:
-            convs.setdefault(m.conv_id, m)
-        counts: dict[str, int] = {}
-        for m in members:
-            counts[m.text] = counts.get(m.text, 0) + 1
-        toks = {t: canon_tokens(t) for t in counts}
+    return clusters
 
-        def centrality(t: str, counts: dict[str, int] = counts, toks: dict[str, frozenset[str]] = toks) -> float:
-            return sum(n * jaccard(toks[t], toks[u]) for u, n in counts.items())
 
-        rep_text = min(counts, key=lambda t: (-centrality(t), -counts[t], len(t), t))
-        rep = next(m for m in members if m.text == rep_text)
-        sources = sorted({(m.conv_title, m.conv_date) for m in members}, key=lambda t: (t[1], t[0]))
-        pairs = sorted(
-            [m for m in members if m.pair],
-            key=lambda m: (len(m.pair.before) + len(m.pair.after), m.conv_id),  # type: ignore[union-attr]
-        )
-        examples, used = [], set()
-        for m in pairs:
-            if m.conv_id not in used and len(examples) < max_examples:
-                used.add(m.conv_id)
-                examples.append(m.pair)
-        out.append(
-            Candidate(
-                id=candidate_id(scope, task, seed),
-                scope=scope,
-                task=task,
-                text=rep.text,
-                seen=len(convs),
-                occurrences=len(members),
-                sources=sources,
-                examples=[e for e in examples if e],
-            )
-        )
+def _candidate(
+    seed: frozenset[str],
+    members: list[Occurrence],
+    scope: str,
+    task: str,
+    max_examples: int,
+    promoted: list[str],
+) -> Candidate:
+    convs: dict[str, Occurrence] = {}
+    for m in members:
+        convs.setdefault(m.conv_id, m)
+    counts: dict[str, int] = {}
+    for m in members:
+        counts[m.text] = counts.get(m.text, 0) + 1
+    toks = {t: canon_tokens(t) for t in counts}
+
+    def centrality(t: str, counts: dict[str, int] = counts, toks: dict[str, frozenset[str]] = toks) -> float:
+        return sum(n * jaccard(toks[t], toks[u]) for u, n in counts.items())
+
+    rep_text = min(counts, key=lambda t: (-centrality(t), -counts[t], len(t), t))
+    rep = next(m for m in members if m.text == rep_text)
+    sources = sorted({(m.conv_title, m.conv_date) for m in members}, key=lambda t: (t[1], t[0]))
+    pairs = sorted(
+        [m for m in members if m.pair],
+        key=lambda m: (len(m.pair.before) + len(m.pair.after), m.conv_id),  # type: ignore[union-attr]
+    )
+    examples, used, used_before = [], set(), set()
+    for m in pairs:
+        if m.conv_id not in used and m.pair.before not in used_before and len(examples) < max_examples:  # type: ignore[union-attr]
+            used.add(m.conv_id)
+            used_before.add(m.pair.before)  # type: ignore[union-attr]
+            examples.append(m.pair)
+    return Candidate(
+        id=candidate_id(scope, task, seed),
+        scope=scope,
+        task=task,
+        text=rep.text,
+        seen=len(convs),
+        occurrences=len(members),
+        sources=sources,
+        examples=[e for e in examples if e],
+        promoted=promoted,
+    )
+
+
+def _rank(out: list[Candidate]) -> list[Candidate]:
     out.sort(key=lambda c: (-c.seen, -c.occurrences, c.text.lower(), c.id))
     return out
+
+
+def cluster(
+    occs: list[Occurrence], scope: str, task: str, threshold: float = 0.5, max_examples: int = 2
+) -> list[Candidate]:
+    """Cluster occurrences of one (scope, task) group. Input order does not change the result."""
+    return _rank([_candidate(seed, m, scope, task, max_examples, []) for seed, m in _group(occs, threshold)])
+
+
+def cluster_task(
+    occs: list[Occurrence],
+    task: str,
+    default_scope: str,
+    threshold: float = 0.5,
+    max_examples: int = 2,
+    promote: bool = True,
+) -> list[Candidate]:
+    """Cluster one task's occurrences across scopes.
+
+    A rule seen in two or more scopes is not repeated per business: it is promoted to `default_scope`,
+    with the scopes it came from recorded in `promoted`. With promote=False each scope is clustered alone.
+    """
+    if not promote:
+        out: list[Candidate] = []
+        for scope in sorted({o.scope for o in occs}):
+            out += cluster([o for o in occs if o.scope == scope], scope, task, threshold, max_examples)
+        return out
+    result = []
+    for seed, members in _group(occs, threshold):
+        scopes = sorted({m.scope for m in members})
+        if len(scopes) >= 2:
+            result.append(_candidate(seed, members, default_scope, task, max_examples, scopes))
+        else:
+            result.append(_candidate(seed, members, scopes[0], task, max_examples, []))
+    return _rank(result)

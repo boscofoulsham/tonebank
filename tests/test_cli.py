@@ -42,7 +42,8 @@ def test_e2e_harvest_build_flow(tmp_path):
     assert "Read 13 conversations (12 claude.ai, 1 Claude Code)." in r.stdout
     cand = tmp_path / "tonebank" / "candidates.md"
     text = cand.read_text(encoding="utf-8")
-    assert "- [ ] Don't open with 'I hope this finds you well'." in text
+    assert "- [ ] Stop using 'I hope this finds you well'." in text
+    assert "## Scope: everywhere" in text and "promoted from: bakery, bike-shop" in text
     assert "## Scope: bakery" in text and "## Scope: bike-shop" in text
     assert not (tmp_path / "tonebank" / "skills").exists()  # nothing built until asked
     # nothing ticked yet -> build refuses clearly
@@ -51,21 +52,21 @@ def test_e2e_harvest_build_flow(tmp_path):
     tick_all(cand)
     r = cli("build", "--config", str(EX / "tonebank.toml"), cwd=tmp_path)
     assert r.returncode == 0, r.stderr
-    skill = tmp_path / "tonebank" / "skills" / "bakery-email-style" / "SKILL.md"
+    skill = tmp_path / "tonebank" / "skills" / "everywhere-email-style" / "SKILL.md"
     assert skill.is_file() and "I hope this finds you well" in skill.read_text(encoding="utf-8")
     again = cli("build", "--config", str(EX / "tonebank.toml"), cwd=tmp_path)
     assert again.returncode == 0 and "No changes" in again.stdout
     r = cli("build", "--check", "--config", str(EX / "tonebank.toml"), cwd=tmp_path)
     assert r.returncode == 0
     s = cli("stats", cwd=tmp_path)
-    assert s.returncode == 0 and "Built skills: 6" in s.stdout
+    assert s.returncode == 0 and "Built skills: 7" in s.stdout
 
 
 def test_e2e_demo_output_and_files(tmp_path):
     r = cli("demo", cwd=tmp_path)
     assert r.returncode == 0, r.stderr
-    assert "== tonebank-demo/skills/bakery-email-style/SKILL.md ==" in r.stdout
-    assert "name: bakery-email-style" in r.stdout and "2. Don't open with 'I hope this finds you well'." in r.stdout
+    assert "== tonebank-demo/skills/everywhere-email-style/SKILL.md ==" in r.stdout
+    assert "name: everywhere-email-style" in r.stdout and "3. Stop using 'I hope this finds you well'." in r.stdout
     assert "\x1b[" not in r.stdout  # no colour codes when piped
     assert (tmp_path / "tonebank-demo" / "STYLE.md").is_file()
     again = cli("demo", cwd=tmp_path)
@@ -279,7 +280,7 @@ def test_build_polish_with_mock(work, monkeypatch):
 
     monkeypatch.setattr(polish, "_post", fake)
     assert main(["build", "--polish", "--model", "test-model", "--config", str(EX / "tonebank.toml")]) == 0
-    assert len(sent) == 5  # one call per skill
+    assert len(sent) == 6  # one call per skill with 2+ rules  # one call per skill
     assert "1. POLISHED " in (work / "tonebank" / "skills" / "bakery-email-style" / "SKILL.md").read_text()
 
 
@@ -308,7 +309,7 @@ def test_stats_text_and_missing(work, capsys):
 
 def test_demo_in_process(work, capsys):
     assert main(["demo", "--out", "d"]) == 0
-    assert (work / "d" / "skills" / "bakery-email-style" / "SKILL.md").is_file()
+    assert (work / "d" / "skills" / "everywhere-email-style" / "SKILL.md").is_file()
     assert main(["demo", "--out", "d"]) == 2
     (work / "file").write_text("x")
     assert main(["demo", "--out", "file"]) == 2

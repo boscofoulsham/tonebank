@@ -15,7 +15,7 @@ from tonebank.skillcheck import parse_frontmatter, validate_skill
 def items(*specs):
     out = []
     for scope, task, text, checked, seen in specs:
-        out.append(cand.Item(scope, task, text, checked, None, seen, seen, "", [Pair("old way", "new way")]))
+        out.append(cand.Item(scope, task, text, checked, None, seen, seen, "", examples=[Pair("old way", "new way")]))
     return out
 
 
@@ -66,7 +66,7 @@ def test_build_writes_valid_skills(tmp_path):
     assert "circle back" not in text and "Keep it brief" not in text
     assert "Instead of: old way" in text and "Write: new way" in text
     assert "Crumb & Co" in text
-    assert "Counts only" in text
+    assert "counts only" in text
     style = (tmp_path / "out" / "STYLE.md").read_text()
     assert "## bakery" in style and "### Email" in style and "### Social post" in style
 
@@ -154,14 +154,16 @@ def test_retired_skill_kept_unless_pruned_and_never_if_edited(tmp_path):
     social = tmp_path / "out" / "skills" / "bakery-social-style" / "SKILL.md"
     fewer = [i for i in make_base() if i.task != "social"]
     rep = run(tmp_path, fewer)
-    assert rep.retired == [str(social)] and social.exists()
+    zsocial = tmp_path / "out" / "zips" / "bakery-social-style.zip"
+    assert rep.retired == [str(social)] and social.exists() and zsocial.exists()
     assert "retired skill bakery-social-style" in rep.changes[0]
     rep = run(tmp_path, fewer)  # reported again, still not deleted
     assert rep.retired == [str(social)] and social.exists()
     rep = run(tmp_path, fewer, dry_run=True, prune=True)
-    assert rep.removed == [str(social)] and social.exists()
+    assert rep.removed == [str(social), str(zsocial)] and social.exists() and zsocial.exists()
     rep = run(tmp_path, fewer, prune=True)
-    assert rep.removed == [str(social)] and not social.exists() and not social.parent.exists()
+    assert rep.removed == [str(social), str(zsocial)] and not social.exists() and not social.parent.exists()
+    assert not zsocial.exists()
     assert run(tmp_path, fewer).retired == []
 
 

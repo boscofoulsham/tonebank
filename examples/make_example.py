@@ -379,10 +379,10 @@ def main(out=HERE):
     )
     (export / "conversations.json").write_text(conv_json, encoding="utf-8")
     (export / "users.json").write_text(users, encoding="utf-8")
-    with zipfile.ZipFile(out / "claude-export.zip", "w", zipfile.ZIP_DEFLATED) as zf:
+    with zipfile.ZipFile(out / "claude-export.zip", "w", zipfile.ZIP_STORED) as zf:
         for name, text in (("conversations.json", conv_json), ("users.json", users)):
             info = zipfile.ZipInfo(name, date_time=(2026, 12, 1, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_DEFLATED
+            info.compress_type = zipfile.ZIP_STORED
             zf.writestr(info, text)
     proj = out / "claude-code" / "-home-dev-booking-page"
     proj.mkdir(parents=True, exist_ok=True)

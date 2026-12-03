@@ -13,6 +13,7 @@ from .models import Candidate, Pair
 MARKER = "<!-- tonebank:candidates v1 -->"
 _ITEM = re.compile(r"^- \[([ xX])\]\s+(.*?)(?:\s*<!--\s*id:([0-9a-f]{8})\s*-->)?\s*$")
 _SEEN = re.compile(r"^\s+- seen in (\d+) conversations?(?: \((\d+) corrections?\))?\s*$")
+_PROMOTED = re.compile(r"^\s+- promoted from:\s*(.*)$")
 _SRC = re.compile(r"^\s+- sources:\s*(.*)$")
 _INSTEAD = re.compile(r"^\s+- instead of:\s*(.*)$")
 _WRITE = re.compile(r"^\s+- write:\s*(.*)$")
@@ -31,6 +32,7 @@ class Item:
     seen: int | None = None
     corrections: int | None = None
     sources: str = ""
+    promoted: str = ""
     examples: list[Pair] = field(default_factory=list)
     extra: list[str] = field(default_factory=list)
 
@@ -44,7 +46,18 @@ def item_from_candidate(c: Candidate, checked: bool = False) -> Item:
     src = "; ".join(f'"{t}" ({d})' if d else f'"{t}"' for t, d in shown)
     if len(c.sources) > 5:
         src += f"; +{len(c.sources) - 5} more"
-    return Item(c.scope, c.task, c.text, checked, c.id, c.seen, c.occurrences, src, list(c.examples))
+    return Item(
+        c.scope,
+        c.task,
+        c.text,
+        checked,
+        c.id,
+        c.seen,
+        c.occurrences,
+        src,
+        ", ".join(c.promoted),
+        list(c.examples),
+    )
 
 
 def render(items: list[Item], stats: dict[str, int], scope_order: list[str]) -> str:
@@ -74,6 +87,8 @@ def render(items: list[Item], stats: dict[str, int], scope_order: list[str]) -> 
                         f"  - seen in {it.seen} conversation{'s' if it.seen != 1 else ''}"
                         f" ({n} correction{'s' if n != 1 else ''})"
                     )
+                if it.promoted:
+                    lines.append(f"  - promoted from: {it.promoted}")
                 if it.sources:
                     lines.append(f"  - sources: {it.sources}")
                 for ex in it.examples:
@@ -126,6 +141,8 @@ def parse(text: str) -> tuple[list[Item], dict[str, int]]:
         if (m := _SEEN.match(raw)) is not None:
             cur.seen = int(m.group(1))
             cur.corrections = int(m.group(2)) if m.group(2) else None
+        elif (m := _PROMOTED.match(raw)) is not None:
+            cur.promoted = m.group(1)
         elif (m := _SRC.match(raw)) is not None:
             cur.sources = m.group(1)
         elif (m := _INSTEAD.match(raw)) is not None:

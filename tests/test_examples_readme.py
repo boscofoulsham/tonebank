@@ -34,11 +34,12 @@ def test_example_zip_matches_folder():
 
 
 def test_example_generator_is_reproducible(tmp_path):
-    # compare decompressed contents: zlib output can differ between Python builds
+    # F11: stored (uncompressed) entries make the zip byte-identical on every Python build
     r = subprocess.run([sys.executable, str(EX / "make_example.py"), str(tmp_path)], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
-    with zipfile.ZipFile(EX / "claude-export.zip") as a, zipfile.ZipFile(tmp_path / "claude-export.zip") as b:
-        assert {n: a.read(n) for n in a.namelist()} == {n: b.read(n) for n in b.namelist()}
+    assert (tmp_path / "claude-export.zip").read_bytes() == (EX / "claude-export.zip").read_bytes()
+    with zipfile.ZipFile(EX / "claude-export.zip") as z:
+        assert {i.compress_type for i in z.infolist()} == {zipfile.ZIP_STORED}
     for rel in ("claude-export/conversations.json", "claude-code/-home-dev-booking-page/5c0a-demo-session.jsonl"):
         assert (tmp_path / rel).read_bytes() == (EX / rel).read_bytes()
 

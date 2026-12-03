@@ -52,3 +52,4 @@ class Candidate:
     occurrences: int
     sources: list[tuple[str, str]]  # (title, date)
     examples: list[Pair]
+    promoted: list[str] = field(default_factory=list)  # business scopes this rule was seen in, if promoted

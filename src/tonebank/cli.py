@@ -7,6 +7,7 @@ import contextlib
 import json
 import os
 import sys
+import zipfile
 from pathlib import Path
 
 from . import __version__
@@ -18,6 +19,7 @@ from .harvest import HarvestResult, harvest, parse_since, today
 from .models import Conversation
 from .parsers import default_claude_code_dir, load_claude_code, load_source
 from .polish import make_polisher
+from .stamp import atomic_write
 
 DEFAULT_OUT = "tonebank"
 EXIT_HELP = """exit codes:
@@ -70,6 +72,11 @@ def build_parser() -> argparse.ArgumentParser:
     h.add_argument("--since", metavar="DATE", help="only conversations created on or after DATE (YYYY-MM-DD)")
     h.add_argument("--scope", action="append", metavar="NAME", help="only this scope (repeatable)")
     h.add_argument(
+        "--no-promote",
+        action="store_true",
+        help="keep rules seen in 2+ scopes under each scope instead of promoting them to the default scope",
+    )
+    h.add_argument(
         "--min-seen", type=int, default=1, metavar="N", help="hide rules seen in fewer than N conversations (default 1)"
     )
     h.add_argument(
@@ -103,6 +110,10 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="delete skills tonebank wrote earlier that no longer have ticked rules (only if unedited)",
     )
+    b.add_argument(
+        "--no-examples", action="store_true", help="leave the 'Instead of / Write' excerpts out of the skills"
+    )
+    b.add_argument("--no-zip", action="store_true", help="do not write claude.ai upload zips to <out>/zips")
     b.add_argument(
         "--polish",
         action="store_true",
@@ -150,11 +161,19 @@ def _load_sources(args: argparse.Namespace) -> tuple[list[Conversation], list[st
         c, w = load_source(Path(src).expanduser())
         convs += c
         warnings += w
-    if args.claude_code or args.claude_code_dir:
-        d = Path(args.claude_code_dir).expanduser() if args.claude_code_dir else default_claude_code_dir()
-        c, w = load_claude_code(d)
+    if args.claude_code_dir:
+        c, w = load_claude_code(Path(args.claude_code_dir).expanduser())  # explicit: a bad path is an error
         convs += c
         warnings += w
+    elif args.claude_code:
+        d = default_claude_code_dir()
+        try:
+            c, w = load_claude_code(d)
+        except UserError as e:  # not everyone has Claude Code: carry on with the other sources
+            warnings.append(f"--claude-code: {e}; continuing without it")
+        else:
+            convs += c
+            warnings += w
     return convs, warnings
 
 
@@ -205,7 +224,7 @@ def cmd_harvest(args: argparse.Namespace) -> int:
     out = Path(args.out)
     path = out / "candidates.md"
     convs, warnings = _load_sources(args)
-    res = harvest(convs, cfg, since, args.scope, args.min_seen)
+    res = harvest(convs, cfg, since, args.scope, args.min_seen, promote=not args.no_promote)
     if not res.conversations:
         _print_warnings(warnings)
         raise UserError("no conversations to read after filtering (check the source, --since and --scope)")
@@ -223,8 +242,7 @@ def cmd_harvest(args: argparse.Namespace) -> int:
         note = f"Merged with the existing file: {matched} rule(s) kept your ticks/wording, {kept} older ticked or hand-written rule(s) retained."
     text = cand.render(items, res.stats(), cfg.scope_order())
     if not args.dry_run:
-        out.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
+        atomic_write(path, text)
     if args.json:
         print(
             json.dumps(
@@ -282,7 +300,17 @@ def cmd_build(args: argparse.Namespace) -> int:
         polish = make_polisher(args.model or cfg.polish_model, lambda m: _err(f"warning: {m}"))
     dry = args.dry_run or args.check
     rep = build(
-        items, cfg, out, skills_dir, force=args.force, prune=args.prune, dry_run=dry, today=today(), polish=polish
+        items,
+        cfg,
+        out,
+        skills_dir,
+        force=args.force,
+        prune=args.prune,
+        dry_run=dry,
+        today=today(),
+        polish=polish,
+        examples=not args.no_examples,
+        zips=not args.no_zip,
     )
     code = 0
     if rep.conflicts or args.check and rep.would_change:
@@ -366,7 +394,7 @@ def cmd_stats(args: argparse.Namespace) -> int:
     if top:
         print("Most repeated:")
         for i in top:
-            print(f"  seen in {i.seen}: {i.text}")
+            print(f"  seen in {i.seen} [{i.scope}/{i.task}]: {i.text}")
     print(f"Built skills: {len(state['skills'])} (build #{state['build']})")
     for n in sorted(state["skills"]):
         print(f"  {n}")
@@ -400,13 +428,16 @@ def cmd_demo(args: argparse.Namespace) -> int:
     out.mkdir(parents=True, exist_ok=True)
     cpath = out / "candidates.md"
     text = cand.render(items, res.stats(), cfg.scope_order())
-    cpath.write_text(text, encoding="utf-8")
+    atomic_write(cpath, text)
     print(_summary(res))
     print(f"Demo only: ticked the {ticked} rules seen in 2+ conversations (you would do this by hand).")
     print()
     print(f"== {cpath} (excerpt) ==")
     lines = text.splitlines()
-    print("\n".join(lines[:34]))
+    start = next((i for i, ln in enumerate(lines) if ln.startswith("## Scope: everywhere")), 0)
+    print("\n".join(lines[:9]))
+    print("...")
+    print("\n".join(lines[start : start + 17]))
     print("...")
     print()
     rep = build(items, cfg, out, out / "skills", today=today())
@@ -414,9 +445,15 @@ def cmd_demo(args: argparse.Namespace) -> int:
     for w in rep.written:
         print(f"  {w}")
     print()
-    first = out / "skills" / "bakery-email-style" / "SKILL.md"
+    first = out / "skills" / "everywhere-email-style" / "SKILL.md"
     print(f"== {first} ==")
     print(first.read_text(encoding="utf-8").rstrip())
+    print()
+    zpath = out / "zips" / "everywhere-email-style.zip"
+    with zipfile.ZipFile(zpath) as zf:
+        print(f"== {zpath} (upload it at claude.ai: Customize > Skills) ==")
+        for n in zf.namelist():
+            print(f"  {n}")
     print()
     print("Note: the bundled Claude Code session contains one deliberately malformed line; it is skipped.")
     return 0
@@ -434,6 +471,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     try:
         return int(args.func(args))
+    except KeyboardInterrupt:
+        _err("tonebank: interrupted; files already written are complete (writes are atomic)")
+        return 130
     except BrokenPipeError:
         # e.g. `tonebank demo | head`: stop quietly, and keep the interpreter from complaining at exit
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())

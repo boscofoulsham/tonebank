@@ -378,7 +378,12 @@ _QUOTE_RE = re.compile(
     r"\"([^\"]{2,80})\"|“([^”]{2,80})”|‘([^’]{2,80})’|"
     r"(?<![\w'])'(?=\S)([^']{2,80}?)(?<=\S)'(?!\w)"
 )
-_SHORT_WORDS = re.compile(r"\b(?:short|shorter|brief|concise|long|wordy|verbose|lengthy|tighten|trim)", re.I)
+_SHORTEN = re.compile(
+    r"\b(?:short|shorter|shorten|brief|briefer|concise|tighter|tighten|trim|wordy|verbose|lengthy|long|"
+    r"rambling|padded|succinct|snappy|punchier)\b",
+    re.I,
+)
+_LENGTHEN = re.compile(r"\b(?:longer|more detail\w*|expand|fuller|more thorough)\b", re.I)
 _BAN = re.compile(r"\b(?:don'?t|do not|never|stop|avoid|no|without|drop|remove|cut|skip|ditch|lose|delete)\b", re.I)
 
 
@@ -416,6 +421,33 @@ def _sentences_of(text: str) -> list[str]:
 
 
 _WORD_LIMIT = re.compile(r"\b(\d+)\s+words?\b", re.I)
+_NOX_RULE = re.compile(
+    rf"^(?:(?:no|without|skip|lose|cut|ditch|drop|remove|delete)|(?:do not|don't|never|avoid|stop)"
+    rf"(?:\s+(?:using|use|include|including|add|adding|write|writing|put|putting))?)"
+    rf"\s+(?:the\s+|any\s+|all\s+|those\s+|these\s+)?({_NOX_NOUN})\b",
+    re.I,
+)
+# What each "no <thing>" rule bans, and how to see that thing in a draft. A banned thing we cannot
+# detect gives no example at all: we cannot show that it was present and then removed.
+_FEATURES: list[tuple[re.Pattern[str], re.Pattern[str]]] = [
+    (
+        re.compile(r"emoji|emoticon", re.I),
+        re.compile("[\U0001f300-\U0001faff\u2600-\u27bf\u2b50\u2705\u2728]|[:;]-?[)(DP]"),
+    ),
+    (re.compile(r"exclamation", re.I), re.compile(r"!")),
+    (re.compile(r"hashtag", re.I), re.compile(r"#\w")),
+    (re.compile(r"dash", re.I), re.compile("[\u2014\u2013]")),
+    (re.compile(r"bullet", re.I), re.compile(r"(?m)^\s*(?:[-*\u2022]|\d+[.)])\s")),
+    (re.compile(r"\bbold\b", re.I), re.compile(r"\*\*|__")),
+    (re.compile(r"\bcaps\b", re.I), re.compile(r"\b[A-Z]{4,}\b")),
+    (re.compile(r"ellips", re.I), re.compile(r"\.\.\.|\u2026")),
+]
+
+
+def _map_sentence(src: list[str], i: int, dst: list[str]) -> str:
+    """The sentence of `dst` in the same relative position as `src[i]`."""
+    j = round(i * (len(dst) - 1) / max(len(src) - 1, 1))
+    return dst[min(max(j, 0), len(dst) - 1)]
 
 
 def _aligned(before: str, after: str, phrases: list[str]) -> tuple[str, str] | None:
@@ -423,16 +455,31 @@ def _aligned(before: str, after: str, phrases: list[str]) -> tuple[str, str] | N
     a_sents, b_sents = _sentences_of(after), _sentences_of(before)
     for i, s in enumerate(a_sents):
         if any(p.lower() in s.lower() for p in phrases):
-            j = round(i * (len(b_sents) - 1) / max(len(a_sents) - 1, 1))
-            return _truncate(b_sents[j]), _truncate(s)
+            return _truncate(_map_sentence(a_sents, i, b_sents)), _truncate(s)
     return None
+
+
+def _removed_pair(before: str, after: str, found: re.Pattern[str] | list[str]) -> Pair | None:
+    """Sentence of `before` holding the banned thing, paired with the sentence in the same place after."""
+
+    def has(sent: str) -> bool:
+        if isinstance(found, list):
+            return any(p.lower() in sent.lower() for p in found)
+        return bool(found.search(sent))
+
+    b_sents, a_sents = _sentences_of(before), _sentences_of(after)
+    i = next((k for k, sent in enumerate(b_sents) if has(sent)), None)
+    if i is None:
+        return None
+    return Pair(_truncate(b_sents[i]), _truncate(_map_sentence(b_sents, i, a_sents)))
 
 
 def build_pair(before: str, after: str, rule_text: str) -> Pair | None:
     """A before/after example for ONE rule, only if the next assistant turn plausibly complies."""
     b_norm, a_norm = " ".join(before.split()), " ".join(after.split())
-    if not b_norm or not a_norm or _jac(_words(b_norm), _words(a_norm)) >= 0.9:
+    if not b_norm or not a_norm:
         return None
+    near_identical = _jac(_words(b_norm), _words(a_norm)) >= 0.9  # only matters for generic examples
     quoted = quoted_phrases(rule_text)
     banned = quoted if _BAN.search(rule_text) else []
     required = [] if banned else quoted
@@ -447,21 +494,23 @@ def build_pair(before: str, after: str, rule_text: str) -> Pair | None:
     if limit and re.search(r"\b(?:under|below|max|at most|no more than|within|less than|fewer than)", rule_text, re.I):
         if len(after.split()) > int(limit.group(1)):
             return None
-    elif (
-        _SHORT_WORDS.search(rule_text)
-        and not re.search(r"\blong\b|longer", rule_text, re.I)
-        and len(a_norm) >= len(b_norm)
-    ):
-        return None
+    elif _SHORTEN.search(rule_text) and not _LENGTHEN.search(rule_text) and len(a_norm) >= len(b_norm):
+        return None  # "too long", "shorter", "wordy", ...: the next draft must actually be shorter
+    elif _LENGTHEN.search(rule_text) and not _SHORTEN.search(rule_text) and len(a_norm) <= len(b_norm):
+        return None  # "longer", "more detail": the next draft must actually be longer
     if banned:
-        sent = next((s for s in _sentences_of(before) if any(p.lower() in s.lower() for p in banned)), before)
-        bs = _truncate(sent)
-        best = max(_sentences_of(after), key=lambda s: _jac(_words(s), _words(bs)))
-        a_snip = _truncate(best) if _jac(_words(best), _words(bs)) >= 0.15 else _truncate(after)
-        return Pair(bs, a_snip)
+        return _removed_pair(before, after, banned)
+    nox = _NOX_RULE.match(rule_text.strip())
+    if nox:
+        feature = next((det for rule_re, det in _FEATURES if rule_re.search(nox.group(1))), None)
+        if feature is None or not feature.search(before) or feature.search(after):
+            return None
+        return _removed_pair(before, after, feature)
     if required:
         al = _aligned(before, after, required)
         return Pair(*al) if al else None
+    if near_identical:
+        return None  # the next draft barely changed: nothing was learned from it
     return Pair(_truncate(before), _truncate(after))
 
 
