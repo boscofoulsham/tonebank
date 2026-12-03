@@ -1,0 +1,184 @@
+"""candidates.md: the human-reviewed file. Rendering, parsing and merging with an earlier copy."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+
+from . import __version__
+from .classify import TASKS
+from .cluster import canon_tokens, jaccard
+from .models import Candidate, Pair
+
+MARKER = "<!-- tonebank:candidates v1 -->"
+_ITEM = re.compile(r"^- \[([ xX])\]\s+(.*?)(?:\s*<!--\s*id:([0-9a-f]{8})\s*-->)?\s*$")
+_SEEN = re.compile(r"^\s+- seen in (\d+) conversations?(?: \((\d+) corrections?\))?\s*$")
+_SRC = re.compile(r"^\s+- sources:\s*(.*)$")
+_INSTEAD = re.compile(r"^\s+- instead of:\s*(.*)$")
+_WRITE = re.compile(r"^\s+- write:\s*(.*)$")
+_SCOPE_H = re.compile(r"^##\s+Scope:\s*(.+?)\s*$")
+_TASK_H = re.compile(r"^###\s+Task:\s*(.+?)\s*$")
+_STATS = re.compile(r"^<!-- tonebank:harvest (.*?) -->$")
+
+
+@dataclass
+class Item:
+    scope: str
+    task: str
+    text: str
+    checked: bool = False
+    id: str | None = None
+    seen: int | None = None
+    corrections: int | None = None
+    sources: str = ""
+    examples: list[Pair] = field(default_factory=list)
+    extra: list[str] = field(default_factory=list)
+
+
+def _one_line(s: str) -> str:
+    return " ".join(s.split())
+
+
+def item_from_candidate(c: Candidate, checked: bool = False) -> Item:
+    shown = c.sources[:5]
+    src = "; ".join(f'"{t}" ({d})' if d else f'"{t}"' for t, d in shown)
+    if len(c.sources) > 5:
+        src += f"; +{len(c.sources) - 5} more"
+    return Item(c.scope, c.task, c.text, checked, c.id, c.seen, c.occurrences, src, list(c.examples))
+
+
+def render(items: list[Item], stats: dict[str, int], scope_order: list[str]) -> str:
+    lines = [
+        "# tonebank candidates",
+        "",
+        MARKER,
+        "<!-- tonebank:harvest " + " ".join(f"{k}={v}" for k, v in stats.items()) + " -->",
+        "",
+        "Tick the box (`- [x]`) on every rule you want in your skills. Edit the wording freely.",
+        "Delete rules you do not want. Add your own as `- [x] Your rule.` under the right heading.",
+        "Then run `tonebank build`. Nothing is written into skills until you do.",
+        "",
+    ]
+    scopes = sorted({i.scope for i in items}, key=lambda s: (scope_rank(s, scope_order), s))
+    for scope in scopes:
+        lines += [f"## Scope: {scope}", ""]
+        tasks = sorted({i.task for i in items if i.scope == scope}, key=task_rank)
+        for task in tasks:
+            lines += [f"### Task: {task}", ""]
+            for it in (i for i in items if i.scope == scope and i.task == task):
+                tag = f" <!-- id:{it.id} -->" if it.id else ""
+                lines.append(f"- [{'x' if it.checked else ' '}] {_one_line(it.text)}{tag}")
+                if it.seen is not None:
+                    n = it.corrections or it.seen
+                    lines.append(
+                        f"  - seen in {it.seen} conversation{'s' if it.seen != 1 else ''}"
+                        f" ({n} correction{'s' if n != 1 else ''})"
+                    )
+                if it.sources:
+                    lines.append(f"  - sources: {it.sources}")
+                for ex in it.examples:
+                    lines.append(f"  - instead of: {_one_line(ex.before)}")
+                    lines.append(f"  - write: {_one_line(ex.after)}")
+                lines += [ln for ln in it.extra]
+            lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def scope_rank(scope: str, order: list[str]) -> int:
+    return order.index(scope) if scope in order else len(order)
+
+
+def task_rank(task: str) -> int:
+    return TASKS.index(task) if task in TASKS else len(TASKS)
+
+
+def parse(text: str) -> tuple[list[Item], dict[str, int]]:
+    items: list[Item] = []
+    stats: dict[str, int] = {}
+    scope = task = ""
+    cur: Item | None = None
+    pending_before: str | None = None
+    for raw in text.splitlines():
+        m = _STATS.match(raw)
+        if m:
+            for kv in m.group(1).split():
+                k, _, v = kv.partition("=")
+                if v.isdigit():
+                    stats[k] = int(v)
+            continue
+        m = _SCOPE_H.match(raw)
+        if m:
+            scope, task, cur = m.group(1), "", None
+            continue
+        m = _TASK_H.match(raw)
+        if m:
+            task, cur = m.group(1), None
+            continue
+        m = _ITEM.match(raw)
+        if m and scope and task:
+            cur = Item(scope, task, m.group(2).strip(), m.group(1) in "xX", m.group(3))
+            items.append(cur)
+            pending_before = None
+            continue
+        if cur is None or not raw.startswith("  "):
+            continue
+        if (m := _SEEN.match(raw)) is not None:
+            cur.seen = int(m.group(1))
+            cur.corrections = int(m.group(2)) if m.group(2) else None
+        elif (m := _SRC.match(raw)) is not None:
+            cur.sources = m.group(1)
+        elif (m := _INSTEAD.match(raw)) is not None:
+            pending_before = m.group(1)
+        elif (m := _WRITE.match(raw)) is not None:
+            if pending_before is not None:
+                cur.examples.append(Pair(pending_before, m.group(1)))
+            pending_before = None
+        elif raw.strip():
+            cur.extra.append(raw)
+    return items, stats
+
+
+def merge(old: list[Item], new: list[Item], similarity: float) -> tuple[list[Item], int, int]:
+    """Carry ticks and edited wording from `old` into `new`.
+
+    Returns (items, matched, kept_unmatched). Old items that no longer appear are kept only if
+    ticked or hand-written (no id), so a re-harvest never silently drops a decision.
+    """
+    by_id = {o.id: o for o in old if o.id}
+    used: set[int] = set()
+    out: list[Item] = []
+    matched = 0
+    old_tokens = [canon_tokens(o.text) for o in old]
+    for n in new:
+        hit = by_id.get(n.id) if n.id else None
+        if hit is None or id(hit) in used:
+            n_tok = canon_tokens(n.text)
+            best, best_sim = None, 0.0
+            for o, ot in zip(old, old_tokens, strict=False):
+                if id(o) in used or (o.scope, o.task) != (n.scope, n.task):
+                    continue
+                sim = jaccard(n_tok, ot)
+                if sim >= similarity and sim > best_sim:
+                    best, best_sim = o, sim
+            hit = best
+        if hit is None:
+            out.append(n)
+            continue
+        used.add(id(hit))
+        matched += 1
+        n.text = hit.text
+        n.checked = hit.checked
+        if hit.examples:
+            n.examples = hit.examples
+        n.extra = hit.extra
+        out.append(n)
+    kept = 0
+    for o in old:
+        if id(o) not in used and (o.checked or not o.id):
+            out.append(o)
+            kept += 1
+    return out, matched, kept
+
+
+def header_comment() -> str:
+    return f"generated by tonebank {__version__}"

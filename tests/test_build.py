@@ -1,0 +1,239 @@
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+
+from tonebank import build as B
+from tonebank import candidates as cand
+from tonebank.config import Config, parse_config
+from tonebank.errors import UserError
+from tonebank.models import Pair
+from tonebank.skillcheck import parse_frontmatter, validate_skill
+
+
+def items(*specs):
+    out = []
+    for scope, task, text, checked, seen in specs:
+        out.append(cand.Item(scope, task, text, checked, None, seen, seen, "", [Pair("old way", "new way")]))
+    return out
+
+
+def make_base():
+    return items(
+        ("bakery", "email", "Make it shorter.", True, 4),
+        ("bakery", "email", "Keep it brief.", True, 2),  # near-duplicate of the first
+        ("bakery", "email", "No emojis.", True, 3),
+        ("bakery", "email", "Never say 'circle back'.", False, 9),
+        ("bakery", "social", "No hashtags.", True, 2),
+        ("everywhere", "general", "Avoid being too formal.", True, 1),
+    )
+
+
+def run(tmp_path, its=None, cfg=None, **kw):
+    its = make_base() if its is None else its
+    return B.build(its, cfg or Config(), tmp_path / "out", tmp_path / "out" / "skills", today="2026-12-03", **kw)
+
+
+def test_skill_name_rules():
+    assert B.skill_name("Bike Shop", "email") == "bike-shop-email-style"
+    n = B.skill_name("x" * 100, "general")
+    assert len(n) <= 64 and n.endswith("-general-style")
+    assert B.skill_name("---", "email") == "scope-email-style"
+
+
+def test_collect_rules_dedupe_rank_and_unticked_excluded():
+    rules = B.collect_rules(make_base(), 0.5)
+    assert [r.text for r in rules[("bakery", "email")]] == ["Make it shorter.", "No emojis."]
+    assert len(rules[("bakery", "email")][0].examples) == 2  # merged from the duplicate
+    assert ("bakery", "social") in rules
+
+
+def test_build_writes_valid_skills(tmp_path):
+    cfg = parse_config({"scopes": {"bakery": {"keywords": ["Crumb & Co", "sourdough"]}}})
+    rep = run(tmp_path, cfg=cfg)
+    assert sorted(rep.skills) == ["bakery-email-style", "bakery-social-style", "everywhere-general-style"]
+    for name in rep.skills:
+        p = tmp_path / "out" / "skills" / name / "SKILL.md"
+        assert validate_skill(p) == []
+        meta, body = parse_frontmatter(p.read_text())
+        y = yaml.safe_load(p.read_text().split("---\n")[1])  # real YAML parse of the frontmatter
+        assert y == {"name": name, "description": meta["description"]}
+        assert 1 <= len(y["description"]) <= 1024
+        assert "## Rules" in body and "## Source note" in body
+    text = (tmp_path / "out" / "skills" / "bakery-email-style" / "SKILL.md").read_text()
+    assert "1. Make it shorter." in text and "2. No emojis." in text
+    assert "circle back" not in text and "Keep it brief" not in text
+    assert "Instead of: old way" in text and "Write: new way" in text
+    assert "Crumb & Co" in text
+    assert "Counts only" in text
+    style = (tmp_path / "out" / "STYLE.md").read_text()
+    assert "## bakery" in style and "### Email" in style and "### Social post" in style
+
+
+def test_description_limits_and_angle_brackets():
+    cfg = parse_config({"scopes": {"x": {"keywords": ["<b>" + "k" * 50 + "</b>"] * 40}}})
+    d = B.description_for("x", "email", cfg)
+    assert len(d) <= 1024 and "<" not in d and ">" not in d
+    assert B.description_for("everywhere", "code", Config()).startswith("Code and commit style rules")
+    assert "for other" in B.description_for("other", "weird", Config())
+
+
+def test_idempotent_second_build_changes_nothing(tmp_path):
+    run(tmp_path)
+    files = sorted(p for p in (tmp_path / "out").rglob("*") if p.is_file())
+    before = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in files}
+    rep = run(tmp_path)
+    assert rep.written == [] and rep.changes == []
+    assert {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in files} == before
+
+
+def test_changelog_tracks_changes(tmp_path):
+    run(tmp_path)
+    cl = (tmp_path / "out" / B.CHANGELOG).read_text()
+    assert "## Build 1 - 2026-12-03" in cl and "new skill bakery-email-style" in cl
+    more = make_base() + items(("bakery", "email", "Sign off with 'Cheers'.", True, 5))
+    more[2].checked = False  # drop "No emojis."
+    rep = run(tmp_path, more)
+    assert rep.changes == [
+        "- bakery-email-style: +1 / -1 rules",
+        "  - added: Sign off with 'Cheers'.",
+        "  - removed: No emojis.",
+    ]
+    cl = (tmp_path / "out" / B.CHANGELOG).read_text()
+    assert cl.index("## Build 2") < cl.index("## Build 1")
+    assert json.loads((tmp_path / "out" / B.STATE_FILE).read_text())["build"] == 2
+
+
+def test_no_accepted_rules(tmp_path):
+    with pytest.raises(UserError, match="no accepted rules"):
+        run(tmp_path, items(("a", "email", "Make it shorter.", False, 1)))
+
+
+def test_user_edited_skill_is_not_overwritten(tmp_path):
+    run(tmp_path)
+    p = tmp_path / "out" / "skills" / "bakery-email-style" / "SKILL.md"
+    p.write_text(p.read_text() + "\nMy own extra rule\n")
+    changed = make_base() + items(("bakery", "email", "Sign off with 'Cheers'.", True, 5))
+    rep = run(tmp_path, changed)
+    assert rep.conflicts == [str(p)] and rep.written == []
+    assert "My own extra rule" in p.read_text()
+    assert (tmp_path / "out" / "skills" / "bakery-social-style" / "SKILL.md").exists()  # from the first build
+    assert "Cheers" not in (tmp_path / "out" / "STYLE.md").read_text()  # nothing was rewritten
+    rep = run(tmp_path, changed, force=True)
+    assert rep.conflicts == [] and "My own extra rule" not in p.read_text()
+
+
+def test_conflict_writes_nothing_at_all(tmp_path):
+    out = tmp_path / "out"
+    foreign = out / "skills" / "bakery-social-style" / "SKILL.md"
+    foreign.parent.mkdir(parents=True)
+    foreign.write_text("---\nname: bakery-social-style\ndescription: mine\n---\nhand-made\n")
+    rep = run(tmp_path)
+    assert rep.conflicts == [str(foreign)]
+    assert foreign.read_text().endswith("hand-made\n")
+    assert not (out / "STYLE.md").exists() and not (out / "skills" / "bakery-email-style").exists()
+
+
+def test_unrelated_existing_style_md_is_protected(tmp_path):
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "STYLE.md").write_text("my notes\n")
+    assert run(tmp_path).conflicts == [str(out / "STYLE.md")]
+    assert (out / "STYLE.md").read_text() == "my notes\n"
+
+
+def test_dry_run_writes_nothing(tmp_path):
+    rep = run(tmp_path, dry_run=True)
+    assert rep.written and rep.dry_run
+    assert not (tmp_path / "out").exists()
+
+
+def test_retired_skill_kept_unless_pruned_and_never_if_edited(tmp_path):
+    run(tmp_path)
+    social = tmp_path / "out" / "skills" / "bakery-social-style" / "SKILL.md"
+    fewer = [i for i in make_base() if i.task != "social"]
+    rep = run(tmp_path, fewer)
+    assert rep.retired == [str(social)] and social.exists()
+    assert "retired skill bakery-social-style" in rep.changes[0]
+    rep = run(tmp_path, fewer)  # reported again, still not deleted
+    assert rep.retired == [str(social)] and social.exists()
+    rep = run(tmp_path, fewer, dry_run=True, prune=True)
+    assert rep.removed == [str(social)] and social.exists()
+    rep = run(tmp_path, fewer, prune=True)
+    assert rep.removed == [str(social)] and not social.exists() and not social.parent.exists()
+    assert run(tmp_path, fewer).retired == []
+
+
+def test_edited_retired_skill_survives_prune(tmp_path):
+    run(tmp_path)
+    social = tmp_path / "out" / "skills" / "bakery-social-style" / "SKILL.md"
+    social.write_text(social.read_text() + "\nedited\n")
+    rep = run(tmp_path, [i for i in make_base() if i.task != "social"], prune=True)
+    assert rep.removed == [] and rep.retired == [str(social)] and social.exists()
+
+
+def test_deleted_output_is_regenerated(tmp_path):
+    run(tmp_path)
+    p = tmp_path / "out" / "skills" / "bakery-email-style" / "SKILL.md"
+    p.unlink()
+    rep = run(tmp_path)
+    assert rep.written == [str(p)] and p.exists()
+
+
+def test_hand_written_rules_and_source_note(tmp_path):
+    its = items(("a", "email", "my rule without a count", True, None))
+    run(tmp_path, its)
+    text = (tmp_path / "out" / "skills" / "a-email-style" / "SKILL.md").read_text()
+    assert "hand-written" in text and "My rule without a count." in text
+
+
+def test_name_collision_is_an_error(tmp_path):
+    its = items(("A b", "email", "Make it shorter.", True, 1), ("a-b", "email", "No emojis.", True, 1))
+    with pytest.raises(UserError, match="same skill name|both become"):
+        run(tmp_path, its)
+
+
+def test_polish_callback_is_applied(tmp_path):
+    calls = []
+
+    def polish(name, rules):
+        calls.append((name, list(rules)))
+        return [r.replace("Make it shorter", "Be brief") for r in rules]
+
+    run(tmp_path, polish=polish)
+    assert ("bakery-email-style", ["Make it shorter.", "No emojis."]) in calls
+    assert "1. Be brief." in (tmp_path / "out" / "skills" / "bakery-email-style" / "SKILL.md").read_text()
+
+
+def test_damaged_state_is_a_clear_error(tmp_path):
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / B.STATE_FILE).write_text("{nope")
+    with pytest.raises(UserError, match="damaged"):
+        run(tmp_path)
+
+
+def test_validate_skill_catches_problems(tmp_path):
+    def mk(name, front, body="text\n"):
+        d = tmp_path / name
+        d.mkdir(exist_ok=True)
+        (d / "SKILL.md").write_text(front + body)
+        return d / "SKILL.md"
+
+    assert validate_skill(mk("ok-name", '---\nname: ok-name\ndescription: "d"\n---\n')) == []
+    assert any(
+        "must match directory" in p for p in validate_skill(mk("dir", "---\nname: other\ndescription: d\n---\n"))
+    )
+    for bad in ("Bad", "-bad", "bad-", "ba--d", "b_d"):
+        assert validate_skill(mk("x", f"---\nname: {bad}\ndescription: d\n---\n")), bad
+    assert any("max 64" in p for p in validate_skill(mk("y", f"---\nname: {'a' * 65}\ndescription: d\n---\n")))
+    assert any("1024" in p for p in validate_skill(mk("z", f"---\nname: z\ndescription: {'d' * 1025}\n---\n")))
+    assert any("required" in p for p in validate_skill(mk("w", "---\nname: w\n---\n")))
+    assert any("angle" in p for p in validate_skill(mk("v", "---\nname: v\ndescription: <b>\n---\n")))
+    assert any("unknown" in p for p in validate_skill(mk("u", "---\nname: u\ndescription: d\nfoo: 1\n---\n")))
+    assert any("empty" in p for p in validate_skill(mk("t", "---\nname: t\ndescription: d\n---\n", "  \n")))
+    assert validate_skill(mk("s", "name: s\n"))[0].startswith("missing or malformed")
+    assert validate_skill(Path(tmp_path / "nope" / "SKILL.md"))[0].startswith("cannot read")
+    assert parse_frontmatter("---\nbroken line\n---\nbody\n") is None
+    assert parse_frontmatter('---\nname: "unterminated\n---\nb\n') is None

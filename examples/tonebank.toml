@@ -1,0 +1,8 @@
+# Example config for the demo. Everything here is invented.
+redact_names = ["Rosa", "Dana", "Tomasz", "Okafor", "Hollis", "Millbrook"]
+
+[scopes.bakery]
+keywords = ["Crumb & Co", "bakery", "sourdough"]
+
+[scopes.bike-shop]
+keywords = ["Spoke & Chain", "bike", "bicycle"]

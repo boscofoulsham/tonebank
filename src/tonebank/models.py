@@ -1,0 +1,54 @@
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime
+
+
+@dataclass
+class Turn:
+    role: str  # "human" or "assistant"
+    text: str
+    ts: datetime | None = None
+
+
+@dataclass
+class Conversation:
+    id: str
+    title: str
+    created: datetime | None
+    turns: list[Turn]
+    source: str  # "claude.ai", "claude-code" or "transcript"
+    origin: str = ""
+
+
+@dataclass
+class Pair:
+    before: str
+    after: str
+
+
+@dataclass
+class Occurrence:
+    """One extracted rule sentence from one correcting turn."""
+
+    text: str
+    conv_id: str
+    conv_title: str
+    conv_date: str  # YYYY-MM-DD or ""
+    scope: str
+    task: str
+    score: int
+    cues: list[str] = field(default_factory=list)
+    pair: Pair | None = None
+
+
+@dataclass
+class Candidate:
+    id: str
+    scope: str
+    task: str
+    text: str
+    seen: int  # distinct conversations
+    occurrences: int
+    sources: list[tuple[str, str]]  # (title, date)
+    examples: list[Pair]

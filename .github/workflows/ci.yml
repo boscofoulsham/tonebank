@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: |
+          uv venv
+          uv pip install -e ".[dev]"
+      - name: Lint
+        run: |
+          .venv/bin/ruff check .
+          .venv/bin/ruff format --check .
+      - name: Test
+        run: .venv/bin/pytest --cov=tonebank --cov-branch --cov-report=term-missing
+      - name: Smoke test the built wheel
+        run: |
+          uv build
+          WHEEL=$(ls dist/*.whl)
+          cd "$(mktemp -d)"
+          export HOME="$PWD/home"
+          mkdir -p "$HOME"
+          uvx --from "$GITHUB_WORKSPACE/$WHEEL" tonebank --help
+          uvx --from "$GITHUB_WORKSPACE/$WHEEL" tonebank --version
+          uvx --from "$GITHUB_WORKSPACE/$WHEEL" tonebank demo
+          test -f tonebank-demo/skills/bakery-email-style/SKILL.md

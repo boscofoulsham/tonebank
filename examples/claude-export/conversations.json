@@ -1,0 +1,1151 @@
+[
+  {
+    "uuid": "00000000-0000-4000-8000-000000000001",
+    "name": "Hollis Cafe bread order reply",
+    "summary": "",
+    "created_at": "2026-02-03T09:10:00.000000Z",
+    "updated_at": "2026-02-03T09:10:00.000000Z",
+    "account": {
+      "uuid": "11111111-1111-4111-8111-111111111111"
+    },
+    "chat_messages": [
+      {
+        "uuid": "msg-01-00",
+        "sender": "human",
+        "created_at": "2026-02-03T09:10:00.000000Z",
+        "updated_at": "2026-02-03T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Draft an email reply to Rosa Hollis at Hollis Cafe. She wants 40 sourdough loaves a week from Crumb & Co.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Draft an email reply to Rosa Hollis at Hollis Cafe. She wants 40 sourdough loaves a week from Crumb & Co."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-01-01",
+        "sender": "assistant",
+        "created_at": "2026-02-03T09:10:00.000000Z",
+        "updated_at": "2026-02-03T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Dear Ms Hollis,\n\nI hope this finds you well. Thank you for your enquiry regarding a weekly standing order. We would be delighted to supply forty sourdough loaves each week and would welcome the opportunity to discuss delivery arrangements at your earliest convenience.\n\nKind regards,\nCrumb & Co",
+        "content": [
+          {
+            "type": "text",
+            "text": "Dear Ms Hollis,\n\nI hope this finds you well. Thank you for your enquiry regarding a weekly standing order. We would be delighted to supply forty sourdough loaves each week and would welcome the opportunity to discuss delivery arrangements at your earliest convenience.\n\nKind regards,\nCrumb & Co"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-01-02",
+        "sender": "human",
+        "created_at": "2026-02-03T09:10:00.000000Z",
+        "updated_at": "2026-02-03T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Too formal. And don't open with 'I hope this finds you well'.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Too formal. And don't open with 'I hope this finds you well'."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-01-03",
+        "sender": "assistant",
+        "created_at": "2026-02-03T09:10:00.000000Z",
+        "updated_at": "2026-02-03T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Hi Rosa,\n\nThanks for getting in touch. Forty sourdough loaves a week works for us. Shall we say Tuesday and Friday deliveries?\n\nCheers,\nCrumb & Co",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hi Rosa,\n\nThanks for getting in touch. Forty sourdough loaves a week works for us. Shall we say Tuesday and Friday deliveries?\n\nCheers,\nCrumb & Co"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-01-04",
+        "sender": "human",
+        "created_at": "2026-02-03T09:10:00.000000Z",
+        "updated_at": "2026-02-03T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Perfect, thanks.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Perfect, thanks."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uuid": "00000000-0000-4000-8000-000000000002",
+    "name": "Flour supplier delay email",
+    "summary": "",
+    "created_at": "2026-02-17T09:10:00.000000Z",
+    "updated_at": "2026-02-17T09:10:00.000000Z",
+    "account": {
+      "uuid": "11111111-1111-4111-8111-111111111111"
+    },
+    "chat_messages": [
+      {
+        "uuid": "msg-02-00",
+        "sender": "human",
+        "created_at": "2026-02-17T09:10:00.000000Z",
+        "updated_at": "2026-02-17T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "",
+        "content": [
+          {
+            "type": "text",
+            "text": "Write an email to Millbrook Mills. Our flour delivery is three days late and the Crumb & Co ovens are idle."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-02-01",
+        "sender": "assistant",
+        "created_at": "2026-02-17T09:10:00.000000Z",
+        "updated_at": "2026-02-17T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "",
+        "content": [
+          {
+            "type": "text",
+            "text": "Dear Millbrook Mills team,\n\nI hope this finds you well. I am writing to bring to your attention that our scheduled flour delivery has not yet arrived. This is now three days overdue, and it is affecting our production schedule significantly. We would be grateful if you could provide an updated delivery estimate as soon as possible.\n\nYours sincerely,\nCrumb & Co"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-02-02",
+        "sender": "human",
+        "created_at": "2026-02-17T09:10:00.000000Z",
+        "updated_at": "2026-02-17T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "",
+        "content": [
+          {
+            "type": "text",
+            "text": "Never start with 'I hope this finds you well'. Make it shorter."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-02-03",
+        "sender": "assistant",
+        "created_at": "2026-02-17T09:10:00.000000Z",
+        "updated_at": "2026-02-17T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hello,\n\nOur flour delivery is three days late. Can you give me a firm delivery date today?\n\nThanks,\nCrumb & Co"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-02-04",
+        "sender": "human",
+        "created_at": "2026-02-17T09:10:00.000000Z",
+        "updated_at": "2026-02-17T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "",
+        "content": [
+          {
+            "type": "text",
+            "text": "Thanks, that's good."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uuid": "00000000-0000-4000-8000-000000000003",
+    "name": "Christmas order email to regulars",
+    "summary": "",
+    "created_at": "2026-03-09T09:10:00.000000Z",
+    "updated_at": "2026-03-09T09:10:00.000000Z",
+    "account": {
+      "uuid": "11111111-1111-4111-8111-111111111111"
+    },
+    "chat_messages": [
+      {
+        "uuid": "msg-03-00",
+        "sender": "human",
+        "created_at": "2026-03-09T09:10:00.000000Z",
+        "updated_at": "2026-03-09T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Write a short email to our regular customers about Christmas bread orders opening on 1 November. It's for the bakery.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Write a short email to our regular customers about Christmas bread orders opening on 1 November. It's for the bakery."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-03-01",
+        "sender": "assistant",
+        "created_at": "2026-03-09T09:10:00.000000Z",
+        "updated_at": "2026-03-09T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Dear valued customer,\n\nI hope this finds you well. We are thrilled to announce that Christmas orders at Crumb & Co open on 1 November. Please do not hesitate to reach out should you require any assistance with your festive requirements.\n\nWarm regards,\nThe Crumb & Co team",
+        "content": [
+          {
+            "type": "text",
+            "text": "Dear valued customer,\n\nI hope this finds you well. We are thrilled to announce that Christmas orders at Crumb & Co open on 1 November. Please do not hesitate to reach out should you require any assistance with your festive requirements.\n\nWarm regards,\nThe Crumb & Co team"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-03-02",
+        "sender": "human",
+        "created_at": "2026-03-09T09:10:00.000000Z",
+        "updated_at": "2026-03-09T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Stop opening with 'I hope this finds you well'. It sounds like AI.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Stop opening with 'I hope this finds you well'. It sounds like AI."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-03-03",
+        "sender": "assistant",
+        "created_at": "2026-03-09T09:10:00.000000Z",
+        "updated_at": "2026-03-09T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Hi all,\n\nChristmas orders at Crumb & Co open on 1 November. Reply to this email and we'll get you booked in.\n\nThe Crumb & Co team",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hi all,\n\nChristmas orders at Crumb & Co open on 1 November. Reply to this email and we'll get you booked in.\n\nThe Crumb & Co team"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-03-04",
+        "sender": "human",
+        "created_at": "2026-03-09T09:10:00.000000Z",
+        "updated_at": "2026-03-09T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Also less formal.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Also less formal."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-03-05",
+        "sender": "assistant",
+        "created_at": "2026-03-09T09:10:00.000000Z",
+        "updated_at": "2026-03-09T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Hey all,\n\nChristmas orders open 1 November. Hit reply and we'll sort you out.\n\nCrumb & Co",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hey all,\n\nChristmas orders open 1 November. Hit reply and we'll sort you out.\n\nCrumb & Co"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uuid": "00000000-0000-4000-8000-000000000004",
+    "name": "Late cake apology email",
+    "summary": "",
+    "created_at": "2026-04-21T09:10:00.000000Z",
+    "updated_at": "2026-04-21T09:10:00.000000Z",
+    "account": {
+      "uuid": "11111111-1111-4111-8111-111111111111"
+    },
+    "chat_messages": [
+      {
+        "uuid": "msg-04-00",
+        "sender": "human",
+        "created_at": "2026-04-21T09:10:00.000000Z",
+        "updated_at": "2026-04-21T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "A customer's birthday cake from Crumb & Co was collected 40 minutes late. Write an apology email, her address is dana.fox@example.com.",
+        "content": [
+          {
+            "type": "text",
+            "text": "A customer's birthday cake from Crumb & Co was collected 40 minutes late. Write an apology email, her address is dana.fox@example.com."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-04-01",
+        "sender": "assistant",
+        "created_at": "2026-04-21T09:10:00.000000Z",
+        "updated_at": "2026-04-21T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Dear Ms Fox,\n\nWe sincerely apologise for the inconvenience caused by the delay in preparing your birthday cake. We take full responsibility for this oversight and would like to offer you a complimentary box of pastries on your next visit. Please accept our deepest apologies.\n\nYours faithfully,\nCrumb & Co",
+        "content": [
+          {
+            "type": "text",
+            "text": "Dear Ms Fox,\n\nWe sincerely apologise for the inconvenience caused by the delay in preparing your birthday cake. We take full responsibility for this oversight and would like to offer you a complimentary box of pastries on your next visit. Please accept our deepest apologies.\n\nYours faithfully,\nCrumb & Co"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-04-02",
+        "sender": "human",
+        "created_at": "2026-04-21T09:10:00.000000Z",
+        "updated_at": "2026-04-21T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "That's too formal, more casual please.",
+        "content": [
+          {
+            "type": "text",
+            "text": "That's too formal, more casual please."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-04-03",
+        "sender": "assistant",
+        "created_at": "2026-04-21T09:10:00.000000Z",
+        "updated_at": "2026-04-21T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Hi Dana,\n\nSorry the cake was late, that's on us. Pop in for a free box of pastries next time.\n\nCrumb & Co",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hi Dana,\n\nSorry the cake was late, that's on us. Pop in for a free box of pastries next time.\n\nCrumb & Co"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-04-04",
+        "sender": "human",
+        "created_at": "2026-04-21T09:10:00.000000Z",
+        "updated_at": "2026-04-21T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Shorter. Keep it under 30 words.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Shorter. Keep it under 30 words."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-04-05",
+        "sender": "assistant",
+        "created_at": "2026-04-21T09:10:00.000000Z",
+        "updated_at": "2026-04-21T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Hi Dana,\n\nSorry the cake was late. Free pastries on us next visit.\n\nCrumb & Co",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hi Dana,\n\nSorry the cake was late. Free pastries on us next visit.\n\nCrumb & Co"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-04-06",
+        "sender": "human",
+        "created_at": "2026-04-21T10:10:00.000000Z",
+        "updated_at": "2026-04-21T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "What's a good subject line for this?",
+        "content": [
+          {
+            "type": "text",
+            "text": "What's a good subject line for this?"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-04-07",
+        "sender": "assistant",
+        "created_at": "2026-04-21T10:10:00.000000Z",
+        "updated_at": "2026-04-21T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Something like: \"Sorry about your cake\".",
+        "content": [
+          {
+            "type": "text",
+            "text": "Something like: \"Sorry about your cake\"."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uuid": "00000000-0000-4000-8000-000000000005",
+    "name": "Sourdough launch Snapboard post",
+    "summary": "",
+    "created_at": "2026-05-12T09:10:00.000000Z",
+    "updated_at": "2026-05-12T09:10:00.000000Z",
+    "account": {
+      "uuid": "11111111-1111-4111-8111-111111111111"
+    },
+    "chat_messages": [
+      {
+        "uuid": "msg-05-00",
+        "sender": "human",
+        "created_at": "2026-05-12T09:10:00.000000Z",
+        "updated_at": "2026-05-12T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Write an Snapboard post announcing our new seeded sourdough at Crumb & Co.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Write an Snapboard post announcing our new seeded sourdough at Crumb & Co."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-05-01",
+        "sender": "assistant",
+        "created_at": "2026-05-12T09:10:00.000000Z",
+        "updated_at": "2026-05-12T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Introducing our NEW seeded sourdough!!! 🍞✨ Baked fresh every morning, it's the loaf you've been waiting for. Don't miss out, order now! #sourdough #bakery #freshbread",
+        "content": [
+          {
+            "type": "text",
+            "text": "Introducing our NEW seeded sourdough!!! 🍞✨ Baked fresh every morning, it's the loaf you've been waiting for. Don't miss out, order now! #sourdough #bakery #freshbread"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-05-02",
+        "sender": "human",
+        "created_at": "2026-05-12T09:10:00.000000Z",
+        "updated_at": "2026-05-12T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "No emojis please. Too salesy, and no hashtags.",
+        "content": [
+          {
+            "type": "text",
+            "text": "No emojis please. Too salesy, and no hashtags."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-05-03",
+        "sender": "assistant",
+        "created_at": "2026-05-12T09:10:00.000000Z",
+        "updated_at": "2026-05-12T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "New this week: a seeded sourdough with a crisp crust and a soft, nutty crumb. Baked each morning at Crumb & Co.",
+        "content": [
+          {
+            "type": "text",
+            "text": "New this week: a seeded sourdough with a crisp crust and a soft, nutty crumb. Baked each morning at Crumb & Co."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-05-04",
+        "sender": "human",
+        "created_at": "2026-05-12T09:10:00.000000Z",
+        "updated_at": "2026-05-12T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Perfect.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Perfect."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uuid": "00000000-0000-4000-8000-000000000006",
+    "name": "",
+    "summary": "",
+    "created_at": "2026-06-02T09:10:00.000000Z",
+    "updated_at": "2026-06-02T09:10:00.000000Z",
+    "account": {
+      "uuid": "11111111-1111-4111-8111-111111111111"
+    },
+    "chat_messages": [
+      {
+        "uuid": "msg-06-00",
+        "sender": "human",
+        "created_at": "2026-06-02T09:10:00.000000Z",
+        "updated_at": "2026-06-02T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Write a caption for a post about Saturday pastries at the bakery, Crumb & Co.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Write a caption for a post about Saturday pastries at the bakery, Crumb & Co."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-06-01",
+        "sender": "assistant",
+        "created_at": "2026-06-02T09:10:00.000000Z",
+        "updated_at": "2026-06-02T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Treat yourself this Saturday!!! Our irresistible pastries are baked fresh and going FAST. Grab yours before they're gone! #pastries #crumbandco",
+        "content": [
+          {
+            "type": "text",
+            "text": "Treat yourself this Saturday!!! Our irresistible pastries are baked fresh and going FAST. Grab yours before they're gone! #pastries #crumbandco"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-06-02",
+        "sender": "human",
+        "created_at": "2026-06-02T09:10:00.000000Z",
+        "updated_at": "2026-06-02T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Too salesy. And no hashtags.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Too salesy. And no hashtags."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-06-03",
+        "sender": "assistant",
+        "created_at": "2026-06-02T09:10:00.000000Z",
+        "updated_at": "2026-06-02T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Saturday pastries are out of the oven at 8am. Cinnamon buns, almond croissants and a few cardamom knots.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Saturday pastries are out of the oven at 8am. Cinnamon buns, almond croissants and a few cardamom knots."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-06-04",
+        "sender": "human",
+        "created_at": "2026-06-02T09:10:00.000000Z",
+        "updated_at": "2026-06-02T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Now write one for Chatterwall with the opening hours.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Now write one for Chatterwall with the opening hours."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-06-05",
+        "sender": "assistant",
+        "created_at": "2026-06-02T09:10:00.000000Z",
+        "updated_at": "2026-06-02T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Saturday at Crumb & Co: pastries from 8am, open until 2pm.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Saturday at Crumb & Co: pastries from 8am, open until 2pm."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uuid": "00000000-0000-4000-8000-000000000007",
+    "name": "Quote email for Okafor",
+    "summary": "",
+    "created_at": "2026-02-24T09:10:00.000000Z",
+    "updated_at": "2026-02-24T09:10:00.000000Z",
+    "account": {
+      "uuid": "11111111-1111-4111-8111-111111111111"
+    },
+    "chat_messages": [
+      {
+        "uuid": "msg-07-00",
+        "sender": "human",
+        "created_at": "2026-02-24T09:10:00.000000Z",
+        "updated_at": "2026-02-24T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Write an email to Mr Okafor with a quote of 120 pounds for a full service of his bike. From Spoke & Chain, phone 020 7946 0958.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Write an email to Mr Okafor with a quote of 120 pounds for a full service of his bike. From Spoke & Chain, phone 020 7946 0958."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-07-01",
+        "sender": "assistant",
+        "created_at": "2026-02-24T09:10:00.000000Z",
+        "updated_at": "2026-02-24T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Dear Mr Okafor,\n\nI hope this finds you well. Further to your enquiry, please find below our quotation for the full service of your bicycle. The total cost will be £120. Please do not hesitate to contact us should you have any questions.\n\nYours sincerely,\nSpoke & Chain",
+        "content": [
+          {
+            "type": "text",
+            "text": "Dear Mr Okafor,\n\nI hope this finds you well. Further to your enquiry, please find below our quotation for the full service of your bicycle. The total cost will be £120. Please do not hesitate to contact us should you have any questions.\n\nYours sincerely,\nSpoke & Chain"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-07-02",
+        "sender": "human",
+        "created_at": "2026-02-24T09:10:00.000000Z",
+        "updated_at": "2026-02-24T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Too formal. Shorter. Don't start with 'I hope this finds you well'.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Too formal. Shorter. Don't start with 'I hope this finds you well'."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-07-03",
+        "sender": "assistant",
+        "created_at": "2026-02-24T09:10:00.000000Z",
+        "updated_at": "2026-02-24T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Hi Mr Okafor,\n\nA full service for your bike is £120. Want me to book you in?\n\nTomasz, Spoke & Chain",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hi Mr Okafor,\n\nA full service for your bike is £120. Want me to book you in?\n\nTomasz, Spoke & Chain"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-07-04",
+        "sender": "human",
+        "created_at": "2026-02-24T09:10:00.000000Z",
+        "updated_at": "2026-02-24T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Good.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Good."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uuid": "00000000-0000-4000-8000-000000000008",
+    "name": "Parts delay email",
+    "summary": "",
+    "created_at": "2026-03-30T09:10:00.000000Z",
+    "updated_at": "2026-03-30T09:10:00.000000Z",
+    "account": {
+      "uuid": "11111111-1111-4111-8111-111111111111"
+    },
+    "chat_messages": [
+      {
+        "uuid": "msg-08-00",
+        "sender": "human",
+        "created_at": "2026-03-30T09:10:00.000000Z",
+        "updated_at": "2026-03-30T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Email a customer that the replacement chainring for their bike at Spoke & Chain is delayed a week.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Email a customer that the replacement chainring for their bike at Spoke & Chain is delayed a week."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-08-01",
+        "sender": "assistant",
+        "created_at": "2026-03-30T09:10:00.000000Z",
+        "updated_at": "2026-03-30T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Dear customer,\n\nWe regret to inform you that the chainring for your bicycle has been delayed by approximately one week due to supplier issues. We apologise for any inconvenience this may cause!\n\nRegards,\nSpoke & Chain",
+        "content": [
+          {
+            "type": "text",
+            "text": "Dear customer,\n\nWe regret to inform you that the chainring for your bicycle has been delayed by approximately one week due to supplier issues. We apologise for any inconvenience this may cause!\n\nRegards,\nSpoke & Chain"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-08-02",
+        "sender": "human",
+        "created_at": "2026-03-30T09:10:00.000000Z",
+        "updated_at": "2026-03-30T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Shorter please. No exclamation marks.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Shorter please. No exclamation marks."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-08-03",
+        "sender": "assistant",
+        "created_at": "2026-03-30T09:10:00.000000Z",
+        "updated_at": "2026-03-30T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Hi,\n\nThe chainring for your bike is a week late. I'll message you the day it arrives.\n\nSpoke & Chain",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hi,\n\nThe chainring for your bike is a week late. I'll message you the day it arrives.\n\nSpoke & Chain"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-08-04",
+        "sender": "human",
+        "created_at": "2026-03-30T09:10:00.000000Z",
+        "updated_at": "2026-03-30T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Great.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Great."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uuid": "00000000-0000-4000-8000-000000000009",
+    "name": "Review response email",
+    "summary": "",
+    "created_at": "2026-05-05T09:10:00.000000Z",
+    "updated_at": "2026-05-05T09:10:00.000000Z",
+    "account": {
+      "uuid": "11111111-1111-4111-8111-111111111111"
+    },
+    "chat_messages": [
+      {
+        "uuid": "msg-09-00",
+        "sender": "human",
+        "created_at": "2026-05-05T09:10:00.000000Z",
+        "updated_at": "2026-05-05T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Write an email thanking a customer for a five star review of Spoke & Chain.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Write an email thanking a customer for a five star review of Spoke & Chain."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-09-01",
+        "sender": "assistant",
+        "created_at": "2026-05-05T09:10:00.000000Z",
+        "updated_at": "2026-05-05T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Dear valued customer,\n\nI hope this finds you well. We are absolutely delighted by your wonderful five star review! Your kind words mean the world to our dedicated team!\n\nWith warmest regards,\nSpoke & Chain",
+        "content": [
+          {
+            "type": "text",
+            "text": "Dear valued customer,\n\nI hope this finds you well. We are absolutely delighted by your wonderful five star review! Your kind words mean the world to our dedicated team!\n\nWith warmest regards,\nSpoke & Chain"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-09-02",
+        "sender": "human",
+        "created_at": "2026-05-05T09:10:00.000000Z",
+        "updated_at": "2026-05-05T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Stop using 'I hope this finds you well'. Sign off with 'Cheers, Tomasz'.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Stop using 'I hope this finds you well'. Sign off with 'Cheers, Tomasz'."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-09-03",
+        "sender": "assistant",
+        "created_at": "2026-05-05T09:10:00.000000Z",
+        "updated_at": "2026-05-05T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Hi,\n\nThanks for the five star review, it made our week.\n\nCheers, Tomasz",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hi,\n\nThanks for the five star review, it made our week.\n\nCheers, Tomasz"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-09-04",
+        "sender": "human",
+        "created_at": "2026-05-05T09:10:00.000000Z",
+        "updated_at": "2026-05-05T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Nice. Now draft the same thing for a four star review.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Nice. Now draft the same thing for a four star review."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-09-05",
+        "sender": "assistant",
+        "created_at": "2026-05-05T09:10:00.000000Z",
+        "updated_at": "2026-05-05T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Hi,\n\nThanks for the four star review. If anything could have been better, tell me and I'll fix it.\n\nCheers, Tomasz",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hi,\n\nThanks for the four star review. If anything could have been better, tell me and I'll fix it.\n\nCheers, Tomasz"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uuid": "00000000-0000-4000-8000-000000000010",
+    "name": "Booking confirmation email",
+    "summary": "",
+    "created_at": "2026-07-14T09:10:00.000000Z",
+    "updated_at": "2026-07-14T09:10:00.000000Z",
+    "account": {
+      "uuid": "11111111-1111-4111-8111-111111111111"
+    },
+    "chat_messages": [
+      {
+        "uuid": "msg-10-00",
+        "sender": "human",
+        "created_at": "2026-07-14T09:10:00.000000Z",
+        "updated_at": "2026-07-14T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Write a booking confirmation email for a bike repair slot at Spoke & Chain on Thursday.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Write a booking confirmation email for a bike repair slot at Spoke & Chain on Thursday."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-10-01",
+        "sender": "assistant",
+        "created_at": "2026-07-14T09:10:00.000000Z",
+        "updated_at": "2026-07-14T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Dear customer,\n\nThis email confirms your booking at Spoke & Chain for Thursday. We look forward to welcoming you to our workshop! Please arrive ten minutes early so that we can complete the paperwork before your appointment begins, and bring your bike lock.\n\nBest regards,\nSpoke & Chain",
+        "content": [
+          {
+            "type": "text",
+            "text": "Dear customer,\n\nThis email confirms your booking at Spoke & Chain for Thursday. We look forward to welcoming you to our workshop! Please arrive ten minutes early so that we can complete the paperwork before your appointment begins, and bring your bike lock.\n\nBest regards,\nSpoke & Chain"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-10-02",
+        "sender": "human",
+        "created_at": "2026-07-14T09:10:00.000000Z",
+        "updated_at": "2026-07-14T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Too long. No exclamation marks.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Too long. No exclamation marks."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-10-03",
+        "sender": "assistant",
+        "created_at": "2026-07-14T09:10:00.000000Z",
+        "updated_at": "2026-07-14T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Hi,\n\nYour bike repair is booked for Thursday at Spoke & Chain. Please arrive ten minutes early.\n\nSpoke & Chain",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hi,\n\nYour bike repair is booked for Thursday at Spoke & Chain. Please arrive ten minutes early.\n\nSpoke & Chain"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-10-04",
+        "sender": "human",
+        "created_at": "2026-07-14T09:10:00.000000Z",
+        "updated_at": "2026-07-14T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "I want it more casual.",
+        "content": [
+          {
+            "type": "text",
+            "text": "I want it more casual."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-10-05",
+        "sender": "assistant",
+        "created_at": "2026-07-14T09:10:00.000000Z",
+        "updated_at": "2026-07-14T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Hi,\n\nYou're booked in on Thursday at Spoke & Chain. Turn up ten minutes early if you can.\n\nSpoke & Chain",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hi,\n\nYou're booked in on Thursday at Spoke & Chain. Turn up ten minutes early if you can.\n\nSpoke & Chain"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uuid": "00000000-0000-4000-8000-000000000011",
+    "name": "Servicing FAQ for the website",
+    "summary": "",
+    "created_at": "2026-08-19T09:10:00.000000Z",
+    "updated_at": "2026-08-19T09:10:00.000000Z",
+    "account": {
+      "uuid": "11111111-1111-4111-8111-111111111111"
+    },
+    "chat_messages": [
+      {
+        "uuid": "msg-11-00",
+        "sender": "human",
+        "created_at": "2026-08-19T09:10:00.000000Z",
+        "updated_at": "2026-08-19T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Write a short FAQ document about bike servicing for the Spoke & Chain website.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Write a short FAQ document about bike servicing for the Spoke & Chain website."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-11-01",
+        "sender": "assistant",
+        "created_at": "2026-08-19T09:10:00.000000Z",
+        "updated_at": "2026-08-19T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Q: What does a full service include?\nA: A full service comprises a drivetrain ultrasonic clean, derailleur indexing, hub bearing adjustment and a torque check of all fasteners.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Q: What does a full service include?\nA: A full service comprises a drivetrain ultrasonic clean, derailleur indexing, hub bearing adjustment and a torque check of all fasteners."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-11-02",
+        "sender": "human",
+        "created_at": "2026-08-19T09:10:00.000000Z",
+        "updated_at": "2026-08-19T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Too much jargon. Write it for people who just ride to work.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Too much jargon. Write it for people who just ride to work."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-11-03",
+        "sender": "assistant",
+        "created_at": "2026-08-19T09:10:00.000000Z",
+        "updated_at": "2026-08-19T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Q: What does a full service include?\nA: We clean and adjust everything that moves, so your bike shifts and stops properly again.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Q: What does a full service include?\nA: We clean and adjust everything that moves, so your bike shifts and stops properly again."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uuid": "00000000-0000-4000-8000-000000000012",
+    "name": "Packing list for Tarnholt",
+    "summary": "",
+    "created_at": "2026-09-08T09:10:00.000000Z",
+    "updated_at": "2026-09-08T09:10:00.000000Z",
+    "account": {
+      "uuid": "11111111-1111-4111-8111-111111111111"
+    },
+    "chat_messages": [
+      {
+        "uuid": "msg-12-00",
+        "sender": "human",
+        "created_at": "2026-09-08T09:10:00.000000Z",
+        "updated_at": "2026-09-08T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Give me a packing list for four days in Tarnholt in October.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Give me a packing list for four days in Tarnholt in October."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-12-01",
+        "sender": "assistant",
+        "created_at": "2026-09-08T09:10:00.000000Z",
+        "updated_at": "2026-09-08T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Here is a thorough list covering clothing, toiletries, electronics, documents, and a few extras you might not have considered, with notes on each item and why it matters for a short autumn city break.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Here is a thorough list covering clothing, toiletries, electronics, documents, and a few extras you might not have considered, with notes on each item and why it matters for a short autumn city break."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-12-02",
+        "sender": "human",
+        "created_at": "2026-09-08T09:10:00.000000Z",
+        "updated_at": "2026-09-08T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "What's the weather usually like then?",
+        "content": [
+          {
+            "type": "text",
+            "text": "What's the weather usually like then?"
+          }
+        ]
+      },
+      {
+        "uuid": "msg-12-03",
+        "sender": "assistant",
+        "created_at": "2026-09-08T09:10:00.000000Z",
+        "updated_at": "2026-09-08T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Mild, around 20C by day, with some rain.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Mild, around 20C by day, with some rain."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-12-04",
+        "sender": "human",
+        "created_at": "2026-09-08T09:10:00.000000Z",
+        "updated_at": "2026-09-08T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Too long. Just the top ten items.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Too long. Just the top ten items."
+          }
+        ]
+      },
+      {
+        "uuid": "msg-12-05",
+        "sender": "assistant",
+        "created_at": "2026-09-08T09:10:00.000000Z",
+        "updated_at": "2026-09-08T09:10:00.000000Z",
+        "attachments": [],
+        "files": [],
+        "text": "Light rain jacket, comfortable shoes, two layers, chargers, passport, adapter, sunglasses, small umbrella, day bag, toiletries.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Light rain jacket, comfortable shoes, two layers, chargers, passport, adapter, sunglasses, small umbrella, day bag, toiletries."
+          }
+        ]
+      }
+    ]
+  }
+]

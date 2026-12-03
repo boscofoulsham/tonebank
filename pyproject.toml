@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tonebank"
+version = "0.1.0"
+description = "Turn the corrections you keep giving Claude into reusable style skills, harvested locally from your claude.ai export and Claude Code sessions."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Bosco Foulsham" }]
+keywords = ["claude", "claude-code", "agent-skills", "skills", "style", "tone", "corrections", "claude-ai-export"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Text Processing",
+]
+# tomli: tomllib is only in the standard library from Python 3.11; this is the same parser backported.
+dependencies = ["tomli>=2.0; python_version < '3.11'"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "pyyaml>=6"]
+
+[project.urls]
+Homepage = "https://github.com/boscofoulsham/tonebank"
+Repository = "https://github.com/boscofoulsham/tonebank"
+Issues = "https://github.com/boscofoulsham/tonebank/issues"
+
+[project.scripts]
+tonebank = "tonebank.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tonebank"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"examples/claude-export.zip" = "tonebank/_examples/claude-export.zip"
+"examples/tonebank.toml" = "tonebank/_examples/tonebank.toml"
+"examples/claude-code" = "tonebank/_examples/claude-code"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/README.md", "/LICENSE", "/CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["tonebank"]
+branch = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+# long string literals (demo prose, help text) cannot be wrapped by the formatter
+ignore = ["E501"]

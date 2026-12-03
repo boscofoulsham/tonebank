@@ -1,0 +1,409 @@
+"""Readers for claude.ai exports, Claude Code session logs and plain transcripts.
+
+Format sources (checked 3 Dec 2026):
+- claude.ai export. How to export: https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data
+  That article does NOT document the file schema. The shape parsed here
+  (conversations.json = array of {uuid, name, created_at, chat_messages[]}, each message with
+  sender "human"/"assistant", `text` and/or `content[]` blocks of {type: "text", text}) comes from
+  third-party importers that read real exports, e.g.
+  https://docs.rs/pond-db/0.3.2/src/pond/adapter/claude_ai_export.rs.html
+  It is unofficial and may change, so the parser is tolerant and skips what it does not understand.
+  The help article says large exports may be split across several ZIP files, so several sources
+  can be given and conversations are de-duplicated by uuid.
+- Claude Code session JSONL (~/.claude/projects/<project>/<session>.jsonl): Anthropic does not publish
+  a schema for it. Field names (type, message.role, message.content, isMeta, isSidechain,
+  isCompactSummary, timestamp, sessionId) follow community write-ups, e.g.
+  https://lin-guanguo.github.io/llm-memory-research/agent-cli/claude-session-file-schema/
+  and are unverified against any official document.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from .errors import UserError
+from .models import Conversation, Turn
+
+MAX_JSON_BYTES = 1024**3  # refuse a single conversations file bigger than 1 GiB
+_CONV_NAME = re.compile(r"^conversations(?:-\d+)?\.json$", re.I)
+
+_HUMAN = {"human", "user"}
+_ASSISTANT = {"assistant", "claude"}
+
+
+def parse_ts(value: Any) -> datetime | None:
+    """Tolerant ISO 8601 parser that also works on Python 3.10 (no 'Z', odd fractions)."""
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        try:
+            seconds = value / 1000 if value > 1e11 else value
+            return datetime.fromtimestamp(seconds, tz=timezone.utc)
+        except (OverflowError, OSError, ValueError):
+            return None
+    if not isinstance(value, str) or not value.strip():
+        return None
+    s = value.strip()
+    if s.endswith(("Z", "z")):
+        s = s[:-1] + "+00:00"
+    s = re.sub(r"\.(\d+)", lambda m: "." + (m.group(1) + "000000")[:6], s, count=1)
+    try:
+        dt = datetime.fromisoformat(s)
+    except ValueError:
+        return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def _clean_turns(turns: list[Turn]) -> list[Turn]:
+    """Drop empty turns and merge consecutive turns from the same role."""
+    out: list[Turn] = []
+    for t in turns:
+        text = t.text.strip()
+        if not text:
+            continue
+        if out and out[-1].role == t.role:
+            out[-1].text += "\n\n" + text
+        else:
+            out.append(Turn(t.role, text, t.ts))
+    return out
+
+
+def _title(title: Any, turns: list[Turn], fallback: str) -> str:
+    if isinstance(title, str) and title.strip():
+        return " ".join(title.split())
+    for t in turns:
+        if t.role == "human":
+            first = " ".join(t.text.split())
+            return first[:60] + ("..." if len(first) > 60 else "")
+    return fallback
+
+
+# ---------------------------------------------------------------- claude.ai export
+
+
+def _message_text(msg: dict[str, Any]) -> str:
+    blocks = msg.get("content")
+    parts: list[str] = []
+    if isinstance(blocks, list):
+        for b in blocks:
+            if isinstance(b, str):
+                parts.append(b)
+            elif isinstance(b, dict) and b.get("type") == "text" and isinstance(b.get("text"), str):
+                parts.append(b["text"])
+    elif isinstance(blocks, str):
+        parts.append(blocks)
+    joined = "\n\n".join(p for p in parts if p.strip())
+    if joined:
+        return joined
+    text = msg.get("text")
+    return text if isinstance(text, str) else ""
+
+
+def parse_claude_ai_data(data: Any, origin: str = "") -> tuple[list[Conversation], list[str]]:
+    """Parse the decoded JSON of one conversations file. Returns (conversations, warnings)."""
+    warnings: list[str] = []
+    if isinstance(data, dict):
+        if isinstance(data.get("conversations"), list):
+            data = data["conversations"]
+        elif "chat_messages" in data or "messages" in data:
+            data = [data]
+        else:
+            raise UserError(f"{origin or 'export'}: expected a list of conversations, found an object")
+    if not isinstance(data, list):
+        raise UserError(f"{origin or 'export'}: expected a list of conversations")
+    convs: list[Conversation] = []
+    for i, c in enumerate(data):
+        if not isinstance(c, dict):
+            warnings.append(f"{origin}: conversation #{i} is not an object, skipped")
+            continue
+        msgs = c.get("chat_messages", c.get("messages"))
+        if not isinstance(msgs, list):
+            warnings.append(f"{origin}: conversation #{i} has no chat_messages list, skipped")
+            continue
+        turns: list[Turn] = []
+        for m in msgs:
+            if not isinstance(m, dict):
+                continue
+            who = m.get("sender", m.get("role"))
+            who = who.lower() if isinstance(who, str) else ""
+            if who in _HUMAN:
+                role = "human"
+            elif who in _ASSISTANT:
+                role = "assistant"
+            else:
+                continue
+            # attachments (pasted file contents) are deliberately ignored: they are not the user's wording
+            turns.append(Turn(role, _message_text(m), parse_ts(m.get("created_at"))))
+        turns = _clean_turns(turns)
+        if not turns:
+            continue
+        cid = c.get("uuid") if isinstance(c.get("uuid"), str) and c.get("uuid") else f"{origin}#{i}"
+        convs.append(
+            Conversation(
+                id=cid,
+                title=_title(c.get("name"), turns, f"conversation {i + 1}"),
+                created=parse_ts(c.get("created_at")) or turns[0].ts,
+                turns=turns,
+                source="claude.ai",
+                origin=origin,
+            )
+        )
+    return convs, warnings
+
+
+def _loads(raw: bytes, origin: str) -> Any:
+    try:
+        return json.loads(raw.decode("utf-8-sig"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as e:
+        raise UserError(f"{origin}: not valid JSON ({e})") from e
+
+
+def load_claude_ai(path: Path) -> tuple[list[Conversation], list[str]]:
+    """Load a claude.ai export from a .zip, an extracted folder, or a conversations.json file."""
+    raws: list[tuple[str, bytes]] = []
+    if path.is_dir():
+        files = sorted(p for p in path.rglob("*.json") if _CONV_NAME.match(p.name))
+        for p in files:
+            if p.stat().st_size > MAX_JSON_BYTES:
+                raise UserError(f"{p}: larger than 1 GiB, refusing to load")
+            raws.append((str(p), p.read_bytes()))
+    elif zipfile.is_zipfile(path):
+        with zipfile.ZipFile(path) as zf:
+            for info in sorted(zf.infolist(), key=lambda i: i.filename):
+                if info.is_dir() or not _CONV_NAME.match(os.path.basename(info.filename)):
+                    continue
+                if info.file_size > MAX_JSON_BYTES:
+                    raise UserError(f"{path}:{info.filename}: larger than 1 GiB, refusing to load")
+                raws.append((f"{path}:{info.filename}", zf.read(info)))  # read in memory, never extracted
+    elif path.is_file():
+        if path.stat().st_size > MAX_JSON_BYTES:
+            raise UserError(f"{path}: larger than 1 GiB, refusing to load")
+        raws.append((str(path), path.read_bytes()))
+    if not raws:
+        raise UserError(f"{path}: no conversations.json found (expected a claude.ai export zip or folder)")
+    convs: list[Conversation] = []
+    warnings: list[str] = []
+    seen: set[str] = set()
+    for origin, raw in raws:
+        cs, ws = parse_claude_ai_data(_loads(raw, origin), origin)
+        warnings += ws
+        for c in cs:
+            if c.id not in seen:
+                seen.add(c.id)
+                convs.append(c)
+    return convs, warnings
+
+
+# ---------------------------------------------------------------- Claude Code JSONL
+
+_SYSTEM_REMINDER = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
+_NOISE_PREFIXES = (
+    "<command-name>",
+    "<command-message>",
+    "<command-args>",
+    "<local-command",
+    "<bash-input>",
+    "<bash-stdout>",
+    "<bash-stderr>",
+    "<user-prompt-submit-hook>",
+    "Caveat:",
+    "[Request interrupted",
+)
+
+
+def _blocks_text(content: Any) -> tuple[str, bool]:
+    """Return (text from text blocks, whether any tool_result block was present)."""
+    if isinstance(content, str):
+        return content, False
+    parts: list[str] = []
+    tool_result = False
+    if isinstance(content, list):
+        for b in content:
+            if isinstance(b, dict):
+                if b.get("type") == "text" and isinstance(b.get("text"), str):
+                    parts.append(b["text"])
+                elif b.get("type") == "tool_result":
+                    tool_result = True
+            elif isinstance(b, str):
+                parts.append(b)
+    return "\n\n".join(parts), tool_result
+
+
+def parse_claude_code_lines(lines: list[str], origin: str) -> tuple[Conversation | None, int]:
+    """Parse the lines of one session file. Returns (conversation or None, malformed line count)."""
+    turns: list[Turn] = []
+    bad = 0
+    session_id = ""
+    summary = ""
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            bad += 1
+            continue
+        if not isinstance(ev, dict):
+            bad += 1
+            continue
+        typ = ev.get("type")
+        if typ == "summary" and isinstance(ev.get("summary"), str):
+            summary = summary or ev["summary"]
+            continue
+        if typ not in ("user", "assistant"):
+            continue
+        if ev.get("isMeta") or ev.get("isSidechain") or ev.get("isCompactSummary"):
+            continue
+        if ev.get("isVisibleInTranscriptOnly"):
+            continue
+        if isinstance(ev.get("sessionId"), str):
+            session_id = session_id or ev["sessionId"]
+        msg = ev.get("message")
+        if not isinstance(msg, dict):
+            continue
+        if msg.get("model") == "<synthetic>":
+            continue
+        text, has_tool_result = _blocks_text(msg.get("content"))
+        text = _SYSTEM_REMINDER.sub("", text).strip()
+        if typ == "user":
+            if has_tool_result and not text:
+                continue
+            if not text or text.startswith(_NOISE_PREFIXES):
+                continue
+            role = "human"
+        else:
+            if not text:
+                continue
+            role = "assistant"
+        turns.append(Turn(role, text, parse_ts(ev.get("timestamp"))))
+    turns = _clean_turns(turns)
+    if not turns:
+        return None, bad
+    stem = Path(origin).stem
+    return (
+        Conversation(
+            id=session_id or stem,
+            title=_title(summary, turns, stem),
+            created=next((t.ts for t in turns if t.ts), None),
+            turns=turns,
+            source="claude-code",
+            origin=origin,
+        ),
+        bad,
+    )
+
+
+def default_claude_code_dir() -> Path:
+    # CLAUDE_CONFIG_DIR is documented by Claude Code as the config directory override;
+    # not exercised against a real install here.
+    base = os.environ.get("CLAUDE_CONFIG_DIR")
+    return (Path(base) if base else Path.home() / ".claude") / "projects"
+
+
+def load_claude_code(path: Path) -> tuple[list[Conversation], list[str]]:
+    """Load sessions from a projects directory (<dir>/<project>/*.jsonl) or a single .jsonl file."""
+    if path.is_file():
+        files = [path]
+    elif path.is_dir():
+        files = sorted([*path.glob("*/*.jsonl"), *path.glob("*.jsonl")])
+    else:
+        raise UserError(f"Claude Code directory not found: {path}")
+    convs: list[Conversation] = []
+    warnings: list[str] = []
+    for f in files:
+        try:
+            lines = f.read_text(encoding="utf-8", errors="replace").splitlines()
+        except OSError as e:
+            warnings.append(f"{f}: cannot read ({e}), skipped")
+            continue
+        conv, bad = parse_claude_code_lines(lines, str(f))
+        if bad:
+            warnings.append(f"{f}: skipped {bad} malformed line(s)")
+        if conv:
+            convs.append(conv)
+    return convs, warnings
+
+
+# ---------------------------------------------------------------- plain transcripts
+
+_MARKER = re.compile(r"^\s*(?:[#>*_\s]*)(user|human|assistant|claude)\s*(?:\*\*|__)?\s*:\s*(?:\*\*|__)?\s*(.*)$", re.I)
+_MARKER_HEADING = re.compile(r"^\s*#{1,6}\s*(user|human|assistant|claude)\s*$", re.I)
+
+
+def parse_transcript_text(text: str, origin: str) -> Conversation | None:
+    turns: list[Turn] = []
+    role: str | None = None
+    buf: list[str] = []
+
+    def flush() -> None:
+        if role is not None:
+            turns.append(Turn(role, "\n".join(buf)))
+
+    for line in text.splitlines():
+        m = _MARKER.match(line)
+        h = _MARKER_HEADING.match(line)
+        if m or h:
+            flush()
+            who = (m or h).group(1).lower()  # type: ignore[union-attr]
+            role = "human" if who in _HUMAN else "assistant"
+            buf = [m.group(2)] if m else []
+        elif role is not None:
+            buf.append(line)
+    flush()
+    turns = _clean_turns(turns)
+    if not turns:
+        return None
+    stem = Path(origin).stem
+    return Conversation(stem, _title(None, turns, stem), None, turns, "transcript", origin)
+
+
+def load_transcripts(path: Path) -> tuple[list[Conversation], list[str]]:
+    files = [path] if path.is_file() else sorted([*path.rglob("*.md"), *path.rglob("*.txt")])
+    convs: list[Conversation] = []
+    warnings: list[str] = []
+    for f in files:
+        try:
+            conv = parse_transcript_text(f.read_text(encoding="utf-8", errors="replace"), str(f))
+        except OSError as e:
+            warnings.append(f"{f}: cannot read ({e}), skipped")
+            continue
+        if conv:
+            convs.append(conv)
+    return convs, warnings
+
+
+# ---------------------------------------------------------------- dispatch
+
+
+def load_source(path: Path) -> tuple[list[Conversation], list[str]]:
+    """Work out what `path` is and load it."""
+    if not path.exists():
+        raise UserError(f"not found: {path}")
+    if path.is_dir():
+        if any(_CONV_NAME.match(p.name) for p in path.rglob("*.json")):
+            return load_claude_ai(path)
+        if any(path.rglob("*.jsonl")):
+            return load_claude_code(path)
+        convs, warnings = load_transcripts(path)
+        if not convs:
+            raise UserError(
+                f"{path}: nothing recognisable (looked for conversations.json, *.jsonl, and "
+                "*.md/*.txt transcripts with 'User:'/'Assistant:' markers)"
+            )
+        return convs, warnings
+    suffix = path.suffix.lower()
+    if suffix == ".zip" or zipfile.is_zipfile(path):
+        return load_claude_ai(path)
+    if suffix == ".json":
+        return load_claude_ai(path)
+    if suffix == ".jsonl":
+        return load_claude_code(path)
+    convs, warnings = load_transcripts(path)
+    if not convs:
+        raise UserError(f"{path}: no 'User:'/'Assistant:' turns found")
+    return convs, warnings

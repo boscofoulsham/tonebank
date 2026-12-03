@@ -1,0 +1,445 @@
+"""Command line interface. Exit codes: 0 ok, 1 build conflicts/`--check` drift, 2 usage or input error."""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import json
+import sys
+from pathlib import Path
+
+from . import __version__
+from . import candidates as cand
+from .build import STATE_FILE, build, load_state
+from .config import Config, load_config
+from .errors import UserError
+from .harvest import HarvestResult, harvest, parse_since, today
+from .models import Conversation
+from .parsers import default_claude_code_dir, load_claude_code, load_source
+from .polish import make_polisher
+
+DEFAULT_OUT = "tonebank"
+EXIT_HELP = """exit codes:
+  0  success
+  1  build refused (files would be overwritten; use --force) or --check found drift
+  2  usage or input error (bad path, bad config, nothing to do)
+"""
+
+
+def _err(msg: str) -> None:
+    print(msg, file=sys.stderr)
+
+
+def _add_common(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--version", action="version", version=f"tonebank {__version__}")
+    p.add_argument("--config", metavar="FILE", help="config file (default: ./tonebank.toml if it exists)")
+    p.add_argument("--out", default=DEFAULT_OUT, metavar="DIR", help=f"working directory (default: {DEFAULT_OUT})")
+    p.add_argument("--json", action="store_true", help="machine-readable output on stdout")
+
+
+def build_parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(
+        prog="tonebank",
+        description="Turn the corrections you keep giving Claude into reusable style skills. Everything runs locally.",
+        epilog=EXIT_HELP,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    ap.add_argument("--version", action="version", version=f"tonebank {__version__}")
+    sub = ap.add_subparsers(dest="command", metavar="<command>")
+
+    h = sub.add_parser(
+        "harvest",
+        help="find corrections in your chats and write candidates.md",
+        description="Read a claude.ai export (zip or folder), Claude Code sessions, or text transcripts, "
+        "detect your corrections, and write a ranked candidates.md for you to review. "
+        "Nothing is written into skills.",
+        epilog=EXIT_HELP,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    _add_common(h)
+    h.add_argument(
+        "source", nargs="*", help="export .zip, extracted folder, conversations.json, .jsonl, or transcript .md/.txt"
+    )
+    h.add_argument("--claude-code", action="store_true", help="also read Claude Code sessions")
+    h.add_argument(
+        "--claude-code-dir",
+        metavar="DIR",
+        help="Claude Code projects dir (default: ~/.claude/projects); implies --claude-code",
+    )
+    h.add_argument("--since", metavar="DATE", help="only conversations created on or after DATE (YYYY-MM-DD)")
+    h.add_argument("--scope", action="append", metavar="NAME", help="only this scope (repeatable)")
+    h.add_argument(
+        "--min-seen", type=int, default=1, metavar="N", help="hide rules seen in fewer than N conversations (default 1)"
+    )
+    h.add_argument(
+        "--redact-name", action="append", default=[], metavar="NAME", help="extra name to redact (repeatable)"
+    )
+    mode = h.add_mutually_exclusive_group()
+    mode.add_argument("--merge", action="store_true", help="if candidates.md exists, keep its ticks and edited wording")
+    mode.add_argument("--force", action="store_true", help="replace an existing candidates.md")
+    h.add_argument("--dry-run", action="store_true", help="show what would be written, write nothing")
+    h.set_defaults(func=cmd_harvest)
+
+    b = sub.add_parser(
+        "build",
+        help="turn ticked rules into skills/<scope>-<task>-style/SKILL.md and STYLE.md",
+        description="Read candidates.md and write one SKILL.md per scope and task that has ticked rules, "
+        "plus STYLE.md and BUILD-CHANGELOG.md. Never overwrites a file it did not write or that you edited, "
+        "unless --force.",
+        epilog=EXIT_HELP,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    _add_common(b)
+    b.add_argument("--candidates", metavar="FILE", help="candidates file (default: <out>/candidates.md)")
+    b.add_argument(
+        "--skills-dir", metavar="DIR", help="where skill folders go (default: <out>/skills; e.g. ~/.claude/skills)"
+    )
+    b.add_argument("--dry-run", action="store_true", help="show what would be written, write nothing")
+    b.add_argument("--check", action="store_true", help="like --dry-run, and exit 1 if anything would change (for CI)")
+    b.add_argument("--force", action="store_true", help="overwrite files even if you edited them")
+    b.add_argument(
+        "--prune",
+        action="store_true",
+        help="delete skills tonebank wrote earlier that no longer have ticked rules (only if unedited)",
+    )
+    b.add_argument(
+        "--polish",
+        action="store_true",
+        help="tighten rule wording with one Anthropic API call per skill (needs ANTHROPIC_API_KEY; sends rule text only)",
+    )
+    b.add_argument("--model", metavar="ID", help="model for --polish (default from config, else claude-sonnet-5-5)")
+    b.set_defaults(func=cmd_build)
+
+    s = sub.add_parser(
+        "stats",
+        help="summarise the last harvest and build",
+        description="Summarise candidates.md and the last build.",
+        epilog=EXIT_HELP,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    _add_common(s)
+    s.add_argument("--candidates", metavar="FILE", help="candidates file (default: <out>/candidates.md)")
+    s.set_defaults(func=cmd_stats)
+
+    d = sub.add_parser(
+        "demo",
+        help="run the whole flow on the bundled invented data",
+        description="Harvest the bundled invented export, tick every rule seen in 2+ conversations "
+        "(you would do this by hand), build, and print the result. Needs an empty or missing --out directory.",
+        epilog=EXIT_HELP,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    d.add_argument("--version", action="version", version=f"tonebank {__version__}")
+    d.add_argument(
+        "--out", default="tonebank-demo", metavar="DIR", help="directory to write into (default: tonebank-demo)"
+    )
+    d.set_defaults(func=cmd_demo)
+    return ap
+
+
+# ------------------------------------------------------------------ helpers
+
+
+def _load_sources(args: argparse.Namespace) -> tuple[list[Conversation], list[str]]:
+    convs: list[Conversation] = []
+    warnings: list[str] = []
+    if not args.source and not (args.claude_code or args.claude_code_dir):
+        raise UserError("give a source (export zip/folder, transcript) or --claude-code")
+    for src in args.source:
+        c, w = load_source(Path(src).expanduser())
+        convs += c
+        warnings += w
+    if args.claude_code or args.claude_code_dir:
+        d = Path(args.claude_code_dir).expanduser() if args.claude_code_dir else default_claude_code_dir()
+        c, w = load_claude_code(d)
+        convs += c
+        warnings += w
+    return convs, warnings
+
+
+def _print_warnings(warnings: list[str]) -> None:
+    for w in warnings[:5]:
+        _err(f"warning: {w}")
+    if len(warnings) > 5:
+        _err(f"warning: ... and {len(warnings) - 5} more")
+
+
+def _summary(res: HarvestResult) -> str:
+    src = ", ".join(
+        f"{n} {label}"
+        for label, n in (
+            ("claude.ai", res.by_source.get("claude.ai", 0)),
+            ("Claude Code", res.by_source.get("claude-code", 0)),
+            ("transcript", res.by_source.get("transcript", 0)),
+        )
+        if n
+    )
+    lines = [
+        f"Read {res.conversations} conversation{'s' if res.conversations != 1 else ''}"
+        + (f" ({src})." if src else "."),
+        f"Found {res.corrections} correcting turn{'s' if res.corrections != 1 else ''}, "
+        f"{res.rules} rule sentence{'s' if res.rules != 1 else ''}, "
+        f"grouped into {len(res.candidates)} candidate rule{'s' if len(res.candidates) != 1 else ''}.",
+    ]
+    if res.skipped_long:
+        lines.append(f"Ignored {res.skipped_long} very long message(s) (over 1500 characters) as pasted material.")
+    if res.skipped_undated:
+        lines.append(f"Skipped {res.skipped_undated} conversation(s) with no date because --since was given.")
+    return "\n".join(lines)
+
+
+def _items_from(res: HarvestResult) -> list[cand.Item]:
+    return [cand.item_from_candidate(c) for c in res.candidates]
+
+
+# ------------------------------------------------------------------ commands
+
+
+def cmd_harvest(args: argparse.Namespace) -> int:
+    cfg = load_config(args.config)
+    cfg.redact_names += args.redact_name
+    since = parse_since(args.since) if args.since else None
+    if args.min_seen < 1:
+        raise UserError("--min-seen must be 1 or more")
+    out = Path(args.out)
+    path = out / "candidates.md"
+    convs, warnings = _load_sources(args)
+    res = harvest(convs, cfg, since, args.scope, args.min_seen)
+    if not res.conversations:
+        raise UserError("no conversations to read after filtering (check the source, --since and --scope)")
+    items = _items_from(res)
+    note = ""
+    exists = path.is_file()
+    if exists and not (args.merge or args.force or args.dry_run):
+        raise UserError(
+            f"{path} already exists. Use --merge to keep your ticks and edited wording, "
+            "or --force to replace it (or --dry-run to preview)."
+        )
+    if exists and args.merge:
+        old, _ = cand.parse(path.read_text(encoding="utf-8"))
+        items, matched, kept = cand.merge(old, items, cfg.similarity)
+        note = f"Merged with the existing file: {matched} rule(s) kept your ticks/wording, {kept} older ticked or hand-written rule(s) retained."
+    text = cand.render(items, res.stats(), cfg.scope_order())
+    if not args.dry_run:
+        out.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "path": str(path),
+                    "written": not args.dry_run,
+                    "stats": res.stats(),
+                    "candidates": [
+                        {
+                            "id": c.id,
+                            "scope": c.scope,
+                            "task": c.task,
+                            "text": c.text,
+                            "seen": c.seen,
+                            "occurrences": c.occurrences,
+                        }
+                        for c in res.candidates
+                    ],
+                },
+                indent=2,
+            )
+        )
+        _print_warnings(warnings + res.warnings)
+        return 0
+    print(_summary(res))
+    if note:
+        print(note)
+    if args.dry_run:
+        print(f"Dry run: would {'update' if exists else 'write'} {path} ({len(items)} rules). Nothing written.")
+        for it in items[:10]:
+            print(f"  [{it.scope}/{it.task}] {it.text} (seen in {it.seen})")
+        if len(items) > 10:
+            print(f"  ... and {len(items) - 10} more")
+    else:
+        print(f"Wrote {path}")
+        print("Next: open it, tick the rules you want, then run `tonebank build`.")
+    _print_warnings(warnings + res.warnings)
+    return 0
+
+
+def _read_items(path: Path) -> tuple[list[cand.Item], dict[str, int]]:
+    if not path.is_file():
+        raise UserError(f"{path} not found; run `tonebank harvest` first")
+    return cand.parse(path.read_text(encoding="utf-8"))
+
+
+def cmd_build(args: argparse.Namespace) -> int:
+    cfg: Config = load_config(args.config)
+    out = Path(args.out)
+    path = Path(args.candidates) if args.candidates else out / "candidates.md"
+    items, _ = _read_items(path)
+    skills_dir = Path(args.skills_dir).expanduser() if args.skills_dir else out / "skills"
+    polish = None
+    if args.polish:
+        polish = make_polisher(args.model or cfg.polish_model, lambda m: _err(f"warning: {m}"))
+    dry = args.dry_run or args.check
+    rep = build(
+        items, cfg, out, skills_dir, force=args.force, prune=args.prune, dry_run=dry, today=today(), polish=polish
+    )
+    code = 0
+    if rep.conflicts or args.check and rep.would_change:
+        code = 1
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "skills": rep.skills,
+                    "written": rep.written,
+                    "unchanged": rep.unchanged,
+                    "removed": rep.removed,
+                    "retired": rep.retired,
+                    "conflicts": rep.conflicts,
+                    "changes": rep.changes,
+                    "dry_run": dry,
+                },
+                indent=2,
+            )
+        )
+        return code
+    if rep.conflicts:
+        _err("Refusing to overwrite files that tonebank did not write or that you have edited:")
+        for c in rep.conflicts:
+            _err(f"  {c}")
+        _err("Nothing was written. Move them, or run again with --force to overwrite.")
+        return 1
+    verb = "Would write" if dry else "Wrote"
+    for w in rep.written:
+        print(f"{verb} {w}")
+    for r in rep.removed:
+        print(f"{'Would remove' if dry else 'Removed'} {r}")
+    for r in rep.retired:
+        print(f"Kept {r}: no ticked rules any more. It is still active; run with --prune to delete it.")
+    if not rep.written and not rep.removed:
+        print("No changes: skills already match the ticked rules.")
+    elif rep.changes:
+        print("Changes since the last build:")
+        for ln in rep.changes:
+            print(f"  {ln}")
+    if dry and not args.check:
+        print("Dry run: nothing written.")
+    if args.check and rep.would_change:
+        _err("check failed: skills are out of date with candidates.md (run `tonebank build`)")
+    return code
+
+
+def cmd_stats(args: argparse.Namespace) -> int:
+    out = Path(args.out)
+    path = Path(args.candidates) if args.candidates else out / "candidates.md"
+    items, hs = _read_items(path)
+    state = load_state(out)
+    accepted = [i for i in items if i.checked]
+    by_group: dict[str, dict[str, int]] = {}
+    for i in items:
+        g = by_group.setdefault(f"{i.scope}/{i.task}", {"rules": 0, "accepted": 0})
+        g["rules"] += 1
+        g["accepted"] += int(i.checked)
+    top = sorted((i for i in items if i.seen), key=lambda i: -(i.seen or 0))[:5]
+    data = {
+        "harvest": hs,
+        "rules": len(items),
+        "accepted": len(accepted),
+        "groups": by_group,
+        "top": [{"text": i.text, "seen": i.seen, "scope": i.scope, "task": i.task} for i in top],
+        "built_skills": sorted(state["skills"]),
+        "builds": state["build"],
+    }
+    if args.json:
+        print(json.dumps(data, indent=2))
+        return 0
+    if hs:
+        print(
+            f"Harvested {hs.get('conversations', 0)} conversations "
+            f"(claude.ai {hs.get('claude_ai', 0)}, Claude Code {hs.get('claude_code', 0)}, "
+            f"transcripts {hs.get('transcripts', 0)}); {hs.get('corrections', 0)} correcting turns."
+        )
+    print(f"Candidate rules: {len(items)} ({len(accepted)} accepted)")
+    for g, v in sorted(by_group.items()):
+        print(f"  {g}: {v['rules']} rules, {v['accepted']} accepted")
+    if top:
+        print("Most repeated:")
+        for i in top:
+            print(f"  seen in {i.seen}: {i.text}")
+    print(f"Built skills: {len(state['skills'])} (build #{state['build']})")
+    for n in sorted(state["skills"]):
+        print(f"  {n}")
+    return 0
+
+
+def _examples_dir() -> Path:
+    here = Path(__file__).resolve().parent
+    for p in (here / "_examples", here.parents[1] / "examples"):
+        if (p / "claude-export.zip").is_file():
+            return p
+    raise UserError("bundled examples not found (broken install?)")
+
+
+def cmd_demo(args: argparse.Namespace) -> int:
+    out = Path(args.out)
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        raise UserError(f"{out} already exists and is not empty; choose another --out or remove it")
+    ex = _examples_dir()
+    cfg = load_config(ex / "tonebank.toml")
+    convs, warnings = load_source(ex / "claude-export.zip")
+    c2, w2 = load_claude_code(ex / "claude-code")
+    convs += c2
+    res = harvest(convs, cfg)
+    items = _items_from(res)
+    ticked = 0
+    for it in items:
+        if (it.seen or 0) >= 2:
+            it.checked = True
+            ticked += 1
+    out.mkdir(parents=True, exist_ok=True)
+    cpath = out / "candidates.md"
+    text = cand.render(items, res.stats(), cfg.scope_order())
+    cpath.write_text(text, encoding="utf-8")
+    print(_summary(res))
+    print(f"Demo only: ticked the {ticked} rules seen in 2+ conversations (you would do this by hand).")
+    print()
+    print(f"== {cpath} (excerpt) ==")
+    lines = text.splitlines()
+    print("\n".join(lines[:34]))
+    print("...")
+    print()
+    rep = build(items, cfg, out, out / "skills", today=today())
+    print(f"== tonebank build: wrote {len(rep.written)} files ==")
+    for w in rep.written:
+        print(f"  {w}")
+    print()
+    first = out / "skills" / "bakery-email-style" / "SKILL.md"
+    print(f"== {first} ==")
+    print(first.read_text(encoding="utf-8").rstrip())
+    print()
+    print("Note: the bundled Claude Code session contains one deliberately malformed line; it is skipped.")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            with contextlib.suppress(ValueError, OSError):
+                stream.reconfigure(encoding="utf-8", errors="replace")
+    ap = build_parser()
+    args = ap.parse_args(argv)
+    if not getattr(args, "command", None):
+        ap.print_help()
+        return 2
+    try:
+        return int(args.func(args))
+    except UserError as e:
+        _err(f"tonebank: error: {e}")
+        return 2
+    except (OSError, UnicodeError) as e:
+        _err(f"tonebank: error: {e}")
+        return 2
+    except BrokenPipeError:  # pragma: no cover
+        return 0
+
+
+__all__ = ["main", "build_parser", "STATE_FILE"]

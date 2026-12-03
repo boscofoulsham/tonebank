@@ -1,0 +1,491 @@
+"""Deterministic, explainable correction detection and rule extraction.
+
+A human turn that directly follows an assistant turn is scored sentence by sentence against a
+fixed list of lexical cues (see CUES). Each cue has a score weight and an "action" weight: the
+score decides whether the turn is a correction at all, the action weight decides whether a
+sentence states something reusable enough to become a rule. Nothing here calls a model.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from .models import Conversation, Pair, Turn
+
+MAX_TURN_CHARS = 1500  # longer human turns are treated as pasted material / new tasks
+
+ADJ = (
+    r"(?:formal|stiff|stuffy|corporate|salesy|sales-y|pushy|wordy|verbose|long|lengthy|short|casual|"
+    r"chatty|robotic|generic|cold|warm|polite|flowery|fluffy|blunt|abrupt|bland|boring|stilted|"
+    r"gushing|apologetic|desperate|needy|aggressive|impersonal|vague|complicated|technical|jargony|"
+    r"dry|emotional|enthusiastic|excited|over-the-top|overfamiliar|promotional|hypey)"
+)
+_Q = (
+    r"(?:\"[^\"]{2,80}\"|“[^”]{2,80}”|‘[^’]{2,80}’|"
+    r"(?<![\w'])'(?=\S)[^']{2,80}?(?<=\S)'(?!\w))"
+)
+_FILLER = r"(?:(?:please|and|but|also|ok|okay|so|just|now|again|actually|then)[,\s]+)*"
+_STYLE_VERB = (
+    r"(?:say|says|saying|write|writing|use|using|open|opening|start|starting|begin|beginning|sign|"
+    r"signing|call|calling|refer|address|put|type|end|ending|close|closing|finish|ban|avoid|drop|"
+    r"dropping|remove|removing|replace|swap|change|prefer|include|add|mention|with)"
+)
+_NOX_NOUN = (
+    r"(?:emojis?|emoticons?|exclamation(?:\s+marks?|\s+points?)?|exclamations|em[\s-]?dash(?:es)?|"
+    r"dashes|jargon|buzzwords?|hashtags?|bullet(?:\s+points?|s)?|headings?|headers?|bold|italics|"
+    r"caps|all caps|ellipsis|ellipses|filler|fluff|preamble|intro(?:duction)?|apolog(?:y|ies)|"
+    r"pleasantries|small talk|sign-?off|greeting|salutation|disclaimers?|caveats?|hedging|adverbs|"
+    r"clich[eé]s?|idioms?|puns?|slang|contractions|abbreviations|acronyms|semicolons|colons|"
+    r"parentheses|brackets|quotes|quotation marks)"
+)
+_TONE_SHAPES = (
+    r"(?:casual|short|shorter|brief|friendly|warm|direct|formal|simple|punchy|plain|concise|"
+    r"informal|professional|polite|human|natural|upbeat|relaxed|conversational)"
+)
+
+
+@dataclass(frozen=True)
+class Cue:
+    name: str
+    pattern: re.Pattern[str]
+    weight: int  # contribution to the turn score
+    action: int  # contribution to "this sentence is a reusable rule"
+
+
+def _c(name: str, pat: str, weight: int, action: int | None = None) -> Cue:
+    return Cue(name, re.compile(pat, re.I), weight, weight if action is None else action)
+
+
+CUES: list[Cue] = [
+    _c("no_at_start", r"^(?:no|nope|nah)(?=[,.!:;—-])|^(?:no|nope|nah)\s+(?:that|this|it)\b", 2, 0),
+    _c(
+        "dont",
+        _FILLER + r"(?:don'?t|do not|dont|never|stop|avoid|quit|no need to)\b"
+        r"(?!\s+(?:worry|hesitate|forget|bother|panic|stress|mind|rush|hurry|know|think|understand|"
+        r"see|have|get it|need|by\b|there\b|here\b))",
+        3,
+    ),
+    _c(
+        "never_verb",
+        r"\bnever\s+(?:say|use|write|start|begin|open|sign|include|mention|put|call|add|send|end|"
+        r"close|finish|refer|address|type|apolog)",
+        3,
+    ),
+    _c(
+        "always_verb",
+        r"\balways\s+(?:sign|start|begin|open|end|close|finish|use|write|say|include|put|add|address|"
+        r"call|keep|mention|refer|lead|reply|answer|offer|thank|give|spell)",
+        3,
+    ),
+    _c("too_adj", rf"\b(?:too|overly|way too|much too|so)\s+{ADJ}\b", 3),
+    _c("too_much", r"\btoo\s+(?:much|many)\s+\w+", 3),
+    _c("slightly", rf"\b(?:a\s+(?:bit|little)|slightly|kind of|kinda|a tad)\s+(?:too\s+)?{ADJ}\b", 3),
+    _c("not_enough", rf"\b(?:not|isn'?t|aren'?t|wasn'?t)\s+(?:{ADJ}|\w+)\s+enough\b", 3),
+    _c(
+        "comparative",
+        r"\b(?:shorter|longer|briefer|simpler|punchier|warmer|friendlier|snappier|tighter|plainer|"
+        r"softer|sharper|more\s+(?:concise|casual|direct|formal|polite|human|natural|specific|"
+        r"personal|conversational|professional|friendly|relaxed|upbeat|positive|confident|assertive|"
+        r"neutral|plain|succinct|brief|clear|detailed|playful|warm)|less\s+(?:formal|salesy|wordy|"
+        r"corporate|stiff|robotic|fluffy|flowery|verbose|pushy|apologetic|polite|gushing|"
+        r"enthusiastic|excited|stuffy|jargon|jargony|technical|generic|cold|dry|aggressive|"
+        r"desperate|needy|\w+y))\b",
+        3,
+    ),
+    _c("instead", r"\binstead\b", 2),
+    _c(
+        "i_said",
+        r"\b(?:i\s+(?:just\s+|already\s+|specifically\s+)?(?:said|asked|told you|meant)|"
+        r"as i (?:said|asked|mentioned)|like i (?:said|asked)|i didn'?t (?:ask|say|want|mean))\b",
+        3,
+        0,
+    ),
+    _c(
+        "not_what_i_meant",
+        r"\b(?:not|isn'?t|wasn'?t)\s+(?:what|how)\s+(?:i|that|this)\b|\bnot\s+like\s+that\b|"
+        r"\b(?:that|this|it)(?:'s|\s+is|\s+was)?\s+(?:not\s+(?:right|it|quite right)|wrong|"
+        r"not good|no good|still wrong)\b",
+        3,
+        0,
+    ),
+    _c(
+        "sounds_like",
+        r"\b(?:sounds?|reads?|feels?|comes? across|looks?)\s+(?:(?:too|so|really|very|a bit|a little|"
+        r"just|exactly)\s+)*(?:like\s+)?(?:an?\s+)?(?:ai|robotic|robot|chattergen|gpt|bot|ad|marketing|"
+        r"advert|corporate|template|templated|press release|brochure|sales pitch|spam|generic|"
+        r"canned|stiff|fake|insincere|salesy|pushy|cold|desperate|needy|formal|stuffy)\b",
+        3,
+    ),
+    _c(
+        "ai_ish",
+        r"\b(?:ai|chattergen|robot)(?:-|\s)?(?:ish|sounding|like|y|generated)\b|\bwritten by (?:ai|a robot)\b",
+        3,
+    ),
+    _c(
+        "length_limit",
+        r"\b(?:under|below|max(?:imum)?(?:\s+of)?|at most|no more than|within|less than|fewer than|"
+        r"up to|limit(?:ed)? to|capped at)\s+\d+\s+(?:words?|sentences?|lines?|paragraphs?|"
+        r"characters?|chars|bullets?)\b",
+        3,
+    ),
+    _c(
+        "keep_it",
+        r"\bkeep\s+(?:it|this|them|these|emails?|replies|messages?|posts?|captions?|things|responses?)"
+        r"\s+(?:\w+\s+)?(?:short|brief|casual|simple|friendly|warm|direct|formal|polite|punchy|plain|"
+        r"tight|concise|light|professional|human|snappy)\b",
+        3,
+    ),
+    _c(
+        "want_it",
+        r"\b(?:i\s+)?(?:want|need|prefer|would like|'d like|like)\s+(?:it|this|them|these|"
+        r"the\s+\w+(?:\s+\w+)?)\s+(?:to\s+(?:be|sound|read|feel|come across)\s+)?(?:a\s+bit\s+|"
+        rf"a\s+little\s+|much\s+|way\s+)?(?:more\s+|less\s+)?{_TONE_SHAPES}\b",
+        3,
+    ),
+    _c(
+        "no_x",
+        r"(?:^|[,;:]\s*|\b(?:and|also|plus|please|but)\s+)(?:no|without|skip|lose|cut|ditch|drop|"
+        rf"remove|delete)\s+(?:the\s+|any\s+|all\s+|those\s+|these\s+|that\s+)?{_NOX_NOUN}\b",
+        3,
+    ),
+    _c(
+        "quoted_style_verb",
+        rf"\b{_STYLE_VERB}\b[^\"'“‘]{{0,30}}{_Q}",
+        2,
+        3,
+    ),
+    _c(
+        "change_to_quoted",
+        rf"\b(?:change|replace|swap|switch)\b[^.]{{0,60}}?{_Q}[^.]{{0,30}}?\b(?:to|with|for)\b[^.]{{0,30}}?{_Q}",
+        3,
+    ),
+    _c("say_not_quoted", rf"\b(?:say|write|use)\s+{_Q}\s*(?:,\s*)?(?:not|instead of|rather than)\s+{_Q}", 3),
+    _c(
+        "sign_off_with",
+        r"\b(?:sign|end|close|finish|start|open|begin)\s+(?:it\s+|this\s+|them\s+|emails?\s+|"
+        r"the\s+\w+\s+|your\s+\w+\s+|replies\s+)?(?:off\s+)?(?:with|using)\b",
+        3,
+    ),
+    _c(
+        "address_as",
+        r"\b(?:address|call|refer to|greet)\s+(?:them|him|her|customers?|clients?|people|me|us|"
+        r"the\s+\w+)\s+(?:as|by|with|using)\b",
+        3,
+    ),
+    _c(
+        "edit_verb",
+        _FILLER + r"(?:(?:can|could) you (?:please )?)?(?:remove|delete|drop|cut|skip|ditch|lose|trim|"
+        r"tighten|shorten|simplify|rewrite|redo|rephrase|reword|redraft|rework|revise|replace|swap|"
+        r"change|soften|tone down|tone it down|dial (?:it )?(?:down|back)|cut back|strip|scrap|ban)\b",
+        2,
+        0,
+    ),
+    _c(
+        "polite_request",
+        r"\b(?:can|could|would)\s+you\s+(?:please\s+)?(?:rewrite|redo|rephrase|reword|redraft|"
+        r"shorten|trim|tighten|simplify|soften|tone|revise)\b",
+        2,
+        0,
+    ),
+    _c(
+        "make_it",
+        r"\bmake\s+(?:it|this|that|them|these|the\s+\w+(?:\s+\w+)?)\s+(?:a\s+bit\s+|a\s+little\s+|"
+        r"much\s+|way\s+|slightly\s+|far\s+)?(?:more|less|shorter|longer|simpler|warmer|friendlier|"
+        r"punchier|tighter|casual|formal|brief|direct|polite|plain|clear|short|long|human|natural|"
+        r"snappy|personal|professional|concise|friendly)\b",
+        2,
+        0,
+    ),
+    _c(
+        "dislike",
+        r"\bi\s+(?:really\s+)?(?:don'?t|do not|didn'?t|dislike|hate)\s+(?:like|love|want|need|ask for|think)\b",
+        2,
+        0,
+    ),
+    _c(
+        "style_word",
+        r"\b(?:tone|voice|style|wording|phrasing|register|sign-?off|greeting|salutation|jargon|buzzwords?)\b",
+        1,
+        0,
+    ),
+]
+
+_PRAISE = re.compile(
+    r"^(?:thanks|thank you|thx|perfect|great|nice|love it|looks good|that works|brilliant|awesome|"
+    r"cheers|lovely|excellent|good|fab|amazing|wonderful|yes|yep|exactly|"
+    r"that'?s (?:great|perfect|fine|good|better|much better|exactly))\b",
+    re.I,
+)
+_QUESTION_START = re.compile(
+    r"^(?:what|why|how|when|where|who|which|is|are|do|does|did|should|would|will|was|were|has|have|am)\b",
+    re.I,
+)
+_CODE_FENCE = re.compile(r"```.*?```", re.S)
+_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"'“‘(\[])|\n+")
+_AND_SPLIT = re.compile(
+    r",?\s+and\s+(?=(?:no|don'?t|do not|never|without|stop|avoid)\b)|"
+    r",\s+(?=(?:more|less|shorter|longer|simpler|keep|make|no|don'?t|never|stop|avoid|sign)\b)",
+    re.I,
+)
+_BULLET = re.compile(r"^\s*(?:[-*•]+|\d+[.)])\s+")
+_APOS = re.compile(r"(?<=\w)’(?=\w)")
+
+
+def clean_turn(text: str) -> str:
+    text = _APOS.sub("'", text)
+    text = _CODE_FENCE.sub(" ", text)
+    return "\n".join(ln for ln in text.splitlines() if not ln.lstrip().startswith(">"))
+
+
+def split_sentences(text: str) -> list[str]:
+    out = []
+    for piece in _SPLIT.split(text):
+        for s in _AND_SPLIT.split(piece):
+            s = _BULLET.sub("", s).strip()
+            if s:
+                out.append(s)
+    return out
+
+
+def is_pure_question(s: str) -> bool:
+    return s.rstrip().endswith("?") and bool(_QUESTION_START.match(s.strip()))
+
+
+def match_cues(sentence: str) -> list[Cue]:
+    return [c for c in CUES if c.pattern.search(sentence)]
+
+
+@dataclass
+class SentenceScore:
+    text: str
+    score: int
+    action: int
+    cues: list[str]
+
+
+def score_turn(text: str) -> tuple[int, list[SentenceScore], bool]:
+    """Score a human turn. Returns (total score, per-sentence scores, skipped_as_too_long)."""
+    if len(text) > MAX_TURN_CHARS:
+        return 0, [], True
+    sentences = split_sentences(clean_turn(text))
+    praise = any(_PRAISE.match(s) for s in sentences)
+    scored: list[SentenceScore] = []
+    total = 0
+    for s in sentences:
+        if is_pure_question(s):
+            continue
+        cues = match_cues(s)
+        if praise:
+            cues = [c for c in cues if c.name != "no_at_start"]
+        sc = sum(c.weight for c in cues)
+        ac = sum(c.action for c in cues)
+        scored.append(SentenceScore(s, sc, ac, [c.name for c in cues]))
+        total += sc
+    return total, scored, False
+
+
+# ---------------------------------------------------------------- rule normalisation
+
+_LEADING = re.compile(
+    r"^(?:(?:no|nope|nah)(?=[,.!:;\u2014-])|(?:ok|okay|yes|yeah|hmm+|um|actually|sorry|thanks|thank you|great|"
+    r"good|nice|perfect|hi|hey|well|so|and|but|also|please|just|again|still|right|alright)\b)[,.!:;\s\u2014-]*",
+    re.I,
+)
+_TRAILING = re.compile(r"[,;\s]*(?:please|thanks|thank you|thx)\s*[.!]*$", re.I)
+_SAID = re.compile(
+    r"^(?:as |like )?i\s+(?:just |already |specifically )?(?:said|asked(?: you)?(?: to| for)?|told you(?: to)?|"
+    r"meant)\s*[,:]?\s*",
+    re.I,
+)
+_WANT_YOU_TO = re.compile(r"^(?:i\s+)?(?:want|need|would like|'d like)\s+you\s+to\s+", re.I)
+_WANT_IT = re.compile(
+    r"^(?:i\s+)?(?:want|need|prefer|would like|'d like|like)\s+(?:it|this|them|these|the\s+\w+(?:\s+\w+)?)\s+"
+    r"(?:to\s+(?:be|sound|read|feel|come across)\s+)?",
+    re.I,
+)
+_DONT_WANT = re.compile(r"^i\s+(?:don'?t|do not)\s+want\s+(?:it |this |them |you )?to\s+(\w+)\s*(.*)$", re.I)
+_SUBJ = r"(?:(?:it|this|that|the\s+\w+(?:\s+\w+)?)(?:\s+(?:is|sounds|reads|feels|seems|looks)|'s)?\s+)?"
+_TOO_MUCH = re.compile(rf"^{_SUBJ}too\s+(?:much|many)\s+(.+)$", re.I)
+_TOO = re.compile(
+    rf"^{_SUBJ}(?:(?:way|much|far|a bit|a little|still|really|very|pretty|quite|so|just)\s+)*too\s+(.+)$",
+    re.I,
+)
+_TOO_VERB = re.compile(r"^(?:it|this|that|the\s+\w+(?:\s+\w+)?)\s+(sounds|reads|feels|seems|looks)\b", re.I)
+_SLIGHT = re.compile(rf"^{_SUBJ}(?:a\s+(?:bit|little)|slightly|kind of|kinda|a tad)\s+(?:too\s+)?(\w[\w-]*)$", re.I)
+_NOT_ENOUGH = re.compile(rf"^{_SUBJ}(?:not|isn'?t)\s+(\w[\w-]*)\s+enough$", re.I)
+_BARE_COMPARATIVE = re.compile(
+    r"^(?:(?:a bit|a little|much|way|slightly)\s+)?(shorter|longer|briefer|simpler|punchier|warmer|"
+    r"friendlier|snappier|tighter|plainer|softer|more\s+\w+|less\s+\w+)$",
+    re.I,
+)
+_POLITE = re.compile(r"^(?:can|could|would)\s+you\s+(?:please\s+)?", re.I)
+_SOUNDS = re.compile(r"^(?:it|this|that)\s+(?:sounds?|reads?|feels?)\s+(?:like\s+)?(?:an?\s+)?(.+)$", re.I)
+_GERUND = {"sounds": "sounding", "reads": "reading", "feels": "feeling", "seems": "seeming", "looks": "looking"}
+
+
+def _cap(s: str) -> str:
+    return s[:1].upper() + s[1:]
+
+
+def normalise_rule(sentence: str) -> str | None:
+    """Turn a corrective sentence into a short imperative rule, or None if nothing reusable is left."""
+    s = " ".join(sentence.split())
+    for _ in range(4):  # strip stacked fillers: "No, thanks, ..."
+        t = _LEADING.sub("", s)
+        if t == s:
+            break
+        s = t
+    s = _TRAILING.sub("", s).strip().rstrip(".!? ")
+    s = _SAID.sub("", s).strip()
+    s = _POLITE.sub("", s).strip().rstrip("?").strip()
+    s = _WANT_YOU_TO.sub("", s).strip()
+    m = _DONT_WANT.match(s)
+    if m:
+        s = f"Do not {m.group(1)} {m.group(2)}".strip()
+    elif (m := _TOO_MUCH.match(s)) is not None:
+        s = f"Avoid too much {m.group(1)}" if m.group(0).lower().find("much") >= 0 else f"Avoid too many {m.group(1)}"
+    elif (m := _TOO.match(s)) is not None:
+        verb = _TOO_VERB.match(s)
+        gerund = _GERUND[verb.group(1).lower()] if verb else "being"
+        s = f"Avoid {gerund} too {m.group(1)}"
+    elif (m := _SLIGHT.match(s)) is not None:
+        s = f"Avoid being too {m.group(1)}"
+    elif (m := _NOT_ENOUGH.match(s)) is not None:
+        s = f"Be more {m.group(1)}"
+    elif (m := _SOUNDS.match(s)) is not None:
+        s = f"Avoid sounding like {m.group(1)}"
+    elif (m := _BARE_COMPARATIVE.match(s)) is not None:
+        s = "Make it " + s[0].lower() + s[1:]
+    elif _WANT_IT.match(s):
+        s = "Make it " + _WANT_IT.sub("", s).strip()
+    s = s.strip(" ,;:-")
+    s = _TRAILING.sub("", s).strip(" ,;:-")
+    if len(s.split()) < 2:
+        return None
+    return _cap(s) + "."
+
+
+# ---------------------------------------------------------------- analysis of a conversation
+
+_QUOTE_RE = re.compile(
+    r"\"([^\"]{2,80})\"|“([^”]{2,80})”|‘([^’]{2,80})’|"
+    r"(?<![\w'])'(?=\S)([^']{2,80}?)(?<=\S)'(?!\w)"
+)
+_SHORT_WORDS = re.compile(r"\b(?:short|shorter|brief|concise|long|wordy|verbose|lengthy|tighten|trim)", re.I)
+_BAN = re.compile(r"\b(?:don'?t|do not|never|stop|avoid|no|without|drop|remove|cut|skip|ditch|lose|delete)\b", re.I)
+
+
+def quoted_phrases(text: str) -> list[str]:
+    return [next(g for g in m.groups() if g) for m in _QUOTE_RE.finditer(text)]
+
+
+@dataclass
+class TurnCorrection:
+    index: int
+    score: int
+    cues: list[str]
+    rules: list[str]
+    pairs: list[Pair | None]
+
+
+def _truncate(text: str, n: int = 200) -> str:
+    text = " ".join(text.split())
+    if len(text) <= n:
+        return text
+    cut = text[:n].rsplit(" ", 1)[0].rstrip(",;:- ")
+    return cut + "..."
+
+
+def _words(s: str) -> set[str]:
+    return set(re.findall(r"[a-z0-9']+", s.lower()))
+
+
+def _jac(a: set[str], b: set[str]) -> float:
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def _sentences_of(text: str) -> list[str]:
+    return split_sentences(text) or [text]
+
+
+_WORD_LIMIT = re.compile(r"\b(\d+)\s+words?\b", re.I)
+
+
+def _aligned(before: str, after: str, phrases: list[str]) -> tuple[str, str] | None:
+    """Pick the sentence of `after` holding a required phrase, and the sentence in the same place before."""
+    a_sents, b_sents = _sentences_of(after), _sentences_of(before)
+    for i, s in enumerate(a_sents):
+        if any(p.lower() in s.lower() for p in phrases):
+            j = round(i * (len(b_sents) - 1) / max(len(a_sents) - 1, 1))
+            return _truncate(b_sents[j]), _truncate(s)
+    return None
+
+
+def build_pair(before: str, after: str, rule_text: str) -> Pair | None:
+    """A before/after example for ONE rule, only if the next assistant turn plausibly complies."""
+    b_norm, a_norm = " ".join(before.split()), " ".join(after.split())
+    if not b_norm or not a_norm or _jac(_words(b_norm), _words(a_norm)) >= 0.9:
+        return None
+    quoted = quoted_phrases(rule_text)
+    banned = quoted if _BAN.search(rule_text) else []
+    required = [] if banned else quoted
+    if banned:
+        if not any(p.lower() in b_norm.lower() for p in banned):
+            return None  # the phrase was not in the draft being corrected, so no example
+        if any(p.lower() in a_norm.lower() for p in banned):
+            return None  # the next draft still contains it: not compliant
+    if required and not any(p.lower() in a_norm.lower() for p in required):
+        return None
+    limit = _WORD_LIMIT.search(rule_text)
+    if limit and re.search(r"\b(?:under|below|max|at most|no more than|within|less than|fewer than)", rule_text, re.I):
+        if len(after.split()) > int(limit.group(1)):
+            return None
+    elif (
+        _SHORT_WORDS.search(rule_text)
+        and not re.search(r"\blong\b|longer", rule_text, re.I)
+        and len(a_norm) >= len(b_norm)
+    ):
+        return None
+    if banned:
+        sent = next((s for s in _sentences_of(before) if any(p.lower() in s.lower() for p in banned)), before)
+        bs = _truncate(sent)
+        best = max(_sentences_of(after), key=lambda s: _jac(_words(s), _words(bs)))
+        a_snip = _truncate(best) if _jac(_words(best), _words(bs)) >= 0.15 else _truncate(after)
+        return Pair(bs, a_snip)
+    if required:
+        al = _aligned(before, after, required)
+        return Pair(*al) if al else None
+    return Pair(_truncate(before), _truncate(after))
+
+
+def analyse(conv: Conversation, threshold: int = 3) -> tuple[list[TurnCorrection], int]:
+    """Find correcting turns in a conversation. Returns (corrections, long turns skipped)."""
+    turns: list[Turn] = conv.turns
+    scores: dict[int, tuple[int, list[SentenceScore]]] = {}
+    skipped_long = 0
+    for i, t in enumerate(turns):
+        if t.role != "human" or i == 0 or turns[i - 1].role != "assistant":
+            continue
+        total, sents, too_long = score_turn(t.text)
+        if too_long:
+            skipped_long += 1
+        scores[i] = (total, sents)
+    found: list[TurnCorrection] = []
+    for i, (total, sents) in scores.items():
+        if total < threshold:
+            continue
+        rules: list[str] = []
+        for s in sents:
+            if s.action >= 2:
+                r = normalise_rule(s.text)
+                if r and r not in rules:
+                    rules.append(r)
+        cues = sorted({c for s in sents for c in s.cues})
+        pairs: list[Pair | None] = [None] * len(rules)
+        after_i = i + 1
+        follow_up_correction = (i + 2) in scores and scores[i + 2][0] >= threshold
+        if rules and after_i < len(turns) and turns[after_i].role == "assistant" and not follow_up_correction:
+            pairs = [build_pair(turns[i - 1].text, turns[after_i].text, r) for r in rules]
+        found.append(TurnCorrection(i, total, cues, rules, pairs))
+    return found, skipped_long
