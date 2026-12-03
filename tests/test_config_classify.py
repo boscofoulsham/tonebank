@@ -95,3 +95,11 @@ def test_slug():
     assert config.slug("Bike Shop!") == "bike-shop"
     assert config.slug("---") == "scope"
     assert len(config.slug("a" * 100, 10)) == 10
+
+
+def test_classification_only_looks_at_the_start_of_long_chats():
+    filler = "plain words " * 2000  # > TEXT_CAP characters
+    late = conv("x", filler + " email email email email subject line inbox")
+    assert classify.classify_task(late) == "general"
+    early = conv("x", "email email email subject line " + filler)
+    assert classify.classify_task(early) == "email"

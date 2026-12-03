@@ -96,3 +96,55 @@ def test_ids_depend_on_scope_and_task():
     t = cluster.canon_tokens("Make it shorter")
     assert cluster.candidate_id("a", "email", t) != cluster.candidate_id("b", "email", t)
     assert cluster.candidate_id("a", "email", t) == cluster.candidate_id("a", "email", t)
+
+
+def test_many_identical_rules_are_fast_and_counted():
+    import time
+
+    occs = [occ("Make it shorter.", f"c{i}") for i in range(4000)]
+    t = time.time()
+    out = cluster.cluster(occs, "s", "email")
+    assert time.time() - t < 5
+    assert (out[0].seen, out[0].occurrences) == (4000, 4000)
+
+
+def _brute(occs, threshold):
+    """Reference implementation: compare every occurrence with every cluster seed."""
+    ordered = sorted(occs, key=lambda o: (o.text.lower(), o.conv_id, o.conv_date))
+    clusters = []
+    for o in ordered:
+        toks = cluster.canon_tokens(o.text)
+        best, best_sim = None, 0.0
+        for i, (seed, _) in enumerate(clusters):
+            sim = cluster.jaccard(toks, seed)
+            if sim >= threshold and sim > best_sim:
+                best, best_sim = i, sim
+        if best is None:
+            clusters.append((toks, [o]))
+        else:
+            clusters[best][1].append(o)
+    return sorted(len(members) for _, members in clusters)
+
+
+def test_indexed_clustering_equals_brute_force():
+    import random
+
+    rnd = random.Random(7)
+    vocab = [
+        "hope",
+        "finds",
+        "well",
+        "circle",
+        "back",
+        "emoji",
+        "hashtag",
+        "bold",
+        "greeting",
+        "cheers",
+        "regards",
+        "dear",
+    ]
+    for threshold in (0.3, 0.5, 0.67, 1.0):
+        occs = [occ(" ".join(rnd.sample(vocab, rnd.randint(1, 5))).capitalize() + ".", f"c{i}") for i in range(250)]
+        got = sorted(c.occurrences for c in cluster.cluster(occs, "s", "email", threshold))
+        assert got == _brute(occs, threshold)

@@ -7,6 +7,8 @@ import re
 from .config import Config
 from .models import Conversation
 
+TEXT_CAP = 10000  # classify on the first 10,000 characters: enough signal, and keeps huge chats fast
+
 TASKS = ["email", "social", "code", "docs", "general"]
 
 _TASK_WORDS: dict[str, re.Pattern[str]] = {
@@ -34,9 +36,13 @@ _TASK_WORDS: dict[str, re.Pattern[str]] = {
 }
 
 
+def _text(conv: Conversation) -> str:
+    return "\n".join(t.text for t in conv.turns)[:TEXT_CAP]
+
+
 def classify_task(conv: Conversation) -> str:
     """Pick the task type with most keyword hits (title counts triple); 'general' if fewer than 2."""
-    text = "\n".join(t.text for t in conv.turns)
+    text = _text(conv)
     best, best_n = "general", 1
     for task in ("email", "social", "code", "docs"):
         pat = _TASK_WORDS[task]
@@ -50,7 +56,7 @@ def assign_scope(conv: Conversation, cfg: Config) -> str:
     """The configured scope with most keyword hits in the title (x3) and text, else the default scope."""
     if not cfg.scopes:
         return cfg.default_scope
-    text = "\n".join(t.text for t in conv.turns)
+    text = _text(conv)
     best, best_n = cfg.default_scope, 0
     for name, kws in cfg.scopes.items():
         n = 0

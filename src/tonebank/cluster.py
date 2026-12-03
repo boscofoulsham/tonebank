@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import math
 import re
 
 from .models import Candidate, Occurrence
@@ -161,16 +162,31 @@ def cluster(
 ) -> list[Candidate]:
     """Cluster occurrences of one (scope, task) group. Input order does not change the result."""
     ordered = sorted(occs, key=lambda o: (o.text.lower(), o.conv_id, o.conv_date))
+    tokens = [canon_tokens(o.text) for o in ordered]
+    freq: dict[str, int] = {}
+    for ts in tokens:
+        for t in ts:
+            freq[t] = freq.get(t, 0) + 1
+
+    def prefix(ts: frozenset[str]) -> list[str]:
+        """Rarest tokens first. Two sets with Jaccard >= threshold always share one in their prefixes."""
+        keep = len(ts) - math.ceil(threshold * len(ts) - 1e-9) + 1
+        return sorted(ts, key=lambda t: (freq[t], t))[: max(keep, 1)]
+
     clusters: list[tuple[frozenset[str], list[Occurrence]]] = []
-    for o in ordered:
-        toks = canon_tokens(o.text)
+    index: dict[str, list[int]] = {}  # prefix token -> clusters whose seed has it
+    for o, toks in zip(ordered, tokens, strict=True):
+        pre = prefix(toks)
+        near = sorted({i for t in pre for i in index.get(t, ())})
         best, best_sim = None, 0.0
-        for i, (seed, _) in enumerate(clusters):
-            sim = jaccard(toks, seed)
+        for i in near:
+            sim = jaccard(toks, clusters[i][0])
             if sim >= threshold and sim > best_sim:
                 best, best_sim = i, sim
         if best is None:
             clusters.append((toks, [o]))
+            for t in pre:
+                index.setdefault(t, []).append(len(clusters) - 1)
         else:
             clusters[best][1].append(o)
     out: list[Candidate] = []
@@ -178,17 +194,16 @@ def cluster(
         convs: dict[str, Occurrence] = {}
         for m in members:
             convs.setdefault(m.conv_id, m)
-        toksets = [canon_tokens(m.text) for m in members]
+        counts: dict[str, int] = {}
+        for m in members:
+            counts[m.text] = counts.get(m.text, 0) + 1
+        toks = {t: canon_tokens(t) for t in counts}
 
-        def centrality(i: int, toksets: list[frozenset[str]] = toksets) -> float:
-            return sum(jaccard(toksets[i], t) for t in toksets)
+        def centrality(t: str, counts: dict[str, int] = counts, toks: dict[str, frozenset[str]] = toks) -> float:
+            return sum(n * jaccard(toks[t], toks[u]) for u, n in counts.items())
 
-        texts = [m.text for m in members]
-        rep_i = min(
-            range(len(members)),
-            key=lambda i: (-centrality(i), -texts.count(texts[i]), len(texts[i]), texts[i]),
-        )
-        rep = members[rep_i]
+        rep_text = min(counts, key=lambda t: (-centrality(t), -counts[t], len(t), t))
+        rep = next(m for m in members if m.text == rep_text)
         sources = sorted({(m.conv_title, m.conv_date) for m in members}, key=lambda t: (t[1], t[0]))
         pairs = sorted(
             [m for m in members if m.pair],
