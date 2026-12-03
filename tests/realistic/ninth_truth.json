@@ -1,0 +1,669 @@
+{
+ "config": {
+  "redact_names": [],
+  "default_scope": "everywhere",
+  "scopes": {
+   "lantern": {
+    "keywords": [
+     "Lantern"
+    ],
+    "proper_noun": true
+   },
+   "tidewell": {
+    "keywords": [
+     "Tidewell",
+     "Quillbox"
+    ]
+   },
+   "halvorsen": {
+    "keywords": [
+     "Halvorsen"
+    ]
+   },
+   "zaytuna": {
+    "keywords": [
+     "Zaytuna"
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "l:signoff",
+   "kind": "x",
+   "patterns": [
+    "Warm wishes, the Lantern studio"
+   ],
+   "bad": [
+    "(?i)\\bquote\\b|always|end with|close with"
+   ],
+   "scopes": {
+    "lantern": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "l:greet",
+   "kind": "x",
+   "patterns": [
+    "(?i)hi folks"
+   ],
+   "bad": [
+    "(?i)always"
+   ],
+   "scopes": {
+    "lantern": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "l:words120",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b120 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "lantern": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "l:british",
+   "kind": "x",
+   "patterns": [
+    "(?i)british spelling"
+   ],
+   "bad": [],
+   "scopes": {
+    "lantern": 2,
+    "zaytuna": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "l:we",
+   "kind": "x",
+   "patterns": [
+    "(?i)first person plural|'we', not 'I'"
+   ],
+   "bad": [],
+   "scopes": {
+    "lantern": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "l:ban:passionate",
+   "kind": "x",
+   "patterns": [
+    "(?i)passionate"
+   ],
+   "bad": [],
+   "scopes": {
+    "lantern": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "l:ban:pixel",
+   "kind": "x",
+   "patterns": [
+    "(?i)pixel.perfect"
+   ],
+   "bad": [],
+   "scopes": {
+    "lantern": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "l:clients",
+   "kind": "x",
+   "patterns": [
+    "(?i)'customers', write 'clients'|clients.*customers"
+   ],
+   "bad": [],
+   "scopes": {
+    "lantern": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "l:excl",
+   "kind": "x",
+   "patterns": [
+    "(?i)exclamation"
+   ],
+   "bad": [],
+   "scopes": {
+    "lantern": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "l:informal",
+   "kind": "x",
+   "patterns": [
+    "(?i)less formal|casual|informal|too stiff|more human"
+   ],
+   "bad": [],
+   "scopes": {
+    "lantern": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "l:ban:holistic",
+   "kind": "x",
+   "patterns": [
+    "(?i)holistic"
+   ],
+   "bad": [
+    "(?i)holisitc"
+   ],
+   "scopes": {
+    "lantern": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "l:short",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\bshort(?:er)?\\b"
+   ],
+   "bad": [],
+   "scopes": {
+    "lantern": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "t:signoff",
+   "kind": "x",
+   "patterns": [
+    "Thanks, the Tidewell team"
+   ],
+   "bad": [
+    "(?i)\\bquote\\b|always"
+   ],
+   "scopes": {
+    "tidewell": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "t:greet",
+   "kind": "x",
+   "patterns": [
+    "(?i)hey there"
+   ],
+   "bad": [],
+   "scopes": {
+    "tidewell": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "t:words80",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b80 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "tidewell": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "t:american",
+   "kind": "x",
+   "patterns": [
+    "(?i)american spelling"
+   ],
+   "bad": [],
+   "scopes": {
+    "tidewell": 2,
+    "halvorsen": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "t:ban:seamless",
+   "kind": "x",
+   "patterns": [
+    "(?i)seamless"
+   ],
+   "bad": [],
+   "scopes": {
+    "tidewell": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "t:ban:robust",
+   "kind": "x",
+   "patterns": [
+    "(?i)robust"
+   ],
+   "bad": [],
+   "scopes": {
+    "tidewell": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "t:bullets2",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b2 bullets"
+   ],
+   "bad": [],
+   "scopes": {
+    "tidewell": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "t:users",
+   "kind": "x",
+   "patterns": [
+    "(?i)'customers', write 'users'|users.*customers"
+   ],
+   "bad": [],
+   "scopes": {
+    "tidewell": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "t:emojis0",
+   "kind": "x",
+   "patterns": [
+    "(?i)no emojis"
+   ],
+   "bad": [],
+   "scopes": {
+    "tidewell": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "t:active",
+   "kind": "x",
+   "patterns": [
+    "(?i)active voice"
+   ],
+   "bad": [],
+   "scopes": {
+    "tidewell": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "t:ban:empower",
+   "kind": "x",
+   "patterns": [
+    "(?i)empower"
+   ],
+   "bad": [],
+   "scopes": {
+    "tidewell": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "t:ban:supercharge",
+   "kind": "x",
+   "patterns": [
+    "(?i)supercharge"
+   ],
+   "bad": [],
+   "scopes": {
+    "tidewell": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "t:commit60",
+   "kind": "x",
+   "patterns": [
+    "(?i)subject line under 60"
+   ],
+   "bad": [],
+   "scopes": {
+    "tidewell": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "h:signoff",
+   "kind": "x",
+   "patterns": [
+    "Sincerely, Halvorsen Marine Supply"
+   ],
+   "bad": [
+    "(?i)\\bquote\\b|\\bperiod\\b|\\bcomma\\b"
+   ],
+   "scopes": {
+    "halvorsen": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "h:greet",
+   "kind": "x",
+   "patterns": [
+    "(?i)open with 'Dear'"
+   ],
+   "bad": [],
+   "scopes": {
+    "halvorsen": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "h:words150",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b150 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "halvorsen": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "h:formal",
+   "kind": "x",
+   "patterns": [
+    "(?i)more formal|too casual|too informal"
+   ],
+   "bad": [],
+   "scopes": {
+    "halvorsen": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "h:ban:noproblem",
+   "kind": "x",
+   "patterns": [
+    "(?i)no problem"
+   ],
+   "bad": [
+    "(?i)\\bquote\\b"
+   ],
+   "scopes": {
+    "halvorsen": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "h:ban:headsup",
+   "kind": "x",
+   "patterns": [
+    "(?i)heads up"
+   ],
+   "bad": [],
+   "scopes": {
+    "halvorsen": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "h:contractions",
+   "kind": "x",
+   "patterns": [
+    "(?i)contractions"
+   ],
+   "bad": [],
+   "scopes": {
+    "halvorsen": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "h:excl",
+   "kind": "x",
+   "patterns": [
+    "(?i)no exclamation|0 exclamation"
+   ],
+   "bad": [],
+   "scopes": {
+    "halvorsen": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "h:vessels",
+   "kind": "x",
+   "patterns": [
+    "(?i)'boats', write 'vessels'|vessels.*boats"
+   ],
+   "bad": [],
+   "scopes": {
+    "halvorsen": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "z:signoff",
+   "kind": "x",
+   "patterns": [
+    "(?i)with love,? amal"
+   ],
+   "bad": [
+    "(?i)always|not 'best|\\bend with\\b"
+   ],
+   "scopes": {
+    "zaytuna": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "z:greet",
+   "kind": "x",
+   "patterns": [
+    "(?i)salaam friends"
+   ],
+   "bad": [
+    "(?i)always"
+   ],
+   "scopes": {
+    "zaytuna": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "z:hashtags3",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b3 hashtags"
+   ],
+   "bad": [],
+   "scopes": {
+    "zaytuna": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "z:words40",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b40 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "zaytuna": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "z:I",
+   "kind": "x",
+   "patterns": [
+    "(?i)first person singular|'I', not 'we'"
+   ],
+   "bad": [],
+   "scopes": {
+    "zaytuna": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "z:ban:artisanal",
+   "kind": "x",
+   "patterns": [
+    "(?i)artisanal"
+   ],
+   "bad": [],
+   "scopes": {
+    "zaytuna": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "z:ban:exquisite",
+   "kind": "x",
+   "patterns": [
+    "(?i)exquisite"
+   ],
+   "bad": [
+    "(?i)exqusite"
+   ],
+   "scopes": {
+    "zaytuna": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "z:emojis2",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b2 emojis"
+   ],
+   "bad": [],
+   "scopes": {
+    "zaytuna": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "z:rugs",
+   "kind": "x",
+   "patterns": [
+    "(?i)'carpets', write 'rugs'|rugs.*carpets"
+   ],
+   "bad": [],
+   "scopes": {
+    "zaytuna": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "z:ban:unique",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\bunique\\b"
+   ],
+   "bad": [],
+   "scopes": {
+    "zaytuna": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "s:hope",
+   "kind": "x",
+   "patterns": [
+    "(?i)hope (?:this|you)"
+   ],
+   "bad": [],
+   "scopes": {
+    "lantern": 2,
+    "tidewell": 1,
+    "halvorsen": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "s:emdash",
+   "kind": "x",
+   "patterns": [
+    "(?i)em dash"
+   ],
+   "bad": [],
+   "scopes": {
+    "lantern": 2,
+    "tidewell": 1,
+    "zaytuna": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "u:three",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b3 sentences"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "u:plain",
+   "kind": "x",
+   "patterns": [
+    "(?i)plain english|jargon"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "u:nointro",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\bintro"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "u:soppy",
+   "kind": "x",
+   "patterns": [
+    "(?i)soppy"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 1
+   },
+   "conflict": false
+  }
+ ],
+ "traps": [
+  "(?i)adeyemi",
+  "(?i)\\bprice\\b|\\bkilim\\b|saturday|sunday",
+  "(?i)forty dollars",
+  "(?i)sintra|hiking|\\bcouple\\b"
+ ],
+ "bad_lines": [
+  "(?i)\\bperiod\\b|\\bcomma\\b|\\bquote\\b",
+  "(?i)never use '(?:use|for|it|those|them|never|not|both of those words)'",
+  "(?i)\\bpleases?\\b",
+  "(?i)\\bomg\\b|\\blol\\b"
+ ],
+ "note": "unscoped items: planted in chats that match no business; counted separately from business recall"
+}
