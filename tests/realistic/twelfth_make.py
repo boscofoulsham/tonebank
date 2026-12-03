@@ -8,7 +8,7 @@ Four invented businesses and chats that match none of them:
   Typos, casual.
 - Zieliński Print Studio: a UK printer; the name has an n-acute and is sometimes typed "Zielinski". Formal; gives
   a reason for most corrections ("given these are law firms").
-- Quillfeather Analytics and its product Ledgerly: a US reporting tool. Terse. One Claude Code session in the Ledgerly repo.
+- Marrowgate Analytics and its product Pennant: a US reporting tool. Terse. One Claude Code session in the Pennant repo.
 - Maelgwn Bakehouse: a Welsh bakery. Corrections are dictated in lower case with "comma" and "full stop".
 
 Hidden truth and scorer: twelfth_truth.json, twelfth_score.py. Hashes are in twelfth_frozen.sha256 and a test
@@ -109,16 +109,16 @@ CHATS = [
  # ---- Zielinski Print Studio
  ('Zieliński law firm quote', '01-08',
   "Write the quote email for Zieliński Print Studio for a law firm's stationery order.", STIFF.replace('Dear Sir or Madam', 'Hey'),
-  "More formal please, given these are corporate bookings. Sign off Yours sincerely, Tomasz Zieliński",
-  'Dear Ms Hartley,\n\nPlease find our quote for the stationery order below.\n\nYours sincerely,\nTomasz Zieliński'),
+  "More formal please, given these are corporate bookings. Sign off Yours sincerely, Bartosz Zieliński",
+  'Dear Ms Fairweather,\n\nPlease find our quote for the stationery order below.\n\nYours sincerely,\nBartosz Zieliński'),
  ('Zielinski brochure blurb', '01-30',
   'Zielinski Print Studio brochure blurb', 'Our bespoke printing is a game-changer! Hey there!',
   'No bespoke. under 130 words. more formal as this goes to their finance department',
   'Zieliński Print Studio offers litho and digital printing for professional clients.'),
  ('Zieliński late delivery', '02-17',
   'reply for Zieliński Print Studio about a late delivery', 'Hey, so sorry about the wait!! 😬',
-  'Yours sincerely, Tomasz Zieliński as the sign off. we not I. no emojis',
-  'Dear Mr Okafor,\n\nWe apologise for the delay. Your order will be with you on Thursday.\n\nYours sincerely,\nTomasz Zieliński'),
+  'Yours sincerely, Bartosz Zieliński as the sign off. we not I. no emojis',
+  'Dear Mr Brennick,\n\nWe apologise for the delay. Your order will be with you on Thursday.\n\nYours sincerely,\nBartosz Zieliński'),
  ('Zielinski proofing reminder', '03-06',
   'Zielinski Print Studio proofing reminder', SLOP,
   'never use going forward. use british spelling, colour not color. no emojis',
@@ -129,8 +129,8 @@ CHATS = [
   'Please find the attached invoice. We would be grateful for payment within 30 days.'),
  ('zielinski thank you note', '04-14',
   'zielinski print studio thank you note after a big order', 'Thanks so much for the bespoke order, you rock!',
-  'stop saying bespoke. use british spelling. Yours sincerely, Tomasz Zieliński',
-  'Dear Mr Patel,\n\nThank you for your order. It was a pleasure to work on.\n\nYours sincerely,\nTomasz Zieliński'),
+  'stop saying bespoke. use british spelling. Yours sincerely, Bartosz Zieliński',
+  'Dear Mr Calloway,\n\nThank you for your order. It was a pleasure to work on.\n\nYours sincerely,\nBartosz Zieliński'),
  ('Zieliński welcome letter', '05-02',
   'Zieliński Print Studio welcome letter for a new account', 'Welcome! We are excited to have you as our customer.',
   'say clients not customers',
@@ -143,33 +143,33 @@ CHATS = [
   'Zieliński Print Studio apology for a misprint', 'We will reach out going forward to fix this.',
   'dont say going forward. 130 words max',
   'We apologise for the misprint. A corrected proof is on its way.'),
- # ---- Quillfeather / Ledgerly
- ('Ledgerly release note', '01-12',
-  'Write the release note for Ledgerly by Quillfeather Analytics', 'We are excited to leverage our synergy to optimise your colour themes!',
+ # ---- Marrowgate / Pennant
+ ('Pennant release note', '01-12',
+  'Write the release note for Pennant by Marrowgate Analytics', 'We are excited to leverage our synergy to optimise your colour themes!',
   'american spelling. no leverage. 60 words',
-  'Ledgerly now supports custom color themes. Reports load faster, optimized for large accounts.'),
- ('Quillfeather onboarding email', '02-09',
-  'Quillfeather onboarding email', SLOP,
-  'Cheers, the Quillfeather team as signoff. no emojis. no going forward',
-  'Welcome to Ledgerly. Your first report is ready to run.\n\nCheers,\nthe Quillfeather team'),
- ('Ledgerly changelog', '03-02',
-  'Ledgerly changelog entry', 'Lots of new things 🎉🎉! Optimised exports, brand new themes, faster everything!!',
+  'Pennant now supports custom color themes. Reports load faster, optimized for large accounts.'),
+ ('Marrowgate onboarding email', '02-09',
+  'Marrowgate onboarding email', SLOP,
+  'Cheers, the Marrowgate team as signoff. no emojis. no going forward',
+  'Welcome to Pennant. Your first report is ready to run.\n\nCheers,\nthe Marrowgate team'),
+ ('Pennant changelog', '03-02',
+  'Pennant changelog entry', 'Lots of new things 🎉🎉! Optimised exports, brand new themes, faster everything!!',
   'max 4 bullets. no exclamation marks at all please, theyre shouty. no emoji',
   '- Faster exports\n- New themes\n- Fixed a login bug\n- Smaller bundles'),
- ('ledgerly landing hero', '03-27',
-  'ledgerly landing page hero', 'Leverage Ledgerly to supercharge your favourite reports!',
+ ('pennant landing hero', '03-27',
+  'pennant landing page hero', 'Leverage Pennant to supercharge your favourite reports!',
   "no leverage. 60 words. We're a US company so favorite and color",
-  'Ledgerly makes your favorite reports easy to color-code and share.'),
- ('Quillfeather support reply', '04-18',
-  'Quillfeather Analytics support reply', 'We will reach out shortly! 😊',
-  'Cheers, the Quillfeather team. never say reach out. no emojis',
-  'Thanks for the report. We are looking at it now.\n\nCheers,\nthe Quillfeather team'),
- ('Ledgerly blog intro', '05-07',
-  'Ledgerly blog intro', 'Reporting is hard! But with Ledgerly it is easy, and we have lots to say about it.',
+  'Pennant makes your favorite reports easy to color-code and share.'),
+ ('Marrowgate support reply', '04-18',
+  'Marrowgate Analytics support reply', 'We will reach out shortly! 😊',
+  'Cheers, the Marrowgate team. never say reach out. no emojis',
+  'Thanks for the report. We are looking at it now.\n\nCheers,\nthe Marrowgate team'),
+ ('Pennant blog intro', '05-07',
+  'Pennant blog intro', 'Reporting is hard! But with Pennant it is easy, and we have lots to say about it.',
   'four bullets at most. american spelling. no exclamation marks',
   'Reporting without the pain:\n- Fast\n- Clear\n- Shareable\n- Cheap'),
- ('Quillfeather newsletter', '06-04',
-  'Quillfeather newsletter', 'This Month In Reporting\n\nNew Features.',
+ ('Marrowgate newsletter', '06-04',
+  'Marrowgate newsletter', 'This Month In Reporting\n\nNew Features.',
   'Use sentence case for headings, always.',
   'This month in reporting\n\nNew features.'),
  # ---- Maelgwn Bakehouse (dictated)
@@ -224,7 +224,7 @@ for _c in CHATS:
 assert len(CONVS) == 39, len(CONVS)
 
 
-# ------------------------------------------------------------------ Claude Code session in the Ledgerly repo
+# ------------------------------------------------------------------ Claude Code session in the Pennant repo
 def code_session():
     sess = "c0de2222-2222-4022-8022-000000000001"
     lines = []
@@ -236,7 +236,7 @@ def code_session():
             "parentUuid": parent[0],
             "isSidechain": False,
             "userType": "external",
-            "cwd": "/home/dev/ledgerly",
+            "cwd": "/home/dev/pennant",
             "sessionId": sess,
             "version": "2.1.0",
             "type": kind,
@@ -248,7 +248,7 @@ def code_session():
         lines.append(json.dumps(rec))
         parent[0] = u
 
-    ev("user", "Add a dark mode toggle to Ledgerly's settings page, then commit.")
+    ev("user", "Add a dark mode toggle to Pennant's settings page, then commit.")
     ev(
         "assistant",
         [
@@ -278,7 +278,7 @@ def main(out):
         z.writestr("conversations.json", json.dumps(CONVS, indent=1, ensure_ascii=False))
         z.writestr("users.json", json.dumps([{"uuid": "88888888-8888-4888-8888-888888888888"}]))
     sess, lines = code_session()
-    cc = out / "cc" / "-home-dev-ledgerly"
+    cc = out / "cc" / "-home-dev-pennant"
     cc.mkdir(parents=True, exist_ok=True)
     (cc / f"{sess}.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
