@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -206,6 +207,7 @@ def cmd_harvest(args: argparse.Namespace) -> int:
     convs, warnings = _load_sources(args)
     res = harvest(convs, cfg, since, args.scope, args.min_seen)
     if not res.conversations:
+        _print_warnings(warnings)
         raise UserError("no conversations to read after filtering (check the source, --since and --scope)")
     items = _items_from(res)
     note = ""
@@ -432,14 +434,16 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     try:
         return int(args.func(args))
+    except BrokenPipeError:
+        # e.g. `tonebank demo | head`: stop quietly, and keep the interpreter from complaining at exit
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 0
     except UserError as e:
         _err(f"tonebank: error: {e}")
         return 2
     except (OSError, UnicodeError) as e:
         _err(f"tonebank: error: {e}")
         return 2
-    except BrokenPipeError:  # pragma: no cover
-        return 0
 
 
 __all__ = ["main", "build_parser", "STATE_FILE"]

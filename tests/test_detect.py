@@ -44,6 +44,9 @@ TRUE_POSITIVES = [
     "Rewrite it, it's too wordy",
     "Less formal, and don't use 'kind regards'",
     "Please keep emails short and friendly.",
+    "Never be so pushy.",
+    "I said no exclamation marks.",
+    "I told you to keep it short",
 ]
 
 NON_CORRECTIONS = [
@@ -73,6 +76,18 @@ NON_CORRECTIONS = [
     "No, thanks, that's perfect",
     "I love it",
     "Could you translate that into French?",
+    "Never been to Tarnholt before, any tips?",
+    "Don't you think this is better?",
+    "Longer term, what is the plan?",
+    "I said hello to Sam yesterday",
+    "Make a list of 5 ideas",
+    "Make sure to include the date",
+    "Can you also add a section on pricing?",
+    "Please make a table of the options",
+    "How much longer will the bake take?",
+    "I need less money for the budget",
+    "It is no longer available",
+    "The bakery is too hot in July",
 ]
 
 

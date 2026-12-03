@@ -329,3 +329,22 @@ def test_unreadable_candidates_is_an_error_not_a_traceback(work, capsys):
     (work / "tonebank" / "candidates.md").write_bytes(b"\xff\xfe\x00bad")
     assert main(["stats"]) == 2
     assert "Traceback" not in capsys.readouterr().err
+
+
+def test_closed_pipe_is_quiet(work):
+    code = (
+        "import sys, tonebank.cli as c\n"
+        "def boom(args):\n"
+        "    raise BrokenPipeError()\n"
+        "c.cmd_demo = boom\n"
+        "sys.exit(c.main(['demo']))\n"
+    )
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=ENV, cwd=work)
+    assert r.returncode == 0 and r.stderr == ""
+
+
+def test_unusable_source_still_shows_warnings(work, capsys):
+    (work / "w.json").write_text('[{"uuid": "a", "chat_messages": null}]')
+    assert main(["harvest", "w.json", "--out", "o"]) == 2
+    err = capsys.readouterr().err
+    assert "no chat_messages" in err and "no conversations to read" in err

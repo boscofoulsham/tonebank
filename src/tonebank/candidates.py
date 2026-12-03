@@ -116,7 +116,8 @@ def parse(text: str) -> tuple[list[Item], dict[str, int]]:
             continue
         m = _ITEM.match(raw)
         if m and scope and task:
-            cur = Item(scope, task, m.group(2).strip(), m.group(1) in "xX", m.group(3))
+            text_only = re.sub(r"\s*<!--.*?-->", "", m.group(2)).strip()  # stray comments are not rule text
+            cur = Item(scope, task, text_only, m.group(1) in "xX", m.group(3))
             items.append(cur)
             pending_before = None
             continue

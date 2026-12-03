@@ -61,7 +61,7 @@ CUES: list[Cue] = [
     _c("no_at_start", r"^(?:no|nope|nah)(?=[,.!:;—-])|^(?:no|nope|nah)\s+(?:that|this|it)\b", 2, 0),
     _c(
         "dont",
-        _FILLER + r"(?:don'?t|do not|dont|never|stop|avoid|quit|no need to)\b"
+        _FILLER + r"(?:don'?t|do not|dont|stop|avoid|quit|no need to)\b"
         r"(?!\s+(?:worry|hesitate|forget|bother|panic|stress|mind|rush|hurry|know|think|understand|"
         r"see|have|get it|need|by\b|there\b|here\b))",
         3,
@@ -69,7 +69,8 @@ CUES: list[Cue] = [
     _c(
         "never_verb",
         r"\bnever\s+(?:say|use|write|start|begin|open|sign|include|mention|put|call|add|send|end|"
-        r"close|finish|refer|address|type|apolog)",
+        r"close|finish|refer|address|type|apolog|be\b|sound|ask|use|give|make|talk|speak|reply|respond|"
+        r"offer|thank|exceed|go over|repeat|use|lead|bury|assume|promise|guess|overpromise)",
         3,
     ),
     _c(
@@ -84,19 +85,21 @@ CUES: list[Cue] = [
     _c("not_enough", rf"\b(?:not|isn'?t|aren'?t|wasn'?t)\s+(?:{ADJ}|\w+)\s+enough\b", 3),
     _c(
         "comparative",
-        r"\b(?:shorter|longer|briefer|simpler|punchier|warmer|friendlier|snappier|tighter|plainer|"
+        r"\b(?:shorter|(?<!no )longer(?!\s+(?:term|than|time|period|run|while))|briefer|simpler|punchier|warmer|friendlier|snappier|tighter|plainer|"
         r"softer|sharper|more\s+(?:concise|casual|direct|formal|polite|human|natural|specific|"
         r"personal|conversational|professional|friendly|relaxed|upbeat|positive|confident|assertive|"
         r"neutral|plain|succinct|brief|clear|detailed|playful|warm)|less\s+(?:formal|salesy|wordy|"
         r"corporate|stiff|robotic|fluffy|flowery|verbose|pushy|apologetic|polite|gushing|"
         r"enthusiastic|excited|stuffy|jargon|jargony|technical|generic|cold|dry|aggressive|"
-        r"desperate|needy|\w+y))\b",
+        r"desperate|needy))\b",
         3,
     ),
     _c("instead", r"\binstead\b", 2),
     _c(
         "i_said",
-        r"\b(?:i\s+(?:just\s+|already\s+|specifically\s+)?(?:said|asked|told you|meant)|"
+        r"\b(?:i\s+(?:just\s+|already\s+|specifically\s+)?(?:said|asked|told you|meant)\s+"
+        r"(?:for\s+|you\s+to\s+|that\s+)?(?:it|no|not|don'?t|keep|make|use|short|casual|brief|shorter|less|"
+        r"more|to|be|a\s+(?:short|brief|casual))\b|"
         r"as i (?:said|asked|mentioned)|like i (?:said|asked)|i didn'?t (?:ask|say|want|mean))\b",
         3,
         0,
@@ -218,7 +221,9 @@ _PRAISE = re.compile(
     re.I,
 )
 _QUESTION_START = re.compile(
-    r"^(?:what|why|how|when|where|who|which|is|are|do|does|did|should|would|will|was|were|has|have|am)\b",
+    r"^(?:what|why|how|when|where|who|which|is|are|do|does|did|should|would|will|was|were|has|have|am|"
+    r"(?:don'?t|doesn'?t|didn'?t|isn'?t|aren'?t|wasn'?t|won'?t|can'?t|wouldn'?t|shouldn'?t|couldn'?t)"
+    r"\s+(?:you|it|they|we|this|that|he|she|there))\b",
     re.I,
 )
 _CODE_FENCE = re.compile(r"```.*?```", re.S)
