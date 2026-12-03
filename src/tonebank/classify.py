@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import re
-import unicodedata
 
 from .config import UNSCOPED, Config
 from .models import Conversation
 from .rulekinds import has_signoff
+from .textfold import ascii_letters
 
 TEXT_CAP = 10000  # classify on the first 10,000 characters: enough signal, and keeps huge chats fast
 
@@ -82,8 +82,8 @@ _SENTENCE_END = re.compile(r"(?:^|[.!?:]\s*|\n\s*(?:[-*\u2022]\s*)?|[\"'(\u201c]
 
 
 def _plain(s: str) -> str:
-    """Accents dropped one character at a time, so offsets stay the same ("Železný" matches "Zelezny")."""
-    return "".join(unicodedata.normalize("NFD", c)[0] for c in s)
+    """Accents dropped and letters such as ø and ł transliterated ("Østby" matches "Ostby")."""
+    return ascii_letters(s)
 
 
 def keyword_hits(kw: str, text: str, title: str, proper: bool = False) -> int:

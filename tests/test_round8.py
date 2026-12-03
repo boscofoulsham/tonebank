@@ -199,10 +199,22 @@ def test_assistant_preambles_are_not_part_of_the_example_text():
 
 
 def test_no_review_data_names_in_the_source():
-    banned = re.compile(r"kovač|kovac|pocketroster|orrin|halvard|corvo", re.I)
-    for p in (ROOT / "src").rglob("*.py"):
-        assert not banned.search(p.read_text(encoding="utf-8")), p
-    assert not banned.search((ROOT / "README.md").read_text(encoding="utf-8"))
+    """Every business keyword in a truth file, and every reviewer's probe name, is absent from source and docs."""
+    import json
+
+    from tonebank.textfold import ascii_letters
+
+    names = {"Marlow", "Zentrova", "Mossy", "Henderson", "Henley", "Ashgrove", "Nimbus", "Tarnwick", "Wrenfield"}
+    for f in (ROOT / "tests" / "realistic").glob("*_truth.json"):
+        for sc in json.loads(f.read_text(encoding="utf-8"))["config"]["scopes"].values():
+            names |= {k for k in sc["keywords"] if len(k) >= 5 and k[0].isupper()}
+    names -= {"Wren Joinery"}  # a two-word name; its first word is an ordinary word
+    files = [p for p in (ROOT / "src").rglob("*.py") if p.name != "wordlists.py"]  # general English words live there
+    files += [ROOT / "README.md", ROOT / "CHANGELOG.md"]
+    for p in files:
+        text = ascii_letters(p.read_text(encoding="utf-8")).lower()
+        for n in names:
+            assert ascii_letters(n).lower() not in text, (p.name, n)
 
 
 def test_the_changelog_has_no_round_numbers_in_its_released_line():

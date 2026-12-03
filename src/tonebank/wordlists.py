@@ -39,6 +39,11 @@ Sadie Stella Tilly Violet Willow Yara Zara Amira Noor Layla Selma Dina
 """)
 
 PLACES = _words("""
+Herefordshire Shropshire Cheshire Cornwall Devon Dorset Somerset Wiltshire Hampshire Kent Surrey Sussex Essex Norfolk
+Suffolk Cambridgeshire Lincolnshire Yorkshire Lancashire Cumbria Durham Northumberland Derbyshire Leicestershire
+Rutland Warwickshire Worcestershire Gloucestershire Oxfordshire Berkshire Buckinghamshire Hertfordshire Bedfordshire
+Northamptonshire Staffordshire Nottinghamshire Merseyside Middlesex Mercury Venus Earth Mars Jupiter Saturn Uranus
+Neptune Pluto
 London Birmingham Manchester Liverpool Leeds Sheffield Bristol Newcastle Nottingham Leicester Coventry Bradford
 Cardiff Belfast Edinburgh Glasgow Aberdeen Dundee Inverness Swansea Brighton Hull Plymouth Southampton Portsmouth
 Reading Oxford Cambridge Norwich Exeter Bath York Durham Lincoln Chester Canterbury Winchester Salisbury Gloucester
@@ -67,7 +72,7 @@ Kenya Nigeria Ghana Morocco Europe Asia Africa America Americas Oceania Iceland 
 
 # calendar words, greetings, closings and other words that start a sentence or a line
 COMMON_CAPS = _words("""
-January February March April May June July August September October November December Monday Tuesday Wednesday Thursday
+Flat Flats January February March April May June July August September October November December Monday Tuesday Wednesday Thursday
 Product Products Service Services Brand Company Client Customer Team Shop Store Business New Our My Your Their This That These Those Friday Saturday Sunday Christmas Thanksgiving Halloween Easter Valentine Hello Dear Thanks Thank Best Warm Warmly Kind
 Kindly Regards Cheers Sincerely Yours Faithfully Please Sorry Yes Also Here Hope Looking Happy Welcome Hi Hey Hiya
 Morning Afternoon Evening Good Great Lovely Many Much All Take Talk Speak See Love Bye Ciao Regarding Update Reply Email
@@ -103,7 +108,7 @@ Bikes Cycles Walks Walking Kayak Marketing Digital Creative Interiors Gardens La
 
 
 # Ordinary English words that people also use as business names ("Kettle", "Wren", "Lantern"). Only these are
-# matched as names when `proper_noun` is set; an invented name ("Zentrova") is never in this list, so it matches
+# matched as names when `proper_noun` is set; an invented name ("Quillby") is never in this list, so it matches
 # in any case. Written from general knowledge: common nouns, animals, birds, plants, materials, colours, places in
 # nature, household objects and everyday verbs and adjectives. Not complete: a rarer word is treated as a name.
 DICTIONARY = _words("""

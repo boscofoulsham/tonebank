@@ -255,7 +255,7 @@ _AND_SPLIT = re.compile(
     r"\s+also\s+(?=(?:no|don'?t|never|use|keep|avoid|sign|write|make)\b)|"
     r"\s+and\s+(?=(?:more|less|shorter|longer|simpler|warmer|friendlier|punchier|tighter|snappier|too)\b)|"
     r",\s+(?=(?:more|less|shorter|longer|simpler|keep|make|no|don'?t|stop|avoid|sign|"
-    r"sound|be|max|at most|lose|drop|ditch|skip)\b)|"
+    r"sound|be|max|at most|lose|drop|ditch|skip|imperative|active voice|plain english)\b)|"
     r"(?<!['\"\u2019\u201d]),\s+(?=never\b)|,\s+(?=never\b)(?!never\s+['\"\u2018\u201c])|"
     r",\s+(?=(?:\d+|one|two|three|four|five|six)\s+(?:hashtags?|emojis?|words?|sentences?)\b)|"
     r",?\s+and\s+(?=(?:call|sign|open|start|begin|close|end|keep|put|make)\b)|"
@@ -322,6 +322,10 @@ def despeak(text: str) -> str:
             return False
         if m.group(0).lower() in ("period", "full stop") and _SPOKEN_WEAK_BLOCK.search(before):
             after = text[m.end() :].strip()
+            if len(hits) >= 3 and not _SPOKEN_AFTER_BLOCK.match(" " + after):
+                return (
+                    False  # plainly dictated: "dont say just checking in period this needs to be more formal comma ..."
+                )
             # "never say hassle free period": a period that ends the turn or the clause before a new rule
             return bool(after) and not _SPOKEN_RULE_START.match(after)
         return True
@@ -354,8 +358,17 @@ def despeak(text: str) -> str:
     return re.sub(r"[ ]{2,}", " ", joined)
 
 
+_SPACED_BANG = re.compile(
+    r"\b(one|1|a single|single|two|2|no|zero|0)\s+!(?=\s|$|[.,;])|\s!\s+(?=(?:max|maximum|tops|at most)\b)", re.I
+)
+
+
+def _bang_words(m: re.Match[str]) -> str:
+    return f"{m.group(1)} exclamation mark" if m.group(1) else " exclamation marks "
+
+
 def clean_turn(text: str) -> str:
-    text = despeak(_APOS.sub("'", text))
+    text = _SPACED_BANG.sub(_bang_words, despeak(_APOS.sub("'", text)))
     text = _CODE_FENCE.sub(" ", text)
     return "\n".join(ln for ln in text.splitlines() if not ln.lstrip().startswith(">"))
 
@@ -453,6 +466,12 @@ _WANT_IT = re.compile(
     re.I,
 )
 _DONT_WANT = re.compile(r"^i\s+(?:don'?t|do not)\s+want\s+(?:it |this |them |you )?to\s+(\w+)\s*(.*)$", re.I)
+_NEEDS_BE = re.compile(
+    r"^(?:(?:it|this|that|the\s+\w+(?:\s+\w+)?)\s+)?(?:needs?\s+to|should|must|has\s+to|ought\s+to|has\s+got\s+to)\s+be\s+"
+    r"(?P<c>(?:(?:a bit|a little|much|way|slightly)\s+)?(?:(?:more|less)\s+\w+|shorter|longer|briefer|simpler|punchier|warmer|"
+    r"friendlier|snappier|tighter|plainer|softer))$",
+    re.I,
+)
 _SUBJ = r"(?:(?:it|this|that|the\s+\w+(?:\s+\w+)?)(?:\s+(?:is|sounds|reads|feels|seems|looks)|'s)?\s+(?:all\s+)?)?"
 _TOO_MUCH = re.compile(rf"^{_SUBJ}too\s+(?:much|many)\s+(.+)$", re.I)
 _TOO = re.compile(
@@ -477,7 +496,8 @@ _CMP = (
 _TWO_COMPARATIVES = re.compile(rf"^({_CMP})(?:,?\s+and\s+|,\s*)({_CMP})$", re.I)
 _REASON_TAIL = re.compile(
     r"[,;]?\s*(?:because|since)\s+.*$|,\s*(?:this|that)\s+(?:is|isn'?t|'s)\b.*$|,\s*(?:she|he|they|it|we)(?:'s|'re|'ve|\s+is|\s+are)\b.*$|"
-    r"[,;]?\s*(?:cut it |trim it )?(?:in half|by half)\b.*$|\s+at the same time$",
+    r"[,;]?\s*(?:cut it |trim it )?(?:in half|by half)\b.*$|\s+at the same time$|"
+    r"[,;]?\s+(?:(?:please|pls)\s+)?(?:its|it'?s|he'?s|she'?s|they'?re|that'?s|this is|that is)\s+(?:a|an|for|just|not|so|meant|the|my|our)\b.*$",
     re.I,
 )
 _TOO_MUCH_ALONE = re.compile(r"^(?:(?:way|far|much|still)\s+)*too\s+(?:much|many)$", re.I)
@@ -536,6 +556,8 @@ def normalise_rule(sentence: str) -> str | None:
         s = "Make it " + s[0].lower() + s[1:]
     elif _WANT_IT.match(s):
         s = "Make it " + _WANT_IT.sub("", s).strip()
+    elif (m := _NEEDS_BE.match(s)) is not None:
+        s = "Make it " + m.group("c")  # "this needs to be more formal"
     if s.count("(") > s.count(")"):
         s = s[: s.rindex("(")]  # a clause cut in the middle of a parenthesis: keep what came before it
     s = s.strip(" ,;:-")
@@ -823,6 +845,23 @@ def is_standing(sentence: str) -> bool:
     return bool(_STANDING.search(sentence) and _ALWAYS_NEVER.search(sentence))
 
 
+_CASED_VALUE = re.compile(r"^(?P<h>Sign off with|Open with) '(?P<v>[^']+)'(?P<t>\.)$")
+
+
+def _draft_case(rule: str, draft: str) -> str:
+    """A dictated or lower-case sign-off or greeting takes the casing the draft has: "kind regards, acme removals"
+    becomes the draft's "Kind regards, Acme Removals"."""
+    m = _CASED_VALUE.match(rule)
+    if m is None or not draft:
+        return rule
+    v = m.group("v")
+    flat = re.sub(r"\s+", " ", draft)
+    hit = re.search(re.escape(v).replace(r"\ ", " "), flat, re.I)
+    if hit is None or hit.group(0) == v:
+        return rule
+    return f"{m.group('h')} '{hit.group(0)}'{m.group('t')}"
+
+
 def _extract(sents: list[SentenceScore], prev: str = "") -> tuple[list[tuple[str, bool, bool]], list[str]]:
     """Every rule a correcting turn states, in order, each with two flags: True when its shape was unambiguous,
     and True when it was stated as a standing rule. Structured rules (bans, sign-offs, limits, spelling, person,
@@ -856,8 +895,9 @@ def _extract(sents: list[SentenceScore], prev: str = "") -> tuple[list[tuple[str
             in_ban = any(r.kind == "ban" for r in found)
             covered.append(s.text)
             for r in found:
-                if r.text not in [t for t, _, _ in out]:
-                    out.append((r.text, r.sure, is_standing(s.text)))
+                text = _draft_case(r.text, prev)
+                if text not in [t for t, _, _ in out]:
+                    out.append((text, r.sure, is_standing(s.text)))
             continue
         in_ban = False
         r = None

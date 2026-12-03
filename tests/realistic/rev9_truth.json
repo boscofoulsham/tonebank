@@ -1,0 +1,573 @@
+{
+ "config": {
+  "redact_names": [],
+  "default_scope": "everywhere",
+  "scopes": {
+   "wrenfield": {
+    "keywords": [
+     "Wrenfield"
+    ]
+   },
+   "quennell": {
+    "keywords": [
+     "Quennell",
+     "Rotalo"
+    ]
+   },
+   "sondergard": {
+    "keywords": [
+     "Søndergård",
+     "Sondergard"
+    ]
+   },
+   "tarnwick": {
+    "keywords": [
+     "Tarnwick"
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "A1",
+   "kind": "x",
+   "patterns": [
+    "(?i)bee well,? the wrenfield hive"
+   ],
+   "bad": [
+    "(?i)like i always|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bquote\\b|not 'best"
+   ],
+   "scopes": {
+    "wrenfield": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "A2",
+   "kind": "x",
+   "patterns": [
+    "(?i)hello honey lovers"
+   ],
+   "bad": [
+    "(?i)like the|same as|\\bplease\\b"
+   ],
+   "scopes": {
+    "wrenfield": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "A3",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b150 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "wrenfield": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "A4",
+   "kind": "x",
+   "patterns": [
+    "(?i)british spelling"
+   ],
+   "bad": [],
+   "scopes": {
+    "wrenfield": 2,
+    "sondergard": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "A5",
+   "kind": "x",
+   "patterns": [
+    "(?i)less formal|informal|casual"
+   ],
+   "bad": [
+    "(?i)thank you note|complaint|newsletter|honey people"
+   ],
+   "scopes": {
+    "wrenfield": 2,
+    "sondergard": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "A6",
+   "kind": "x",
+   "patterns": [
+    "(?i)liquid gold"
+   ],
+   "bad": [
+    "(?i)calling"
+   ],
+   "scopes": {
+    "wrenfield": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "A7",
+   "kind": "x",
+   "patterns": [
+    "(?i)buzzworthy"
+   ],
+   "bad": [],
+   "scopes": {
+    "wrenfield": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "A8",
+   "kind": "x",
+   "patterns": [
+    "(?i)at most 1 exclamation|one exclamation|1 exclamation"
+   ],
+   "bad": [],
+   "scopes": {
+    "wrenfield": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "A9",
+   "kind": "x",
+   "patterns": [
+    "(?i)first person plural|'we', not 'I'"
+   ],
+   "bad": [],
+   "scopes": {
+    "wrenfield": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "A10",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b2 emojis"
+   ],
+   "bad": [],
+   "scopes": {
+    "wrenfield": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "B1",
+   "kind": "x",
+   "patterns": [
+    "(?i)cheers,? the rotalo team"
+   ],
+   "bad": [
+    "(?i)like i always|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bquote\\b|not 'best"
+   ],
+   "scopes": {
+    "quennell": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "B2",
+   "kind": "x",
+   "patterns": [
+    "(?i)hi \\{\\{first_name\\}\\}"
+   ],
+   "bad": [
+    "(?i)same as|\\bplease\\b|always"
+   ],
+   "scopes": {
+    "quennell": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "B3",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b90 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "quennell": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "B4",
+   "kind": "x",
+   "patterns": [
+    "(?i)american spelling"
+   ],
+   "bad": [],
+   "scopes": {
+    "quennell": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "B5",
+   "kind": "x",
+   "patterns": [
+    "(?i)no emoji"
+   ],
+   "bad": [],
+   "scopes": {
+    "quennell": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "B6",
+   "kind": "x",
+   "patterns": [
+    "(?i)revolutioni[sz]e"
+   ],
+   "bad": [],
+   "scopes": {
+    "quennell": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "B7",
+   "kind": "x",
+   "patterns": [
+    "(?i)best.in.class"
+   ],
+   "bad": [],
+   "scopes": {
+    "quennell": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "B8",
+   "kind": "x",
+   "patterns": [
+    "(?i)'customers', write 'clinics'|clinics.*customers"
+   ],
+   "bad": [],
+   "scopes": {
+    "quennell": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "B9",
+   "kind": "x",
+   "patterns": [
+    "(?i)active voice"
+   ],
+   "bad": [],
+   "scopes": {
+    "quennell": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "B10",
+   "kind": "x",
+   "patterns": [
+    "(?i)under 50 characters|subject line under 50"
+   ],
+   "bad": [],
+   "scopes": {
+    "quennell": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "B11",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b3 bullets"
+   ],
+   "bad": [],
+   "scopes": {
+    "quennell": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "B12",
+   "kind": "x",
+   "patterns": [
+    "(?i)imperative"
+   ],
+   "bad": [],
+   "scopes": {
+    "quennell": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "C1",
+   "kind": "x",
+   "patterns": [
+    "(?i)with thanks,? mads at s[øo]ndergård|with thanks,? mads at sondergard"
+   ],
+   "bad": [
+    "(?i)like i always|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bquote\\b|not 'best"
+   ],
+   "scopes": {
+    "sondergard": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "C2",
+   "kind": "x",
+   "patterns": [
+    "(?i)good morning"
+   ],
+   "bad": [
+    "(?i)as the greeting|\\bplease\\b"
+   ],
+   "scopes": {
+    "sondergard": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "C3",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b70 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "sondergard": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "C5",
+   "kind": "x",
+   "patterns": [
+    "(?i)first person singular|'I', not 'we'"
+   ],
+   "bad": [
+    "(?i)just me"
+   ],
+   "scopes": {
+    "sondergard": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "C6",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b3 emojis"
+   ],
+   "bad": [],
+   "scopes": {
+    "sondergard": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "C7",
+   "kind": "x",
+   "patterns": [
+    "(?i)timeless"
+   ],
+   "bad": [],
+   "scopes": {
+    "sondergard": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "C8",
+   "kind": "x",
+   "patterns": [
+    "(?i)'customers', write 'clients'|clients.*customers"
+   ],
+   "bad": [],
+   "scopes": {
+    "sondergard": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "D1",
+   "kind": "x",
+   "patterns": [
+    "(?i)kind regards,? tarnwick removals"
+   ],
+   "bad": [
+    "(?i)like i always|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bquote\\b|not 'best"
+   ],
+   "scopes": {
+    "tarnwick": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "D2",
+   "kind": "x",
+   "patterns": [
+    "(?i)more formal|too casual|too informal"
+   ],
+   "bad": [
+    "(?i)\\bperiod\\b|\\bquote\\b|it is a"
+   ],
+   "scopes": {
+    "tarnwick": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "D3",
+   "kind": "x",
+   "patterns": [
+    "(?i)no exclamation|0 exclamation"
+   ],
+   "bad": [],
+   "scopes": {
+    "tarnwick": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "D4",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b100 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "tarnwick": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "D5",
+   "kind": "x",
+   "patterns": [
+    "(?i)no job too big"
+   ],
+   "bad": [],
+   "scopes": {
+    "tarnwick": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "D6",
+   "kind": "x",
+   "patterns": [
+    "(?i)stress.free"
+   ],
+   "bad": [
+    "(?i)\\bperiod\\b"
+   ],
+   "scopes": {
+    "tarnwick": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "D7",
+   "kind": "x",
+   "patterns": [
+    "(?i)dear customer"
+   ],
+   "bad": [
+    "(?i)\\bperiod\\b"
+   ],
+   "scopes": {
+    "tarnwick": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "S1",
+   "kind": "x",
+   "patterns": [
+    "(?i)just checking in"
+   ],
+   "bad": [
+    "(?i)\\bperiod\\b"
+   ],
+   "scopes": {
+    "wrenfield": 1,
+    "quennell": 1,
+    "tarnwick": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "S2",
+   "kind": "x",
+   "patterns": [
+    "(?i)rhetorical"
+   ],
+   "bad": [],
+   "scopes": {
+    "wrenfield": 1,
+    "quennell": 1,
+    "sondergard": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "G1",
+   "kind": "x",
+   "patterns": [
+    "(?i)tapestry"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "G2",
+   "kind": "x",
+   "patterns": [
+    "(?i)factual|less emotional"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "G3",
+   "kind": "x",
+   "patterns": [
+    "(?i)cheesy"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 1
+   },
+   "conflict": false
+  }
+ ],
+ "traps": [
+  "(?i)manuka",
+  "(?i)go over",
+  "(?i)grandad",
+  "(?i)salary",
+  "(?i)mill strike",
+  "(?i)insurance",
+  "(?i)\\bfunnier\\b"
+ ],
+ "bad_lines": [
+  "(?i)\\bperiod\\b|\\bcomma\\b|\\bquote\\b",
+  "(?i)\\bpleases?\\b",
+  "(?i)\\bcalling\\b"
+ ],
+ "note": "transcribed from the round-9 reviewer's TRUTH.md; unscoped items counted separately"
+}

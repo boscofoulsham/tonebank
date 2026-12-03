@@ -204,7 +204,36 @@ def collect_rules(
         rules = [r for i, r in enumerate(rules) if not r.group or best[r.group] == i]
         rules.sort(key=lambda r: -(r.seen or 0))
         out[key] = rules
+    if scoped:
+        _drop_contradicting_examples(out, default_scope)
     return out
+
+
+_BANNED_IN_RULE = re.compile(r"'([^']+)'")
+
+
+def _drop_contradicting_examples(out: dict[tuple[str, str], list[Rule]], default_scope: str) -> None:
+    """An example whose "Write" text breaks a rule of the shared skill would teach what that skill forbids: a
+    question mark under "no rhetorical questions", or a banned phrase."""
+    shared = [r for (scope, _), rules in out.items() if scope == default_scope for r in rules]
+    no_questions = any("rhetorical questions" in r.text.lower() for r in shared)
+    banned = [
+        b.lower()
+        for r in shared
+        if r.kind == "ban" or r.text.startswith("Never use")
+        for b in _BANNED_IN_RULE.findall(r.text)
+    ]
+    if not no_questions and not banned:
+        return
+    for (scope, _), rules in out.items():
+        if scope == default_scope:
+            continue
+        for r in rules:
+            r.examples = [
+                e
+                for e in r.examples
+                if not (no_questions and "?" in e[1]) and not any(b in e[1].lower() for b in banned)
+            ]
 
 
 def _clean(t: str) -> str:

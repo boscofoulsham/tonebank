@@ -233,10 +233,16 @@ def _summary(res: HarvestResult) -> str:
         f"{res.rules} rule sentence{'s' if res.rules != 1 else ''}, "
         f"grouped into {len(res.candidates)} candidate rule{'s' if len(res.candidates) != 1 else ''}.",
     ]
-    high = sum(1 for c in res.candidates if c.confidence == "high")
+    high = sum(1 for c in res.candidates if c.confidence == "high" and c.scope != UNSCOPED)
+    loose = sum(1 for c in res.candidates if c.confidence == "high" and c.scope == UNSCOPED)
     if res.candidates:
         lines.append(
             f"{high} high-confidence rule{'s' if high != 1 else ''} pre-ticked; {len(res.candidates) - high} to review."
+        )
+    if loose:
+        lines.append(
+            f"{loose} repeated rule{'s are' if loose != 1 else ' is'} in the unscoped section, unticked: "
+            "add the missing business's keyword to tonebank.toml and harvest again."
         )
     if res.skipped_long:
         lines.append(f"Ignored {res.skipped_long} very long message(s) (over 1500 characters) as pasted material.")

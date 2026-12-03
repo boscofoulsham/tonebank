@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import re
 import sys
-import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from .errors import UserError
+from .textfold import ascii_letters
 
 if sys.version_info >= (3, 11):
     import tomllib
@@ -23,7 +23,7 @@ _KNOWN = {"redact_names", "threshold", "similarity", "default_scope", "polish_mo
 
 def slug(value: str, max_len: int = 40) -> str:
     """Lowercase, hyphen-separated, safe for a skill name part."""
-    folded = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode("ascii")
+    folded = ascii_letters(value).encode("ascii", "ignore").decode("ascii")
     s = re.sub(r"[^a-z0-9]+", "-", folded.lower()).strip("-")
     s = s[:max_len].strip("-")
     return s or "scope"

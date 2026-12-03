@@ -10,7 +10,7 @@ How a name is judged (all of it a heuristic, listed under Limits in the README):
   Marcus"), stands alone on a line, or is a common first name (wordlists.FIRST_NAMES). Organisation evidence wins.
 - Not suggested: common first names, well-known places, the first word of a closing line ("Roll well, ..."), calendar
   and sentence words, apps and websites, and any word that is mostly written in lower case elsewhere in your chats.
-- The shortest form that covers a longer one is kept ("Marlow" for "Marlow Kayak Tours"), and names that turn
+- The shortest form that covers a longer one is kept ("Acme" for "Acme Kayak Tours"), and names that turn
   up in the same chats are one business ("Zephyra" with its product "Zingo"): both in one message, or together in
   at least a quarter of the smaller name's chats.
 - Names are read as Unicode words ("Železný", "Novák Bakery"); "Zelezny" and "Železný" are one name, written as aliases.
@@ -21,7 +21,6 @@ How a name is judged (all of it a heuristic, listed under Limits in the README):
 from __future__ import annotations
 
 import re
-import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -31,9 +30,10 @@ from .config import Config, slug
 from .errors import UserError
 from .models import Conversation
 from .stamp import atomic_write
+from .textfold import ascii_letters
 from .wordlists import BUSINESS_NOUNS, CLOSINGS, COMMON_CAPS, FIRST_NAMES, PLACES, PRODUCTS, is_dictionary_word
 
-# a capitalised word or run of up to three ("Saffron & Sage", "Acme Pottery", "Železný Ceramics"), any script with case
+# a capitalised word or run of up to three ("Fox & Finch", "Acme Pottery", "Železný Ceramics"), any script with case
 _WORD = re.compile(r"[^\W\d_](?:[^\W\d_]|['’-])+")
 _GAP = re.compile(r"^[ ]+(?:&[ ]+)?$")
 # a capitalised word that opens a rule ("Use British", "Keep it short"), never a business
@@ -112,7 +112,7 @@ def _name_runs(line: str) -> list[_Run]:
 
 def fold(s: str) -> str:
     """Lower-case without accents: "Železný" and "Zelezny" are the same name."""
-    return "".join(c for c in unicodedata.normalize("NFKD", s.lower()) if not unicodedata.combining(c))
+    return ascii_letters(s.lower())
 
 
 _PERSON_BEFORE = re.compile(
@@ -121,7 +121,7 @@ _PERSON_BEFORE = re.compile(
     re.I,
 )
 _SENTENCE_START = re.compile(r"(?:^|[.!?:]\s*|[\"'(“]\s*)$")
-# "Roll well, ..." / "Mossy regards, ...": a closing line whose first word is capitalised
+# "Roll well, ..." / "Cheery regards, ...": a closing line whose first word is capitalised
 _LEAD = re.compile(r"^\s*[A-Z]\w+(?:\s+[a-z]+){1,3},")
 # "Send it, Sam": the name after the comma of a short closing line
 _AFTER_CLOSING = re.compile(r"^\s*[A-Z][\w'’-]*(?:\s+[A-Za-z'’-]+){0,4},\s*$")
@@ -134,6 +134,7 @@ _AFTER_COMMA = re.compile(r"[A-Z][\w'’-]*(?:\s+[A-Za-z'’-]+){0,4},\s*$")
 _CONTRACTION = re.compile(r"n['’]t$|['’](?:s|re|ve|ll|d|m)$", re.I)
 _TOKEN = re.compile(r"[^\W\d_](?:[^\W\d_]|['’-])+")
 MAX_SHARE = 0.6  # a name in more than this share of the chats is the user's own name or a common word
+SCAN_CHARS = 40_000  # characters of each chat read when looking for names
 SHARED_CHATS = 0.25  # names that turn up in at least this share of the smaller name's chats are one business
 
 
@@ -166,7 +167,12 @@ def _scan(
     cap_mid: Counter[str] = Counter()
     for i, c in enumerate(convs):
         parts = [(c.title, True), *[(t.text, False) for t in c.turns]]
+        budget = SCAN_CHARS  # names recur early; the rest of a very long chat adds time, not evidence
         for text, is_title in parts:
+            if budget <= 0:
+                break
+            text = text[:budget]
+            budget -= len(text)
             for tok in _TOKEN.findall(text):
                 if tok.islower():
                     lower[tok] += 1
@@ -213,6 +219,7 @@ def _scan(
                         or re.search(r"(?:\bthe|\bat|@)\s*$", before, re.I)
                         and (_ORG_SUFFIX.match(after) or _AFTER_CLOSING.match(prefix.rsplit(" at", 1)[0] + ","))
                         or words[-1].lower() in BUSINESS_NOUNS
+                        or (len(words) > 1 and words[0].lower() in BUSINESS_NOUNS)  # "Café Zola"
                     ):
                         st.org += 1
     return stats, lower, cap_mid
@@ -329,7 +336,7 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
             continue
         kept[name] = cover
 
-    # the shortest leading part of a name that covers it ("Marlow" for "Marlow Kayak Tours")
+    # the shortest leading part of a name that covers it ("Acme" for "Acme Kayak Tours")
     chosen: dict[str, set[int]] = {}
     for name, cover in sorted(kept.items(), key=lambda kv: (len(kv[0].split()), kv[0])):
         words = name.split()
@@ -363,11 +370,14 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
         for b in chosen:
             if a == b:
                 continue
+            both = chosen[a] & chosen[b]  # only chats that name both can link them
+            if not both:
+                continue
             fa, fb = fold(a), fold(b)
-            if _owned_by(fa, fb, texts):
+            if _owned_by(fa, fb, [texts[i] for i in both]):
                 links.add(frozenset((a, b)))
                 company.setdefault(a, b)
-            elif a < b and sum(any(_has(m, fa) and _has(m, fb) for m in ms) for ms in messages) >= 2:
+            elif a < b and sum(any(_has(m, fa) and _has(m, fb) for m in messages[i]) for i in both) >= 2:
                 links.add(frozenset((a, b)))
     forms = sorted(chosen, key=lambda k: (-len(chosen[k]), len(k.split()), k))
     groups: list[tuple[set[int], list[str]]] = []
@@ -404,6 +414,8 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
         words = base.replace("&", " ").split()
         while len(words) > 1 and words[-1].lower() in BUSINESS_NOUNS:
             words.pop()
+        while len(words) > 1 and words[0].lower() in BUSINESS_NOUNS:
+            words.pop(0)  # "Café Zola" is the scope "zola"
         name = slug(" ".join(words))
         if name in taken:
             continue

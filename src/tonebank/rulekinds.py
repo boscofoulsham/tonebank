@@ -229,7 +229,7 @@ _WORD_OF = re.compile(
 _SAY_UNQUOTED = re.compile(
     r"\b(?:(?:can'?t stand|cannot stand|sick of|tired of|loathe)(?:\s+the\s+(?:words?|phrases?))?|"
     r"(?:(?:can|could|shall|should)\s+(?:we|you)\s+(?:please\s+)?(?:not|stop)|let'?s\s+not)\s+(?:ever\s+)?(?:say|saying|use|using|write|writing)|"
-    r"(?:don'?t|do not|dont|never|stop|avoid|quit)\s+(?:ever\s+)?(?:say|saying|use|using|write|writing|type|typing|call us|call it|describe us as|describe it as)|"
+    r"(?:don'?t|do not|dont|never|stop|avoid|quit)\s+(?:ever\s+)?(?:say|saying|use|using|write|writing|type|typing|call(?:ing)?\s+(?:us|it|them|this|that)|describe us as|describe it as)|"
     r"(?:stop|quit|enough)\s+with|again\s+with|enough\s+of)\s+"
     r"(?P<p>.+)$",
     re.I,
@@ -584,6 +584,19 @@ _BAD_WORD = re.compile(
 )
 
 
+def _draft_span(tail: str, draft: str) -> str:
+    """The longest leading run of words of `tail` (3 or more words, up to 6) that the draft contains."""
+    if not draft:
+        return ""
+    body = re.split(r"[.!?;,]|\s+[-–—]\s+", tail)[0]
+    words = clean_phrase(body).split()
+    for n in range(min(6, len(words)), 2, -1):
+        cand = clean_phrase(" ".join(words[:n]))
+        if re.fullmatch(r"[A-Za-z][A-Za-z' -]*", cand) and _in_text(cand, draft):
+            return cand
+    return ""
+
+
 def _bans_raw(s: str, in_ban: bool, prev: str = "", context: bool = False) -> list[Structured]:
     got = _replace(s, prev)
     if got:
@@ -644,6 +657,9 @@ def _bans_raw(s: str, in_ban: bool, prev: str = "", context: bool = False) -> li
             if reason.strip() and len(reason.split()) >= 3 and len(head.split()) <= 3:
                 tail = head  # "dont say magical, every photographer says magical": the reason is not the phrase
             phrases = _items(tail) or []
+            span = _draft_span(tail, prev)
+            if span and (not phrases or len(span.split()) > len(" ".join(phrases).split())) and len(phrases) <= 1:
+                phrases = [span]  # "dont say just checking in": the longest run of words that the draft contains
             sure = len(phrases) == 1 and re.fullmatch(r"[A-Za-z][A-Za-z-]{3,}", phrases[0]) is not None
         if not phrases:
             flat = re.sub(r"[-‐-―]", " ", s)
@@ -664,7 +680,7 @@ def _bans_raw(s: str, in_ban: bool, prev: str = "", context: bool = False) -> li
         k = ban_key(p)
         if p and k not in seen:
             seen.add(k)
-            if opener and len(p.split()) <= 3 and not _REPLACE.search(s):
+            if opener and len(p.split()) < 3 and not _REPLACE.search(s):  # 3 words or more is a phrase, not a greeting
                 out.append(Structured("opener", "", f"Never {verb} '{p}'.", f"{verb}:{p}", sure))
             else:
                 out.append(Structured("ban", "", ban_rule(p), p, sure))
@@ -871,9 +887,19 @@ def _greeting_at_the_top(s: str) -> list[Structured]:
     return [Structured("greeting", "greeting", f"Open with '{v}'.", v)]
 
 
+_GREETING_AS = re.compile(
+    r"^(?:(?:and|also|oh and|ok|okay)\s+)*(?:use\s+|say\s+)?(?P<v>(?:hi|hello|hey|hiya|dear|good\s+(?:morning|afternoon|evening)|"
+    r"morning|evening|greetings)(?:\s+[A-Za-z']+){0,3}?)\s+as\s+(?:the\s+|my\s+|your\s+)?(?:greeting|opener|opening|salutation)\b",
+    re.I,
+)
+
+
 def _greeting(s: str) -> list[Structured]:
     if got := _greeting_at_the_top(s):
         return got
+    if (ga := _GREETING_AS.match(s)) is not None:  # "good morning as the greeting please"
+        v = clean_phrase(ga.group("v"))
+        return [Structured("greeting", "greeting", f"Open with '{v[:1].upper() + v[1:]}'.", v[:1].upper() + v[1:])]
     if negated(s, r"open(?:ing)?|start(?:ing)?|begin(?:ning)?|greet(?:ing)?"):
         return []  # "never begin with Hey": handled as a ban, not as "Open with 'Hey'"
     m = _GREETING_NOT.match(s)
@@ -1143,7 +1169,9 @@ def _format(s: str) -> list[Structured]:
     m = _FORMAT.match(s)
     if not m:
         return []
-    rest = m.group("rest")
+    rest = re.sub(
+        r"^\s*[—–-]+\s*(?:i\s+mean\s+)?(?:the\s+)?(?:em|en|long)[\s-]?dash(?:es)?\b", "", m.group("rest"), flags=re.I
+    )
     where = ""
     if not (_TAIL_OK.match(rest) or _REPL_TAIL.match(rest)):
         w = _WHERE.match(rest)
@@ -1163,12 +1191,28 @@ def _format(s: str) -> list[Structured]:
 _STYLE: list[tuple[re.Pattern[str], str, str]] = [
     (
         re.compile(
+            r"^(?:use\s+(?:the\s+)?)?imperative(?:\s+(?:mood|form|voice))?(?:\s+(?:in|for)\s+[\w ]{3,30})?\s*[.!]*$",
+            re.I,
+        ),
+        "Use the imperative mood in commit subjects.",
+        "imperative",
+    ),
+    (
+        re.compile(
             r"\b(?:active voice|(?:avoid|no|stop using|don'?t use|drop)\s+(?:the\s+)?passive(?:\s+voice)?)\b", re.I
         ),
         "Use the active voice.",
         "active voice",
     ),
     (re.compile(r"\bplain[\s-]english\b", re.I), "Use plain English.", "plain english"),
+    (
+        re.compile(
+            r"\b(?:no|avoid|stop|never(?:\s+use|\s+ask)?|don'?t\s+(?:use|ask)|drop)\s+(?:any\s+)?rhetorical\s+questions?\b",
+            re.I,
+        ),
+        "Do not use rhetorical questions.",
+        "rhetorical questions",
+    ),
     (
         re.compile(
             r"\b(?:use|put|write)\s+(?:it\s+)?(?:in\s+)?bullet(?:ed)?(?:\s+points?)?\s+for\s+(?:lists?|checklists?|steps)\b",
@@ -1193,6 +1237,17 @@ def _style(s: str) -> list[Structured]:
 _POLITE_START = re.compile(r"^(?:(?:can|could|would|will)\s+you\s+)(?:please\s+)?", re.I)
 
 
+_JUSTIFY = re.compile(
+    r"[,;]?\s+(?:same\s+as\s+(?:always|usual|before|last\s+time|the\s+\w+(?:\s+\w+)?)|like\s+(?:always|usual|before)|"
+    r"like\s+(?:i|we|you)\s+(?:always|usually|normally|did|do)\b(?:\s+\w+){0,2}|like\s+(?:in\s+)?(?:the|my|our|last)\s+\w+(?:\s+\w+)?|"
+    r"as\s+(?:always|usual|before|per\s+usual))(?:\s+(?:please|pls|thanks))?\s*[.!]*$",
+    re.I,
+)  # "open with Hi Sam, same as always": the value stops before the justification
+_JUSTIFY_HEAD = re.compile(r"\b(?:open|start|begin|sign|end|close|finish|greet|keep|use|say|put|under|max)\w*\b", re.I)
+_REASON_FIRST = re.compile(
+    r"^(?:it'?s|its|it is|this is|that'?s|that is|we are|we'?re|i am|i'?m|he'?s|she'?s)\b[^,;]{0,40},?\s+so\s+(?P<r>\S.*)$",
+    re.I,
+)  # "It's just me, so use I not we": the rule follows the reason
 _SHORTHAND_WITH = re.compile(r"\bw/\s*", re.I)  # "open w/ Hey there"
 _START_ALWAYS = re.compile(r"\b((?:start|begin|open)\w*)\s+always\b(?!\s+with\b)", re.I)  # "start always Dear friends"
 _BARE_COUNT = re.compile(r"^(?P<n>" + _NUM + r")\s+words?\s*[.!]*$", re.I)
@@ -1231,6 +1286,10 @@ def structured_rules(
     clause (it names the thing a bare "max 2 please" counts, or the words "both of those words" mean)."""
     s = strip_fillers(" ".join(sentence.split()))
     s = _POLITE_START.sub("", s).strip()
+    if (rf := _REASON_FIRST.match(s)) is not None:
+        s = rf.group("r")
+    if _JUSTIFY_HEAD.search(s) and (j := _JUSTIFY.sub("", s)) != s and len(j.split()) >= 2:
+        s = j
     s = _SHORTHAND_WITH.sub("with ", s)
     s = _START_ALWAYS.sub(lambda m: m.group(1) + " with", s)
     if not s or suspends(s):
