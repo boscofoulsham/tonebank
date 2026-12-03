@@ -226,6 +226,7 @@ _QUESTION_START = re.compile(
     r"\s+(?:you|it|they|we|this|that|he|she|there))\b",
     re.I,
 )
+_NO_LEAD = re.compile(r"^(?:no|nope|nah)[,.!\s]+", re.I)
 _CODE_FENCE = re.compile(r"```.*?```", re.S)
 _SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"'“‘(\[])|\n+")
 _AND_SPLIT = re.compile(
@@ -274,7 +275,7 @@ def score_turn(text: str) -> tuple[int, list[SentenceScore], bool]:
     if len(text) > MAX_TURN_CHARS:
         return 0, [], True
     sentences = split_sentences(clean_turn(text))
-    praise = any(_PRAISE.match(s) for s in sentences)
+    praise = any(_PRAISE.match(_NO_LEAD.sub("", s)) for s in sentences)
     scored: list[SentenceScore] = []
     total = 0
     for s in sentences:

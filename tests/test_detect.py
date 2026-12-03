@@ -88,6 +88,8 @@ NON_CORRECTIONS = [
     "I need less money for the budget",
     "It is no longer available",
     "The bakery is too hot in July",
+    "No, perfect. Love the tone.",
+    "No, that's great, I love the voice",
 ]
 
 
