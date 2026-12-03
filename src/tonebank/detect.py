@@ -339,7 +339,8 @@ _BARE_COMPARATIVE = re.compile(
     re.I,
 )
 _POLITE = re.compile(r"^(?:can|could|would)\s+you\s+(?:please\s+)?", re.I)
-_SOUNDS = re.compile(r"^(?:(?:it|this|that)\s+)?(?:sounds?|reads?|feels?)\s+(like\s+)?(.+)$", re.I)
+_SOUNDS = re.compile(r"^(?:(?:it|this|that)\s+)?(?:sounds|reads|feels)\s+(like\s+)?(.+)$", re.I)
+_SOUND_COMMAND = re.compile(r"^(?:sound|read)\s+(?:more\s+|less\s+)?\w+", re.I)  # "Sound like a person." is an order
 _CMP = (
     r"(?:(?:a bit|a little|much|way|slightly)\s+)?(?:shorter|longer|briefer|simpler|punchier|warmer|friendlier|"
     r"snappier|tighter|plainer|softer|more\s+\w+|less\s+\w+)"
@@ -386,6 +387,8 @@ def normalise_rule(sentence: str) -> str | None:
         s = f"Avoid being too {m.group(1)}"
     elif (m := _NOT_ENOUGH.match(s)) is not None:
         s = f"Be more {m.group(1)}"
+    elif _SOUND_COMMAND.match(s):
+        pass  # already an imperative: keep the wording
     elif (m := _SOUNDS.match(s)) is not None:
         s = f"Avoid sounding {m.group(1) or ''}{m.group(2)}"
     elif (m := _TWO_COMPARATIVES.match(s)) is not None:

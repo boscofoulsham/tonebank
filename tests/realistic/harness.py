@@ -100,7 +100,7 @@ def claims(rule: str) -> list[str]:
             out.append("tone:short")
         if re.search(r"\bai\b|chattergen|robot", low):
             out.append("tone:ai")
-        if re.search(r"like a person|human", low):
+        if re.search(r"like a person|human", low) and "avoid" not in low:
             out.append("tone:human")
         if re.search(r"warm", low):
             out.append("tone:warm")

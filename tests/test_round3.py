@@ -89,6 +89,18 @@ def test_r2_ordinary_turns_are_not_rules(turn):
     assert rules_of(turn) == []
 
 
+@pytest.mark.parametrize(
+    "turn,expected",
+    [
+        ("Too corporate. Sound like a person.", ["Avoid being too corporate.", "Sound like a person."]),
+        ("It sounds like a robot.", ["Avoid sounding like a robot."]),
+        ("Sounds like AI, make it warmer.", ["Avoid sounding like AI.", "Make it warmer."]),
+    ],
+)
+def test_sound_like_keeps_its_polarity(turn, expected):
+    assert rules_of(turn) == expected
+
+
 def test_r4_filler_and_one_off_wording_are_dropped():
     out = rules_of("Ugh, sounds like a robot. Shorter pls.")
     assert out == ["Avoid sounding like a robot.", "Make it shorter."]
@@ -228,10 +240,10 @@ def test_r6_literal_ban_and_signoff_values_are_not_rewritten_by_name_redaction()
 def test_r7_chat_with_no_email_word_but_an_email_shaped_draft_is_email():
     conv = Conversation(
         "1",
-        "Reply to Dana",
+        "Dana quote",
         None,
         [
-            Turn("human", "Reply to Dana about the quote."),
+            Turn("human", "Answer Dana about the quote."),
             Turn("assistant", "Hi Dana,\n\nThanks for the quote. Tuesday works for us.\n\nCheers,\nSam"),
         ],
         "claude.ai",
