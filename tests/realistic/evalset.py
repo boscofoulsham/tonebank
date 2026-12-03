@@ -26,6 +26,7 @@ from tonebank.harvest import harvest  # noqa: E402
 from tonebank.parsers import load_claude_ai, load_claude_code  # noqa: E402
 
 SETS = {
+    "tenth": ("tenth_make.py", "tenth_score", "cc"),
     "ninth": ("ninth_make.py", "ninth_score", "cc"),
     "rev5": ("rev5_make.py", "rev5_score", "claude-projects"),
     "rev7": ("rev7_make.py", "rev7_score", "home/.claude/projects"),
