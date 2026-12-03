@@ -36,4 +36,5 @@ jobs:
           uvx --from "$GITHUB_WORKSPACE/$WHEEL" tonebank --help
           uvx --from "$GITHUB_WORKSPACE/$WHEEL" tonebank --version
           uvx --from "$GITHUB_WORKSPACE/$WHEEL" tonebank demo
-          test -f tonebank-demo/skills/bakery-email-style/SKILL.md
+          test -f tonebank-demo/skills/everywhere-email-style/SKILL.md
+          test -f tonebank-demo/zips/everywhere-email-style.zip

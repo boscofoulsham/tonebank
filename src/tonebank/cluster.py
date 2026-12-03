@@ -146,6 +146,27 @@ def canon_tokens(text: str) -> frozenset[str]:
     return kept or frozenset(toks)
 
 
+_QUOTED = re.compile(r"""(?<!\w)['"\u2018\u201c]([^'"\u2019\u201d]{2,}?)['"\u2019\u201d](?!\w)""")
+_NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
+_NAMED = re.compile(r"\b(?:word|words|phrase|phrases|term|terms|name|sign-?off)\s+([A-Za-z][\w'-]*)", re.I)
+
+
+def distinguishers(text: str) -> frozenset[str]:
+    """What makes one rule differ from a similarly worded one: quoted phrases, numbers, proper names.
+
+    "Never use the word 'delve'" and "Never use the word 'synergy'" share every other token, so token
+    similarity alone would merge them and lose one word. Two rules are only ever merged when these match.
+    """
+    out: set[str] = set()
+    for q in _QUOTED.findall(text):
+        out.add("q:" + " ".join(re.findall(r"[a-z0-9]+", q.lower())))
+    out.update("n:" + n for n in _NUMBER.findall(text))
+    out.update("w:" + w.lower() for w in _NAMED.findall(text) if w.lower() not in _STOP)
+    words = re.findall(r"[A-Za-z][\w'-]*", _QUOTED.sub(" ", text))
+    out.update("c:" + w.lower() for w in words[1:] if w[0].isupper() and w != "I" and not w.isupper())
+    return frozenset(out)
+
+
 def jaccard(a: frozenset[str], b: frozenset[str]) -> float:
     if not a or not b:
         return 0.0
@@ -159,6 +180,18 @@ def candidate_id(scope: str, task: str, tokens: frozenset[str]) -> str:
 
 def _group(occs: list[Occurrence], threshold: float) -> list[tuple[frozenset[str], list[Occurrence]]]:
     """Greedy, order-independent grouping of occurrences by token similarity."""
+    by_sig: dict[frozenset[str], list[Occurrence]] = {}
+    for o in occs:
+        by_sig.setdefault(distinguishers(o.text), []).append(o)
+    if len(by_sig) > 1:
+        out: list[tuple[frozenset[str], list[Occurrence]]] = []
+        for sig in sorted(by_sig, key=lambda x: sorted(x)):
+            out += _group_same(by_sig[sig], threshold)
+        return out
+    return _group_same(occs, threshold)
+
+
+def _group_same(occs: list[Occurrence], threshold: float) -> list[tuple[frozenset[str], list[Occurrence]]]:
     ordered = sorted(occs, key=lambda o: (o.text.lower(), o.conv_id, o.conv_date))
     tokens = [canon_tokens(o.text) for o in ordered]
     freq: dict[str, int] = {}
@@ -217,10 +250,15 @@ def _candidate(
         key=lambda m: (len(m.pair.before) + len(m.pair.after), m.conv_id),  # type: ignore[union-attr]
     )
     examples, used, used_before = [], set(), set()
+
+    def overlaps(b: str) -> bool:
+        core = b.removesuffix("...").strip()
+        return any(core in u or u in core for u in used_before)
+
     for m in pairs:
-        if m.conv_id not in used and m.pair.before not in used_before and len(examples) < max_examples:  # type: ignore[union-attr]
+        if m.conv_id not in used and len(examples) < max_examples and not overlaps(m.pair.before):  # type: ignore[union-attr]
             used.add(m.conv_id)
-            used_before.add(m.pair.before)  # type: ignore[union-attr]
+            used_before.add(m.pair.before.removesuffix("...").strip())  # type: ignore[union-attr]
             examples.append(m.pair)
     return Candidate(
         id=candidate_id(scope, task, seed),

@@ -13,9 +13,10 @@ import json
 import os
 import urllib.error
 import urllib.request
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 
 from .errors import UserError
+from .redact import redact
 
 API_URL = "https://api.anthropic.com/v1/messages"
 API_VERSION = "2023-06-01"
@@ -66,7 +67,10 @@ def parse_reply(reply: dict, expected: int) -> list[str] | None:
 
 
 def make_polisher(
-    model: str, warn: Callable[[str], None], post: Callable[..., dict] | None = None
+    model: str,
+    warn: Callable[[str], None],
+    post: Callable[..., dict] | None = None,
+    names: Iterable[str] = (),
 ) -> Callable[[str, list[str]], list[str]]:
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not key:
@@ -74,11 +78,12 @@ def make_polisher(
     sender = post or _post
 
     def polish(skill_name: str, rules: list[str]) -> list[str]:
+        sent = [redact(r, names) for r in rules]  # rules you typed or edited are redacted too
         payload = {
             "model": model,
             "max_tokens": 2000,
             "system": SYSTEM,
-            "messages": [{"role": "user", "content": json.dumps(rules, ensure_ascii=False)}],
+            "messages": [{"role": "user", "content": json.dumps(sent, ensure_ascii=False)}],
         }
         try:
             reply = sender(payload, key)

@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import __version__
 from .candidates import Item
-from .cluster import canon_tokens, jaccard
+from .cluster import canon_tokens, distinguishers, jaccard
 from .config import Config, slug
 from .errors import UserError
 from .redact import redact
@@ -87,7 +87,9 @@ def _sentence(text: str) -> str:
     return t if t[-1] in ".!?\"'”’)" else t + "."
 
 
-def collect_rules(items: list[Item], similarity: float) -> dict[tuple[str, str], list[Rule]]:
+def collect_rules(
+    items: list[Item], similarity: float, private_words: list[str] | None = None
+) -> dict[tuple[str, str], list[Rule]]:
     """Ticked items per (scope, task): ranked by recurrence, near-duplicates merged."""
     groups: dict[tuple[str, str], list[tuple[int, Item]]] = {}
     for n, it in enumerate(items):
@@ -98,14 +100,23 @@ def collect_rules(items: list[Item], similarity: float) -> dict[tuple[str, str],
         members.sort(key=lambda p: (-(p[1].seen or 0), p[0]))
         rules: list[Rule] = []
         toks: list[frozenset[str]] = []
+        sigs: list[frozenset[str]] = []
         for _, it in members:
             t = canon_tokens(it.text)
-            dup = next((i for i, o in enumerate(toks) if jaccard(t, o) >= similarity), None)
+            sig = distinguishers(it.text)
+            dup = next(
+                (i for i, o in enumerate(toks) if jaccard(t, o) >= similarity and sigs[i] == sig),
+                None,
+            )
             ex = [(p.before, p.after) for p in it.examples]
+            if it.promoted and private_words:
+                # a rule shared by several businesses must not show one business's names or sign-offs
+                ex = [e for e in ex if not any(w.lower() in (e[0] + " " + e[1]).lower() for w in private_words)]
             if dup is not None:
                 rules[dup].examples += ex
                 continue
             toks.append(t)
+            sigs.append(sig)
             rules.append(Rule(_sentence(it.text), it.seen, ex))
         out[key] = rules
     return out
@@ -212,8 +223,8 @@ def render_zip(name: str, skill_md: str) -> bytes:
 def zip_is_ours_and_unedited(path: Path) -> bool:
     try:
         with zipfile.ZipFile(path) as zf:
-            names = [n for n in zf.namelist() if n.endswith("/SKILL.md")]
-            return len(names) == 1 and is_unedited(zf.read(names[0]).decode("utf-8"))
+            names = zf.namelist()  # exactly the one entry we write; anything added means the user changed it
+            return len(names) == 1 and names[0].endswith("/SKILL.md") and is_unedited(zf.read(names[0]).decode("utf-8"))
     except (zipfile.BadZipFile, OSError, UnicodeDecodeError, KeyError):
         return False
 
@@ -224,7 +235,8 @@ def plan_build(
     skills_dir: Path,
     polish: Callable[[str, list[str]], list[str]] | None = None,
 ) -> list[SkillPlan]:
-    groups = collect_rules(items, cfg.similarity)
+    private = sorted({k for kws in cfg.scopes.values() for k in kws} | set(cfg.scopes))
+    groups = collect_rules(items, cfg.similarity, private)
     order = cfg.scope_order()
     plans: list[SkillPlan] = []
     names: dict[str, tuple[str, str]] = {}
@@ -261,7 +273,7 @@ def load_state(out_dir: Path) -> dict:
     return data
 
 
-def _diff_lines(old_skills: dict, plans: list[SkillPlan], retired: list[str]) -> list[str]:
+def _diff_lines(old_skills: dict, plans: list[SkillPlan]) -> list[str]:
     lines: list[str] = []
     now = {p.name: p for p in plans}
     for name, p in now.items():
@@ -328,7 +340,7 @@ def build(
 
     # changelog entry (only when the set of rules changed)
     retired_names = [n for n in old_skills if n not in {p.name for p in plans}]
-    changes = _diff_lines(old_skills, plans, retired_names)
+    changes = _diff_lines(old_skills, plans)
     report.changes = changes
     if changes:
         cl_path = out_dir / CHANGELOG

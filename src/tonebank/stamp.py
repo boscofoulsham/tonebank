@@ -33,10 +33,6 @@ def stamp(text: str) -> str:
     return text.replace(PLACEHOLDER, line, 1)
 
 
-def is_generated(text: str) -> bool:
-    return _RE.search(text) is not None
-
-
 def is_unedited(text: str) -> bool:
     """True if the text carries a stamp and still matches it."""
     m = _RE.search(text)

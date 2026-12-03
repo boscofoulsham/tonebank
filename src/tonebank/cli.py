@@ -297,7 +297,7 @@ def cmd_build(args: argparse.Namespace) -> int:
     skills_dir = Path(args.skills_dir).expanduser() if args.skills_dir else out / "skills"
     polish = None
     if args.polish:
-        polish = make_polisher(args.model or cfg.polish_model, lambda m: _err(f"warning: {m}"))
+        polish = make_polisher(args.model or cfg.polish_model, lambda m: _err(f"warning: {m}"), names=cfg.redact_names)
     dry = args.dry_run or args.check
     rep = build(
         items,
@@ -390,7 +390,7 @@ def cmd_stats(args: argparse.Namespace) -> int:
         )
     print(f"Candidate rules: {len(items)} ({len(accepted)} accepted)")
     for g, v in sorted(by_group.items()):
-        print(f"  {g}: {v['rules']} rules, {v['accepted']} accepted")
+        print(f"  {g}: {v['rules']} rule{'s' if v['rules'] != 1 else ''}, {v['accepted']} accepted")
     if top:
         print("Most repeated:")
         for i in top:

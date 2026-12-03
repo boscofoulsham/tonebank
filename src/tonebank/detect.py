@@ -459,6 +459,9 @@ def _aligned(before: str, after: str, phrases: list[str]) -> tuple[str, str] | N
     return None
 
 
+_MIN_SENTENCE_SIMILARITY = 0.2  # word overlap needed to call two sentences "the same sentence, rewritten"
+
+
 def _removed_pair(before: str, after: str, found: re.Pattern[str] | list[str]) -> Pair | None:
     """Sentence of `before` holding the banned thing, paired with the sentence in the same place after."""
 
@@ -471,7 +474,16 @@ def _removed_pair(before: str, after: str, found: re.Pattern[str] | list[str]) -
     i = next((k for k, sent in enumerate(b_sents) if has(sent)), None)
     if i is None:
         return None
-    return Pair(_truncate(b_sents[i]), _truncate(_map_sentence(b_sents, i, a_sents)))
+    mapped = _map_sentence(b_sents, i, a_sents)
+    if (
+        not isinstance(found, list)  # feature bans (!, #, emoji) rewrite the same sentence; phrase bans replace it
+        and len(b_sents) > 1
+        and _jac(_words(b_sents[i]), _words(mapped)) < _MIN_SENTENCE_SIMILARITY
+    ):
+        return Pair(
+            _truncate(before), _truncate(after)
+        )  # the mapped sentence is not a rewrite of it: show whole drafts
+    return Pair(_truncate(b_sents[i]), _truncate(mapped))
 
 
 def build_pair(before: str, after: str, rule_text: str) -> Pair | None:

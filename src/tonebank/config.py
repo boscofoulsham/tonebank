@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import sys
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -21,7 +22,8 @@ _KNOWN = {"redact_names", "threshold", "similarity", "default_scope", "polish_mo
 
 def slug(value: str, max_len: int = 40) -> str:
     """Lowercase, hyphen-separated, safe for a skill name part."""
-    s = re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
+    folded = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode("ascii")
+    s = re.sub(r"[^a-z0-9]+", "-", folded.lower()).strip("-")
     s = s[:max_len].strip("-")
     return s or "scope"
 
