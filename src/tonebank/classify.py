@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from .config import Config
+from .config import UNSCOPED, Config
 from .models import Conversation
 from .rulekinds import has_signoff
 
@@ -73,11 +73,13 @@ def classify_task(conv: Conversation) -> str:
 
 
 def assign_scope(conv: Conversation, cfg: Config) -> str:
-    """The configured scope with most keyword hits in the title (x3) and text, else the default scope."""
+    """The configured scope with most keyword hits in the title (x3) and text. With scopes configured, a chat
+    that matches none is `unscoped`: its rules are never built into a business skill or the default scope unless
+    you move them. Without scopes, every chat is in the default scope."""
     if not cfg.scopes:
         return cfg.default_scope
     text = _text(conv)
-    best, best_n = cfg.default_scope, 0
+    best, best_n = UNSCOPED, 0
     for name, kws in cfg.scopes.items():
         n = 0
         for kw in kws:

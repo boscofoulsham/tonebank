@@ -228,7 +228,7 @@
    "id": "T7",
    "kind": "x",
    "patterns": [
-    "(?i)^No emojis\\.?$"
+    "(?i)^No emojis\\b"
    ],
    "bad": [],
    "scopes": {

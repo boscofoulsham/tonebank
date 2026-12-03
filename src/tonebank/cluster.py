@@ -7,6 +7,7 @@ import hashlib
 import math
 import re
 
+from .config import UNSCOPED
 from .models import Candidate, Occurrence
 from .rulekinds import conflict_key
 from .rulekinds import identity as _identity
@@ -144,7 +145,9 @@ def _stem(w: str) -> str:
 
 identity = functools.lru_cache(maxsize=65536)(_identity)
 _PRODUCTS = {"chattergen", "gpt", "claude", "sidekickbot", "twinbot", "ai", "llm", "plainsearch", "excel", "sheets"}
-NEVER_PROMOTED = ("signoff:",)  # a sign-off belongs to one business: it is never moved to the default scope
+# A sign-off, a greeting or an opener ("never open with 'Hey'") belongs to one business: it is never moved to the
+# default scope, whatever the other businesses say.
+NEVER_PROMOTED = ("signoff:", "greeting:", "opener:")
 
 
 def canon_tokens(text: str) -> frozenset[str]:
@@ -292,7 +295,8 @@ def _candidate(
         sources=sources,
         examples=[e for e in examples if e],
         promoted=promoted,
-        confidence="high" if len(convs) >= 2 or rep.sure else "low",
+        # a rule that only the recurrence guarantee kept (no shape read it) is never pre-ticked
+        confidence="high" if any(not m.fallback for m in members) and (len(convs) >= 2 or rep.sure) else "low",
     )
 
 
@@ -361,7 +365,7 @@ def cluster_all(
         if ident.startswith("signoff:"):
             task = "email"
         scopes = sorted({m.scope for m in members})
-        named = [sc for sc in scopes if sc != default_scope]
+        named = [sc for sc in scopes if sc not in (default_scope, UNSCOPED)]
         ck = conflict_key(members[0].text)
         contested = ck is not None and any(v != ck[1] for v in values.get(ck[0], {}))
         if promote and not contested and not ident.startswith(NEVER_PROMOTED) and len(named) >= 2:

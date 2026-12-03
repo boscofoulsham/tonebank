@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 
 from .classify import TASKS
 from .cluster import canon_tokens, distinguishers, jaccard
+from .config import UNSCOPED
 from .models import Candidate, Pair
 
 MARKER = "<!-- tonebank:candidates v1 -->"
@@ -78,6 +79,13 @@ def render(items: list[Item], stats: dict[str, int], scope_order: list[str]) -> 
     scopes = sorted({i.scope for i in items}, key=lambda s: (scope_rank(s, scope_order), s))
     for scope in scopes:
         lines += [f"## Scope: {scope}", ""]
+        if scope == UNSCOPED:
+            lines += [
+                "These chats matched none of your scopes, so nothing here is ticked and none of it goes into the",
+                "everywhere skill. Tick a rule to build it into a separate `unscoped` skill, move it under the right",
+                "business, or add that business's keyword to tonebank.toml and harvest again.",
+                "",
+            ]
         tasks = sorted({i.task for i in items if i.scope == scope}, key=task_rank)
         for task in tasks:
             lines += [f"### Task: {task}", ""]
@@ -85,7 +93,7 @@ def render(items: list[Item], stats: dict[str, int], scope_order: list[str]) -> 
             ordered = [i for i in here if i.confidence != "low"] + [i for i in here if i.confidence == "low"]
             shown_head = False
             for it in ordered:
-                if it.confidence == "low" and not shown_head:
+                if it.confidence == "low" and not shown_head and scope != UNSCOPED:
                     lines += ["#### Review these", ""]
                     shown_head = True
                 tag = f" <!-- id:{it.id} -->" if it.id else ""

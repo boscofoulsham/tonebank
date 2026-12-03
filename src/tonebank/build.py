@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import re
 import zipfile
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -14,10 +15,10 @@ from . import __version__
 from .candidates import Item
 from .classify import TASKS
 from .cluster import canon_tokens, distinguishers, jaccard
-from .config import Config, slug
+from .config import UNSCOPED, Config, slug
 from .errors import UserError
 from .redact import redact
-from .rulekinds import ban_key, has_signoff, kind_of, structured_rules
+from .rulekinds import ban_key, conflict_key, has_greeting, has_signoff, kind_of, structured_rules
 from .skillcheck import validate_skill
 from .stamp import PLACEHOLDER, after_stamp, atomic_write, is_unedited, stamp
 
@@ -105,6 +106,11 @@ def _ban_rule(phrases: dict[str, list]) -> Rule:
     return Rule(text, max(n for _, n in ranked), [], "ban", "", [(p, n) for p, n in ranked])
 
 
+def _dictated(text: str) -> int:
+    """1 if the rule text still holds a spoken punctuation word, else 0 (only used to break a tie)."""
+    return int(re.search(r"\b(?:period|comma|full stop|new line|new paragraph)\b", text, re.I) is not None)
+
+
 def _chats(n: int | None) -> str:
     n = n or 1
     return f"{n} chat{'s' if n != 1 else ''}"
@@ -137,6 +143,9 @@ def collect_rules(
         ban_examples: list[tuple[str, str]] = []
         for _, it in members:
             ex = [(p.before, p.after) for p in it.examples]
+            if key[0] == default_scope:
+                # no example in the default-scope skill may teach one business's greeting or sign-off
+                ex = [e for e in ex if not any(has_signoff(x) or (scoped and has_greeting(x)) for x in e)]
             if it.promoted and private_words:
                 # a rule shared by several businesses must not show one business's names
                 ex = [e for e in ex if not any(w.lower() in (e[0] + " " + e[1]).lower() for w in private_words)]
@@ -156,7 +165,8 @@ def collect_rules(
                     notes.append(f"left out of the {default_scope} skill (a sign-off belongs to one scope): {it.text}")
                 continue
             if kind != "signoff" and key[0] == default_scope:
-                ex = [e for e in ex if not has_signoff(e[0]) and not has_signoff(e[1])]
+                # no example in the default-scope skill may teach one business's greeting or sign-off
+                ex = [e for e in ex if not any(has_signoff(x) or (scoped and has_greeting(x)) for x in e)]
             t = canon_tokens(it.text)
             sig = distinguishers(it.text)
             dup = next(
@@ -164,6 +174,8 @@ def collect_rules(
                 None,
             )
             if dup is not None:
+                if _dictated(rules[dup].text) and not _dictated(it.text):
+                    rules[dup].text = _sentence(it.text)  # the same rule, written without spoken punctuation
                 rules[dup].examples += ex
                 continue
             toks.append(t)
@@ -177,7 +189,8 @@ def collect_rules(
         for i, r in enumerate(rules):
             if r.group:
                 j = best.get(r.group)
-                if j is None or (r.seen or 0) > (rules[j].seen or 0):
+                # most chats wins; on a tie the value with no spoken punctuation left in it ("... crew period")
+                if j is None or (-(r.seen or 0), _dictated(r.text)) < (-(rules[j].seen or 0), _dictated(rules[j].text)):
                     best[r.group] = i
         if notes is not None:
             place = f"{key[0]}/{key[1]}"
@@ -214,6 +227,9 @@ def description_for(scope: str, task: str, cfg: Config, tasks: list[str] | None 
     so a keyword that redaction would change (a listed name, an email, ...) is left out.
     """
     default = scope == cfg.default_scope
+    if scope == UNSCOPED and cfg.scopes:
+        what = "Style rules learned from the user's own corrections in chats that matched none of their businesses."
+        return _clean(f"{what} Use only when none of the businesses applies.")[:MAX_DESCRIPTION]
     scope_c = _clean(redact(scope, cfg.redact_names))
     if tasks is None:
         label = TASK_LABEL.get(task, task.capitalize())
@@ -348,6 +364,39 @@ def scope_skill_name(scope: str) -> str:
     return f"{slug(scope, 58)}-style"
 
 
+def _guard_default_scope(
+    groups: dict[tuple[str, str], list[Rule]], default_scope: str, notes: list[str] | None
+) -> None:
+    """With scopes configured, the default-scope skill is for rules that hold for every business. A ticked rule
+    there (moved by hand, or from an older candidates.md) is left out when it is a greeting, a sign-off or an
+    opener, or when another scope's ticked rule sets a different value of the same kind (spelling, person,
+    a limit, formality)."""
+    others: dict[str, list[tuple[str, str]]] = {}  # conflict group -> [(value, "scope: rule")]
+    for (scope, _task), rules in groups.items():
+        if scope in (default_scope, UNSCOPED):
+            continue
+        for r in rules:
+            if (ck := conflict_key(r.text)) is not None:
+                others.setdefault(ck[0], []).append((ck[1], f"{scope}: {r.text}"))
+    for key in [k for k in groups if k[0] == default_scope]:
+        keep: list[Rule] = []
+        for r in groups[key]:
+            ck = conflict_key(r.text)
+            clash = next((o for v, o in others.get(ck[0], []) if v != ck[1]), None) if ck else None
+            if r.kind in ("signoff", "greeting", "opener"):
+                note = f"left out of the {default_scope} skill (a greeting or sign-off belongs to one scope): {r.text}"
+            elif clash is not None:
+                note = f"left out of the {default_scope} skill (another scope says '{clash}'): {r.text}"
+            else:
+                keep.append(r)
+                continue
+            if notes is not None:
+                notes.append(note)
+        groups[key] = keep
+    for key in [k for k, v in groups.items() if not v]:
+        del groups[key]
+
+
 def plan_build(
     items: list[Item],
     cfg: Config,
@@ -358,6 +407,8 @@ def plan_build(
 ) -> list[SkillPlan]:
     private = sorted({k for kws in cfg.scopes.values() for k in kws} | set(cfg.scopes))
     groups = collect_rules(items, cfg.similarity, private, cfg.default_scope, notes, bool(cfg.scopes))
+    if cfg.scopes:
+        _guard_default_scope(groups, cfg.default_scope, notes)
     order = cfg.scope_order()
 
     def scope_key(scope: str) -> tuple[int, str]:

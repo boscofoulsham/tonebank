@@ -9,7 +9,7 @@ from . import candidates as cand
 from .classify import assign_scope, classify_task
 from .cluster import cluster_all
 from .config import Config
-from .detect import analyse
+from .detect import analyse, fallback_rule, rule_sentences, sentence_key
 from .errors import UserError
 from .models import Candidate, Conversation, Occurrence, Pair
 from .parsers import parse_ts
@@ -70,6 +70,7 @@ def harvest(
             raise UserError(f"--scope: unknown scope {', '.join(unknown)} (available: {', '.join(cfg.scope_order())})")
     occurrences: list[Occurrence] = []
     seen_ids: set[str] = set()
+    metas: list[tuple[Conversation, str, str, str, str, set[str]]] = []  # chat, title, date, scope, task, covered keys
     for conv in convs:
         if conv.id in seen_ids:
             continue
@@ -91,6 +92,7 @@ def harvest(
         res.skipped_long += long_n
         title = redact(conv.title, names)
         date = conv.created.strftime("%Y-%m-%d") if conv.created else ""
+        metas.append((conv, title, date, scope, task, {sentence_key(x) for tc in found for x in (tc.covered or [])}))
         for tc in found:
             res.corrections += 1
             for r, tpair, sure in zip(tc.rules, tc.pairs, tc.sure or [False] * len(tc.rules), strict=False):
@@ -101,6 +103,7 @@ def harvest(
                 occurrences.append(
                     Occurrence(redact_rule(r, names), conv.id, title, date, scope, task, tc.score, tc.cues, pair, sure)
                 )
+    occurrences += _recurring_sentences(metas, names)
     found_c = cluster_all(occurrences, cfg.default_scope, cfg.similarity, promote=promote)
     res.candidates += [c for c in found_c if c.seen >= min_seen]
     order = cfg.scope_order()
@@ -115,6 +118,45 @@ def harvest(
         )
     )
     return res
+
+
+def _recurring_sentences(metas, names) -> list[Occurrence]:  # noqa: ANN001
+    """The recurrence guarantee: a rule-shaped sentence (see detect.rule_sentences) that the user wrote in two or
+    more chats always reaches `candidates.md`, even when no rule shape read it. These are marked low confidence
+    (never pre-ticked) and carry the sentence as written."""
+    sentences: list[dict[str, str]] = []  # per chat: key -> sentence
+    chats: dict[str, set[int]] = {}
+    for n, (conv, *_rest) in enumerate(metas):
+        mine: dict[str, str] = {}
+        for x in rule_sentences(conv):
+            mine.setdefault(sentence_key(x), x)
+        sentences.append(mine)
+        for k in mine:
+            chats.setdefault(k, set()).add(n)
+    out: list[Occurrence] = []
+    for k, where in chats.items():
+        if len(where) < 2 or not k:
+            continue
+        for n in sorted(where):
+            conv, title, date, scope, task, covered = metas[n]
+            if k in covered:
+                continue
+            out.append(
+                Occurrence(
+                    redact_rule(fallback_rule(sentences[n][k]), names),
+                    conv.id,
+                    title,
+                    date,
+                    scope,
+                    task,
+                    0,
+                    [],
+                    None,
+                    False,
+                    True,
+                )
+            )
+    return out
 
 
 def today() -> str:

@@ -51,10 +51,7 @@ def skills_for(convs, cfg_dict: dict, mode: str, min_seen: int = 1) -> dict[str,
     """mode: "pre" (only what harvest pre-ticks) or "all" (every candidate ticked)."""
     cfg = parse_config(cfg_dict)
     res = harvest(convs, cfg, None, None, min_seen)
-    if mode == "pre":
-        items = _items_from(res)
-    else:
-        items = [cand.item_from_candidate(c, checked=True) for c in res.candidates]
+    items = _items_from(res) if mode == "pre" else [cand.item_from_candidate(c, checked=True) for c in res.candidates]
     with tempfile.TemporaryDirectory() as d:
         out = Path(d) / "out"
         try:
@@ -68,14 +65,49 @@ def skills_for(convs, cfg_dict: dict, mode: str, min_seen: int = 1) -> dict[str,
         return skills
 
 
-def measure(name: str, min_seen: int = 1, cfg_dict: dict | None = None) -> dict:
+def literal_config(convs) -> dict:
+    """What `tonebank scopes --write` would put in tonebank.toml, unedited."""
+    from tonebank.config import Config
+    from tonebank.scopes import suggest_scopes
+
+    return {"scopes": {s.name: {"keywords": s.keywords} for s in suggest_scopes(convs, Config())}}
+
+
+def remap(skills: dict[str, list[str]], lit: dict, truth_cfg: dict) -> dict[str, list[str]]:
+    """Rename literal scopes to the truth scope whose keywords they share, so the scorer can read them."""
+    out: dict[str, list[str]] = {}
+    for name, rules in skills.items():
+        kws = [k.lower() for k in lit["scopes"].get(name, {}).get("keywords", [])]
+        target = name
+        for tname, tv in truth_cfg.get("scopes", {}).items():
+            tk = [k.lower() for k in tv.get("keywords", [])]
+            if any(a in b or b in a for a in kws for b in tk):
+                target = tname
+                break
+        out.setdefault(target, []).extend(rules)
+    return out
+
+
+def measure(name: str, min_seen: int = 1, cfg_dict: dict | None = None, literal: bool = False) -> dict:
     script, mod_name, cc = SETS[name]
     mod = importlib.import_module(mod_name)
-    cfg = cfg_dict if cfg_dict is not None else mod.TRUTH["config"]
     with tempfile.TemporaryDirectory() as d:
         convs = make(script, Path(d) / "x", cc)
-    pre = mod.score(skills_for(convs, cfg, "pre", min_seen))
-    allr = mod.score(skills_for(convs, cfg, "all", min_seen))
+    cfg = cfg_dict if cfg_dict is not None else mod.TRUTH["config"]
+
+    def fix(sk):
+        return sk
+
+    if literal:
+        lit = literal_config(convs)
+        truth_cfg = cfg
+        cfg = lit
+
+        def fix(sk):
+            return remap(sk, lit, truth_cfg)
+
+    pre = mod.score(fix(skills_for(convs, cfg, "pre", min_seen)))
+    allr = mod.score(fix(skills_for(convs, cfg, "all", min_seen)))
     return {"chats": len(convs), "pre": pre, "all": allr}
 
 
@@ -91,10 +123,11 @@ def fmt(r: dict) -> str:
 
 if __name__ == "__main__":
     verbose = "-v" in sys.argv
+    literal = "--literal" in sys.argv
     names = [a for a in sys.argv[1:] if not a.startswith("-")] or ["rev5", "rev6"]
     for n in names:
-        r = measure(n)
-        print(f"{n}: {fmt(r)}")
+        r = measure(n, literal=literal)
+        print(f"{n}{' (literal scopes)' if literal else ''}: {fmt(r)}")
         if verbose:
             print("  pre wrong:", r["pre"]["wrong"])
             print("  pre missed:", r["pre"]["missed"])

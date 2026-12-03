@@ -54,8 +54,8 @@ def test_harvest_end_to_end():
     res = harvest(convs_from(sample_data()), cfg)
     assert res.conversations == 4 and res.corrections == 4
     by = {(c.scope, c.task): c for c in res.candidates}
-    assert ("everywhere", "email") in by and ("bakery", "social") in by
-    top = [c for c in res.candidates if c.scope == "everywhere"]
+    assert ("unscoped", "email") in by and ("bakery", "social") in by  # chats that match no scope: not "everywhere"
+    top = [c for c in res.candidates if c.scope == "unscoped"]
     assert top[0].seen == 3
     assert res.stats()["conversations"] == 4
 

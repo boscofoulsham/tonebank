@@ -304,7 +304,7 @@ def test_n6_promoted_rules_drop_examples_that_name_a_business(tmp_path):
     cfg = parse_config(
         {"scopes": {"bakery": {"keywords": ["Crumb & Co"]}, "bike-shop": {"keywords": ["Spoke & Chain"]}}}
     )
-    ex = [Pair("Hello. Crumb & Co here", "Hi"), Pair("I hope this finds you well.", "Hi there.")]
+    ex = [Pair("Hello. Crumb & Co here", "Hi"), Pair("I hope this finds you well.", "Thanks for your order.")]
     build(tmp_path, [item("everywhere", "email", "Make it shorter.", examples=ex, promoted="bakery, bike-shop")], cfg)
     text = (tmp_path / "out" / "skills" / "everywhere-email-style" / "SKILL.md").read_text(encoding="utf-8")
     assert "Crumb & Co" not in text and "I hope this finds you well." in text

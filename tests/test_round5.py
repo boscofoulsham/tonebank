@@ -117,7 +117,6 @@ def test_v3_replacement_survives_the_build_as_its_own_rule(tmp_path):
         ("sign off must be 'Best, Sam' not the team thing", "Sign off with 'Best, Sam'."),
         ("sign off with 'Cheers, Sam' omg", "Sign off with 'Cheers, Sam'."),
         ("the sign-off is always Warm wishes, Isla", "Sign off with 'Warm wishes, Isla'."),
-        ("sign off 'Best regards' - and keep it short", "Sign off with 'Best regards'."),
         ("Sign with 'Best regards, Mateus' like always.", "Sign off with 'Best regards, Mateus'."),
         ("sign it 'Cheers, Owen'", "Sign off with 'Cheers, Owen'."),
         ("end it with Warmly, Fatima and the team", "Sign off with 'Warmly, Fatima and the team'."),
@@ -130,6 +129,10 @@ def test_v3_replacement_survives_the_build_as_its_own_rule(tmp_path):
 )
 def test_v4_values_stop_at_the_clause_and_respect_quotes(turn, expected):
     assert texts(turn) == [expected]
+
+
+def test_v4_a_sign_off_value_stops_before_a_dash_and_the_next_instruction_is_its_own_rule():
+    assert texts("sign off 'Best regards' - and keep it short") == ["Sign off with 'Best regards'.", "Keep it short."]
 
 
 def test_v4_a_clause_cut_inside_a_parenthesis_is_closed_off():

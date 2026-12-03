@@ -117,10 +117,31 @@ def test_pre_ticked_rules_are_precise_and_all_candidates_are_found(r4):
     assert r_all["recall"] >= 0.90, (name, r_all["missed"])
 
 
-@pytest.mark.parametrize("prefix", ["fourth", "fifth", "sixth", "seventh"])
+@pytest.mark.parametrize("prefix", ["fourth", "fifth", "sixth", "seventh", "eighth"])
 def test_frozen_generators_truth_and_scorers_are_unchanged(prefix):
     """These sets were written before the code they measure was tuned (or, for seventh, measured once); hashes are recorded."""
     here = Path(__file__).parent / "realistic"
     for line in (here / f"{prefix}_frozen.sha256").read_text().splitlines():
         digest, name = line.split()
         assert hashlib.sha256((here / name).read_bytes()).hexdigest() == digest, name
+
+
+# ------------------------------------------------------------------ round 6: the targets the reviewer set
+
+from realistic import evalset  # noqa: E402
+
+
+@pytest.mark.parametrize("name", ["rev5", "rev6", "eighth"])
+def test_round6_targets_with_corrected_scopes(name):
+    r = evalset.measure(name)
+    assert r["pre"]["precision"] >= 0.95, (name, r["pre"]["wrong"])
+    assert r["pre"]["recall"] >= 0.70, (name, r["pre"]["missed"])
+    assert r["all"]["recall"] >= 0.85, (name, r["all"]["missed"])
+
+
+@pytest.mark.parametrize("name", ["rev5", "rev6", "eighth", "sixth"])
+def test_round6_literal_quickstart_scopes_keep_pre_ticked_precision(name):
+    """`tonebank scopes --write`, unedited, then harvest and build: what the Quickstart does."""
+    r = evalset.measure(name, literal=True)
+    assert r["pre"]["precision"] >= 0.95, (name, r["pre"]["wrong"])
+    assert r["all"]["recall"] >= 0.85, (name, r["all"]["missed"])

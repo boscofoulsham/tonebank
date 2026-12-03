@@ -472,9 +472,9 @@ conv(
     "Spreadsheet formula",
     "2026-05-30",
     "Plainsearch Sheets formula to count cells in A that contain 'paid'?",
-    "=COUNTIF(A:A, \"*paid*\")",
+    '=COUNTIF(A:A, "*paid*")',
     "Actually case-sensitive please.",
-    "=SUMPRODUCT(--ISNUMBER(FIND(\"paid\", A:A)))",
+    '=SUMPRODUCT(--ISNUMBER(FIND("paid", A:A)))',
 )
 conv(
     "Explain index funds",
@@ -533,17 +533,25 @@ ev(
 ev("user", [{"type": "tool_result", "tool_use_id": "t1", "content": "ok"}])
 ev(
     "assistant",
-    [{"type": "text", "text": "Committed: \"✨ Add an epic new preorder banner component to the homepage hero section for Lanternfall\""}],
+    [
+        {
+            "type": "text",
+            "text": 'Committed: "✨ Add an epic new preorder banner component to the homepage hero section for Lanternfall"',
+        }
+    ],
 )
 ev(
     "user",
     "commit subject lines under 50 characters please, and no emojis in commit messages. also dont touch the checkout component in this branch",
 )
-ev("assistant", [{"type": "text", "text": "Amended to \"Add Lanternfall preorder banner\"."}])
+ev("assistant", [{"type": "text", "text": 'Amended to "Add Lanternfall preorder banner".'}])
 ev("user", "Now make the banner copy say 'Preorder Lanternfall' and link to /preorder.")
-ev("assistant", [{"type": "text", "text": "Done. Committed: \"Update banner copy and link to the new /preorder page for backers\""}])
+ev(
+    "assistant",
+    [{"type": "text", "text": 'Done. Committed: "Update banner copy and link to the new /preorder page for backers"'}],
+)
 ev("user", "under 50 chars for the subject, I said. and the banner copy: backers not supporters if it ever comes up")
-ev("assistant", [{"type": "text", "text": "Amended to \"Link banner to /preorder\"."}])
+ev("assistant", [{"type": "text", "text": 'Amended to "Link banner to /preorder".'}])
 lines.append("{this line is truncated")
 cc = OUT / "cc" / "-home-dev-vellichor-site"
 cc.mkdir(parents=True, exist_ok=True)

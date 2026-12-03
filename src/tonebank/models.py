@@ -41,6 +41,7 @@ class Occurrence:
     cues: list[str] = field(default_factory=list)
     pair: Pair | None = None
     sure: bool = False  # the rule had an unambiguous shape (exact value, explicit phrasing)
+    fallback: bool = False  # kept only because the same sentence recurs in other chats; no shape read it
 
 
 @dataclass

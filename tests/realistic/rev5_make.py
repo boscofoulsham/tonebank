@@ -189,7 +189,9 @@ conv(
         "including clay and firing."
     ),
     H("much better. can you also do one for the 8 week intermediate course, same price per week"),
-    A("Eight Wednesday evenings for people who can centre clay and want to go further. £320 including clay and firing."),
+    A(
+        "Eight Wednesday evenings for people who can centre clay and want to go further. £320 including clay and firing."
+    ),
     H("lovely x"),
 )
 
@@ -341,7 +343,9 @@ conv(
     "Reminder overdue invoice",
     "2026-03-09T08:15:00Z",
     "translations",
-    H("write please a reminder for invoice 2291 of Quillmark which is 30 days overdue, client is a law firm in Corrowan"),
+    H(
+        "write please a reminder for invoice 2291 of Quillmark which is 30 days overdue, client is a law firm in Corrowan"
+    ),
     A(
         "Hi!\n\nJust a friendly nudge that invoice 2291 is now 30 days overdue. We'd really appreciate it if you could "
         "take a look when you've got a moment. It's probably slipped through the cracks!\n\nBest regards,\nMateus"
@@ -516,7 +520,9 @@ conv(
     "Check translation sentence",
     "2026-05-26T09:20:00Z",
     "translations",
-    H("is this translation correct: 'Der Auftragnehmer haftet nicht für Folgeschäden' = 'The contractor shall not be liable for consequential damages'"),
+    H(
+        "is this translation correct: 'Der Auftragnehmer haftet nicht für Folgeschäden' = 'The contractor shall not be liable for consequential damages'"
+    ),
     A("Yes, that is an accurate translation."),
     H("ok but why you use 'shall' here and not 'is'?"),
     A("'Shall not be liable' is the conventional drafting formula in English contracts."),
@@ -575,7 +581,9 @@ conv(
         "best friends all year long. We're so grateful for every one of you and every wagging tail we get to meet!"
     ),
     H("shorter. under 50 words for posts. also pawsome is banned lol", "D2", "D4"),
-    A("No walks on Thanksgiving Day. Back to the normal schedule Friday. Thanks for trusting me with your dogs all year."),
+    A(
+        "No walks on Thanksgiving Day. Back to the normal schedule Friday. Thanks for trusting me with your dogs all year."
+    ),
 )
 
 conv(
@@ -642,7 +650,9 @@ conv(
         "the creek trail, hates the mailman and has never once turned down a treat. Here's to many more walks!"
     ),
     H("keep it under 50 words its snapboard nobody reads. dont say the owners name, she asked me not to", "D2"),
-    A("Meet Biscuit, two years of walks and counting. Loves the creek trail, hates the mailman, never says no to a treat."),
+    A(
+        "Meet Biscuit, two years of walks and counting. Loves the creek trail, hates the mailman, never says no to a treat."
+    ),
 )
 
 conv(
@@ -912,7 +922,9 @@ conv(
         "years.\n\nLet me know if you need anything else.\n\nBest wishes,\nRuth"
     ),
     H("never finish with let me know if you need anything else, it's filler", "E4"),
-    A("Dear Hiring Team,\n\nI'd love to volunteer at the library on Saturdays. I've organised book swaps for three years.\n\nBest wishes,\nRuth"),
+    A(
+        "Dear Hiring Team,\n\nI'd love to volunteer at the library on Saturdays. I've organised book swaps for three years.\n\nBest wishes,\nRuth"
+    ),
 )
 
 conv(
@@ -929,7 +941,9 @@ conv(
     "2026-05-18T18:40:00Z",
     None,
     H("complaint email to my energy supplier, they billed me twice for october"),
-    A("Dear Customer Services,\n\nYou billed me twice for October. If this is not resolved within 14 days I will take legal action."),
+    A(
+        "Dear Customer Services,\n\nYou billed me twice for October. If this is not resolved within 14 days I will take legal action."
+    ),
     H("Don't threaten legal action yet, I want to give them a chance. this is fine otherwise"),
     A("Dear Customer Services,\n\nYou billed me twice for October. Please refund the duplicate payment."),
 )

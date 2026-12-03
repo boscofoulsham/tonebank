@@ -17,6 +17,7 @@ else:  # pragma: no cover - exercised on Python 3.10 only
     import tomli as tomllib
 
 DEFAULT_CONFIG = "tonebank.toml"
+UNSCOPED = "unscoped"  # chats that match none of the configured scopes (only when scopes are configured)
 _KNOWN = {"redact_names", "threshold", "similarity", "default_scope", "polish_model", "scopes"}
 
 
@@ -38,7 +39,7 @@ class Config:
     polish_model: str = "claude-sonnet-5-5"
 
     def scope_order(self) -> list[str]:
-        return [*self.scopes, self.default_scope]
+        return [*self.scopes, self.default_scope, *([UNSCOPED] if self.scopes else [])]
 
 
 def _expect(cond: bool, msg: str) -> None:
@@ -81,7 +82,7 @@ def parse_config(data: dict[str, Any], where: str = DEFAULT_CONFIG) -> Config:
         cfg.polish_model = v.strip()
     scopes = data.get("scopes", {})
     _expect(isinstance(scopes, dict), f"{where}: [scopes] must be a table")
-    seen: dict[str, str] = {slug(cfg.default_scope): cfg.default_scope}
+    seen: dict[str, str] = {slug(cfg.default_scope): cfg.default_scope, slug(UNSCOPED): UNSCOPED}
     for name, body in scopes.items():
         _expect(isinstance(body, dict), f"{where}: [scopes.{name}] must be a table")
         kws = body.get("keywords")

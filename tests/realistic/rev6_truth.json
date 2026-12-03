@@ -631,7 +631,7 @@
    "id": "fmt:contractions",
    "kind": "x",
    "patterns": [
-    "(?i)^No contractions\\.?$"
+    "(?i)^No contractions\\b"
    ],
    "bad": [],
    "scopes": {

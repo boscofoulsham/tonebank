@@ -26,8 +26,8 @@ def test_scope_assignment():
     cfg = config.parse_config({"scopes": {"bakery": {"keywords": ["Crumb & Co"]}, "bikes": {"keywords": ["Spoke"]}}})
     assert classify.assign_scope(conv("x", "Crumb & Co needs bread"), cfg) == "bakery"
     assert classify.assign_scope(conv("Spoke repairs", "Crumb & Co once"), cfg) == "bikes"  # title weighs more
-    assert classify.assign_scope(conv("x", "nothing relevant"), cfg) == "everywhere"
-    assert classify.assign_scope(conv("x", "Spokesperson"), cfg) == "everywhere"  # whole words only
+    assert classify.assign_scope(conv("x", "nothing relevant"), cfg) == "unscoped"
+    assert classify.assign_scope(conv("x", "Spokesperson"), cfg) == "unscoped"  # whole words only
     assert classify.assign_scope(conv("x", "anything"), config.Config()) == "everywhere"
 
 
@@ -43,7 +43,7 @@ def test_config_valid_and_defaults():
         }
     )
     assert cfg.threshold == 4 and cfg.similarity == 0.6 and cfg.scopes == {"A b": ["x"]}
-    assert cfg.scope_order() == ["A b", "general"]
+    assert cfg.scope_order() == ["A b", "general", "unscoped"]
     d = config.Config()
     assert (d.threshold, d.similarity, d.default_scope) == (3, 0.5, "everywhere")
 

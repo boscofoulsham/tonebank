@@ -14,7 +14,7 @@ from pathlib import Path
 from . import __version__
 from . import candidates as cand
 from .build import STATE_FILE, build, load_state
-from .config import DEFAULT_CONFIG, Config, load_config
+from .config import DEFAULT_CONFIG, UNSCOPED, Config, load_config
 from .errors import UserError
 from .harvest import HarvestResult, harvest, parse_since, today
 from .models import Conversation
@@ -246,7 +246,7 @@ def _summary(res: HarvestResult) -> str:
 
 
 def _items_from(res: HarvestResult) -> list[cand.Item]:
-    return [cand.item_from_candidate(c, checked=c.confidence == "high") for c in res.candidates]
+    return [cand.item_from_candidate(c, checked=c.confidence == "high" and c.scope != UNSCOPED) for c in res.candidates]
 
 
 # ------------------------------------------------------------------ commands
@@ -369,7 +369,9 @@ def cmd_scopes(args: argparse.Namespace) -> int:
     print()
     if args.write:
         n = write_scopes(path, found)
-        print(f"Wrote {n} scope(s) to {path}. Check the keywords, then run `tonebank harvest` again.")
+        ran = (_out_dir(getattr(args, "out", "tonebank")) / "candidates.md").is_file()
+        then = "then re-run `tonebank harvest --merge`" if ran else "then run `tonebank harvest`"
+        print(f"Wrote {n} scope(s) to {path}. Check the keywords, {then}.")
     else:
         print(f"Add them to {path} with `tonebank scopes {_source_args(args)} --write` (or paste the blocks above).")
     _print_warnings(warnings)
