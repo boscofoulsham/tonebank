@@ -1,0 +1,426 @@
+{
+ "chats": 43,
+ "config": {
+  "default_scope": "everywhere",
+  "redact_names": [],
+  "scopes": {
+   "physio": {
+    "keywords": [
+     "Harbourside Physio",
+     "physio",
+     "clinic",
+     "patients"
+    ]
+   },
+   "joinery": {
+    "keywords": [
+     "Pinecone Joinery",
+     "joinery",
+     "workshop",
+     "oak"
+    ]
+   },
+   "stitch": {
+    "keywords": [
+     "Stitch Library",
+     "haberdashery",
+     "knitting",
+     "sewing",
+     "yarn"
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ban:going forward",
+   "kind": "ban",
+   "patterns": [
+    "(?i)going forward"
+   ],
+   "bad": [],
+   "scopes": {
+    "physio": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:patient journey",
+   "kind": "ban",
+   "patterns": [
+    "(?i)patient journey"
+   ],
+   "bad": [],
+   "scopes": {
+    "physio": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:touch base",
+   "kind": "ban",
+   "patterns": [
+    "(?i)touch base"
+   ],
+   "bad": [],
+   "scopes": {
+    "physio": 2,
+    "joinery": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "signoff:warm regards, tariq",
+   "kind": "signoff",
+   "patterns": [
+    "Warm regards, Tariq"
+   ],
+   "bad": [],
+   "scopes": {
+    "physio": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "tone:warmer",
+   "kind": "tone",
+   "patterns": [
+    "(?i)warmer|friendlier|too clinical"
+   ],
+   "bad": [],
+   "scopes": {
+    "physio": 2,
+    "stitch": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "fmt:no exclamation",
+   "kind": "format",
+   "patterns": [
+    "(?i)exclamation (marks?|points?)"
+   ],
+   "bad": [],
+   "scopes": {
+    "physio": 2,
+    "joinery": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "spelling:british",
+   "kind": "spelling",
+   "patterns": [
+    "(?i)british"
+   ],
+   "bad": [],
+   "scopes": {
+    "physio": 2,
+    "stitch": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "limit:words:120",
+   "kind": "limit",
+   "patterns": [
+    "\\b120 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "physio": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "limit:sentence:15",
+   "kind": "limit",
+   "patterns": [
+    "\\b15 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "physio": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "fmt:no emojis",
+   "kind": "format",
+   "patterns": [
+    "(?i)\\bno emojis?\\b|emojis? on the clinic"
+   ],
+   "bad": [],
+   "scopes": {
+    "physio": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "style:plain english",
+   "kind": "tone",
+   "patterns": [
+    "(?i)plain english|jargon"
+   ],
+   "bad": [],
+   "scopes": {
+    "physio": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:craftsmanship",
+   "kind": "ban",
+   "patterns": [
+    "(?i)craftsmanship"
+   ],
+   "bad": [],
+   "scopes": {
+    "joinery": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:bespoke",
+   "kind": "ban",
+   "patterns": [
+    "(?i)bespoke"
+   ],
+   "bad": [],
+   "scopes": {
+    "joinery": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:world-class",
+   "kind": "ban",
+   "patterns": [
+    "(?i)world-class"
+   ],
+   "bad": [],
+   "scopes": {
+    "joinery": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "greeting:hi not dear",
+   "kind": "greeting",
+   "patterns": [
+    "\\bHi\\b[^.]{0,30}\\bDear\\b|\\bDear\\b[^.]{0,30}\\bHi\\b"
+   ],
+   "bad": [
+    "'Hi, not Dear'"
+   ],
+   "scopes": {
+    "joinery": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "signoff:sawdust and smiles, lena",
+   "kind": "signoff",
+   "patterns": [
+    "Sawdust and smiles, Lena"
+   ],
+   "bad": [],
+   "scopes": {
+    "joinery": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "person:plural",
+   "kind": "person",
+   "patterns": [
+    "(?i)first person plural|\\bwe\\b[^.]{0,12}(never|not)[^.]{0,6}\\bI\\b|\\bwe not I\\b|write as we"
+   ],
+   "bad": [
+    "^Write in the first person\\.$"
+   ],
+   "scopes": {
+    "joinery": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "limit:words:90",
+   "kind": "limit",
+   "patterns": [
+    "\\b90 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "joinery": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "spelling:american",
+   "kind": "spelling",
+   "patterns": [
+    "(?i)american"
+   ],
+   "bad": [],
+   "scopes": {
+    "joinery": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "limit:hashtags:4",
+   "kind": "limit",
+   "patterns": [
+    "(?i)\\b(4|four)\\b[^.]{0,15}hashtag|hashtags?[^.]{0,15}\\b(4|four)\\b"
+   ],
+   "bad": [],
+   "scopes": {
+    "joinery": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "tone:casual",
+   "kind": "tone",
+   "patterns": [
+    "(?i)casual|too stiff|stuffy|informal"
+   ],
+   "bad": [],
+   "scopes": {
+    "joinery": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:obsessed",
+   "kind": "ban",
+   "patterns": [
+    "(?i)obsessed"
+   ],
+   "bad": [],
+   "scopes": {
+    "stitch": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:must-have",
+   "kind": "ban",
+   "patterns": [
+    "(?i)must[- ]have"
+   ],
+   "bad": [],
+   "scopes": {
+    "stitch": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:game-changer",
+   "kind": "ban",
+   "patterns": [
+    "(?i)game-changer"
+   ],
+   "bad": [],
+   "scopes": {
+    "stitch": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "signoff:happy stitching, ruth",
+   "kind": "signoff",
+   "patterns": [
+    "Happy stitching, Ruth"
+   ],
+   "bad": [],
+   "scopes": {
+    "stitch": 4
+   },
+   "conflict": false
+  },
+  {
+   "id": "limit:emoji:1",
+   "kind": "limit",
+   "patterns": [
+    "(?i)\\b(one|1|single) emoji|emojis?[^.]{0,12}\\b(1|one)\\b"
+   ],
+   "bad": [],
+   "scopes": {
+    "stitch": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "limit:hashtags:6",
+   "kind": "limit",
+   "patterns": [
+    "(?i)\\b(6|six)\\b[^.]{0,15}hashtag|hashtags?[^.]{0,15}\\b(6|six)\\b"
+   ],
+   "bad": [],
+   "scopes": {
+    "stitch": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "person:singular",
+   "kind": "person",
+   "patterns": [
+    "(?i)first person singular|'I' not 'we'|\\bI not we\\b|write it as me|\\bas me\\b"
+   ],
+   "bad": [
+    "^Write in the first person\\.$"
+   ],
+   "scopes": {
+    "stitch": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "style:active voice",
+   "kind": "tone",
+   "patterns": [
+    "(?i)active voice"
+   ],
+   "bad": [],
+   "scopes": {
+    "stitch": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:synergy",
+   "kind": "ban",
+   "patterns": [
+    "(?i)synergy"
+   ],
+   "bad": [],
+   "scopes": {
+    "general": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "tone:shorter",
+   "kind": "tone",
+   "patterns": [
+    "(?i)shorter|make it short|too long"
+   ],
+   "bad": [],
+   "scopes": {
+    "general": 1
+   },
+   "conflict": false
+  }
+ ],
+ "traps": [
+  "Thursday at [34]pm",
+  "(?i)price yet|Mrs Patel",
+  "(?i)walnut",
+  "(?i)delivery delay",
+  "\u00a312|(?i:sale ends Sunday)",
+  "(?i)change the date|the 14th"
+ ]
+}
