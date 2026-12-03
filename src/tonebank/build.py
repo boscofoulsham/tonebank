@@ -105,6 +105,11 @@ def _ban_rule(phrases: dict[str, list]) -> Rule:
     return Rule(text, max(n for _, n in ranked), [], "ban", "", [(p, n) for p, n in ranked])
 
 
+def _chats(n: int | None) -> str:
+    n = n or 1
+    return f"{n} chat{'s' if n != 1 else ''}"
+
+
 def collect_rules(
     items: list[Item],
     similarity: float,
@@ -174,6 +179,15 @@ def collect_rules(
                 j = best.get(r.group)
                 if j is None or (r.seen or 0) > (rules[j].seen or 0):
                     best[r.group] = i
+        if notes is not None:
+            place = f"{key[0]}/{key[1]}"
+            for i, r in enumerate(rules):
+                if r.group and best[r.group] != i:
+                    k = rules[best[r.group]]
+                    notes.append(
+                        f"dropped from {place} (conflicts with {k.text!r}, seen in {_chats(k.seen)} against "
+                        f"{_chats(r.seen)}): {r.text}"
+                    )
         rules = [r for i, r in enumerate(rules) if not r.group or best[r.group] == i]
         rules.sort(key=lambda r: -(r.seen or 0))
         out[key] = rules
@@ -483,6 +497,8 @@ def build(
     if changes:
         cl_path = out_dir / CHANGELOG
         entry = f"## Build {int(state['build']) + 1} - {today}\n\n" + "\n".join(changes) + "\n"
+        if notes:
+            entry += "\nTicked rules left out:\n\n" + "\n".join(f"- {n}" for n in notes) + "\n"
         prev = ""
         if cl_path.is_file():
             try:

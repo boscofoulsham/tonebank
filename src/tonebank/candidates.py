@@ -13,6 +13,7 @@ MARKER = "<!-- tonebank:candidates v1 -->"
 _ITEM = re.compile(r"^- \[([ xX])\]\s+(.*?)(?:\s*<!--\s*id:([0-9a-f]{8})\s*-->)?\s*$")
 _SEEN = re.compile(r"^\s+- seen in (\d+) conversations?(?: \((\d+) corrections?\))?\s*$")
 _PROMOTED = re.compile(r"^\s+- promoted from:\s*(.*)$")
+_CONF = re.compile(r"^\s+- confidence:\s*(high|low)\s*$")
 _SRC = re.compile(r"^\s+- sources:\s*(.*)$")
 _INSTEAD = re.compile(r"^\s+- instead of:\s*(.*)$")
 _WRITE = re.compile(r"^\s+- write:\s*(.*)$")
@@ -34,6 +35,7 @@ class Item:
     promoted: str = ""
     examples: list[Pair] = field(default_factory=list)
     extra: list[str] = field(default_factory=list)
+    confidence: str = ""  # high, low or "" (hand-written or from an older file)
 
 
 def _one_line(s: str) -> str:
@@ -56,6 +58,7 @@ def item_from_candidate(c: Candidate, checked: bool = False) -> Item:
         src,
         ", ".join(c.promoted),
         list(c.examples),
+        confidence=c.confidence,
     )
 
 
@@ -66,7 +69,8 @@ def render(items: list[Item], stats: dict[str, int], scope_order: list[str]) -> 
         MARKER,
         "<!-- tonebank:harvest " + " ".join(f"{k}={v}" for k, v in stats.items()) + " -->",
         "",
-        "Tick the box (`- [x]`) on every rule you want in your skills. Edit the wording freely.",
+        "Rules marked high confidence are ticked already: exact wording, or seen in two or more chats.",
+        'Rules under "Review these" are unticked: tick the ones you want. Edit the wording freely.',
         "Delete rules you do not want. Add your own as `- [x] Your rule.` under the right heading.",
         "Then run `tonebank build`. Nothing is written into skills until you do.",
         "",
@@ -77,7 +81,13 @@ def render(items: list[Item], stats: dict[str, int], scope_order: list[str]) -> 
         tasks = sorted({i.task for i in items if i.scope == scope}, key=task_rank)
         for task in tasks:
             lines += [f"### Task: {task}", ""]
-            for it in (i for i in items if i.scope == scope and i.task == task):
+            here = [i for i in items if i.scope == scope and i.task == task]
+            ordered = [i for i in here if i.confidence != "low"] + [i for i in here if i.confidence == "low"]
+            shown_head = False
+            for it in ordered:
+                if it.confidence == "low" and not shown_head:
+                    lines += ["#### Review these", ""]
+                    shown_head = True
                 tag = f" <!-- id:{it.id} -->" if it.id else ""
                 lines.append(f"- [{'x' if it.checked else ' '}] {_one_line(it.text)}{tag}")
                 if it.seen is not None:
@@ -86,6 +96,8 @@ def render(items: list[Item], stats: dict[str, int], scope_order: list[str]) -> 
                         f"  - seen in {it.seen} conversation{'s' if it.seen != 1 else ''}"
                         f" ({n} correction{'s' if n != 1 else ''})"
                     )
+                if it.confidence:
+                    lines.append(f"  - confidence: {it.confidence}")
                 if it.promoted:
                     lines.append(f"  - promoted from: {it.promoted}")
                 if it.sources:
@@ -140,6 +152,8 @@ def parse(text: str) -> tuple[list[Item], dict[str, int]]:
         if (m := _SEEN.match(raw)) is not None:
             cur.seen = int(m.group(1))
             cur.corrections = int(m.group(2)) if m.group(2) else None
+        elif (m := _CONF.match(raw)) is not None:
+            cur.confidence = m.group(1)
         elif (m := _PROMOTED.match(raw)) is not None:
             cur.promoted = m.group(1)
         elif (m := _SRC.match(raw)) is not None:

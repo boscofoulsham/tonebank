@@ -207,8 +207,8 @@ def test_n3_end_to_end_merge_after_the_rule_becomes_promoted(tmp_path):
     assert cli("harvest", str(part), "--config", cfg, "--no-promote", cwd=tmp_path).returncode == 0
     path = tmp_path / "tonebank" / "candidates.md"
     text = path.read_text(encoding="utf-8")
-    assert "- [ ] Make it shorter." in text
-    path.write_text(text.replace("- [ ] Make it shorter.", "- [x] Make it short and punchy."), encoding="utf-8")
+    assert re.search(r"- \[[ x]\] Make it shorter\.", text)
+    path.write_text(re.sub(r"- \[[ x]\] Make it shorter\.", "- [x] Make it short and punchy.", text), encoding="utf-8")
     r = cli("harvest", str(EX / "claude-export"), "--config", cfg, "--merge", cwd=tmp_path)
     assert r.returncode == 0, r.stderr
     merged = path.read_text(encoding="utf-8")

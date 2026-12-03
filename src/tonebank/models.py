@@ -40,6 +40,7 @@ class Occurrence:
     score: int
     cues: list[str] = field(default_factory=list)
     pair: Pair | None = None
+    sure: bool = False  # the rule had an unambiguous shape (exact value, explicit phrasing)
 
 
 @dataclass
@@ -53,3 +54,4 @@ class Candidate:
     sources: list[tuple[str, str]]  # (title, date)
     examples: list[Pair]
     promoted: list[str] = field(default_factory=list)  # business scopes this rule was seen in, if promoted
+    confidence: str = "low"  # high: exact structured wording, or seen in 2+ conversations

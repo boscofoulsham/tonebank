@@ -14,12 +14,13 @@ Those are about code. tonebank is aimed at writing style, and at claude.ai web c
 
 ## Real output
 
-This is `tonebank demo`, copied from a real run against the invented data in `examples/` (two made-up businesses, a bakery and a bike-repair shop). The demo trims its own long output and marks the cuts `...`.
+This is `tonebank demo`, copied from a real run against the invented data in `examples/` (two made-up businesses, a bakery and a bike-repair shop). The demo builds only the rules `harvest` pre-ticked, with no edits from me. It trims its own long output and marks the cuts `...`.
 
 ```text
 Read 13 conversations (12 claude.ai, 1 Claude Code).
 Found 16 correcting turns, 30 rule sentences, grouped into 13 candidate rules.
-Demo only: ticked the 6 rules seen in 2+ conversations (you would do this by hand).
+10 high-confidence rules pre-ticked; 3 to review.
+Demo only: no edits made, so only the pre-ticked (high-confidence) rules are built.
 
 == tonebank-demo/candidates.md (excerpt) ==
 # tonebank candidates
@@ -27,9 +28,20 @@ Demo only: ticked the 6 rules seen in 2+ conversations (you would do this by han
 <!-- tonebank:candidates v1 -->
 <!-- tonebank:harvest conversations=13 claude_ai=12 claude_code=1 transcripts=0 corrections=16 rules=30 candidates=13 -->
 
-Tick the box (`- [x]`) on every rule you want in your skills. Edit the wording freely.
+Rules marked high confidence are ticked already: exact wording, or seen in two or more chats.
+Rules under "Review these" are unticked: tick the ones you want. Edit the wording freely.
 Delete rules you do not want. Add your own as `- [x] Your rule.` under the right heading.
 Then run `tonebank build`. Nothing is written into skills until you do.
+
+## Scope: bakery
+
+...
+#### Review these
+
+- [ ] Avoid sounding like AI. <!-- id:7a833aac -->
+  - seen in 1 conversation (1 correction)
+  - confidence: low
+  - sources: "Christmas order email to regulars" (2026-03-09)
 
 ...
 ## Scope: everywhere
@@ -38,6 +50,7 @@ Then run `tonebank build`. Nothing is written into skills until you do.
 
 - [x] Avoid being too formal. <!-- id:52fa33db -->
   - seen in 5 conversations (6 corrections)
+  - confidence: high
   - promoted from: bakery, bike-shop
   - sources: "[name] Cafe bread order reply" (2026-02-03); "Quote email for [name]" (2026-02-24); "Christmas order email to regulars" (2026-03-09); "Late cake apology email" (2026-04-21); "Booking confirmation email" (2026-07-14)
   - instead of: Hi, Your bike repair is booked for Thursday at Spoke & Chain. Please arrive ten minutes early. Spoke & Chain
@@ -46,9 +59,8 @@ Then run `tonebank build`. Nothing is written into skills until you do.
   - write: Hey all, Christmas orders open 1 November. Hit reply and we'll sort you out. Crumb & Co
 - [x] Never use 'I hope this finds you well'. <!-- id:3878eeab -->
   - seen in 5 conversations (5 corrections)
+  - confidence: high
   - promoted from: bakery, bike-shop
-  - sources: "[name] Cafe bread order reply" (2026-02-03); "Flour supplier delay email" (2026-02-17); "Quote email for [name]" (2026-02-24); "Christmas order email to regulars" (2026-03-09); "Review response email" (2026-05-05)
-  - instead of: I hope this finds you well.
 ...
 
 == tonebank build: wrote 8 files ==
@@ -104,17 +116,26 @@ You need Python 3.10 or newer and [uv](https://docs.astral.sh/uv/).
 # 1. See it work on the bundled invented data (writes ./tonebank-demo)
 uvx tonebank demo
 
-# 2. Use it on your own chats: export from claude.ai (Settings > Privacy > Export data),
-#    then point harvest at the zip (add --claude-code to include ~/.claude/projects;
-#    if that folder does not exist you get a warning and the export is still read)
+# 2. Export your chats from claude.ai (Settings > Privacy > Export data).
+#    Do you run more than one business, brand or client? Then tell tonebank which chats belong to which first:
+uvx tonebank scopes ~/Downloads/your-export.zip --write      # finds recurring business names, writes tonebank.toml
+#    (read tonebank.toml afterwards: it is a guess from capitalised names, and you can edit the keywords)
+
+# 3. Harvest. Add --claude-code to include ~/.claude/projects (if that folder does not exist you get a warning
+#    and the export is still read)
 uvx tonebank harvest ~/Downloads/your-export.zip --claude-code
 
-# 3. Open tonebank/candidates.md, change `- [ ]` to `- [x]` on the rules you want, edit wording
-# 4. Build the skills straight into Claude Code's personal skills folder
+# 4. Open tonebank/candidates.md. Rules marked high confidence are already ticked; the rest are listed unticked
+#    under "Review these". Untick what is wrong, tick what you want, edit wording.
+# 5. Build the skills straight into Claude Code's personal skills folder
 uvx tonebank build --skills-dir ~/.claude/skills
 ```
 
-A large export produces many one-off candidates (a rule seen in a single chat is often a one-off instruction, not a habit). Add `--min-seen 2` to `harvest` to list only rules you repeated in at least two chats.
+**What "pre-ticked" means.** Each candidate is marked high or low confidence. High means the rule has an exact shape (a quoted banned phrase, a sign-off line, a number with a unit, a spelling variant) or you gave it in two or more chats. Only those are ticked for you, so running `build` without editing gives a skill that is mostly right (measured below). Everything else, including one-off tone remarks and instructions that read like content edits ("Don't mention the kiln element"), is unticked under "Review these".
+
+**More than one business.** Without `[scopes.<name>]` in `tonebank.toml`, every chat lands in one `everywhere` skill, and a rule that two businesses disagree on (British against American spelling, two sign-offs) cannot both be kept. `harvest` prints "Found N likely businesses: ... add them with `tonebank scopes ... --write`" when it sees recurring names and no scopes. `build` never drops a ticked rule silently: when two ticked rules set the same value (spelling, sign-off, a limit), it keeps the one seen in more chats and says so on stderr and in `BUILD-CHANGELOG.md`: `dropped from everywhere/email (conflicts with 'Use American spelling.', seen in 2 chats against 1 chat): Use British spelling.` With scopes, each business keeps its own value.
+
+A large export produces many one-off candidates (a rule seen in a single chat is often a one-off instruction, not a habit). Add `--min-seen 2` to `harvest` to list only rules you repeated in at least two chats; the numbers below show what that costs.
 
 **Using the skills in claude.ai (web).** `build` also writes `tonebank/zips/<skill-name>.zip`, one per skill. Each zip has `<skill-name>/SKILL.md` at its top level, which is the layout [Anthropic's skills guide](https://claude.com/docs/skills/how-to.md) describes. Upload it in claude.ai under Customize > Skills ([use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude.md)). Anthropic's help article says skills need code execution enabled in your claude.ai settings, so switch that on first. I could not upload to claude.ai from this workspace, so the upload step is unverified. Anthropic's pages disagree on the description limit (the specification says 1,024 characters, an older help article says 200), so tonebank keeps every description to 200 characters or fewer. Skip the zips with `--no-zip`.
 
@@ -132,6 +153,7 @@ Replace `tonebank` with `--from dist/tonebank-0.1.0-py3-none-any.whl tonebank` i
 | Command | What it does |
 | --- | --- |
 | `tonebank harvest [SOURCE ...]` | Reads chats, detects corrections, writes `tonebank/candidates.md`. Writes nothing into skills. |
+| `tonebank scopes [SOURCE ...]` | Suggests one scope per business from names that recur in your chats; `--write` appends them to `tonebank.toml` (existing scopes are never changed). |
 | `tonebank build` | Writes one `skills/<scope>-style/SKILL.md` per scope (with a section per kind of writing), a `zips/<skill>.zip` for claude.ai, `STYLE.md` and `BUILD-CHANGELOG.md` from the rules you ticked. |
 | `tonebank stats` | Summarises the last harvest and build. |
 | `tonebank demo` | Runs the whole flow on the bundled invented data. |
@@ -183,7 +205,7 @@ keywords = ["Crumb & Co", "bakery", "sourdough"]
 keywords = ["Spoke & Chain", "bike", "bicycle"]
 ```
 
-A conversation goes to the scope whose keywords appear most often in its title (counted three times) and text, whole words, case-insensitive. No match means `default_scope`. Each scope becomes part of a skill name, so two scope names that slug to the same text are rejected.
+A conversation goes to the scope whose keywords appear most often in its title (counted three times) and text, whole words, case-insensitive. No match means `default_scope`. Each scope becomes part of a skill name, so two scope names that slug to the same text are rejected. `tonebank scopes SOURCE --write` writes a first draft of these blocks for you (see Quickstart).
 
 ## How it works
 
@@ -211,31 +233,42 @@ Optional, off by default. `tonebank build --polish` makes one `POST https://api.
 
 ## How well it works
 
-I measured it on five invented claude.ai exports, planting known rules and checking what lands in the generated skills. Recall is the share of planted (business, rule) pairs that appear in that business's skill or in `everywhere`. Precision is the share of rules in the skills that are correct (planted for that business, or promoted from two or more places and not contradicted by another business). Each ban in a list counts as one rule. The three newest sets are scored by regular expressions that do not know how tonebank words its rules (`tests/realistic/*_score.py`); the older two use `tests/realistic/harness.py`. The floors are in `tests/test_realistic.py`.
+I measured it on invented claude.ai exports, planting known rules and checking what lands in the generated skills. Three numbers matter, and they answer different questions:
 
-| Export (all invented) | Chats | Seen during development? | Recall | Precision | With `--min-seen 2`: recall, precision |
-| --- | --- | --- | --- | --- | --- |
-| Reviewer round 3 (`review3_make.py`) | 36 | yes, tuned on | 48/48 (100%) | 23/24 (95.8%) | 42/48 (87.5%), 17/17 (100%) |
-| Mine, round 2 (`second_make.py`) | 18 | yes, tuned on | 45/45 (100%) | 33/33 (100%) | 25/45 (55.6%), 13/13 (100%) |
-| Reviewer round 4 (`rev4_make.py`) | 42 | yes: I read the review and the generator, so fixes were checked against it | 33/33 (100%) | 33/34 (97.1%) | 27/33 (81.8%), 26/27 (96.3%) |
-| Mine, round 4, frozen before the changes (`fourth_make.py`) | 43 | partly: written blind, but I ran some of its sentences through probes while fixing | 35/35 (100%); 24/35 (68.6%) before the changes | 35/35 (100%); 22/29 (75.9%) before | 31/35 (88.6%), 28/28 (100%) |
-| Mine, round 4, written last (`fifth_make.py`) | 24 | no (see below) | 28/28 (100%) after three fixes; 25/28 (89.3%) before | 26/26 (100%) | 11/28 (39.3%), 9/9 (100%) |
+- **Pre-ticked precision:** of the rules in the skills you get from running `build` on the file `harvest` wrote, with no edits, the share that are correct. Target 95% or more.
+- **Pre-ticked recall:** of the planted (business, rule) pairs, the share that appear in that no-edit build. Target 75% or more.
+- **All-candidates recall:** the share that appear in `candidates.md` at all, so a user who ticks the right boxes can reach them. Target 90% or more.
+
+A rule is correct if it was planted for that business (or promoted from two or more and not contradicted by another business). Each ban in a list counts as one rule. The newer sets are scored by regular expressions that do not know how tonebank words its rules (`tests/realistic/*_score.py`); the two oldest use `tests/realistic/harness.py`. The floors are in `tests/test_realistic.py`. I wrote every set except the reviewer's, so my blind spots are shared across them.
+
+| Export (all invented) | Chats read | Seen during development? | Pre-ticked precision | Pre-ticked recall | All-candidates recall | Precision if you tick everything |
+| --- | --- | --- | --- | --- | --- | --- |
+| Reviewer round 5, `/tmp` generator, scored by my regexes from their truth table | 52 | I read the review and fixed the bugs it cites; not otherwise tuned | 36/37 (97.3%) | 41/43 (95.3%) | 43/43 (100%) | 44/53 (83.0%) |
+| **Mine, round 5, written blind** (`sixth_make.py`) | 43 | frozen before the round-5 changes; I then fixed the bugs its misses showed | 30/31 (96.8%) | 32/32 (100%) | 32/32 (100%) | 30/31 (96.8%) |
+| **Mine, round 5, measured once** (`seventh_make.py`) | 36 | no: written after the code, scored once before any fix | 24/24 (100%) | 23/27 (85.2%) | 27/27 (100%) | 30/31 (96.8%) |
+| Mine, round 4 (`fourth_make.py`) | 43 | partly | 30/30 (100%) | 32/35 (91.4%) | 35/35 (100%) | 35/35 (100%) |
+| Reviewer round 4 (`rev4_make.py`) | 41 | yes | 30/31 (96.8%) | 31/33 (93.9%) | 33/33 (100%) | 33/34 (97.1%) |
+| Mine, round 4, written last (`fifth_make.py`) | 24 | no, once | 22/22 (100%) | 24/28 (85.7%) | 28/28 (100%) | 26/26 (100%) |
+| Reviewer round 3 (`review3_make.py`) | 35 | yes, tuned on | 23/24 (95.8%) | 48/48 (100%) | 48/48 (100%) | 23/24 (95.8%) |
+| Mine, round 2 (`second_make.py`) | 19 | yes, tuned on | 28/28 (100%) | 40/45 (88.9%) | 45/45 (100%) | 33/33 (100%) |
 
 What these numbers do and do not say:
 
-- **The round-4 reviewer measured 72.7% recall and 79.5% precision (hand-scored) on their export at the previous commit.** My regular-expression scorer is more lenient about wording than a hand score, so my 100% on the same export is not comparable with their 72.7%; what it shows is that the specific gaps they found are closed.
-- **The only figures that were not tuned on are the "before" ones:** 68.6% recall and 75.9% precision on the frozen fourth set before I changed any code, and 89.3% recall (25/28) on the fifth set, which I wrote after the code was nearly final and scored once before fixing its three misses (a "cap at 3 hashtags" phrasing and a "words I can't stand:" list, both now handled). Expect real chats to land nearer those figures than the 100% ones: roughly 70-90% of what you repeat found, and one candidate in ten or so wrong or a one-off. I wrote every set, so my blind spots are shared across them.
-- **`--min-seen 2` hides rules you said once, by design.** The recall drop in the last column is mostly rules planted in a single chat; the share of rules planted in two or more chats that survive it is 94% on the fourth set and 82% on the fifth.
-- **The remaining wrong rules are content instructions that read like style rules** (`Don't use PHPMailer.`) and rules the user did not plant but that are plausibly true (`Avoid being too long.`). That is why the design has a review step: read `candidates.md` before ticking anything.
+- **The number the round-5 reviewer measured was the "tick everything" one: 76.2% precision with 94.7% recall, on a set I had never seen.** On the same set, by my scorer, ticking everything now gives 83.0%, and the pre-ticked build gives 97.3%. The gap between 83% and 97% is the point of the change: the wrong rules are mostly one-off content instructions (`Don't tag the council`, `Don't mention Mixpanel`) and loose tone remarks, and those are no longer ticked for you. If you tick the "Review these" section blindly, expect roughly one rule in six to be wrong.
+- **The two "Mine, round 5" rows are the ones that were not tuned on when they were first scored.** On `sixth_make.py`, before I changed any code, ticking everything gave 30/32 recall (93.8%) and 30/36 precision (83.3%), and `--min-seen 2` gave 15/32 recall with 12/15 precision (80.0%). I then fixed what its misses showed (a ban written as "scrap 'X'", a sign-off cut in the wrong place), so its row above is no longer a blind figure. `seventh_make.py` is the cleaner test: new businesses, new people, phrasing I had not coded for, scored once with the finished code. Its pre-ticked build had 100% precision and 85.2% recall; ticking everything reached 100% recall. Afterwards I fixed the generic gaps it exposed (a ban written "I'd rather you didn't say 'X'" and the same ban written "'X' is a no-go" were counted as two rules seen once each; "sign it 'X'" was not recognised), which raised the share of its repeated rules that survive `--min-seen 2` from 8/15 (53%) to 13/15 (87%) without changing the pre-ticked numbers above. The only wrong rule in the seventh set when everything is ticked is a content instruction (`Don't mention the Henderson account.`).
+- **My own sets are friendlier than real chats.** I wrote the sentences, I know the shapes the detector reads, and a real export has rules I would not think to plant. Expect real precision with the pre-ticked build to be nearer the 83-97% range than 100%, and recall of what you repeat to be lower than my sets show. Both are untested on a real claude.ai export: I have none.
+- **`--min-seen 2` hides rules you said once, by design.** The share of rules planted in two or more chats that survive it, by set: 90.6% (fourth), 81.8% (fifth), 95.2% (sixth), 86.7% (seventh), 84.0% (round-5 reviewer set, where the reviewer counted 61% before the phrasing merges). Expect somewhere between 80% and 95%, not 100%.
+- **The remaining wrong rules are content instructions that read like style rules** (`Don't use PHPMailer.`, `Don't mention the Henderson account.`) and rules the user did not plant that are plausibly true (`Avoid being too long.`, `Make it warmer.` seen in two chats). The first kind is unticked by default; the second is ticked when it was seen twice. Read `candidates.md` before you build.
 
 ## Limits
 
 - **The claude.ai export format is not officially documented.** Anthropic's [export help article](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data) says how to export but gives no file schema. The parser follows the shape other open-source importers use (`conversations.json`: `uuid`, `name`, `created_at`, `chat_messages[]` with `sender` `human`/`assistant`, `text` and/or `content[]` text blocks), based on the export format as of 2026, and is deliberately tolerant. I could not test it against a real export, only against invented fixtures of that shape. If your export differs, `harvest` will tell you "no conversations.json found" or skip what it cannot read; please open an issue with the (redacted) field names.
 - **Claude Code's session JSONL is not officially documented either.** Field names (`type`, `message.content`, `isMeta`, `isSidechain` and so on) come from community write-ups and were not checked against an official source. Not run against a real `~/.claude/projects` here.
-- **Detection is lexical, English only.** A rule phrased with none of the shapes above and no corrective cue is missed. It will count "Write a shorter follow-up email" as a correction, and miss a correction phrased without any cue ("Hmm, I'd have gone with something like..."). Questions are ignored even when they are really complaints ("Why is it so long?"). One-off content instructions are a larger source of false positives than I first claimed: "Avoid the M4 please, it's always jammed on Fridays", "Stop at route 5" or "Don't include prices" become candidate rules when phrased with don't, avoid or stop (a plain "change the date to Friday" does not, and neither does `Change 'Mum' to 'Mam'`, `Remove the bit about ...` or anything naming a date, price or file to rename, because those are read as edits to that draft; a one-off phrased some other way still gets through). Rules written as a list in the first message of a chat ("my rules:" and bullets) are read, but only the structured kinds (bans, sign-offs, limits, spelling, person, formatting); a first message that merely asks for something is not. They rank below rules you repeat, and `--min-seen 2` removes most of them. Ban lists, limits and sign-offs are now counted per value, so repeated ones rank properly. Expect to untick or reword some candidates; that is the point of the review step.
+- **Detection is lexical, English only.** A rule phrased with none of the shapes above and no corrective cue is missed. It will count "Write a shorter follow-up email" as a correction, and miss a correction phrased without any cue ("Hmm, I'd have gone with something like..."). Questions are ignored even when they are really complaints ("Why is it so long?"). One-off content instructions are a larger source of false positives than I first claimed: "Avoid the M4 please, it's always jammed on Fridays", "Stop at route 5" or "Don't include prices" become candidate rules when phrased with don't, avoid or stop (a plain "change the date to Friday" does not, and neither does `Change 'Mum' to 'Mam'`, `Remove the bit about ...` or anything naming a date, price or file to rename, because those are read as edits to that draft; a one-off phrased some other way still gets through). Rules written as a list in the first message of a chat ("my rules:" and bullets) are read, but only the structured kinds (bans, sign-offs, limits, spelling, person, formatting); a first message that merely asks for something is not. They rank below rules you repeat, and `--min-seen 2` removes most of them. Ban lists, limits and sign-offs are now counted per value, so repeated ones rank properly. Pre-ticking only helps with how the candidates are marked: a content instruction phrased like an exact rule (`Never mention 'Henderson'`) is still marked high confidence. Expect to untick or reword some candidates; that is the point of the review step.
 - **claude.ai artifacts are ignored.** Only plain text blocks are read. If Claude drafted an email inside an artifact, tonebank sees the surrounding chat text, not the draft, so before/after examples for that chat are missing or meaningless (the corrections themselves are still found). I have not confirmed how artifacts appear in a real export.
 - **Rules are not checked against a model.** The compliance check for before/after examples is a heuristic.
 - **Redaction is pattern-based.** Names are only redacted if you list them (and then also inside sign-offs and banned phrases, which become `[name]`), and a draft quoted as an example can still contain details no pattern recognises, such as a street name. Read `candidates.md` before you share any skill. Bare domains (no `https://` or `www.`) are only redacted for common top-level domains (about 50, including `.ie`, `.de`, `.dev`, `.ai`); an unusual one is kept. Money-like patterns also catch some non-money decimals (a price-shaped `4.50`).
+- **Scope suggestions are a guess from capitalised names.** `tonebank scopes` looks for names that recur in several chats, skips names that follow a greeting or sit alone on a line (people), and groups names that turn up in the same chats. It misses a business that is never named in a chat (you get its keywords wrong or not at all), and it can offer a person, a product or a place. Read `tonebank.toml` before you rely on it.
 - **Scope and task type are keyword guesses.** A rule seen in two or more scopes is promoted to `everywhere` (never a sign-off); a rule that is really specific to one business but happened to be said in two can be promoted wrongly, so check the `promoted from:` lines. Your scope keywords are written into the skill description ("mentions of ..."), so do not put anything private there. A keyword that redaction would change (a name in `redact_names`, an email address) is left out of the description.
 - **Size.** `conversations.json` is loaded whole with the standard-library JSON parser, so memory grows with file size. One measurement, on a shared 2-CPU Linux box: a synthetic 39 MB export (1,400 chats) took about 6 seconds and peaked at about 160 MB of memory. I have not tried anything near the limit; files over 1 GiB are refused. Task type and scope are judged from the first 10,000 characters of each chat.
 - **Skills are validated, not run.** I validated generated skills against the specification rules and Claude Code's documented frontmatter; I could not load them into Claude Code or claude.ai from this Linux workspace. For claude.ai (web), I built the zip to the documented layout but did not upload it; `STYLE.md` is the paste-into-Project-instructions route.

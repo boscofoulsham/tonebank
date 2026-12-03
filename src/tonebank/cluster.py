@@ -22,7 +22,7 @@ _CONCEPTS: list[tuple[re.Pattern[str], str]] = [
         re.compile(
             r"\b(?:(?:less|too|overly|so)\s+)?(?:formal|stiff|stuffy|corporate|starchy|businesslike)\b|"
             r"\bless\s+(?:professional|polite)\b|\b(?:casual|casually|relaxed|conversational|informal|"
-            r"chatty)\b"
+            r"chatty|chill|laid[- ]back|breezy)\b"
         ),
         " c_informal ",
     ),
@@ -292,6 +292,7 @@ def _candidate(
         sources=sources,
         examples=[e for e in examples if e],
         promoted=promoted,
+        confidence="high" if len(convs) >= 2 or rep.sure else "low",
     )
 
 

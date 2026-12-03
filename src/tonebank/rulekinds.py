@@ -26,6 +26,10 @@ _NUMWORDS = {
     "fifty": 50, "sixty": 60, "hundred": 100,
 }  # fmt: skip
 _NUM = r"(?:\d+|" + "|".join(_NUMWORDS) + r")"
+_REASON_TAIL = re.compile(
+    r",\s+(?:is|it'?s|its|this|that|because|since|we|i(?!\s+(?:hate|loathe|can'?t stand|am sick|'?m sick))|they|she|he|as|so|which|cos)\b.*$",
+    re.I,
+)
 _FILLER_START = re.compile(
     r"^(?:(?:no|nope|nah)(?=[,.!:;—-])|(?:and|also|plus|but|please|ugh|argh|hmm+|ok|okay|so|now|"
     r"actually|just|yes|yeah|oh|well|right|sorry)\b)[,.!:;\s—-]*",
@@ -45,6 +49,7 @@ class Structured:
     group: str  # parameter group: rules in one group with different values never merge; only one is built
     text: str  # canonical rule text
     value: str  # the parameter: the phrase, the sign-off line, the number, ...
+    sure: bool = True  # False when the shape was only probably a rule (a bare "no X", a negated opener, ...)
 
 
 def _num(tok: str) -> int:
@@ -65,7 +70,7 @@ def strip_fillers(s: str) -> str:
 
 _BAN_HEAD = re.compile(
     r"\b(?:don'?t|do not|dont|never|stop|avoid|no|drop|cut|lose|skip|ditch|remove|delete|again with|"
-    r"enough with|not keen on|ban)\b",
+    r"enough with|not keen on|ban|scrap|hate|hating|(?:i'?d\s+)?rather you (?:didn'?t|did not|wouldn'?t)|can'?t stand|cannot stand|sick of|tired of|loathe)\b",
     re.I,
 )
 _REPLACE = re.compile(r"\b(?:instead of|rather than|instead|change|replace|swap|switch)\b|\bnot\s+['\"‘“]", re.I)
@@ -96,16 +101,24 @@ _OPENER = re.compile(
 )
 _WORD_OF = re.compile(r"\b(?:the\s+)?(?:words?|phrases?|terms?)\s+(?P<p>[A-Za-z][\w'-]*)\b", re.I)
 _SAY_UNQUOTED = re.compile(
-    r"\b(?:don'?t|do not|dont|never|stop|avoid|quit)\s+(?:ever\s+)?(?:say|saying|use|using|write|writing|type|typing)\s+"
+    r"\b(?:(?:can'?t stand|cannot stand|sick of|tired of|loathe)(?:\s+the\s+(?:words?|phrases?))?|"
+    r"(?:don'?t|do not|dont|never|stop|avoid|quit)\s+(?:ever\s+)?(?:say|saying|use|using|write|writing|type|typing|call us|call it|describe us as|describe it as)|"
+    r"(?:stop|quit|enough)\s+with)\s+"
     r"(?P<p>.+)$",
     re.I,
 )
 _NOT_PHRASE_START = re.compile(r"^(?:a|an|the|your|my|our|some|any|more|less|too|so|being|sounding)\b", re.I)
 
 
+_INTERJ = re.compile(
+    r"(?:\s+(?:omg|lol|lmao|haha|ugh|argh|pls|plz|please|thanks|tbh|honestly|seriously|ffs|ok|okay|ever|again))+$", re.I
+)
+
+
 def clean_phrase(p: str) -> str:
     p = " ".join(p.split()).strip(" \t'\"‘’“”")
-    return p.rstrip(".,;:!?").strip(" '\"‘’“”")
+    p = p.rstrip(".,;:!?").strip(" '\"‘’“”")
+    return _INTERJ.sub("", p).strip(" ,'\"‘’“”")
 
 
 def ban_key(phrase: str) -> str:
@@ -160,8 +173,9 @@ def _items(body: str) -> list[str] | None:
     """Split a bare list ("touch base and synergy") into phrases, or None if any item looks like a clause."""
     quoted = [clean_phrase(next(g for g in q.groups() if g)) for q in QUOTE_RE.finditer(body)]
     if quoted:
-        return [p for p in quoted if p and len(p.split()) <= 6]
+        return [p for p in quoted if p and len(p.split()) <= 8]
     body = re.split(r"[.!?;]|,\s+(?:i|we|it|that|they|nobody|everyone|she|he|because)\b", body)[0]
+    body = re.sub(r",\s*(?:ever|please|again|at all|ok)\b", "", body, flags=re.I)
     body = re.sub(
         r"\s+(?:here|anywhere|everywhere|again|ever|please|pls|plz|any ?more|at all|like always|as always|"
         r"as usual|ok|either|too|remember|for me|for us)\b.*$",
@@ -207,7 +221,43 @@ def _postfix_bans(s: str) -> list[str]:
     return got or []
 
 
+_WORDQ = r"(?:['\"‘“][^'\"’”]{2,40}['\"’”]|[A-Za-z][\w'-]*(?:\s+[A-Za-z][\w'-]*){0,4})"
+_REPL_A = re.compile(
+    rf"(?:don'?t|do not|dont|never|stop|avoid)\s+(?:ever\s+)?(?:using|use|say|saying|write|writing)\s+(?P<x>{_WORDQ})\s*[,;:]?\s*"
+    rf"(?:and\s+|but\s+)?(?:instead\s+)?(?:use|say|write|go with)\s+(?P<y>{_WORDQ})(?:\s+instead)?\s*[.!]*$",
+    re.I,
+)
+_REPL_B = re.compile(
+    rf"^(?:use|say|write)\s+(?P<y>{_WORDQ})\s+(?:instead of|rather than|not|and not|over)\s+(?P<x>{_WORDQ})\s*[.!]*$",
+    re.I,
+)
+_REPL_C = re.compile(rf"^instead of\s+(?P<x>{_WORDQ})\s*,?\s*(?:use|say|write)\s+(?P<y>{_WORDQ})\s*[.!]*$", re.I)
+_NOT_WORD = re.compile(
+    r"\d|\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|"
+    r"august|september|october|november|december|today|tomorrow|yesterday)\b",
+    re.I,
+)
+
+
+def _replace(s: str) -> list[Structured]:
+    """ "Don't write 'utilize', write 'use'" / "say 'tasty' instead of 'delectable'": a preferred wording, not a ban."""
+    for pat in (_REPL_A, _REPL_B, _REPL_C):
+        m = pat.search(s)
+        if not m:
+            continue
+        x, y = clean_phrase(m.group("x")), clean_phrase(m.group("y"))
+        if not x or not y or x.lower() == y.lower() or _NOT_WORD.search(x + " " + y):
+            return []
+        if _STOP_FIRST.match(x) or _STOP_FIRST.match(y):
+            return []
+        return [Structured("replace", "", f"Instead of '{x}', write '{y}'.", f"{x}>{y}")]
+    return []
+
+
 def _bans(s: str, in_ban: bool) -> list[Structured]:
+    got = _replace(s)
+    if got:
+        return got
     listed = _postfix_bans(s) or _ban_list(s)
     if listed:
         return [Structured("ban", "", ban_rule(p), p) for p in dict.fromkeys(listed)]
@@ -217,19 +267,34 @@ def _bans(s: str, in_ban: bool) -> list[Structured]:
     quoted = [q for q in quoted if q and len(q.split()) <= 10]
     first_q = QUOTE_RE.search(s)
     head_ok = bool(_BAN_HEAD.search(s[: first_q.start()])) if first_q else bool(_BAN_HEAD.search(s))
+    if (
+        first_q
+        and first_q.start() <= 1
+        and re.search(r"\b(?:hate|loathe|can'?t stand|sick of|tired of)\b", s[first_q.end() :], re.I)
+    ):
+        head_ok = True  # "'stunning' again, I hate it"
     elliptical = in_ban and re.match(r"^(?:or|and|nor|plus)\b", s, re.I) is not None
     phrases: list[str] = []
+    om = re.search(r"\b(open|start|begin|lead|end|finish|close)\w*\s+(?:\w+\s+){0,2}with\b", s, re.I)
+    opener = om is not None
+    verb = "end with" if opener and om.group(1).lower() in ("end", "finish", "close") else "open with"
+    sure = True
     if quoted and (head_ok or elliptical):
         phrases = quoted
     elif _BAN_HEAD.search(s):
+        sure = False  # no quotes: the phrase boundaries are a guess
         if (m := _OPENER.search(s)) is not None:
             p = clean_phrase(m.group("p"))
+            if not QUOTE_RE.search(m.group("p")):
+                p = clean_phrase(re.split(r",|\s+(?:and|but|or)\s+", p)[0])
             if p and len(p.split()) <= 8 and (not _NOT_PHRASE_START.match(p) or _ALIAS_HINT.search(p)):
                 phrases = [p]
+                sure = len(p.split()) <= 2
         elif (m := _WORD_OF.search(s)) is not None:
             phrases = [clean_phrase(m.group("p"))]
         if not phrases and (m := _SAY_UNQUOTED.search(s)) is not None:
             phrases = _items(m.group("p")) or []
+            sure = len(phrases) == 1 and re.fullmatch(r"[A-Za-z][A-Za-z-]{3,}", phrases[0]) is not None
         if not phrases:
             flat = re.sub(r"[-‐-―]", " ", s)
             for pat, _family, default in _ALIASES:
@@ -242,19 +307,33 @@ def _bans(s: str, in_ban: bool) -> list[Structured]:
         k = ban_key(p)
         if p and k not in seen:
             seen.add(k)
-            out.append(Structured("ban", "", ban_rule(p), p))
+            if opener and len(p.split()) <= 3 and not _REPLACE.search(s):
+                out.append(Structured("opener", "", f"Never {verb} '{p}'.", f"{verb}:{p}", sure))
+            else:
+                out.append(Structured("ban", "", ban_rule(p), p, sure))
     return out
+
+
+# ---------------------------------------------------------------- negation
+
+_NEG = r"(?:never|don'?t|do not|dont|no|avoid|stop|not|shouldn'?t|mustn'?t|cannot|can'?t)"
+
+
+def negated(s: str, verb: str) -> bool:
+    """True if a negation comes before `verb` ("never begin with Hey", "don't write in the first person")."""
+    return re.search(rf"\b{_NEG}\s+(?:ever\s+|to\s+|again\s+)?(?:\w+\s+){{0,2}}?(?:{verb})\b", s, re.I) is not None
 
 
 # ---------------------------------------------------------------- sign-offs
 
 _CLOSING = re.compile(
-    r"^(?:thanks|thank you|many thanks|cheers|best|kind|warm|warmest|regards|yours|all the best|sincerely|"
+    r"^(?:thanks|thank you|many thanks|cheers|best|kind|warm|warmly|warmest|regards|yours|all the best|sincerely|"
     r"speak soon|talk soon|ta|take care|with thanks|respectfully|cordially|bye|love)\b",
     re.I,
 )
 _SIGNOFF_A = re.compile(
-    r"\bsign(?:ing)?[\s-]*(?:it\s+|them\s+)?off(?:\s+(?:(?-i:with)|as|using|is)\b|\s*[:=-])?\s*(?P<v>.+)$", re.I
+    r"\bsign(?:ing)?(?:[\s-]*(?:it\s+|them\s+)?off|\s+(?:it|them)(?=\s+(?:with|as)\b|\s+['\"‘“])|(?=\s+with\b))(?:\s+(?:(?-i:with)|as|using|is|must be|should be|has to be|needs to be|will be|to be)\b|\s*[:=-])?\s*(?P<v>.+)$",
+    re.I,
 )
 _SIGNOFF_D = re.compile(
     r"^(?P<v>[A-Z][\w ]{2,30},\s*[A-Z]\w+(?:\s+[A-Z]\w+)?)\s+(?:not|rather than|instead of)\s+\w", re.I
@@ -281,12 +360,20 @@ def _signoff(s: str) -> list[Structured]:
         m = pat.search(s)
         if not m:
             continue
-        raw = m.group("v").strip()
-        if (q := QUOTE_RE.match(raw)) is not None:
+        is_neg = negated(s[: m.start("v")], r"sign(?:ing)?(?:[\s-]*(?:it\s+|them\s+)?off)?|end|close|finish")
+        raw = re.sub(r"^[-:=\u2013\u2014]+\s*", "", m.group("v").strip())
+        q = QUOTE_RE.search(raw)
+        if q is not None and q.start() <= 12:
             v = clean_phrase(_QUOTED_TAIL.sub("", next(g for g in q.groups() if g)))
         else:
             v = clean_phrase(_VALUE_CUT.sub("", raw))
+            v = clean_phrase(re.sub(r"\s+(?:not|rather than|instead of)\s+.*$", "", v, flags=re.I))
         v = re.sub(r"^(?:a\s+)?(?:simple\s+|plain\s+)?['\"‘“]|['\"’”]$", "", v).strip()
+        v = re.sub(r"^(?:always|just|normally|usually|still)\s+(?=[A-Z])", "", v)
+        if is_neg:  # "never sign off with 'Best'" is not "sign off with 'Best'": it is a ban on that closing
+            if v and len(v.split()) <= 3:
+                return [Structured("opener", "", f"Never end with '{v}'.", f"end with:{v}", q is not None)]
+            return []
         explicit = (
             pat is not _SIGNOFF_C
         )  # "sign off with X": X can be any closing line; "end with X" must look like one
@@ -312,6 +399,8 @@ _GREETING_NOT = re.compile(
 
 
 def _greeting(s: str) -> list[Structured]:
+    if negated(s, r"open(?:ing)?|start(?:ing)?|begin(?:ning)?|greet(?:ing)?"):
+        return []  # "never begin with Hey": handled as a ban, not as "Open with 'Hey'"
     m = _GREETING_NOT.match(s)
     if m:
         v, n = m.group("v").capitalize(), m.group("n").capitalize()
@@ -324,6 +413,18 @@ def _greeting(s: str) -> list[Structured]:
     neg = re.search(r",?\s+(?:and\s+)?not\s+'?(?P<n>\w+(?:\s+\w+)?)'?\s*[.!]*$", raw, re.I)
     v = clean_phrase(next(g for g in q.groups() if g)) if q else clean_phrase(raw[: neg.start()] if neg else raw)
     if _GREETING_WORD.match(v) and len(v.split()) <= 6:
+        never = re.search(
+            r"(?:never|not|instead of|rather than)\s+(?:say\s+|use\s+)?(?:['\"‘“]([^'\"’”]{2,40})['\"’”]|(\w+(?:\s+\w+)?)\s*[.!]*$)",
+            raw,
+            re.I,
+        )
+        if never and (q or never.group(2)):
+            bad = clean_phrase(never.group(1) or never.group(2))
+            if bad and bad.lower() != v.lower() and len(bad.split()) <= 3:
+                return [
+                    Structured("greeting", "greeting", f"Open with '{v}'.", v),
+                    Structured("opener", "", f"Never open with '{bad}'.", f"open with:{bad}"),
+                ]
         if neg and not q:
             return [Structured("greeting", "greeting", f"Open with '{v}', not '{clean_phrase(neg.group('n'))}'.", v)]
         return [Structured("greeting", "greeting", f"Open with '{v}'.", v)]
@@ -377,7 +478,23 @@ _SENT_LEN = re.compile(
 )
 
 
+_SUBJ_LIMIT = re.compile(
+    r"\bsubject(?:\s+lines?)?\b[^.!?]{0,40}?\b(?:under|below|max(?:imum)?(?:\s+of)?|at most|no more than|less than|within|up to|"
+    r"shorter than)\s+(?P<n>" + _NUM + r")\s+(?P<u>chars?|characters|words?)\b|"
+    r"\b(?P<m>"
+    + _NUM
+    + r")\s+(?P<v>chars?|characters|words?)\s+(?:max(?:imum)?\s+)?(?:for|on|in)\s+(?:the\s+)?subject",
+    re.I,
+)
+
+
 def _limit(s: str) -> list[Structured]:
+    sj = _SUBJ_LIMIT.search(s)
+    if sj:
+        n = _num(sj.group("n") or sj.group("m"))
+        unit = (sj.group("u") or sj.group("v")).lower()
+        unit = "words" if unit.startswith("word") else "characters"
+        return [Structured("limit", "limit:subject", f"Keep the subject line under {n} {unit}.", str(n))]
     sl = _SENT_LEN.search(s)
     if sl:
         n = _num(sl.group("n") or sl.group("m"))
@@ -410,6 +527,9 @@ def _spelling(s: str) -> list[Structured]:
         return []
     v = (m.group("v") or m.group("w") or m.group("x")).lower()
     v = "british" if v in ("british", "uk") else "american"
+    if negated(s[: m.start()], r"use|using|write|writing|spell|spelling|go|with"):
+        v = "american" if v == "british" else "british"  # "don't use American spelling" means the other one
+        return [Structured("spelling", "spelling", f"Use {v.capitalize()} spelling.", v, sure=False)]
     return [Structured("spelling", "spelling", f"Use {v.capitalize()} spelling.", v)]
 
 
@@ -426,6 +546,8 @@ _I_NOT_WE = re.compile(
 
 
 def _person(s: str) -> list[Structured]:
+    if negated(s, r"write|writing|speak|use|using|keep|be|talk|sound") and not re.search(r"\bnot\s+'?I'?\b", s):
+        return []  # "don't write in the first person" stays as written
     m = _PERSON.search(s)
     if m and re.search(r"\b(?:write|writing|speak|use|keep|in|from|as)\b", s, re.I):
         v = m.group(1).lower()
@@ -470,9 +592,12 @@ _NOUN_CANON = [
 ]
 
 
+_REPL_TAIL = re.compile(r"^\s*[,;]?\s*(?:and\s+)?(?:instead\s+)?(?:use|write|try|go with|say)\b.*$", re.I)
+
+
 def _format(s: str) -> list[Structured]:
     m = _FORMAT.match(s)
-    if not m or not _TAIL_OK.match(m.group("rest")):
+    if not m or not (_TAIL_OK.match(m.group("rest")) or _REPL_TAIL.match(m.group("rest"))):
         return []
     noun = " ".join(m.group("n").lower().split())
     for pat, canon in _NOUN_CANON:
@@ -517,6 +642,8 @@ def structured_rules(sentence: str, in_ban: bool = False) -> list[Structured]:
     s = strip_fillers(" ".join(sentence.split()))
     if not s:
         return []
+    if not re.search(r"\bsign", s, re.I):
+        s = _REASON_TAIL.sub("", s).strip()
     for fn in (_signoff, _greeting, _limit, _spelling, _person):
         got = fn(s)
         if got:
@@ -542,7 +669,7 @@ def identity(text: str) -> str | None:
 
 _INFORMAL = re.compile(
     r"\b(?:less formal|too formal|more casual|more informal|chattier|too corporate|too stiff|stuffy|relaxed|"
-    r"conversational|less corporate|less stiff)\b",
+    r"conversational|less corporate|less stiff|chill|laid[- ]back|super corporate|so corporate|very corporate)\b",
     re.I,
 )
 _FORMAL = re.compile(

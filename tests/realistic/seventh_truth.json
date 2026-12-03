@@ -1,0 +1,374 @@
+{
+ "chats": 36,
+ "config": {
+  "redact_names": [],
+  "scopes": {
+   "larkspur": {
+    "keywords": [
+     "Larkspur Garden Design",
+     "Larkspur",
+     "garden",
+     "border",
+     "borders",
+     "lawn"
+    ]
+   },
+   "tamarind": {
+    "keywords": [
+     "Tamarind Accounting",
+     "Tamarind",
+     "accountant",
+     "tax",
+     "VAT"
+    ]
+   },
+   "acorns": {
+    "keywords": [
+     "Little Acorns Nursery",
+     "Little Acorns",
+     "nursery",
+     "parents",
+     "toddlers"
+    ]
+   }
+  },
+  "default_scope": "everywhere"
+ },
+ "items": [
+  {
+   "id": "ban:bespoke",
+   "kind": "ban",
+   "patterns": [
+    "(?i)bespoke"
+   ],
+   "bad": [],
+   "scopes": {
+    "larkspur": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "signoff:cheers, owen",
+   "kind": "signoff",
+   "patterns": [
+    "Cheers, Owen"
+   ],
+   "bad": [
+    "'(?:must|is|should)\\b",
+    "(?i)close with|end with"
+   ],
+   "scopes": {
+    "larkspur": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "limit:emojis:2",
+   "kind": "limit",
+   "patterns": [
+    "(?i)\\b2 emojis?"
+   ],
+   "bad": [],
+   "scopes": {
+    "larkspur": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:stunning",
+   "kind": "ban",
+   "patterns": [
+    "(?i)stunning"
+   ],
+   "bad": [],
+   "scopes": {
+    "larkspur": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "spelling:british",
+   "kind": "spelling",
+   "patterns": [
+    "(?i)british"
+   ],
+   "bad": [],
+   "scopes": {
+    "larkspur": 2,
+    "acorns": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "person:first-plural",
+   "kind": "person",
+   "patterns": [
+    "(?i)first person plural"
+   ],
+   "bad": [],
+   "scopes": {
+    "larkspur": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "limit:sentences:4",
+   "kind": "limit",
+   "patterns": [
+    "(?i)\\b4 sentences"
+   ],
+   "bad": [],
+   "scopes": {
+    "larkspur": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "tone:warmer",
+   "kind": "tone",
+   "patterns": [
+    "(?i)warmer"
+   ],
+   "bad": [],
+   "scopes": {
+    "larkspur": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "open:good day",
+   "kind": "greeting",
+   "patterns": [
+    "(?i)good day"
+   ],
+   "bad": [],
+   "scopes": {
+    "larkspur": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "signoff:regards, wen zhao",
+   "kind": "signoff",
+   "patterns": [
+    "Regards, Wen Zhao"
+   ],
+   "bad": [
+    "'(?:must|is|should)\\b",
+    "(?i)close with|end with"
+   ],
+   "scopes": {
+    "tamarind": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "fmt:contractions",
+   "kind": "format",
+   "patterns": [
+    "(?i)contraction|full words"
+   ],
+   "bad": [],
+   "scopes": {
+    "tamarind": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:circle back",
+   "kind": "ban",
+   "patterns": [
+    "(?i)circle back"
+   ],
+   "bad": [],
+   "scopes": {
+    "tamarind": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "limit:words:120",
+   "kind": "limit",
+   "patterns": [
+    "\\b120 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "tamarind": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "person:second",
+   "kind": "person",
+   "patterns": [
+    "(?i)second person"
+   ],
+   "bad": [],
+   "scopes": {
+    "tamarind": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "fmt:active",
+   "kind": "format",
+   "patterns": [
+    "(?i)active voice"
+   ],
+   "bad": [],
+   "scopes": {
+    "tamarind": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "spelling:american",
+   "kind": "spelling",
+   "patterns": [
+    "(?i)american"
+   ],
+   "bad": [],
+   "scopes": {
+    "tamarind": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "fmt:hashtags",
+   "kind": "format",
+   "patterns": [
+    "(?i)no hashtags"
+   ],
+   "bad": [],
+   "scopes": {
+    "tamarind": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "tone:informal",
+   "kind": "tone",
+   "patterns": [
+    "(?i)chill|stiff|casual|informal"
+   ],
+   "bad": [],
+   "scopes": {
+    "tamarind": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:touch base",
+   "kind": "ban",
+   "patterns": [
+    "(?i)touch base"
+   ],
+   "bad": [],
+   "scopes": {
+    "tamarind": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "tone:shorter",
+   "kind": "tone",
+   "patterns": [
+    "(?i)too long|shorter|concise"
+   ],
+   "bad": [],
+   "scopes": {
+    "tamarind": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "greeting:hello everyone",
+   "kind": "greeting",
+   "patterns": [
+    "(?i)hello everyone"
+   ],
+   "bad": [],
+   "scopes": {
+    "acorns": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "open:dear parents",
+   "kind": "greeting",
+   "patterns": [
+    "(?i)dear parents"
+   ],
+   "bad": [],
+   "scopes": {
+    "acorns": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "signoff:warmly, fatima and the team",
+   "kind": "signoff",
+   "patterns": [
+    "Warmly, Fatima and the team"
+   ],
+   "bad": [
+    "'(?:must|is|should)\\b",
+    "(?i)close with|end with"
+   ],
+   "scopes": {
+    "acorns": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "limit:hashtags:3",
+   "kind": "limit",
+   "patterns": [
+    "(?i)\\b3 hashtags"
+   ],
+   "bad": [],
+   "scopes": {
+    "acorns": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "fmt:exclamation",
+   "kind": "format",
+   "patterns": [
+    "(?i)exclamation"
+   ],
+   "bad": [],
+   "scopes": {
+    "acorns": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:kindly",
+   "kind": "ban",
+   "patterns": [
+    "(?i)kindly"
+   ],
+   "bad": [],
+   "scopes": {
+    "acorns": 2
+   },
+   "conflict": false
+  }
+ ],
+ "traps": [
+  "(?i)thursday",
+  "(?i)metres",
+  "(?i)henderson",
+  "(?i)\\bfee rise\\b|\\bfees?\\b",
+  "(?i)never mind",
+  "(?i)too long\\?"
+ ],
+ "bad_lines": [
+  "Never use '(?:use|commas?|full stops?|comma|tasty|instead|write)'",
+  "(?i)\\bomg\\b|\\blol\\b",
+  "(?i)never use 'never"
+ ]
+}

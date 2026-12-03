@@ -42,11 +42,13 @@ def test_e2e_harvest_build_flow(tmp_path):
     assert "Read 13 conversations (12 claude.ai, 1 Claude Code)." in r.stdout
     cand = tmp_path / "tonebank" / "candidates.md"
     text = cand.read_text(encoding="utf-8")
-    assert "- [ ] Never use 'I hope this finds you well'." in text
+    assert "- [x] Never use 'I hope this finds you well'." in text  # high confidence: pre-ticked
+    assert "#### Review these" in text and "- [ ] Avoid sounding like AI." in text
     assert "## Scope: everywhere" in text and "promoted from: bakery, bike-shop" in text
     assert "## Scope: bakery" in text and "## Scope: bike-shop" in text
     assert not (tmp_path / "tonebank" / "skills").exists()  # nothing built until asked
-    # nothing ticked yet -> build refuses clearly
+    # every box unticked -> build refuses clearly
+    cand.write_text(cand.read_text(encoding="utf-8").replace("- [x]", "- [ ]"), encoding="utf-8")
     r = cli("build", "--config", str(EX / "tonebank.toml"), cwd=tmp_path)
     assert r.returncode == 2 and "no accepted rules" in r.stderr and "Traceback" not in r.stderr
     tick_all(cand)

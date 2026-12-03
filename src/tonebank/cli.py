@@ -6,6 +6,7 @@ import argparse
 import contextlib
 import json
 import os
+import shlex
 import sys
 import zipfile
 from pathlib import Path
@@ -13,12 +14,13 @@ from pathlib import Path
 from . import __version__
 from . import candidates as cand
 from .build import STATE_FILE, build, load_state
-from .config import Config, load_config
+from .config import DEFAULT_CONFIG, Config, load_config
 from .errors import UserError
 from .harvest import HarvestResult, harvest, parse_since, today
 from .models import Conversation
 from .parsers import default_claude_code_dir, load_claude_code, load_source
 from .polish import make_polisher
+from .scopes import describe, suggest_scopes, toml_block, write_scopes
 from .stamp import atomic_write
 
 DEFAULT_OUT = "tonebank"
@@ -87,6 +89,24 @@ def build_parser() -> argparse.ArgumentParser:
     mode.add_argument("--force", action="store_true", help="replace an existing candidates.md")
     h.add_argument("--dry-run", action="store_true", help="show what would be written, write nothing")
     h.set_defaults(func=cmd_harvest)
+
+    sc = sub.add_parser(
+        "scopes",
+        help="suggest one scope per business from names that recur in your chats",
+        description="Look for business or brand names that recur across your conversations and print them as "
+        "[scopes.<name>] blocks for tonebank.toml. With --write the blocks are appended to the config file "
+        "(created if missing; existing scopes are never changed). Run it before `harvest` if you run more than one business.",
+        epilog=EXIT_HELP,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    sc.add_argument("--version", action="version", version=f"tonebank {__version__}")
+    sc.add_argument("--config", metavar="FILE", help="config file to read and write (default: ./tonebank.toml)")
+    sc.add_argument("--json", action="store_true", help="machine-readable output on stdout")
+    sc.add_argument("source", nargs="*", help="the same sources you give `harvest`")
+    sc.add_argument("--claude-code", action="store_true", help="also read Claude Code sessions")
+    sc.add_argument("--claude-code-dir", metavar="DIR", help="Claude Code projects dir; implies --claude-code")
+    sc.add_argument("--write", action="store_true", help="append the suggestions to the config file")
+    sc.set_defaults(func=cmd_scopes)
 
     b = sub.add_parser(
         "build",
@@ -213,6 +233,11 @@ def _summary(res: HarvestResult) -> str:
         f"{res.rules} rule sentence{'s' if res.rules != 1 else ''}, "
         f"grouped into {len(res.candidates)} candidate rule{'s' if len(res.candidates) != 1 else ''}.",
     ]
+    high = sum(1 for c in res.candidates if c.confidence == "high")
+    if res.candidates:
+        lines.append(
+            f"{high} high-confidence rule{'s' if high != 1 else ''} pre-ticked; {len(res.candidates) - high} to review."
+        )
     if res.skipped_long:
         lines.append(f"Ignored {res.skipped_long} very long message(s) (over 1500 characters) as pasted material.")
     if res.skipped_undated:
@@ -221,7 +246,7 @@ def _summary(res: HarvestResult) -> str:
 
 
 def _items_from(res: HarvestResult) -> list[cand.Item]:
-    return [cand.item_from_candidate(c) for c in res.candidates]
+    return [cand.item_from_candidate(c, checked=c.confidence == "high") for c in res.candidates]
 
 
 # ------------------------------------------------------------------ commands
@@ -282,6 +307,14 @@ def cmd_harvest(args: argparse.Namespace) -> int:
         _print_warnings(warnings + res.warnings)
         return 0
     print(_summary(res))
+    if not cfg.scopes:
+        found = suggest_scopes(convs)
+        if found:
+            print(
+                describe(found, len(convs)).rstrip(".")
+                + f". Add them to tonebank.toml with `tonebank scopes {_source_args(args)} --write`, "
+                "then harvest again, so each business gets its own skill."
+            )
     if note:
         print(note)
     if args.dry_run:
@@ -292,8 +325,54 @@ def cmd_harvest(args: argparse.Namespace) -> int:
             print(f"  ... and {len(items) - 10} more")
     else:
         print(f"Wrote {path}")
-        print("Next: open it, tick the rules you want, then run `tonebank build`.")
+        print(
+            'Next: open it, check the pre-ticked rules and tick any you want from "Review these", then run `tonebank build`.'
+        )
     _print_warnings(warnings + res.warnings)
+    return 0
+
+
+def _source_args(args: argparse.Namespace) -> str:
+    parts = [shlex.quote(x) for x in getattr(args, "source", None) or []]
+    if getattr(args, "claude_code_dir", None):
+        parts += ["--claude-code-dir", shlex.quote(args.claude_code_dir)]
+    elif getattr(args, "claude_code", False):
+        parts.append("--claude-code")
+    return " ".join(parts) or "<your export>"
+
+
+def cmd_scopes(args: argparse.Namespace) -> int:
+    cfg = load_config(args.config)
+    convs, warnings = _load_sources(args)
+    found = suggest_scopes(convs, cfg)
+    path = Path(args.config) if args.config else Path(DEFAULT_CONFIG)
+    if args.json:
+        print(
+            json.dumps(
+                {"scopes": [{"name": f.name, "keywords": f.keywords, "conversations": f.conversations} for f in found]},
+                indent=2,
+            )
+        )
+        if args.write:
+            write_scopes(path, found)
+        _print_warnings(warnings)
+        return 0
+    if not found:
+        print(
+            f"No recurring business names found in {len(convs)} conversations. Add [scopes.<name>] to {path} by hand."
+        )
+        _print_warnings(warnings)
+        return 0
+    print(describe(found, len(convs)))
+    print()
+    print(toml_block(found).rstrip())
+    print()
+    if args.write:
+        n = write_scopes(path, found)
+        print(f"Wrote {n} scope(s) to {path}. Check the keywords, then run `tonebank harvest` again.")
+    else:
+        print(f"Add them to {path} with `tonebank scopes {_source_args(args)} --write` (or paste the blocks above).")
+    _print_warnings(warnings)
     return 0
 
 
@@ -438,23 +517,22 @@ def cmd_demo(args: argparse.Namespace) -> int:
     convs += c2
     res = harvest(convs, cfg)
     items = _items_from(res)
-    ticked = 0
-    for it in items:
-        if (it.seen or 0) >= 2:
-            it.checked = True
-            ticked += 1
     out.mkdir(parents=True, exist_ok=True)
     cpath = out / "candidates.md"
     text = cand.render(items, res.stats(), cfg.scope_order())
     atomic_write(cpath, text)
     print(_summary(res))
-    print(f"Demo only: ticked the {ticked} rules seen in 2+ conversations (you would do this by hand).")
+    print("Demo only: no edits made, so only the pre-ticked (high-confidence) rules are built.")
     print()
     print(f"== {cpath} (excerpt) ==")
     lines = text.splitlines()
     start = next((i for i, ln in enumerate(lines) if ln.startswith("## Scope: everywhere")), 0)
-    print("\n".join(lines[:9]))
+    print("\n".join(lines[:12]))
     print("...")
+    review = next((i for i, ln in enumerate(lines) if ln == "#### Review these"), None)
+    if review is not None:
+        print("\n".join(lines[review : review + 7]))
+        print("...")
     print("\n".join(lines[start : start + 17]))
     print("...")
     print()

@@ -53,7 +53,7 @@ import hashlib  # noqa: E402
 import re  # noqa: E402
 import tempfile  # noqa: E402
 
-from realistic import fifth_score, fourth_score, rev4_score  # noqa: E402
+from realistic import fifth_score, fourth_score, rev4_score, seventh_score, sixth_score  # noqa: E402
 
 from tonebank import candidates as cand  # noqa: E402
 from tonebank.build import build  # noqa: E402
@@ -65,17 +65,22 @@ ROUND4 = {
     "fourth": ("fourth_make.py", fourth_score),
     "rev4": ("rev4_make.py", rev4_score),
     "fifth": ("fifth_make.py", fifth_score),
+    "sixth": ("sixth_make.py", sixth_score),
+    "seventh": ("seventh_make.py", seventh_score),
 }
 
 
-def _skills(script, mod, min_seen):
+def _skills(script, mod, min_seen, pre_ticked=False):
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
         z = H.make_export(script, d / "x")
         cfg = parse_config(mod.TRUTH["config"])
         convs, _ = load_claude_ai(z)
         res = harvest(convs, cfg, None, None, min_seen)
-        items = [cand.item_from_candidate(c, checked=True) for c in res.candidates]
+        items = [
+            cand.item_from_candidate(c, checked=(c.confidence == "high") if pre_ticked else True)
+            for c in res.candidates
+        ]
         out = d / "out"
         build(items, cfg, out, out / "skills", today="2026-12-03")
         skills = {}
@@ -88,25 +93,33 @@ def _skills(script, mod, min_seen):
 @pytest.fixture(scope="module", params=sorted(ROUND4))
 def r4(request):
     script, mod = ROUND4[request.param]
-    return request.param, _skills(script, mod, 1), _skills(script, mod, 2)
+    return request.param, _skills(script, mod, 1), _skills(script, mod, 2), _skills(script, mod, 1, pre_ticked=True)
 
 
 def test_round4_sets_recall_and_precision_floors(r4):
-    name, r1, _ = r4
+    name, r1, _, _ = r4
     assert r1["recall"] >= 0.90, (name, r1["missed"])
     assert r1["precision"] >= 0.95, (name, r1["wrong"])
 
 
 def test_round4_sets_with_min_seen_2_keep_most_repeated_rules(r4):
-    name, _, r2 = r4
+    name, _, r2, _ = r4
     assert r2["precision"] >= 0.90, (name, r2["wrong"])
     if name != "rev4":  # rev4's per-scope counts are not recorded in its truth file
         assert r2["recall_repeated"] >= 0.80, (name, r2["missed"])
 
 
-@pytest.mark.parametrize("prefix", ["fourth", "fifth"])
+def test_pre_ticked_rules_are_precise_and_all_candidates_are_found(r4):
+    """What a user gets by running `build` without editing (pre-ticked only), and what they can reach by ticking."""
+    name, r_all, _, r_pre = r4
+    assert r_pre["precision"] >= 0.95, (name, r_pre["wrong"])
+    assert r_pre["recall"] >= 0.75, (name, r_pre["missed"])
+    assert r_all["recall"] >= 0.90, (name, r_all["missed"])
+
+
+@pytest.mark.parametrize("prefix", ["fourth", "fifth", "sixth", "seventh"])
 def test_frozen_generators_truth_and_scorers_are_unchanged(prefix):
-    """fourth_* and fifth_* were written before the code they measure was tuned; their hashes are recorded."""
+    """These sets were written before the code they measure was tuned (or, for seventh, measured once); hashes are recorded."""
     here = Path(__file__).parent / "realistic"
     for line in (here / f"{prefix}_frozen.sha256").read_text().splitlines():
         digest, name = line.split()

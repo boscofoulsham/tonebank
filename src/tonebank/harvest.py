@@ -93,13 +93,13 @@ def harvest(
         date = conv.created.strftime("%Y-%m-%d") if conv.created else ""
         for tc in found:
             res.corrections += 1
-            for r, tpair in zip(tc.rules, tc.pairs, strict=False):
+            for r, tpair, sure in zip(tc.rules, tc.pairs, tc.sure or [False] * len(tc.rules), strict=False):
                 res.rules += 1
                 pair = None
                 if tpair:
                     pair = Pair(redact(tpair.before, names), redact(tpair.after, names))
                 occurrences.append(
-                    Occurrence(redact_rule(r, names), conv.id, title, date, scope, task, tc.score, tc.cues, pair)
+                    Occurrence(redact_rule(r, names), conv.id, title, date, scope, task, tc.score, tc.cues, pair, sure)
                 )
     found_c = cluster_all(occurrences, cfg.default_scope, cfg.similarity, promote=promote)
     res.candidates += [c for c in found_c if c.seen >= min_seen]
