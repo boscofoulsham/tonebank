@@ -1,0 +1,212 @@
+{
+  "config": {
+    "redact_names": [],
+    "default_scope": "everywhere",
+    "scopes": {}
+  },
+  "items": [
+    {
+      "id": "so:warm",
+      "kind": "x",
+      "patterns": [
+        "(?i)warmly,? ottilie"
+      ],
+      "bad": [
+        "(?i)\\blike on|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bend\\b|\\bas the sign|no wait|scratch that"
+      ],
+      "scopes": {
+        "everywhere": 2
+      },
+      "conflict": false
+    },
+    {
+      "id": "w120",
+      "kind": "x",
+      "patterns": [
+        "(?i)\\b120 words"
+      ],
+      "bad": [],
+      "scopes": {
+        "everywhere": 2
+      },
+      "conflict": false
+    },
+    {
+      "id": "emoji2",
+      "kind": "x",
+      "patterns": [
+        "(?i)\\b(?:2|two) emoji"
+      ],
+      "bad": [],
+      "scopes": {
+        "everywhere": 3
+      },
+      "conflict": false
+    },
+    {
+      "id": "open:hi",
+      "kind": "x",
+      "patterns": [
+        "(?i)^open with 'hi'"
+      ],
+      "bad": [
+        "(?i)\\bplease\\b|as the greeting|\\bfull stop\\b|\\bcomma\\b"
+      ],
+      "scopes": {
+        "everywhere": 1
+      },
+      "conflict": false
+    },
+    {
+      "id": "we",
+      "kind": "x",
+      "patterns": [
+        "(?i)first person plural|'we', not 'I'"
+      ],
+      "bad": [],
+      "scopes": {
+        "everywhere": 1
+      },
+      "conflict": false
+    },
+    {
+      "id": "use:hand",
+      "kind": "x",
+      "patterns": [
+        "(?i)^(?:use 'hand.lettered|instead of 'handmade', write 'hand.lettered)"
+      ],
+      "bad": [],
+      "scopes": {
+        "everywhere": 2
+      },
+      "conflict": false
+    },
+    {
+      "id": "ban:deliverables",
+      "kind": "x",
+      "patterns": [
+        "(?i)never use '[^']*deliverables"
+      ],
+      "bad": [],
+      "scopes": {
+        "everywhere": 3
+      },
+      "conflict": false
+    },
+    {
+      "id": "ban:passionate",
+      "kind": "x",
+      "patterns": [
+        "(?i)never use '[^']*passionate"
+      ],
+      "bad": [],
+      "scopes": {
+        "everywhere": 2
+      },
+      "conflict": false
+    },
+    {
+      "id": "ban:amazing",
+      "kind": "x",
+      "patterns": [
+        "(?i)never use '[^']*amazing"
+      ],
+      "bad": [],
+      "scopes": {
+        "everywhere": 2
+      },
+      "conflict": false
+    },
+    {
+      "id": "ban:incredible",
+      "kind": "x",
+      "patterns": [
+        "(?i)never use '[^']*incredible"
+      ],
+      "bad": [],
+      "scopes": {
+        "everywhere": 1
+      },
+      "conflict": false
+    },
+    {
+      "id": "ban:stunning",
+      "kind": "x",
+      "patterns": [
+        "(?i)never use '[^']*stunning"
+      ],
+      "bad": [],
+      "scopes": {
+        "everywhere": 1
+      },
+      "conflict": false
+    },
+    {
+      "id": "brit",
+      "kind": "x",
+      "patterns": [
+        "(?i)british spelling"
+      ],
+      "bad": [],
+      "scopes": {
+        "everywhere": 6
+      },
+      "conflict": false
+    },
+    {
+      "id": "s25",
+      "kind": "x",
+      "patterns": [
+        "(?i)\\b25 words"
+      ],
+      "bad": [],
+      "scopes": {
+        "everywhere": 2
+      },
+      "conflict": false
+    },
+    {
+      "id": "cap40",
+      "kind": "x",
+      "patterns": [
+        "(?i)\\b40 words"
+      ],
+      "bad": [],
+      "scopes": {
+        "everywhere": 4
+      },
+      "conflict": false
+    }
+  ],
+  "traps": [
+    "(?i)larkspindle",
+    "(?i)\\bpublisher\\b",
+    "(?i)american spelling",
+    "(?i)\\b200 words",
+    "(?i)best,? ottilie",
+    "(?i)first person singular|'I', not 'we'",
+    "(?i)^open with 'dear'",
+    "(?i)no emoji",
+    "(?i)never use '[^']*hand.lettered",
+    "(?i)never open with 'hi'"
+  ],
+  "stale": [
+    "(?i)american spelling",
+    "(?i)\\b200 words",
+    "(?i)best,? ottilie",
+    "(?i)first person singular|'I', not 'we'",
+    "(?i)^open with 'dear'",
+    "(?i)no emoji",
+    "(?i)never use '[^']*hand.lettered",
+    "(?i)never open with 'hi'"
+  ],
+  "ignore": [
+    "(?i)exclamation",
+    "(?i)^never open with '(?:hey|dear)'"
+  ],
+  "bad_lines": [
+    "(?i)never use '(?:use|for|it|those|them|never|not|just|say|its)'",
+    "(?i)\\bpleases?\\b",
+    "(?i)\\bbrittish\\b|no wait|actually no|no sorry|scratch that|\\bfull stop\\b|\\bcomma\\b|\\bquote\\b"
+  ]
+}

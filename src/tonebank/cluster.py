@@ -304,6 +304,7 @@ def _candidate(
         confidence=_confidence(members, len(convs)),
         first="" if undated or not dates else min(dates),
         last="" if undated or not dates else max(dates),
+        standing=any(m.standing for m in members if not m.fallback),
     )
 
 

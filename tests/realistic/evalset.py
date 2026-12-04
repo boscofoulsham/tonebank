@@ -41,6 +41,8 @@ SETS = {
     "rev11": ("rev11_make.py", "rev11_score", "claude/projects"),
     "rev12": ("rev12_make.py", "rev12_score", "claude/projects"),
     "rev12s": ("rev12s_make.py", "rev12s_score", None),
+    "rev13": ("rev13_make.py", "rev13_score", "claude/projects"),
+    "rev13s": ("rev13s_make.py", "rev13s_score", None),
     "rev9": ("rev9_make.py", "rev9_score", "home/.claude/projects"),
     "rev7": ("rev7_make.py", "rev7_score", "home/.claude/projects"),
     "rev6": ("rev6_make.py", "rev6_score", "cc"),
@@ -86,11 +88,11 @@ def literal_config(convs) -> dict:
     from tonebank.config import Config
     from tonebank.scopes import suggest_scopes
 
+    found = suggest_scopes(convs, Config())
+    if len(found) == 1:  # `scopes` says "one business, scopes are not needed" and writes nothing
+        found = []
     return {
-        "scopes": {
-            s.name: {"keywords": s.keywords, **({"proper_noun": True} if s.proper_noun else {})}
-            for s in suggest_scopes(convs, Config())
-        }
+        "scopes": {s.name: {"keywords": s.keywords, **({"proper_noun": True} if s.proper_noun else {})} for s in found}
     }
 
 

@@ -59,3 +59,4 @@ class Candidate:
     confidence: str = "low"  # high: stated as a standing rule, or the same value in 2+ conversations
     first: str = ""  # date of the oldest and of the newest chat that states it (YYYY-MM-DD, "" when undated)
     last: str = ""
+    standing: bool = False  # some chat stated it as a standing rule or a change ("from now on", "going forward")

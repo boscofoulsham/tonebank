@@ -1,0 +1,573 @@
+{
+ "config": {
+  "redact_names": [],
+  "default_scope": "everywhere",
+  "scopes": {
+   "mossgrove": {
+    "keywords": [
+     "Mossgrove"
+    ]
+   },
+   "tallyfin": {
+    "keywords": [
+     "Ødegrin",
+     "Tallyfin"
+    ]
+   },
+   "legowski": {
+    "keywords": [
+     "Łęgowski"
+    ]
+   },
+   "thistlegate": {
+    "keywords": [
+     "Thistlegate"
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "less",
+   "kind": "x",
+   "patterns": [
+    "(?i)less formal|casual|informal"
+   ],
+   "bad": [],
+   "scopes": {
+    "mossgrove": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "more",
+   "kind": "x",
+   "patterns": [
+    "(?i)more formal|too casual|too informal"
+   ],
+   "bad": [],
+   "scopes": {
+    "legowski": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "I",
+   "kind": "x",
+   "patterns": [
+    "(?i)first person singular|'I', not 'we'"
+   ],
+   "bad": [],
+   "scopes": {
+    "mossgrove": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "we",
+   "kind": "x",
+   "patterns": [
+    "(?i)first person plural|'we', not 'I'"
+   ],
+   "bad": [],
+   "scopes": {
+    "legowski": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "brit",
+   "kind": "x",
+   "patterns": [
+    "(?i)british spelling"
+   ],
+   "bad": [],
+   "scopes": {
+    "mossgrove": 2,
+    "legowski": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "amer",
+   "kind": "x",
+   "patterns": [
+    "(?i)american spelling"
+   ],
+   "bad": [],
+   "scopes": {
+    "tallyfin": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "w90",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b90 words"
+   ],
+   "bad": [
+    "\\b120\\b"
+   ],
+   "scopes": {
+    "mossgrove": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "w150",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b150 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "tallyfin": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "w200",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b200 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "legowski": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "w60",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b60 words"
+   ],
+   "bad": [
+    "\\b80\\b"
+   ],
+   "scopes": {
+    "thistlegate": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "w25",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b25 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "thistlegate": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "emoji2",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b(?:2|two) emoji"
+   ],
+   "bad": [],
+   "scopes": {
+    "mossgrove": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "emoji0",
+   "kind": "x",
+   "patterns": [
+    "(?i)no emoji"
+   ],
+   "bad": [],
+   "scopes": {
+    "thistlegate": 3,
+    "tallyfin": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "so:curious",
+   "kind": "x",
+   "patterns": [
+    "(?i)stay curious,? odalys"
+   ],
+   "bad": [
+    "(?i)\\blike on|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bend\\b|\\bas the sign|no wait|scratch that"
+   ],
+   "scopes": {
+    "mossgrove": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "so:kind",
+   "kind": "x",
+   "patterns": [
+    "(?i)kind regards,? bo.ydar"
+   ],
+   "bad": [
+    "(?i)\\blike on|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bend\\b|\\bas the sign|no wait|scratch that"
+   ],
+   "scopes": {
+    "legowski": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "so:climb",
+   "kind": "x",
+   "patterns": [
+    "(?i)climb on,? marisol"
+   ],
+   "bad": [
+    "(?i)\\blike on|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bend\\b|\\bas the sign|no wait|scratch that"
+   ],
+   "scopes": {
+    "thistlegate": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "gr:howdy",
+   "kind": "x",
+   "patterns": [
+    "(?i)howdy climbers"
+   ],
+   "bad": [
+    "(?i)\\bplease\\b|as the greeting|\\bfull stop\\b|\\bcomma\\b"
+   ],
+   "scopes": {
+    "thistlegate": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "repl:booch",
+   "kind": "x",
+   "patterns": [
+    "(?i)fermented tea"
+   ],
+   "bad": [
+    "(?i)\\bplease\\b"
+   ],
+   "scopes": {
+    "mossgrove": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "repl:heartfelt",
+   "kind": "x",
+   "patterns": [
+    "(?i)write 'heartfelt'|'sincere'"
+   ],
+   "bad": [],
+   "scopes": {
+    "legowski": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "active",
+   "kind": "x",
+   "patterns": [
+    "(?i)active voice"
+   ],
+   "bad": [],
+   "scopes": {
+    "tallyfin": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "cc:50",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b50 characters"
+   ],
+   "bad": [],
+   "scopes": {
+    "tallyfin": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:zingy",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*zingy"
+   ],
+   "bad": [],
+   "scopes": {
+    "mossgrove": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:funky",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*funky"
+   ],
+   "bad": [],
+   "scopes": {
+    "mossgrove": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:vibey",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*vibey"
+   ],
+   "bad": [],
+   "scopes": {
+    "mossgrove": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:heartfelt",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*heartfelt"
+   ],
+   "bad": [],
+   "scopes": {
+    "mossgrove": 2,
+    "thistlegate": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "ban:unparalleled",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*unparalleled"
+   ],
+   "bad": [],
+   "scopes": {
+    "mossgrove": 2,
+    "tallyfin": 1,
+    "legowski": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:robust",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*robust"
+   ],
+   "bad": [],
+   "scopes": {
+    "tallyfin": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:bob",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*best.of.breed"
+   ],
+   "bad": [],
+   "scopes": {
+    "tallyfin": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:plug",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*plug.and.play"
+   ],
+   "bad": [],
+   "scopes": {
+    "tallyfin": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:vibrant",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*vibrant"
+   ],
+   "bad": [],
+   "scopes": {
+    "tallyfin": 2,
+    "legowski": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "ban:curious",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*curious"
+   ],
+   "bad": [],
+   "scopes": {
+    "tallyfin": 2,
+    "legowski": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "ban:howdy",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*howdy"
+   ],
+   "bad": [],
+   "scopes": {
+    "tallyfin": 2,
+    "legowski": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "ban:nourishing",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*nourishing"
+   ],
+   "bad": [],
+   "scopes": {
+    "tallyfin": 2,
+    "thistlegate": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "ban:without",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*without a doubt"
+   ],
+   "bad": [],
+   "scopes": {
+    "tallyfin": 2,
+    "legowski": 1,
+    "thistlegate": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:exquisite",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*exquisite"
+   ],
+   "bad": [],
+   "scopes": {
+    "legowski": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:sumptuous",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*sumptuous"
+   ],
+   "bad": [],
+   "scopes": {
+    "legowski": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:opulent",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*opulent"
+   ],
+   "bad": [],
+   "scopes": {
+    "legowski": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:epic",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*epic"
+   ],
+   "bad": [],
+   "scopes": {
+    "thistlegate": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:insane",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*insane"
+   ],
+   "bad": [],
+   "scopes": {
+    "thistlegate": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:sick",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*\\bsick"
+   ],
+   "bad": [],
+   "scopes": {
+    "thistlegate": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "u:emdash",
+   "kind": "x",
+   "patterns": [
+    "(?i)em dash"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "u:hope",
+   "kind": "x",
+   "patterns": [
+    "(?i)i hope you.?re well"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 2
+   },
+   "conflict": false
+  }
+ ],
+ "traps": [
+  "(?i)\\bprice\\b",
+  "(?i)thursday",
+  "(?i)\\bdiscount\\b",
+  "(?i)\\b30 words",
+  "(?i)saturday market",
+  "(?i)q1 numbers"
+ ],
+ "bad_lines": [
+  "(?i)never use '(?:use|for|it|those|them|never|not|just|say|its)'",
+  "(?i)\\bpleases?\\b",
+  "(?i)\\bbrittish\\b|no wait|actually no|no sorry|scratch that|\\bfull stop\\b|\\bcomma\\b|\\bquote\\b"
+ ]
+}

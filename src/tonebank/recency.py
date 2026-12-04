@@ -11,6 +11,7 @@ undated) there is no clear order: both are left unticked and listed, with their 
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from itertools import combinations
 
 from .candidates import Item
@@ -67,12 +68,58 @@ def _word_clash(a: Item, b: Item) -> bool:
     return False
 
 
+def opener_clash(ban_text: str, use_text: str) -> bool:
+    """`Never open with 'X'` against a greeting that starts with X, or `Never end with 'X'` against a sign-off that
+    starts with X: the same axis as a greeting or a sign-off, said the other way round."""
+    for r in structured_rules(ban_text):
+        if r.kind != "opener":
+            continue
+        verb, _, word = r.value.partition(":")
+        w = fold_value(word)
+        for u in structured_rules(use_text):
+            v = fold_value(u.value)
+            wanted = "greeting" if verb == "open with" else "signoff"
+            if u.kind == wanted and w and (v == w or v.startswith(w + " ")):
+                return True
+    return False
+
+
+def _same_axis_of_one_task(a: Item, b: Item, key: str) -> bool:
+    """Two limits of different kinds of writing do not contradict each other: a skill holds an email section and a
+    social post section, each with its own word limit. Limits are compared within one kind of writing. A
+    general limit (said in no particular kind of chat) is also compared with a section's: when one is clearly newer
+    and reliable the user has restated the limit, so it replaces the older; when the order is unclear both stand."""
+    if not key.startswith("limit:") or a.task == b.task:
+        return False
+    if key != "limit:words" and "general" in (a.task, b.task):
+        return False  # a hashtag or emoji limit is about one kind of writing whatever the chat was filed under
+    if "general" not in (a.task, b.task):
+        return True
+    return not any(_after(n, o) and reliable(n) for n, o in ((a, b), (b, a)))
+
+
 def clash_kind(a: Item, b: Item) -> str:
-    """ "value" (different values of one group), "word" (one bans what the other asks for) or "" (no clash)."""
+    """ "value" (different values of one group), "word" (one bans what the other asks for), "opener" (an opener or
+    closing ban against the greeting or sign-off it bans) or "" (no clash)."""
     ka, kb = dispute_key(a.text), dispute_key(b.text)
     if ka and kb and ka[1] != "tone" and kb[1] != "tone" and ka[0] == kb[0] and fold_value(ka[1]) != fold_value(kb[1]):
-        return "value"
+        return "" if _same_axis_of_one_task(a, b, ka[0]) else "value"
+    if opener_clash(a.text, b.text) or opener_clash(b.text, a.text):
+        return "opener"
     return "word" if _word_clash(a, b) else ""
+
+
+def reliable(x) -> bool:
+    """Reliable enough to replace an older rule: stated as a standing change ("from now on", "going forward",
+    "switched to"), or supported by two or more chats, all of them later than the last chat of the older rule. One
+    later mention without such wording is a possible one-off, so it never replaces a rule said before."""
+    return bool(getattr(x, "standing", False)) or (x.seen or 0) >= 2
+
+
+def pair_key(scope: str, a, b) -> frozenset:
+    """One conflict, whichever way round it is written, whichever kind of writing each rule sits under and however
+    many clusters the rule was found in: two rules, said in two clusters each, are one conflict, not four."""
+    return frozenset({(scope, a.text.lower()), (scope, b.text.lower())})
 
 
 def contradicts(a: Item, b: Item) -> bool:
@@ -80,13 +127,11 @@ def contradicts(a: Item, b: Item) -> bool:
 
 
 def _replaces(y: Item, x: Item) -> bool:
-    """True when `y` is newer than every chat of `x`, contradicts it and is reliable enough to replace it: a value
-    rule always is; a ban or request for a word only when it is high confidence (one stray chat does not turn a
-    standing ban around)."""
-    if not _after(y, x):
+    """True when `y` is newer than every chat of `x`, contradicts it and is reliable enough to replace it (see
+    `reliable`: a standing change, or two or more chats)."""
+    if not _after(y, x) or not reliable(y):
         return False
-    kind = clash_kind(x, y)
-    return kind == "value" or (kind == "word" and y.confidence == "high")
+    return bool(clash_kind(x, y))
 
 
 def resolve(items: list[Item], hold: bool = True) -> tuple[list[str], list[str]]:
@@ -98,6 +143,7 @@ def resolve(items: list[Item], hold: bool = True) -> tuple[list[str], list[str]]
     unticked."""
     conflicts: list[str] = []
     superseded: list[str] = []
+    listed: dict[frozenset, dict[str, list[Item]]] = {}  # one conflict per pair of rule texts
     by_scope: dict[str, list[Item]] = {}
     for it in items:
         if it.scope != UNSCOPED and it.text.strip():
@@ -123,11 +169,9 @@ def resolve(items: list[Item], hold: bool = True) -> tuple[list[str], list[str]]
             built_b = b.checked or b.held or b.confidence == "high"
             if not (built_a and built_b) and not ((built_a and _after(b, a)) or (built_b and _after(a, b))):
                 continue  # a rule said once, in no clear order, does not unseat a repeated one; build resolves ticks
-            newer_a = bool(a.last and b.last and (a.last, a.first) > (b.last, b.first))
-            newer_b = bool(a.last and b.last and (b.last, b.first) > (a.last, a.first))
-            msg = f"{item_label(a, newer_a)} contradicts {item_label(b, newer_b)}"
-            if msg not in conflicts:
-                conflicts.append(msg)
+            sides = listed.setdefault(pair_key(a.scope, a, b), {})
+            sides.setdefault(a.text.lower(), []).append(a)
+            sides.setdefault(b.text.lower(), []).append(b)
             if hold:
                 for x in (a, b):
                     if x.checked:
@@ -152,7 +196,28 @@ def resolve(items: list[Item], hold: bool = True) -> tuple[list[str], list[str]]
                 superseded.append(
                     f"'{x.text}' ({scope_label(x)}; {dates_of(x)}) was replaced on {w.first} by '{w.text}' ({dates_of(w)})"
                 )
+    for sides in listed.values():
+        a, b = (_merged(v) for v in sides.values())
+        newer_a = bool(a.last and b.last and (a.last, a.first) > (b.last, b.first))
+        newer_b = bool(a.last and b.last and (b.last, b.first) > (a.last, a.first))
+        conflicts.append(f"{item_label(a, newer_a)} contradicts {item_label(b, newer_b)}")
     return conflicts, superseded
+
+
+def _merged(group: list[Item]) -> Item:
+    """The same rule found in two clusters (reworded, or filed under two kinds of writing) as one line: chats are
+    added up and the dates span both."""
+    uniq = list({id(i): i for i in group}.values())
+    if len(uniq) == 1:
+        return uniq[0]
+    dated = [i for i in uniq if i.last]
+    return replace(
+        uniq[0],
+        seen=sum(i.seen or 0 for i in uniq) or None,
+        first=min((i.first for i in dated), default=""),
+        last=max((i.last for i in dated), default=""),
+        sources="; ".join(dict.fromkeys(i.sources for i in uniq if i.sources)),
+    )
 
 
 def scope_label(it: Item) -> str:

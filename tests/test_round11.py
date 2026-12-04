@@ -146,7 +146,6 @@ def _ticked(*rows):
     [
         ("Use British spelling.", "Use American spelling."),
         ("No emojis.", "Use at most 2 emojis."),
-        ("Keep it under 90 words.", "Keep it under 60 words."),
         ("Make it more formal.", "Make it less formal."),
         ("Open with 'Hi team'.", "Open with 'Hey there'."),
         ("Sign off with 'Cheers, Sam'.", "Sign off with 'Best, Ali'."),

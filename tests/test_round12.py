@@ -56,7 +56,7 @@ def test_a_clearly_newer_value_is_ticked_and_the_older_one_is_superseded_whateve
         _chat(1, "2026-01-05", "Use American spelling."),
         _chat(2, "2026-01-12", "Use American spelling."),
         _chat(3, "2026-02-02", "Use American spelling."),
-        _chat(4, "2026-09-09", "Use British spelling."),
+        _chat(4, "2026-09-09", "Use British spelling from now on."),
     ]
     items, conflicts, superseded = _items(chats)
     assert _ticked(items) == ["Use British spelling."]
@@ -78,11 +78,11 @@ def test_interleaved_values_are_held_with_dates_and_the_newer_side_marked():
     assert all(i.held for i in items if "hashtags" in i.text)
 
 
-def test_the_newer_rule_is_ticked_even_when_it_was_said_once_and_the_old_one_is_never_ticked():
+def test_the_newer_rule_is_ticked_when_it_was_stated_as_a_change_and_the_old_one_is_never_ticked():
     chats = [
         _chat(1, "2026-02-01", "Use at most 5 hashtags."),
         _chat(2, "2026-02-10", "Use at most 5 hashtags."),
-        _chat(3, "2026-09-23", "Use at most 3 hashtags."),
+        _chat(3, "2026-09-23", "Use at most 3 hashtags from now on."),
     ]
     items, _, _ = _items(chats)
     assert _ticked(items) == ["Use at most 3 hashtags."]
@@ -90,7 +90,10 @@ def test_the_newer_rule_is_ticked_even_when_it_was_said_once_and_the_old_one_is_
 
 
 def test_candidates_md_carries_dates_and_the_superseded_marker_and_reads_back():
-    chats = [_chat(1, "2026-01-05", "Use American spelling."), _chat(2, "2026-09-09", "Use British spelling.")]
+    chats = [
+        _chat(1, "2026-01-05", "Use American spelling."),
+        _chat(2, "2026-09-09", "Use British spelling from now on."),
+    ]
     res = harvest(chats, Config(), None, None, 1)
     items, conflicts, superseded = _resolved_items(res)
     text = cand.render(items, res.stats(), ["everywhere"], conflicts, superseded)
@@ -103,6 +106,7 @@ def test_candidates_md_carries_dates_and_the_superseded_marker_and_reads_back():
 def test_both_sides_ticked_with_a_clear_order_keep_the_newer_and_say_so(tmp_path):
     old = item("everywhere", "general", "Use American spelling.", seen=3)
     new = item("everywhere", "general", "Use British spelling.", seen=1)
+    new.standing = True
     old.first, old.last, new.first, new.last = "2026-01-01", "2026-02-01", "2026-09-01", "2026-09-01"
     rep = B.build([old, new], Config(), tmp_path / "o", tmp_path / "o" / "skills", today="2026-12-04")
     body = (tmp_path / "o" / "skills" / "everywhere-style" / "SKILL.md").read_text()

@@ -438,9 +438,9 @@ def test_v6_harvest_without_scopes_suggests_them(tmp_path):
     )
     r = run("scopes", str(src), "--write")
     assert r.returncode == 0, r.stderr
-    assert "[scopes.fernhollow]" in (tmp_path / "tonebank.toml").read_text(encoding="utf-8")
-    r = run("harvest", str(src), "--force")
-    assert "likely business" not in r.stdout  # scopes are configured now
+    # One business needs no scopes: the command says so and writes nothing.
+    assert "scopes are not needed" in r.stdout
+    assert not (tmp_path / "tonebank.toml").exists()
 
 
 # ------------------------------------------------------------------ L3: different phrasings of one rule count as one

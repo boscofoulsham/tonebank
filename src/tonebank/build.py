@@ -17,7 +17,7 @@ from .classify import TASKS
 from .cluster import canon_tokens, distinguishers, jaccard
 from .config import UNSCOPED, Config, slug
 from .errors import UserError
-from .recency import contradicts, dispute_key, item_label
+from .recency import contradicts, dispute_key, fold_value, item_label, opener_clash, pair_key, reliable
 from .recency import fold_value as _fold_value
 from .redact import redact
 from .rulekinds import ban_key, conflict_key, ends_with_closing, has_signoff, kind_of, structured_rules
@@ -62,6 +62,9 @@ class Rule:
     first: str = ""  # dates of its oldest and newest chat ("" when unknown)
     last: str = ""
     phrase_dates: dict[str, tuple[str, str]] = field(default_factory=dict)  # a pooled ban's dates, per phrase
+    standing: bool = False  # a chat stated it as a standing rule or a change
+    phrase_standing: dict[str, bool] = field(default_factory=dict)
+    phrase_hand: dict[str, bool] = field(default_factory=dict)  # True: only hand-written rules gave this phrase
 
 
 @dataclass
@@ -152,6 +155,24 @@ def collect_rules(
         for r in structured_rules(it.text)
         if r.kind == "signoff" and len(k := term_key(r.value).strip()) > 2 and (k := f" {k} ")
     ]
+    retired = [  # a greeting or sign-off that a newer rule replaced: no example may still show it
+        (r.kind, fold_value(r.value))
+        for it in items
+        if it.superseded
+        for r in structured_rules(it.text)
+        if r.kind in ("greeting", "signoff") and fold_value(r.value)
+    ]
+
+    def shows_retired(pair: tuple[str, str]) -> bool:
+        for text in pair:
+            flat = fold_value(text)
+            for kind, v in retired:
+                if (kind == "greeting" and (flat == v or flat.startswith(v + " "))) or (
+                    kind == "signoff" and (flat == v or flat.endswith(" " + v))
+                ):
+                    return True
+        return False
+
     groups: dict[tuple[str, str], list[tuple[int, Item]]] = {}
     for n, it in enumerate(items):
         if it.checked and it.text.strip():
@@ -166,6 +187,8 @@ def collect_rules(
         ban_examples: list[tuple[str, str]] = []
         for _, it in members:
             ex = [(p.before, p.after) for p in it.examples]
+            if retired:
+                ex = [e for e in ex if not shows_retired(e)]
             if key[0] == default_scope and scoped:
                 # the default-scope skill is loaded beside every business's skill and carries no examples: one
                 # business's drafts would teach its greeting, sign-off or spelling to all the others
@@ -184,8 +207,10 @@ def collect_rules(
             if found and all(r.kind == "ban" for r in found):
                 for r in found:
                     k = ban_key(r.value)
-                    cur = bans.setdefault(k, [r.value, 0, it.first, it.last])
+                    cur = bans.setdefault(k, [r.value, 0, it.first, it.last, False, True])
                     cur[1] = max(cur[1], it.seen or 1)
+                    cur[4] = cur[4] or it.standing
+                    cur[5] = cur[5] and it.seen is None
                     if it.first and cur[2]:
                         cur[2], cur[3] = min(cur[2], it.first), max(cur[3], it.last)
                     elif not it.first:
@@ -209,6 +234,7 @@ def collect_rules(
                 if _dictated(rules[dup].text) and not _dictated(it.text):
                     rules[dup].text = _sentence(it.text)  # the same rule, written without spoken punctuation
                 rules[dup].examples += ex
+                rules[dup].standing = rules[dup].standing or it.standing
                 if it.first and rules[dup].first:
                     rules[dup].first = min(rules[dup].first, it.first)
                     rules[dup].last = max(rules[dup].last, it.last)
@@ -216,11 +242,23 @@ def collect_rules(
             toks.append(t)
             sigs.append(sig)
             rules.append(
-                Rule(_sentence(it.text), it.seen, ex, kind, group, sources=it.sources, first=it.first, last=it.last)
+                Rule(
+                    _sentence(it.text),
+                    it.seen,
+                    ex,
+                    kind,
+                    group,
+                    sources=it.sources,
+                    first=it.first,
+                    last=it.last,
+                    standing=it.standing,
+                )
             )
         if bans:
             br = _ban_rule(bans)
             br.phrase_dates = {v[0]: (v[2], v[3]) for v in bans.values()}
+            br.phrase_standing = {v[0]: v[4] for v in bans.values()}
+            br.phrase_hand = {v[0]: v[5] for v in bans.values()}
             br.examples = ban_examples
             rules.append(br)
         rules.sort(key=lambda r: -(r.seen or 0))
@@ -241,20 +279,29 @@ def _strictly_after(a: Rule, b: Rule) -> bool:
     return bool(a.first and b.last and a.first > b.last)
 
 
-def item_disputes(items: list[Item], hold: bool = False) -> list[str]:
+def item_disputes(items: list[Item], hold: bool = False, existing: list[str] | None = None) -> list[str]:
     """Contradictions among the ticked (or held) rules of one scope, as lines for the 'Conflicts to resolve'
     section of candidates.md: a different value of one group (spelling, a limit, a sign-off ...) or a word one rule
     bans and another asks for. With `hold`, every pre-ticked rule that is part of one is unticked and marked `held`."""
     out: list[str] = []
+    listed: set[frozenset] = set()
     live = [it for it in items if (it.checked or it.held) and it.scope != UNSCOPED and it.text.strip()]
     for i, a in enumerate(live):
         for b in live[i + 1 :]:
             if a.scope != b.scope or not contradicts(a, b):
                 continue
+            if any(f"'{a.text}' (" in line and f"'{b.text}' (" in line for line in existing or []):
+                if hold:
+                    for x in (a, b):
+                        if x.checked:
+                            x.checked = False
+                            x.held = True
+                continue  # already listed, with the dates of every cluster it was found in
             newer_a = bool(a.last and b.last and (a.last, a.first) > (b.last, b.first))
             newer_b = bool(a.last and b.last and (b.last, b.first) > (a.last, a.first))
             msg = f"{item_label(a, newer_a)} contradicts {item_label(b, newer_b)}"
-            if msg not in out:
+            if (pk := pair_key(a.scope, a, b)) not in listed:
+                listed.add(pk)
                 out.append(msg)
             if hold:
                 for x in (a, b):
@@ -273,12 +320,16 @@ def resolve_disputes(
     """Leave out every ticked rule that contradicts another ticked rule of the same skill, and say which.
 
     A skill is read as a whole, so rules in different task sections of one scope count against each other
-    (with `--split-by-task`, a general rule applies to every task and a task rule to its own). Two rules
-    contradict when they set different values of one group: spelling, person, formality, a limit, a greeting, a
-    sign-off, a style. Neither is kept: the returned lines name both, with the chats they came from. Two rules
-    whose values differ only in case or punctuation ("Thanks, the team" and "Thanks the team") are one value: the
-    one seen in more chats stays, and a note says which went."""
+    (with `--split-by-task`, a general rule applies to every task and a task rule to its own); the exception is a
+    limit, which only counts against a limit of the same kind of writing: an email section and a social post
+    section each have their own word limit. Two rules contradict when they set different values of one
+    group (spelling, person, formality, a limit, a greeting, a sign-off, a style) or when an opener ban names the
+    greeting another rule asks for. When one is clearly newer and reliable (a standing change, or two or more chats)
+    it stays and the older one goes; otherwise neither is kept and the returned lines name both, with the chats they
+    came from. Two rules whose values differ only in case or punctuation ("Thanks, the team" and "Thanks the team")
+    are one value: the one seen in more chats stays, and a note says which went."""
     out: list[str] = []
+    listed: set[frozenset] = set()
     by_scope: dict[str, list[tuple[str, Rule, tuple[str, str]]]] = {}
     for (scope, task), rules in groups.items():
         for r in rules:
@@ -286,6 +337,26 @@ def resolve_disputes(
                 by_scope.setdefault(scope, []).append((task, r, (dk[0], _fold_value(dk[1]))))
     dropped: set[int] = set()
     gone: set[int] = set()  # replaced by a newer rule that contradicts it
+
+    def settle(scope: str, t1: str, r1: Rule, t2: str, r2: Rule) -> None:
+        """Two rules that contradict each other: the newer reliable one stays, else both go and are listed."""
+        for new, old, ot in ((r2, r1, t1), (r1, r2, t2)):
+            if _strictly_after(new, old) and reliable(new):
+                gone.add(id(old))
+                if notes is not None:
+                    notes.append(
+                        f"dropped from {scope}/{ot} (replaced by the newer {new.text!r}, {new.first}"
+                        f"{'' if new.first == new.last else ' to ' + new.last}; the older rule is from "
+                        f"{old.first}{'' if old.first == old.last else ' to ' + old.last}): {old.text}"
+                    )
+                return
+        dropped.update({id(r1), id(r2)})
+        newer1 = bool(r1.last and r2.last and (r1.last, r1.first) > (r2.last, r2.first))
+        newer2 = bool(r1.last and r2.last and (r2.last, r2.first) > (r1.last, r1.first))
+        if (pk := pair_key(scope, r1, r2)) not in listed:
+            listed.add(pk)
+            out.append(f"{_label(scope, t1, r1, newer1)} contradicts {_label(scope, t2, r2, newer2)}")
+
     for scope, entries in by_scope.items():
         for i, (t1, r1, k1) in enumerate(entries):
             for t2, r2, k2 in entries[i + 1 :]:
@@ -295,6 +366,16 @@ def resolve_disputes(
                     continue
                 if split_by_task and t1 != t2 and "general" not in (t1, t2):
                     continue
+                if (
+                    k1[0].startswith("limit:")
+                    and t1 != t2
+                    and (k1[0] == "limit:words" or "general" not in (t1, t2))
+                    and not (
+                        "general" in (t1, t2)
+                        and any(_strictly_after(n, o) and reliable(n) for n, o in ((r1, r2), (r2, r1)))
+                    )
+                ):
+                    continue  # a word limit for emails and one for social posts do not contradict each other
                 if k1[1] == k2[1]:
                     keep, lose, lt = (r1, r2, t2) if (r1.seen or 0) >= (r2.seen or 0) else (r2, r1, t1)
                     dropped.add(id(lose))
@@ -304,22 +385,22 @@ def resolve_disputes(
                             f"{_chats(keep.seen)} against {_chats(lose.seen)}): {lose.text}"
                         )
                     continue
-                if _strictly_after(r2, r1) or _strictly_after(r1, r2):
-                    new, old, ot = (r2, r1, t1) if _strictly_after(r2, r1) else (r1, r2, t2)
-                    gone.add(id(old))
-                    if notes is not None:
-                        notes.append(
-                            f"dropped from {scope}/{ot} (replaced by the newer {new.text!r}, {new.first}"
-                            f"{'' if new.first == new.last else ' to ' + new.last}; the older rule is from "
-                            f"{old.first}{'' if old.first == old.last else ' to ' + old.last}): {old.text}"
-                        )
+                settle(scope, t1, r1, t2, r2)
+    # an opener or closing ban against the greeting or sign-off it bans: the same axis, said the other way round
+    plain: dict[str, list[tuple[str, Rule]]] = {}
+    for (scope, task), rules in groups.items():
+        plain.setdefault(scope, []).extend((task, r) for r in rules)
+    for scope, entries in plain.items():
+        bans = [(t, r) for t, r in entries if r.kind == "opener"]
+        uses = [(t, r) for t, r in entries if r.kind in ("greeting", "signoff")]
+        for tb, rb in bans:
+            for tu, ru in uses:
+                if id(rb) in dropped or id(ru) in dropped or id(rb) in gone or id(ru) in gone:
                     continue
-                dropped |= {id(r1), id(r2)}
-                newer1 = bool(r1.last and r2.last and (r1.last, r1.first) > (r2.last, r2.first))
-                newer2 = bool(r1.last and r2.last and (r2.last, r2.first) > (r1.last, r1.first))
-                msg = f"{_label(scope, t1, r1, newer1)} contradicts {_label(scope, t2, r2, newer2)}"
-                if msg not in out:
-                    out.append(msg)
+                if split_by_task and tb != tu and "general" not in (tb, tu):
+                    continue
+                if opener_clash(rb.text, ru.text):
+                    settle(scope, tb, rb, tu, ru)
     dropped |= gone
     _ban_versus_use(groups, dropped, out, notes, left)
     if left is not None:
@@ -353,22 +434,28 @@ def _ban_versus_use(
             if ur.kind == "ban" or id(ur) in dropped:
                 continue
             for tb, br in bans:
-                for phrase, _n in list(br.phrases):
+                for phrase, n_seen in list(br.phrases):
                     key = term_key(phrase)
                     if len(key.strip()) <= 2 or phrase in removed or id(ur) in dropped:
                         continue
                     if not any(mentions(term_key(u), key) for u in term_use(ur.text)[1]):
                         continue
                     pf, pl = br.phrase_dates.get(phrase, (br.first, br.last))
-                    ban = Rule(f"Never use {phrase!r}.", br.seen, first=pf, last=pl)
-                    if _strictly_after(ur, ban):  # asked for after it was banned: the ban goes
+                    ban = Rule(
+                        f"Never use {phrase!r}.",
+                        None if br.phrase_hand.get(phrase) else n_seen,
+                        first=pf,
+                        last=pl,
+                        standing=br.phrase_standing.get(phrase, False),
+                    )
+                    if _strictly_after(ur, ban) and reliable(ur):  # asked for after it was banned: the ban goes
                         removed.add(phrase)
                         if notes is not None:
                             notes.append(
                                 f"left out of {scope}: the ban on {phrase!r} (from {pf}"
                                 f"{'' if pf == pl else ' to ' + pl}), replaced by the newer {ur.text!r} ({ur.first})"
                             )
-                    elif _strictly_after(ban, ur):  # banned after it was asked for: the request goes
+                    elif _strictly_after(ban, ur) and reliable(ban):  # banned after it was asked for: the request goes
                         dropped.add(id(ur))
                         if notes is not None:
                             notes.append(
@@ -391,6 +478,8 @@ def _ban_versus_use(
                 continue
             rebuilt = _ban_rule({p: [p, n] for p, n in kept})
             br.phrase_dates = {p: d for p, d in br.phrase_dates.items() if p in dict(kept)}
+            br.phrase_standing = {p: d for p, d in br.phrase_standing.items() if p in dict(kept)}
+            br.phrase_hand = {p: d for p, d in br.phrase_hand.items() if p in dict(kept)}
             br.text, br.seen, br.phrases = rebuilt.text, rebuilt.seen, rebuilt.phrases
 
 
@@ -740,6 +829,8 @@ def find_clashes(
                     if len(key.strip()) <= 2:
                         continue
                     for sc, blob in blobs.items():
+                        if sc == p.scope:
+                            continue  # a skill's own accepted drafts predate the ban: that is why it was written
                         if key in blob:
                             msg = f"'{phrase}' is banned in {p.name} but accepted drafts in {sc} use it"
                             if msg not in out:

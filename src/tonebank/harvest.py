@@ -11,9 +11,10 @@ from .cluster import cluster_all
 from .config import Config
 from .detect import analyse, fallback_rule, rule_sentences, sentence_key
 from .errors import UserError
-from .models import Candidate, Conversation, Occurrence, Pair
+from .models import Candidate, Conversation, Occurrence, Pair, Turn
 from .parsers import parse_ts
 from .redact import compile_names, redact
+from .rulekinds import kind_of, structured_rules
 from .termclash import term_key
 
 MAX_DRAFT_CHARS = 20_000  # of one accepted draft that is kept for the clash check
@@ -56,6 +57,18 @@ def redact_rule(text: str, names) -> str:  # noqa: ANN001
     numbers and the names you list. A listed name inside a sign-off or banned phrase becomes [name], so
     type the literal value into candidates.md yourself if you want it in the skill."""
     return redact(text, names)
+
+
+def _limit_task(rule: str, covered: list[str] | None, task: str) -> str:
+    """A limit that names its own kind of writing ("keep emails under 100 words", "captions under 40 words") belongs
+    to that kind of writing, whatever the rest of the chat was about."""
+    if not covered or kind_of(rule)[0] != "limit":
+        return task
+    for sent in covered:
+        if any(s.text == rule for s in structured_rules(sent)):
+            own = classify_task(Conversation("", "", None, [Turn("human", sent)], "claude.ai"))
+            return own if own != "general" else task
+    return task
 
 
 def harvest(
@@ -118,7 +131,9 @@ def harvest(
                         title,
                         date,
                         scope,
-                        "general" if stand and tc.cues[:1] in (["rules_list"], ["standing"]) else task,
+                        "general"
+                        if stand and tc.cues[:1] in (["rules_list"], ["standing"])
+                        else _limit_task(r, tc.covered, task),
                         tc.score,
                         tc.cues,
                         pair,

@@ -106,6 +106,8 @@ _SUSPEND = re.compile(
     r"(?:don'?t|do not|never)\s+(?:stop|quit|avoid)\s+(?:using|saying|writing|including|doing|putting)\b|"
     r"this\s+time\b|(?:just\s+)?this\s+once\b|for\s+this\s+one\b|this\s+one\s+only\b|in\s+this\s+one\b|"
     r"(?:just|only)\s+(?:here|for\s+this)\b|"
+    r"this\s+one(?:'s|\u2019s|\s+is)\s+for\b|(?:just|only)\s+for\s+(?:this|that)\b|"
+    r"for\s+(?:this|that)\s+(?:one|client|customer|publisher|order|job|project|commission|guest)\b|"
     r"for\s+(?:this|that)\s+(?:email|message|post|reply|draft|chat|conversation|caption|letter)\b|"
     r"in\s+this\s+(?:email|message|post|reply|draft|caption|letter)\b)",
     re.I,
@@ -927,7 +929,8 @@ def _signoff(s: str) -> list[Structured]:
 
 _GREETING = re.compile(r"\b(?:open|start|begin|greet)(?:ing)?\s+(?:\w+\s+){0,3}?(?:with|using)\s+(?P<v>.+)$", re.I)
 _GREETING_WORD = re.compile(
-    r"^(?:hi|hello|hey|hiya|dear|good (?:morning|afternoon|evening)|morning|evening|greetings)\b", re.I
+    r"^(?:hi|hello|hey|hiya|heya|howdy|ahoy|yo|dear|good (?:morning|afternoon|evening)|morning|evening|greetings)\b",
+    re.I,
 )
 
 
@@ -1157,10 +1160,11 @@ def _limit(s: str, turn: str = "") -> list[Structured]:
 
 
 _SPELL = re.compile(
-    r"\b(?P<v>brit+i?sh|uk|american|amer[ie]can|(?-i:US))\b(?:\s+english)?\s+spel{1,2}(?:ing|ings|ng)?\b|"
+    r"\b(?P<v>brit+(?:i?sh)?|uk|american|amer[ie]can|(?-i:US))\b(?:\s+english)?\s+spel{1,2}(?:ing|ings|ng|ign)?\b|"
     r"\bspell(?:ing)?\s+(?:it\s+|things\s+)?(?:in\s+|the\s+)?(?P<w>british|american|uk)\b|"
     r"\b(?P<x>british|american|uk|(?-i:US))\s+english\b|"
     r"\benglish\s+spell(?:ing)?\b[^.]{0,30}?\bnot\s+(?P<y>american|british|uk|(?-i:US))\b|"
+    r"^(?P<q>british|american)\s*,?\s*(?:not|never|instead of|rather than)\s+(?:american|british)\b|"
     r"\b(?:we'?re|we\s+are|i'?m|i\s+am)\s+(?:a\s+|an\s+)?(?P<z>american|british|uk|(?-i:US))\s+(?:company|business|firm|brand|studio|shop)\b[^.]{0,6}\bso\b",
     re.I,
 )
@@ -1175,7 +1179,7 @@ def _spelling(s: str) -> list[Structured]:
     m = _SPELL.search(s)
     if not m:
         return []
-    v = (m.group("v") or m.group("w") or m.group("x") or m.group("y") or m.group("z")).lower()
+    v = (m.group("v") or m.group("w") or m.group("x") or m.group("y") or m.group("z") or m.group("q")).lower()
     v = "british" if v in ("uk",) or v.startswith("brit") else "american"
     if m.group("y"):  # "english spelling please, not american"
         v = "american" if v == "british" else "british"
@@ -1190,13 +1194,16 @@ _PERSON = re.compile(r"\b(first|second|third)[\s-]person(?:\s+(plural|singular))
 _WE_NOT_I = re.compile(
     r"(?:\bwrite\s+(?:it\s+)?as\s+(?:we|us)\b|(?<![\w'])'?we'?\s*,?\s*(?:and\s+)?(?:not|never|instead of|rather than)\s*,?\s*'?I'?(?![\w'])"
     r"|\bsay\s+'?we'?\b|(?<![\w'])'?I'?\s*(?:->|\u2192|=>)\s*'?we'?(?![\w'])"
-    r"|(?:^|\bits\s+|\bit's\s+|\bit is\s+)'?(?:we|us)'?(?:\s+now)?\s*,?\s*(?:not|never|instead of|rather than)\s*,?\s*'?(?:i|me)'?(?![\w']))",
+    r"|(?:^|\bits\s+|\bit's\s+|\bit is\s+)'?(?:we|us)'?(?:\s+now)?\s*,?\s*(?:not|never|instead of|rather than)\s*,?\s*'?(?:i|me)'?(?![\w'])"
+    r"|\b(?:use|switch(?:ed|ing)?\s+to|go(?:ing)?\s+with|write\s+with)\s+'?we'?(?![\w'])(?!\s*(?:and|or)\s+'?I\b)"
+    r"|(?<![\w'])so\s+(?:it'?s\s+)?'?we'?\s*(?:now)?\s*[.!]*$)",
     re.I,
 )
 _I_NOT_WE = re.compile(
     r"(?:\b(?i:write)\s+(?:it\s+)?(?i:as)\s+(?:me|I)\b|(?<![\w'])'?I'?\s*,?\s*(?:and\s+)?(?:not|never|instead of|rather than)\s*,?\s*'?we'?(?![\w'])"
     r"|\b(?i:say)\s+'?I'?\s+not\b|(?<![\w'])'?(?i:we)'?\s*(?:->|\u2192|=>)\s*'?I'?(?![\w'])"
-    r"|(?i:(?:^|\bits\s+|\bit's\s+|\bit is\s+))'?(?i:i|me)'?(?i:\s+now)?\s*,?\s*(?i:not|never|instead of|rather than)\s*,?\s*'?(?i:we|us)'?(?![\w']))",
+    r"|(?i:(?:^|\bits\s+|\bit's\s+|\bit is\s+))'?(?i:i|me)'?(?i:\s+now)?\s*,?\s*(?i:not|never|instead of|rather than)\s*,?\s*'?(?i:we|us)'?(?![\w'])"
+    r"|\b(?i:use|switch(?:ed|ing)?\s+to|go(?:ing)?\s+with)\s+'?I'?(?![\w'])(?!\s*(?i:and|or)\s+'?we\b))",
 )
 
 
@@ -1400,7 +1407,7 @@ _JUSTIFY = re.compile(
 )  # "open with Hi Sam, same as always": the value stops before the justification
 _JUSTIFY_HEAD = re.compile(r"\b(?:open|start|begin|sign|end|close|finish|greet|keep|use|say|put|under|max)\w*\b", re.I)
 _REASON_FIRST = re.compile(
-    r"^(?:it'?s|its|it is|this is|that'?s|that is|we are|we'?re|i am|i'?m|he'?s|she'?s)\b[^,;]{0,40},?\s+so\s+(?P<r>\S.*)$",
+    r"^(?:it'?s|its|it is|this is|that'?s|that is|we are|we'?re|i am|i'?m|i'?ve|i have|i had|i got|we'?ve|we have|he'?s|she'?s)\b[^,;]{0,40},?\s+so\s+(?P<r>\S.*)$",
     re.I,
 )  # "It's just me, so use I not we": the rule follows the reason
 _SHORTHAND_WITH = re.compile(r"\bw/\s*", re.I)  # "open w/ Hey there"
@@ -1431,6 +1438,22 @@ def _word_again(s: str, prev: str) -> list[Structured]:
     return [Structured("ban", "", ban_rule(m.group("w")), m.group("w"), False)]
 
 
+_CHANGE_CUE = re.compile(
+    r",?\s*(?<!\bsay )(?<!\buse )(?<!\bwrite )(?<!\bsaying )(?<!\busing )(?<!\bwith )(?<!\bword )(?<!\bphrase )(?<!['\"\u2018\u201c])"
+    r"\b(?:from now on|going forward|from here on|henceforth)\b|\s+now(?=\s*(?:please|pls|thanks)?\s*[.!]*$)",
+    re.I,
+)
+_CAN_USE_N = re.compile(
+    r"^you\s+(?:can|may|could)\s+(?:use|have|put)\s+(?:up\s+to\s+|just\s+|only\s+)?(?=(?:one|two|three|four|five|a\s+single|\d+)\s+\w)",
+    re.I,
+)  # "You can use one exclamation mark": a limit of one
+_STOP_OPENING = re.compile(
+    r"^(?:stop|quit)\s+(?:opening|starting|beginning)\s+(?:\w+\s+)?with\s+(?:['\"‘“](?P<a>[^'\"’”]+)['\"’”]|(?P<a2>[\w' ]+?))\s*[,;]?\s*"
+    r"(?:and\s+)?(?:just|only|instead\s+(?:use\s+)?|use|open\s+with|start\s+with)\s+(?:['\"‘“](?P<b>[^'\"’”]+)['\"’”]|(?P<b2>[\w' ]+?))\s*[.!]*$",
+    re.I,
+)
+
+
 def structured_rules(
     sentence: str, in_ban: bool = False, prev: str = "", context: bool = False, turn: str = ""
 ) -> list[Structured]:
@@ -1441,11 +1464,24 @@ def structured_rules(
     clause (it names the thing a bare "max 2 please" counts, or the words "both of those words" mean)."""
     s = strip_fillers(" ".join(sentence.split()))
     s = _POLITE_START.sub("", s).strip()
+    if (c := _CHANGE_CUE.sub("", s).strip(" ,")) != s and len(c.split()) >= 2:
+        s = c  # "it's we from now on, not I" is "it's we, not I": the cue says the rule is for good, not what it is
+    s = _CAN_USE_N.sub("Use at most ", s)
+    if (st := _STOP_OPENING.match(s)) is not None:
+        a, b = st.group("a") or st.group("a2"), st.group("b") or st.group("b2")
+        return [
+            Structured("greeting", "greeting", f"Open with '{b[:1].upper() + b[1:]}'.", b[:1].upper() + b[1:]),
+            Structured(
+                "opener", "", f"Never open with '{a[:1].upper() + a[1:]}'.", f"open with:{a[:1].upper() + a[1:]}"
+            ),
+        ]
     if _REPL_WRONG.match(s) and (rep := _replace(s, prev)):
         return rep  # "Customers is wrong, it is clients": the ", it is ..." is the rule, not a reason
     if _COMPANY_SPELLING.search(s) and (sp := _spelling(s)):
         return sp  # "We're a US company so optimized and favorite": the clause before "so" is the rule
     if (rf := _REASON_FIRST.match(s)) is not None:
+        if rf.group("r").strip(" .!").lower() == "we":
+            return _person("so we")  # "I've got a team now so we": the person change is what follows the reason
         s = rf.group("r")
     if _JUSTIFY_HEAD.search(s) and (j := _JUSTIFY.sub("", s)) != s and len(j.split()) >= 2:
         s = j

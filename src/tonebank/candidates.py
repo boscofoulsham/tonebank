@@ -17,6 +17,7 @@ _DATES = re.compile(r"^\s+- dates:\s*(\d{4}-\d{2}-\d{2})(?: to (\d{4}-\d{2}-\d{2
 _NEWER = re.compile(r"^\s+- replaces:\s*(.*)$")
 _SUPER = re.compile(r"^\s+- superseded:\s*(.*)$")
 _PROMOTED = re.compile(r"^\s+- promoted from:\s*(.*)$")
+_STAND = re.compile(r"^\s+- standing:\s*yes\s*$")
 _CONF = re.compile(r"^\s+- confidence:\s*(high|low)\s*$")
 _SRC = re.compile(r"^\s+- sources:\s*(.*)$")
 _INSTEAD = re.compile(r"^\s+- instead of:\s*(.*)$")
@@ -45,6 +46,7 @@ class Item:
     last: str = ""
     superseded: str = ""  # "on <date> by '<newer rule>'": a newer rule of the same skill replaced this one
     replaces: str = ""  # the older rule this one replaced, when it was ticked for that reason
+    standing: bool = False  # a chat stated it as a standing rule or a change ("from now on", "going forward")
 
 
 def _one_line(s: str) -> str:
@@ -70,6 +72,7 @@ def item_from_candidate(c: Candidate, checked: bool = False) -> Item:
         confidence=c.confidence,
         first=c.first,
         last=c.last,
+        standing=c.standing,
     )
 
 
@@ -150,6 +153,8 @@ def render(
                     lines.append(f"  - replaces: {it.replaces}")
                 if it.confidence:
                     lines.append(f"  - confidence: {it.confidence}")
+                if it.standing:
+                    lines.append("  - standing: yes")
                 if it.promoted:
                     lines.append(f"  - promoted from: {it.promoted}")
                 if it.sources:
@@ -226,6 +231,8 @@ def parse_all(text: str) -> tuple[list[Item], dict[str, int], list[str]]:
             cur.replaces = m.group(1)
         elif (m := _CONF.match(raw)) is not None:
             cur.confidence = m.group(1)
+        elif _STAND.match(raw):
+            cur.standing = True
         elif (m := _PROMOTED.match(raw)) is not None:
             cur.promoted = m.group(1)
         elif (m := _SRC.match(raw)) is not None:

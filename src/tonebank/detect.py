@@ -925,18 +925,35 @@ _IMPERATIVE = re.compile(
 )
 
 
-_STANDING = re.compile(r"\bfrom now on\b", re.I)
-_ALWAYS_NEVER = re.compile(r"\b(?:always|never)\b", re.I)
+_STANDING = re.compile(
+    r"(?<!\bsay )(?<!\buse )(?<!\bwrite )(?<!\bsaying )(?<!\busing )(?<!\bwith )(?<!\bword )(?<!\bphrase )(?<!['\"\u2018\u201c])"
+    r"\b(?:from now on|going forward|from here on|henceforth)\b|\b(?:no longer|any\s?more|switch(?:ed|ing)?\s+to)\b|"
+    r"^\W*always\b|\b(?:please|pls|do|you)\s+always\s+(?:say|use|open|start|begin|sign|write|keep|include|put|end|make|call)\b|"
+    r"(?<!right )(?<!for )(?<!just )(?<!by )(?<!until )(?<!up to )(?<!^)\bnow\b(?!\s*(?:please\s*)?[?])",
+    re.I,
+)
 _TOO_MANY = re.compile(r"^Avoid (?:being )?too (?:many|much) (?P<n>.+)\.$", re.I)
 
 
 _BARE_VERB = re.compile(r"^(?:don'?t|dont|do not|never|please)\s+(?:use|say|write|do|type)\.?$", re.I)
 
 
+_OPENING_STANDING = re.compile(r"\bfrom now on\b", re.I)
+_OPENING_ALWAYS = re.compile(r"\b(?:always|never)\b", re.I)
+
+
+def _opening_standing(sentence: str) -> bool:
+    """In the opening request of a chat only "always ... from now on" counts: the request is mostly about the task."""
+    return bool(_OPENING_STANDING.search(sentence) and _OPENING_ALWAYS.search(sentence))
+
+
 def is_standing(sentence: str) -> bool:
-    """A sentence that says it is for good: "always ... from now on", "from now on never ...". Together with the
-    "my rules" list, the only way a single mention is trusted enough to be pre-ticked."""
-    return bool(_STANDING.search(sentence) and _ALWAYS_NEVER.search(sentence))
+    """A sentence that says the rule is for good or that it replaces an earlier one: "from now on", "going forward",
+    "always say ...", "switched to ...", "no longer ...", "... now". Together with the "my rules" list, the only way
+    a single mention is trusted enough to be pre-ticked, and the only way a single later chat replaces a rule that
+    was said before (otherwise a rule needs two later chats). A sentence that applies to one draft only is never
+    standing: it states no rule at all."""
+    return bool(_STANDING.search(sentence)) and not suspends(sentence)
 
 
 _CASED_VALUE = re.compile(r"^(?P<h>Sign off with|Open with) '(?P<v>[^']+)'(?P<t>\.)$")
@@ -1100,7 +1117,7 @@ def analyse(conv: Conversation, threshold: int = 3) -> tuple[list[TurnCorrection
             )
         )
     if turns and turns[0].role == "human" and not listed:  # "From now on always ..." inside the opening request
-        stand = [x for x in split_sentences(clean_turn(turns[0].text)) if is_standing(x)]
+        stand = [x for x in split_sentences(clean_turn(turns[0].text)) if _opening_standing(x)]
         if stand:
             ex0, _ = _extract(score_turn(" ".join(stand), "")[1], "")
             ex0 = [e for e in ex0 if e[2]]

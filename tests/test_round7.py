@@ -120,7 +120,7 @@ def test_an_inline_rules_list_is_a_standing_list_too():
 def test_always_from_now_on_is_a_standing_rule():
     got = conf(["Always sign off with 'Cheers, Sam' from now on. Too formal.", "Too long."])
     assert got["Sign off with 'Cheers, Sam'."][0] == "high"
-    assert not detect.is_standing("Always sign off with 'Cheers, Sam'.")  # "always" alone is not a standing rule
+    assert detect.is_standing("Always sign off with 'Cheers, Sam'.")  # a standing change since review 13
     assert detect.is_standing("From now on never use 'leverage'.")
 
 

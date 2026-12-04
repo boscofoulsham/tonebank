@@ -225,6 +225,10 @@ def _print_warnings(warnings: list[str]) -> None:
         _err(f"warning: ... and {len(warnings) - 5} more")
 
 
+def _skipped_note(about: dict[str, str]) -> str:
+    return f" ({about['skipped']})" if about.get("skipped") else ""
+
+
 def _summary(res: HarvestResult, items: list[cand.Item]) -> str:
     src = ", ".join(
         f"{n} {label}{'s' if plural and n != 1 else ''}"
@@ -321,7 +325,7 @@ def cmd_harvest(args: argparse.Namespace) -> int:
         items,
         res.stats(),
         cfg.scope_order(),
-        list(dict.fromkeys(conflicts + item_disputes(items))),
+        list(dict.fromkeys(conflicts + item_disputes(items, existing=conflicts))),
         superseded,
     )
     if not args.dry_run:
@@ -358,7 +362,11 @@ def cmd_harvest(args: argparse.Namespace) -> int:
         if about.get("single") and not found:
             print(
                 f"Found one business in {len(convs)} chats ({about['single']}), so scopes are not needed: "
-                "every rule goes into one skill."
+                "every rule goes into one skill." + _skipped_note(about)
+            )
+        elif about.get("skipped") and not found:
+            print(
+                "No scopes suggested: " + about["skipped"] + ". Scopes are not needed: every rule goes into one skill."
             )
         elif len(found) == 1:
             print(
@@ -417,13 +425,28 @@ def cmd_scopes(args: argparse.Namespace) -> int:
     if not found and about.get("single"):
         print(
             f"Found one business in {len(convs)} conversations ({about['single']}); it is in most of them, so scopes "
-            "are not needed: run `tonebank harvest` and every rule goes into one skill."
+            "are not needed: run `tonebank harvest` and every rule goes into one skill." + _skipped_note(about)
+        )
+        _print_warnings(warnings)
+        return 0
+    if not found and about.get("skipped"):
+        print(
+            "No scopes suggested: " + about["skipped"] + ". Scopes are not needed: run `tonebank harvest` and every "
+            "rule goes into one skill."
         )
         _print_warnings(warnings)
         return 0
     if not found:
         print(
             f"No recurring business names found in {len(convs)} conversations. Add [scopes.<name>] to {path} by hand."
+        )
+        _print_warnings(warnings)
+        return 0
+    if len(found) == 1:
+        print(
+            f"Found one business in {len(convs)} conversations ({found[0].keywords[0]}), so scopes are not needed: "
+            "run `tonebank harvest` and every rule goes into one skill. Nothing was written; add "
+            "[scopes.<name>] to tonebank.toml by hand if you want a scope anyway." + _skipped_note(about)
         )
         _print_warnings(warnings)
         return 0
@@ -630,7 +653,11 @@ def cmd_demo(args: argparse.Namespace) -> int:
     out.mkdir(parents=True, exist_ok=True)
     cpath = out / "candidates.md"
     text = cand.render(
-        items, res.stats(), cfg.scope_order(), list(dict.fromkeys(conflicts + item_disputes(items))), superseded
+        items,
+        res.stats(),
+        cfg.scope_order(),
+        list(dict.fromkeys(conflicts + item_disputes(items, existing=conflicts))),
+        superseded,
     )
     atomic_write(cpath, text)
     print(_summary(res, items))

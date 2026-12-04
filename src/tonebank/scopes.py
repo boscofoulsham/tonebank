@@ -304,6 +304,7 @@ def suggest_scopes(
         return lower[lw] >= 3 and lower[lw] >= 2 * cap_mid[lw]
 
     floor = max(3, round(n * 0.05))
+    dominant_cover: dict[str, set[int]] = {}
     kept: dict[str, set[int]] = {}
     for name, st in stats.items():
         words = name.split()
@@ -311,7 +312,7 @@ def suggest_scopes(
             _is_listed(words)
             or st.lead * 2 >= max(st.body, 1)
             or _CONTRACTION.search(name)
-            or (len(words) == 1 and common_word(words[0]))
+            or (len(words) == 1 and common_word(words[0]) and is_dictionary_word(words[0]))
         ):
             continue
         if len(words) == 1 and words[0].lower() in BUSINESS_NOUNS:
@@ -341,6 +342,23 @@ def suggest_scopes(
         if all(common_word(w) and is_dictionary_word(w) for w in words):
             continue  # an invented word typed in lower case in your own messages is the name, not an ordinary word
         cover = _coverage(texts, name) | st.chats
+        head0 = words[0]
+        if (
+            len(cover) < floor
+            and len(words) > 1
+            and st.org > 0
+            and len(head0) >= 4
+            and head0[:1].isupper()
+            and not is_dictionary_word(head0)
+            and fold(head0) not in FIRST_NAMES
+            and fold(head0) not in BUSINESS_NOUNS
+        ):
+            cover = cover | _coverage(texts, head0)  # "Acme Analytics" named twice, "acme" typed in four more chats
+        if len(cover) > n * MAX_SHARE and st.org > 0 and not is_dictionary_word(head0) and head0[:1].isupper():
+            dominant_cover.setdefault(head0 if len(words) > 1 else name, cover)  # the user's one business
+            if info is not None:
+                info.setdefault("single", head0 if len(words) > 1 else name)
+            continue
         if len(cover) < (title_floor if st.titles >= 2 else floor) or len(cover) > n * MAX_SHARE:
             continue
         kept[name] = cover
@@ -371,6 +389,7 @@ def suggest_scopes(
             hc = _coverage(texts, head)
             if distinctive and len(hc) > n * MAX_SHARE:
                 dominant = True
+                dominant_cover.setdefault(head, hc)
                 if info is not None:
                     info.setdefault("single", head)
                 break
@@ -433,6 +452,7 @@ def suggest_scopes(
             names.remove(owner)
             names.insert(0, owner)
 
+    covers: list[set[int]] = []
     taken = set(cfg.scopes) if cfg else set()
     known = {kw.lower() for kws in (cfg.scopes.values() if cfg else []) for kw in kws}
     out: list[ScopeSuggestion] = []
@@ -453,16 +473,66 @@ def suggest_scopes(
         kws += [al for nm in names if nm in kws for al in sorted(aliases.get(nm, ())) if al not in kws]
         named = [k for k in kws if not _generic(k)]
         if named:  # "Supper Club" beside "Acme" only pulls in other supper clubs; one with an organisation clue is kept
-            kws = [k for k in kws if k in named or k in company.values() or (k in stats and stats[k].org > 0)]
+            kws = [
+                k
+                for k in kws
+                if k in named or k in company.values() or (k in stats and stats[k].org > 0) or _head_of_org(k, stats)
+            ]
         singles = [k for k in kws if len(k.split()) == 1]
         proper = bool(singles) and all(is_dictionary_word(k) for k in singles)
-        mentions = sum(
-            1 for c, t in zip(convs, raw, strict=True) if any(keyword_hits(k, t, c.title, proper) for k in kws)
-        )
-        out.append(ScopeSuggestion(name, kws, max(mentions, 1), proper))
+        hit = {
+            i
+            for i, (c, t) in enumerate(zip(convs, raw, strict=True))
+            if any(keyword_hits(k, t, c.title, proper) for k in kws)
+        }
+        covers.append(hit)
+        out.append(ScopeSuggestion(name, kws, max(len(hit), 1), proper))
         if len(out) >= limit:
             break
-    return out
+    return _simulated(out, covers, n, dominant_cover, info)
+
+
+MAX_UNSCOPED = 0.75  # scopes that would leave more than this share of the chats unscoped are not suggested
+CLIENT_SHARE = 0.7  # a name that is mostly mentioned inside another's chats is that business's client
+
+
+def _simulated(
+    found: list[ScopeSuggestion],
+    covers: list[set[int]],
+    n: int,
+    dominant: dict[str, set[int]],
+    info: dict[str, str] | None,
+) -> list[ScopeSuggestion]:
+    """Try the scopes before offering them. A name whose chats sit mostly inside another business's chats (a client of
+    the business, named in its mail) is not a business of its own; and a set of scopes that would send more than three quarters of the
+    chats to `unscoped` would gut the build, so it is not suggested at all."""
+    keep = list(range(len(found)))
+    notes: list[str] = []
+    for i in list(keep):
+        mine = covers[i]
+        owners = [(found[j].keywords[0], covers[j]) for j in keep if j != i and len(covers[j]) > len(mine)]
+        owners += list(dominant.items())
+        for owner, theirs in owners:
+            if mine and len(mine & theirs) / len(mine) >= CLIENT_SHARE:
+                keep.remove(i)
+                notes.append(f"{found[i].keywords[0]} looks like a client of {owner}, not a separate business")
+                break
+    if keep:
+        covered: set[int] = set().union(*(covers[i] for i in keep))
+        if n - len(covered) > n * MAX_UNSCOPED:
+            notes.append(
+                f"these names would leave {n - len(covered)} of your {n} chats without a scope "
+                f"({', '.join(found[i].keywords[0] for i in keep)})"
+            )
+            keep = []
+    if info is not None and notes:
+        info["skipped"] = "; ".join(notes)
+    return [found[i] for i in keep]
+
+
+def _head_of_org(k: str, stats: dict) -> bool:
+    """True when `k` is the leading word of an organisation name ("Acme" of "Acme Signs")."""
+    return any(st.org > 0 and name.startswith(k + " ") for name, st in stats.items())
 
 
 def _generic(keyword: str) -> bool:
