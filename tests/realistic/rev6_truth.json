@@ -102,7 +102,7 @@
    "id": "vg:signoff",
    "kind": "x",
    "patterns": [
-    "Roll well, the Vellichor crew"
+    "Bright days, the Vellichor crew"
    ],
    "bad": [
     "'(?:must|is|should)\\b",

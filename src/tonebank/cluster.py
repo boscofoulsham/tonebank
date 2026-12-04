@@ -376,11 +376,13 @@ class _TermClash:
     it, a sign-off or greeting that contains it, "use 'X'") or drafts that use X. A rule that asks for X clashes when
     a scope outside its own bans X. Unscoped chats count as scopes here."""
 
-    def __init__(self, occs: list[Occurrence]) -> None:
+    def __init__(self, occs: list[Occurrence], drafts: dict[str, list[str]] | None = None) -> None:
         self.banned: dict[str, set[str]] = {}
         self.used: dict[str, set[str]] = {}
         self._occs = occs
+        self._drafts = drafts or {}
         self._blobs: dict[str, str] | None = None
+        self.scopes = {o.scope for o in occs} | set(self._drafts)
         for o in occs:
             banned, used = term_use(o.text)
             for k, sink in ((banned, self.banned), (used, self.used)):
@@ -394,6 +396,8 @@ class _TermClash:
             for o in self._occs:
                 if o.pair is not None and o.pair.after:
                     parts.setdefault(o.scope, []).append(term_key(o.pair.after))
+            for sc, texts in self._drafts.items():  # the whole text of every accepted draft, not an excerpt
+                parts.setdefault(sc, []).extend(texts)
             self._blobs = {s: " ".join(v) for s, v in parts.items()}
         return self._blobs.get(scope, "")
 
@@ -402,7 +406,7 @@ class _TermClash:
         for term in (t for t in map(term_key, banned) if len(t.strip()) > 2):
             if any(term in k for keys in self.used.values() for k in keys):
                 return True
-            if any(term in self._blob(s) for s in {o.scope for o in self._occs} if s not in own):
+            if any(term in self._blob(s) for s in self.scopes if s not in own):
                 return True
         for term in (t for t in map(term_key, used) if len(t.strip()) > 2):
             if any(k in term for s, keys in self.banned.items() if s not in own for k in keys):
@@ -417,8 +421,12 @@ def cluster_all(
     max_examples: int = 2,
     promote: bool = True,
     linked: Iterable[frozenset[str]] = (),
+    drafts: dict[str, list[str]] | None = None,
 ) -> list[Candidate]:
     """Cluster every occurrence across task types and scopes.
+
+    `drafts` maps each scope to the drafts its chats accepted, each as a `term_key` (see harvest.accepted_drafts); a ban is
+    not promoted to the shared scope when any other scope's accepted drafts contain the banned phrase.
 
     `linked` lists pairs of scopes whose chats overlap (see harvest.linked_scopes): they may be one business split in
     two, so together they count as a single scope when deciding whether a rule is shared.
@@ -433,7 +441,7 @@ def cluster_all(
     for o in occs:
         if (ck := conflict_key(o.text)) is not None:
             values.setdefault(ck[0], {}).setdefault(ck[1], set()).add(o.scope)
-    clash = _TermClash(occs)
+    clash = _TermClash(occs, drafts)
     for seed, members in _group(occs, threshold):
         tasks = {m.task for m in members}
         task = next(iter(tasks)) if len(tasks) == 1 else "general"
@@ -450,7 +458,7 @@ def cluster_all(
         if not contested and len(values.get("spelling", {})) > 1 and has_spelling_variant(members[0].text):
             contested = True  # a rule worded in one spelling, while the scopes disagree on spelling
         shared = promote and not contested and not ident.startswith(NEVER_PROMOTED) and _independent(named, links) >= 2
-        if shared and clash.clashes(members[0].text, named):
+        if shared and any(clash.clashes(t, named) for t in dict.fromkeys(m.text for m in members)):
             shared = False  # another scope forbids or needs a word this rule is about
         if shared:
             result.append(

@@ -42,11 +42,12 @@ def test_the_readme_has_measured_rows_for_the_sets_it_names():
     assert ("tenth", "corrected") in names and ("tenth", "literal") in names
     assert ("rev9", "corrected") in names and ("rev9", "literal") in names
     assert ("rev10", "corrected") in names and ("twelfth", "literal") in names
+    assert ("rev11", "corrected") in names and ("thirteenth", "literal") in names
     assert ("eleventh", "corrected") in names and ("eleventh", "literal") in names
     assert ("rev6", "corrected") in names and ("rev5", "literal") in names
     assert ("ninth", "corrected") in names and ("ninth", "literal") in names
     assert ("rev7", "corrected") in names and ("rev7", "literal") in names
-    assert len(names) >= 22
+    assert len(names) >= 26
 
 
 @pytest.mark.parametrize("name,scopes", sorted({(n, s) for n, s, _ in _rows()}))
@@ -70,6 +71,8 @@ def test_min_seen_range_in_the_readme_is_the_observed_one():
         "rev8": "review 8",
         "rev9": "review 9",
         "rev10": "review 10",
+        "rev11": "review 11",
+        "thirteenth": "thirteenth",
         "twelfth": "twelfth",
         "eleventh": "eleventh",
         "ninth": "ninth",
@@ -184,14 +187,14 @@ def _everywhere_rows():
     return out
 
 
-@pytest.mark.parametrize("name", ["rev7", "rev8", "rev9", "rev10"])
+@pytest.mark.parametrize("name", ["rev7", "rev8", "rev9", "rev10", "rev11"])
 def test_the_readme_lists_what_everywhere_holds_on_each_reviewer_export(name):
     rows = _everywhere_rows()
     assert name in rows, rows
     assert rows[name] == _everywhere_cell(name)
 
 
-@pytest.mark.parametrize("name", ["rev7", "rev8", "rev9", "rev10"])
+@pytest.mark.parametrize("name", ["rev7", "rev8", "rev9", "rev10", "rev11"])
 def test_no_sign_off_greeting_limit_spelling_or_person_reaches_everywhere(name):
     from tonebank.rulekinds import kind_of
 

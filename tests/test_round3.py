@@ -141,13 +141,14 @@ def test_r1_aliases_and_quoting_do_not_split_one_ban():
 # ------------------------------------------------------------------ parameterised rules never merge values
 
 
-def test_different_limits_never_merge_and_the_commonest_value_is_kept(tmp_path):
+def test_different_limits_never_merge_and_neither_is_kept(tmp_path):
     items = [
         item("shop", "email", "Keep it under 120 words.", seen=4),
         item("shop", "email", "Keep it under 80 words.", seen=2),
+        item("shop", "email", "Make it shorter."),
     ]
     text = skill_text(tmp_path, items)["shop-style"]
-    assert "Keep it under 120 words." in text and "80 words" not in text
+    assert "120 words" not in text and "80 words" not in text and "Make it shorter." in text
     assert rulekinds.identity("Keep it under 120 words.") != rulekinds.identity("Keep it under 80 words.")
 
 

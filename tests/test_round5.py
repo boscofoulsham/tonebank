@@ -309,16 +309,14 @@ def test_v6_build_reports_every_ticked_rule_it_leaves_out_with_both_values(tmp_p
         item("everywhere", "email", "Use American spelling.", 2),
         item("everywhere", "email", "Sign off with 'Warm wishes, Isla'.", 1),
         item("everywhere", "email", "Sign off with 'Best, Sam'.", 3),
+        item("everywhere", "email", "Make it shorter.", 2),
     ]
     rep = B.build(items, Config(scopes={"a": ["a"]}), out, out / "skills", today="2026-12-03")
-    notes = "\n".join(rep.notes)
-    assert (
-        "dropped from everywhere/email (conflicts with 'Use American spelling.', seen in 2 chats against 1 chat)"
-        in notes
-    )
-    assert "Use British spelling." in notes
+    disputes = "\n".join(rep.disputes)
+    assert "'Use American spelling.' (everywhere, email; seen in 2 chats)" in disputes
+    assert "'Use British spelling.' (everywhere, email; seen in 1 chat)" in disputes
     log = (out / B.CHANGELOG).read_text(encoding="utf-8")
-    assert "Ticked rules left out" in log and "Use British spelling." in log
+    assert "Conflicts to resolve" in log and "Use British spelling." in log
 
 
 def test_v6_cli_build_prints_the_dropped_rule(tmp_path):
@@ -370,12 +368,15 @@ def test_v6_cli_build_prints_the_dropped_rule(tmp_path):
 
     r = run("harvest", str(src))
     assert r.returncode == 0, r.stderr
-    assert "2 high-confidence rules pre-ticked" in r.stdout
-    r = run("build")  # nothing edited: the pre-ticked rules are built
-    assert r.returncode == 0, r.stderr
-    assert "dropped from everywhere/email (conflicts with 'Use American spelling.'" in r.stderr
-    skill = (tmp_path / "tonebank" / "skills" / "everywhere-style" / "SKILL.md").read_text(encoding="utf-8")
-    assert "Use American spelling." in skill and "British" not in skill
+    assert "0 high-confidence rules pre-ticked" in r.stdout and "Conflicts to resolve" in r.stdout
+    text = (tmp_path / "tonebank" / "candidates.md").read_text(encoding="utf-8")
+    assert "## Conflicts to resolve" in text and "contradicts" in text
+    assert not [ln for ln in text.splitlines() if ln.startswith("- [x]")]
+    # tick both: build leaves out both, says so, and --strict fails
+    (tmp_path / "tonebank" / "candidates.md").write_text(text.replace("- [ ] Use ", "- [x] Use "), encoding="utf-8")
+    r = run("build", "--strict")
+    assert r.returncode == 1
+    assert "Conflicts to resolve" in r.stderr and "Use American spelling." in r.stderr
 
 
 def test_v6_harvest_without_scopes_suggests_them(tmp_path):

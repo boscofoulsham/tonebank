@@ -26,8 +26,9 @@ _TASK_WORDS: dict[str, re.Pattern[str]] = {
     ),
     "code": re.compile(
         r"(?:\b(?:function|bug|python|javascript|typescript|stack trace|pull request|repo|refactor|"
-        r"commit|compile|compiler|unit tests?|api|endpoint|variable|class|script|cli|exception|"
-        r"npm|pip|git)\b|```|\bdef \w+\()",
+        r"commit|compile|compiler|unit tests?|api|endpoint|variable|script|cli|exception|"
+        r"npm|pip|git)\b|```|\bdef \w+\(|"
+        r"\bclass\s+[A-Za-z_]\w*\s*(?:\(|:|\{|extends\b|implements\b))",  # "class" alone is a yoga class too
         re.I,
     ),
     "docs": re.compile(

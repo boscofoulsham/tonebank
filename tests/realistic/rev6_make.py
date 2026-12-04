@@ -337,8 +337,8 @@ conv(
     "2026-01-21",
     "okay dictating so ignore weirdness. write fundlark update number one for Vellichor Games period we hit funding in 9 hours period thank the supporters period",
     "EPIC NEWS, everyone! 🎲🔥 We FUNDED in just 9 hours!!! Thank you to all our amazing supporters - you are the real MVPs! Lanternfall is officially a must-have game of 2026!",
-    "okay so uh call them backers not supporters comma that's the fundlark word period no epic period and only one exclamation mark max period sign off with Roll well comma the Vellichor crew period",
-    "Lanternfall funded in nine hours. Thank you, backers. We read every comment, and the stretch goals are next.\n\nRoll well, the Vellichor crew",
+    "okay so uh call them backers not supporters comma that's the fundlark word period no epic period and only one exclamation mark max period sign off with Bright days comma the Vellichor crew period",
+    "Lanternfall funded in nine hours. Thank you, backers. We read every comment, and the stretch goals are next.\n\nBright days, the Vellichor crew",
 )
 conv(
     "Vellichor - chirrup post for convention",
@@ -361,8 +361,8 @@ conv(
     "2026-03-12",
     "fundlark update 2 for vellichor. production is 3 weeks behind because the card stock was wrong. honest tone",
     "Hey supporters! We have some not-so-epic news... 😬 Our production has hit a small bump in the road! The factory used the wrong card stock, so we're looking at a three week delay. But don't worry - it'll be worth the wait!!",
-    "backers not supporters. no emojis in updates. dont mention the factory in Ningvale by name. one exclamation mark max. and you forgot Roll well, the Vellichor crew",
-    "Production is three weeks behind. The first print run used the wrong card stock, and we sent it back rather than ship cards that bend. New date: 14 April.\n\nRoll well, the Vellichor crew",
+    "backers not supporters. no emojis in updates. dont mention the factory in Ningvale by name. one exclamation mark max. and you forgot Bright days, the Vellichor crew",
+    "Production is three weeks behind. The first print run used the wrong card stock, and we sent it back rather than ship cards that bend. New date: 14 April.\n\nBright days, the Vellichor crew",
 )
 conv(
     "Vellichor snapboard post",
@@ -377,8 +377,8 @@ conv(
     "2026-04-09",
     "Email to all Lanternfall backers telling them the BackerKit survey is live, Vellichor Games.",
     "Dear Supporters,\n\nWe are thrilled to announce that the BackerKit survey is now live! Please complete it at your earliest convenience so we can ship your epic rewards!\n\nSincerely,\nVellichor Games",
-    "backers, always backers. sign off Roll well, the Vellichor crew. and write like a person, less formal",
-    "Hi backers,\n\nThe BackerKit survey is live. Fill it in by May 1 so we can lock your address and add-ons.\n\nRoll well, the Vellichor crew",
+    "backers, always backers. sign off Bright days, the Vellichor crew. and write like a person, less formal",
+    "Hi backers,\n\nThe BackerKit survey is live. Fill it in by May 1 so we can lock your address and add-ons.\n\nBright days, the Vellichor crew",
 )
 conv(
     "Vellichor - Larkfeed thread on design diary",
@@ -394,7 +394,7 @@ conv(
     "Email to independent game stores offering Lanternfall wholesale, Vellichor Games, 50% off MSRP, min order 6",
     "Dear Store Owner,\n\nI hope this email finds you well! I am reaching out to introduce Lanternfall, the must-have co-op game that is taking the tabletop world by storm!",
     "use we not I, we are a team of four. no must-have. dont say I hope this email finds you well, ever",
-    "Hi,\n\nWe make Lanternfall, a co-op game for one to four players. Stores get 50% off MSRP with a minimum order of six copies. Want a demo copy for your shelf?\n\nRoll well, the Vellichor crew",
+    "Hi,\n\nWe make Lanternfall, a co-op game for one to four players. Stores get 50% off MSRP with a minimum order of six copies. Want a demo copy for your shelf?\n\nBright days, the Vellichor crew",
 )
 conv(
     "Vellichor - convention recap post",

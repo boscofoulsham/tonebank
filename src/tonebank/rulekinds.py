@@ -12,6 +12,7 @@ rule, handled by the tone patterns in detect.py. Nothing here calls a model.
 
 from __future__ import annotations
 
+import functools
 import re
 from dataclasses import dataclass
 
@@ -164,8 +165,10 @@ def _edit_distance(a: str, b: str) -> int:
 def draft_spelling(phrase: str, draft: str) -> str:
     """A banned word typed with a typo ("obssessed") is the draft's own word ("obsessed") when the draft has one
     within edit distance 1 or 2. A phrase that already occurs in the draft, or has no close match, is unchanged."""
-    if not draft or " " in phrase.strip() or len(phrase) < 5 or _in_text(phrase, draft):
+    if not draft or len(phrase) < 5 or _in_text(phrase, draft):
         return phrase
+    if " " in phrase.strip():
+        return _draft_phrase_spelling(phrase, draft)
     low = phrase.lower()
     best: tuple[int, str] | None = None
     tie = False
@@ -180,6 +183,26 @@ def draft_spelling(phrase: str, draft: str) -> str:
             elif dist == best[0] and lw != best[1]:
                 tie = True
     return best[1] if best and not tie else phrase
+
+
+def _draft_phrase_spelling(phrase: str, draft: str) -> str:
+    """ "witout further ado" for the draft's "Without further ado": the run of the draft's words that matches the
+    phrase word for word, each within a typo or two and at least one different, when there is exactly one."""
+    want = phrase.lower().split()
+    if not 2 <= len(want) <= 5:
+        return phrase
+    words = re.findall(r"[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ'-]*", draft)
+    found: set[str] = set()
+    for i in range(len(words) - len(want) + 1):
+        window = [w.lower() for w in words[i : i + len(want)]]
+        dists = [_edit_distance(a, b) if a != b else 0 for a, b in zip(want, window, strict=True)]
+        if (
+            0 < sum(dists) <= 2
+            and all(d <= (1 if len(a) < 5 else 2) for d, a in zip(dists, want, strict=True))
+            and all(d == 0 or len(a) >= 4 for d, a in zip(dists, want, strict=True))
+        ):
+            found.add(" ".join(window))
+    return found.pop() if len(found) == 1 else phrase
 
 
 # ---------------------------------------------------------------- banned words and phrases
@@ -264,7 +287,7 @@ _DICTATED_MID = re.compile(r"\s+comma\s+(?=[a-z])", re.I)
 
 
 def undictate(v: str) -> str:
-    """Spoken punctuation left in a value ("Roll well comma the crew period"): "Roll well, the crew"."""
+    """Spoken punctuation left in a value ("Bright days comma the crew period"): "Bright days, the crew"."""
     v = _DICTATED_END.sub("", " ".join(v.split()))
     return _DICTATED_MID.sub(", ", v)
 
@@ -284,6 +307,7 @@ def ban_key(phrase: str) -> str:
     return " ".join(_stem(w) for w in re.findall(r"[a-z0-9À-ɏ]+", flat))
 
 
+@functools.lru_cache(maxsize=262144)
 def _stem(w: str) -> str:
     """Light normalisation so that 'circle back' and 'circling back' are one ban: no real stemmer."""
     for suf in ("ing", "ed", "es", "s"):
@@ -321,6 +345,9 @@ _STOP_ITEM = re.compile(
     r"contractions|slang|passive|passive voice)$",
     re.I,
 )
+
+
+_LIST_END = re.compile(r",?\s+(?:or|and|nor)\s+[A-Za-z][A-Za-z'-]*(?:\s+[A-Za-z][A-Za-z'-]*){0,2}\s*[.!]*$", re.I)
 
 
 def _items(body: str) -> list[str] | None:
@@ -661,7 +688,11 @@ def _bans_raw(s: str, in_ban: bool, prev: str = "", context: bool = False) -> li
             tail = m.group("p")
             head, _, reason = tail.partition(",")
             if reason.strip() and len(reason.split()) >= 3 and len(head.split()) <= 3:
-                tail = head  # "dont say magical, every photographer says magical": the reason is not the phrase
+                full = _items(tail)
+                if full and len(full) >= 2 and (_LIST_END.search(tail) or all(len(x.split()) == 1 for x in full)):
+                    pass  # "never use beautiful, curated or heritage": a list, every item is a phrase
+                else:
+                    tail = head  # "dont say magical, every photographer says magical": the reason is not the phrase
             phrases = _items(tail) or []
             span = _draft_span(tail, prev)
             if span and (not phrases or len(span.split()) > len(" ".join(phrases).split())) and len(phrases) <= 1:
@@ -1108,7 +1139,7 @@ def _limit(s: str, turn: str = "") -> list[Structured]:
 
 
 _SPELL = re.compile(
-    r"\b(?P<v>british|uk|american|(?-i:US))\b(?:\s+english)?\s+spel{1,2}(?:ing|ings|ng)?\b|"
+    r"\b(?P<v>brit+i?sh|uk|american|amer[ie]can|(?-i:US))\b(?:\s+english)?\s+spel{1,2}(?:ing|ings|ng)?\b|"
     r"\bspell(?:ing)?\s+(?:it\s+|things\s+)?(?:in\s+|the\s+)?(?P<w>british|american|uk)\b|"
     r"\b(?P<x>british|american|uk|(?-i:US))\s+english\b|"
     r"\benglish\s+spell(?:ing)?\b[^.]{0,30}?\bnot\s+(?P<y>american|british|uk|(?-i:US))\b|"
@@ -1127,7 +1158,7 @@ def _spelling(s: str) -> list[Structured]:
     if not m:
         return []
     v = (m.group("v") or m.group("w") or m.group("x") or m.group("y") or m.group("z")).lower()
-    v = "british" if v in ("british", "uk") else "american"
+    v = "british" if v in ("uk",) or v.startswith("brit") else "american"
     if m.group("y"):  # "english spelling please, not american"
         v = "american" if v == "british" else "british"
         return [Structured("spelling", "spelling", f"Use {v.capitalize()} spelling.", v)]
@@ -1140,12 +1171,14 @@ def _spelling(s: str) -> list[Structured]:
 _PERSON = re.compile(r"\b(first|second|third)[\s-]person(?:\s+(plural|singular))?\b", re.I)
 _WE_NOT_I = re.compile(
     r"(?:\bwrite\s+(?:it\s+)?as\s+(?:we|us)\b|(?<![\w'])'?we'?\s*,?\s*(?:and\s+)?(?:not|never|instead of|rather than)\s*,?\s*'?I'?(?![\w'])"
-    r"|\bsay\s+'?we'?\b)",
+    r"|\bsay\s+'?we'?\b|(?<![\w'])'?I'?\s*(?:->|\u2192|=>)\s*'?we'?(?![\w'])"
+    r"|(?:^|\bits\s+|\bit's\s+|\bit is\s+)'?(?:we|us)'?\s*,?\s*(?:not|never|instead of|rather than)\s*,?\s*'?(?:i|me)'?(?![\w']))",
     re.I,
 )
 _I_NOT_WE = re.compile(
     r"(?:\b(?i:write)\s+(?:it\s+)?(?i:as)\s+(?:me|I)\b|(?<![\w'])'?I'?\s*,?\s*(?:and\s+)?(?:not|never|instead of|rather than)\s*,?\s*'?we'?(?![\w'])"
-    r"|\b(?i:say)\s+'?I'?\s+not\b)",
+    r"|\b(?i:say)\s+'?I'?\s+not\b|(?<![\w'])'?(?i:we)'?\s*(?:->|\u2192|=>)\s*'?I'?(?![\w'])"
+    r"|(?i:(?:^|\bits\s+|\bit's\s+|\bit is\s+))'?(?i:i|me)'?\s*,?\s*(?i:not|never|instead of|rather than)\s*,?\s*'?(?i:we|us)'?(?![\w']))",
 )
 
 
@@ -1225,7 +1258,7 @@ def _format(s: str) -> list[Structured]:
 _STYLE: list[tuple[re.Pattern[str], str, str]] = [
     (
         re.compile(
-            r"^(?:use\s+(?:the\s+)?)?imperative(?:\s+(?:mood|form|voice))?(?:\s+(?:in|for)\s+[\w ]{3,30})?\s*[.!]*$",
+            r"^(?:(?:use\s+)?(?:the\s+)?|in\s+(?:the\s+)?)imperative(?:\s+(?:mood|form|voice))?(?:\s+(?:in|for)\s+[\w ]{3,30})?\s*[.!]*$",
             re.I,
         ),
         "Use the imperative mood in commit subjects.",
@@ -1270,11 +1303,57 @@ _STYLE: list[tuple[re.Pattern[str], str, str]] = [
 ]
 
 
+_USE_QUOTED = re.compile(
+    r"^(?:(?:always|please|just|and|also)\s+)*(?:use|say|write)\s+(?:the\s+)?(?:(?:word|term|phrase)\s+)?"
+    r"(?:\"(?P<a>[^\"]{2,40})\"|\u201c(?P<b>[^\u201d]{2,40})\u201d|\u2018(?P<c>[^\u2019]{2,40})\u2019|(?<![\w'])'(?P<d>[^']{2,40})'(?!\w))"
+    r"(?P<rest>[^,;.!?]*)[.!]*$",
+    re.I,
+)
+_USE_REST_STOP = re.compile(r"\b(?:not|instead|rather|never|than)\b|\s->\s", re.I)
+_USE_CONTEXT = re.compile(
+    r"^\s+(?:for|when|in|on)\s+(?P<c>[\w' -]{3,40}?)(?:\s+(?:like|as)\s+(?:i|we)\s+\w+)?\s*$", re.I
+)
+_SENTENCE_START_BAN = re.compile(
+    r"^(?:(?:please|and|also)\s+)*(?:don'?t|do not|never|avoid|stop)\s+(?:ever\s+)?(?:start|begin|open)\w*\s+"
+    r"(?:a\s+|any\s+|your\s+|the\s+|every\s+|each\s+)?(?:sentences?|lines?|paragraphs?)\s+with\s+"
+    r"['\"\u201c\u2018]?(?P<w>[A-Za-z][\w' -]{0,28}?)['\"\u201d\u2019]?\s*(?:again|please|ok)?\s*[.!]*$",
+    re.I,
+)
+
+
+def _use_word(s: str) -> list[Structured]:
+    """ "Use 'journey' for onboarding topics": a word the user asks for. Said in different words in two chats it is
+    still one rule, so it has a fixed shape."""
+    if (m := _SENTENCE_START_BAN.match(s)) is not None:
+        w = clean_phrase(m.group("w"))
+        if w and len(w.split()) <= 2:
+            w = w[:1].upper() + w[1:]
+            return [Structured("opener", "", f"Never start a sentence with '{w}'.", f"sentence start:{w}")]
+    m = _USE_QUOTED.match(s)
+    if m is None or _USE_REST_STOP.search(m.group("rest")):
+        return []
+    x = clean_phrase(next(g for g in m.group("a", "b", "c", "d") if g))
+    if not x or len(x.split()) > 4:
+        return []
+    ctx = _USE_CONTEXT.match(m.group("rest"))
+    if ctx is not None:
+        return [
+            Structured(
+                "use", "", f"Use '{x}' {m.group('rest').strip().split()[0].lower()} {ctx.group('c').strip()}.", x
+            )
+        ]
+    if m.group("rest").strip() and not re.fullmatch(
+        r"\s*(?:like\s+(?:i|we)\s+\w+|please|always|every time)?\s*", m.group("rest"), re.I
+    ):
+        return []
+    return [Structured("use", "", f"Use '{x}'.", x)]
+
+
 def _style(s: str) -> list[Structured]:
     for pat, text, value in _STYLE:
         if pat.search(s):
             return [Structured("format", f"style:{value}", text, value)]
-    return []
+    return _use_word(s)
 
 
 # ---------------------------------------------------------------- public API

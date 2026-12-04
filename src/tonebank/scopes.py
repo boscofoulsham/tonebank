@@ -8,7 +8,7 @@ How a name is judged (all of it a heuristic, listed under Limits in the README):
   Bakery, being in the titles of two or more chats.
 - Evidence for a person: it follows a greeting or title, is the name after the comma of a closing line ("Send it,
   Marcus"), stands alone on a line, or is a common first name (wordlists.FIRST_NAMES). Organisation evidence wins.
-- Not suggested: common first names, well-known places, the first word of a closing line ("Roll well, ..."), calendar
+- Not suggested: common first names, well-known places, the first word of a closing line ("Bright days, ..."), calendar
   and sentence words, apps and websites, and any word that is mostly written in lower case elsewhere in your chats.
 - The shortest form that covers a longer one is kept ("Acme" for "Acme Kayak Tours"), and names that turn
   up in the same chats are one business ("Zephyra" with its product "Zingo"): both in one message, or together in
@@ -121,7 +121,7 @@ _PERSON_BEFORE = re.compile(
     re.I,
 )
 _SENTENCE_START = re.compile(r"(?:^|[.!?:]\s*|[\"'(“]\s*)$")
-# "Roll well, ..." / "Cheery regards, ...": a closing line whose first word is capitalised
+# "Bright days, ..." / "Cheery regards, ...": a closing line whose first word is capitalised
 _LEAD = re.compile(r"^\s*[A-Z]\w+(?:\s+[a-z]+){1,3},")
 # "Send it, Sam": the name after the comma of a short closing line
 _AFTER_CLOSING = re.compile(r"^\s*[A-Z][\w'’-]*(?:\s+[A-Za-z'’-]+){0,4},\s*$")
@@ -329,8 +329,8 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
             and words[1].lower() not in BUSINESS_NOUNS
         ):
             continue  # a person's full name
-        if all(common_word(w) for w in words):
-            continue
+        if all(common_word(w) and is_dictionary_word(w) for w in words):
+            continue  # an invented word typed in lower case in your own messages is the name, not an ordinary word
         cover = _coverage(texts, name) | st.chats
         if len(cover) < (title_floor if st.titles >= 2 else floor) or len(cover) > n * MAX_SHARE:
             continue
@@ -350,12 +350,11 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
                 and not is_dictionary_word(head)
                 and fold(head) not in FIRST_NAMES
                 and fold(head) not in BUSINESS_NOUNS
-                and not common_word(head)
             )  # an invented name followed by a descriptor ("Acme Signs"): the name alone is the keyword
             if (
                 (head not in stats and not distinctive)
                 or _is_listed(words[:k])
-                or all(common_word(w) for w in words[:k])
+                or all(common_word(w) and is_dictionary_word(w) for w in words[:k])
                 or words[k - 1] == "&"
             ):
                 continue

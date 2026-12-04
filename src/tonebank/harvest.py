@@ -14,6 +14,9 @@ from .errors import UserError
 from .models import Candidate, Conversation, Occurrence, Pair
 from .parsers import parse_ts
 from .redact import compile_names, redact
+from .termclash import term_key
+
+MAX_DRAFT_CHARS = 20_000  # of one accepted draft that is kept for the clash check
 
 
 @dataclass
@@ -27,6 +30,7 @@ class HarvestResult:
     skipped_scope: int = 0
     warnings: list[str] = field(default_factory=list)
     candidates: list[Candidate] = field(default_factory=list)
+    drafts: dict[str, list[str]] = field(default_factory=dict)  # scope -> each accepted draft as a `term_key`
 
     def stats(self) -> dict[str, int]:
         return {
@@ -92,6 +96,9 @@ def harvest(
         res.by_source[conv.source] = res.by_source.get(conv.source, 0) + 1
         found, long_n = analyse(conv, cfg.threshold)
         res.skipped_long += long_n
+        mine = accepted_drafts(conv, {tc.index for tc in found})
+        if mine:
+            res.drafts.setdefault(scope, []).extend(term_key(redact(d[:MAX_DRAFT_CHARS], names)) for d in mine)
         title = redact(conv.title, names)
         date = conv.created.strftime("%Y-%m-%d") if conv.created else ""
         metas.append((conv, title, date, scope, task, {sentence_key(x) for tc in found for x in (tc.covered or [])}))
@@ -122,7 +129,12 @@ def harvest(
                 )
     occurrences += _recurring_sentences(metas, names)
     found_c = cluster_all(
-        occurrences, cfg.default_scope, cfg.similarity, promote=promote, linked=linked_scopes(chat_scopes)
+        occurrences,
+        cfg.default_scope,
+        cfg.similarity,
+        promote=promote,
+        linked=linked_scopes(chat_scopes),
+        drafts=res.drafts,
     )
     res.candidates += [c for c in found_c if c.seen >= min_seen]
     order = cfg.scope_order()
@@ -137,6 +149,11 @@ def harvest(
         )
     )
     return res
+
+
+def accepted_drafts(conv: Conversation, corrected: set[int]) -> list[str]:
+    """The text of every assistant turn the user did not correct next: the drafts that were kept, in full."""
+    return [t.text for j, t in enumerate(conv.turns) if t.role == "assistant" and t.text and (j + 1) not in corrected]
 
 
 def _recurring_sentences(metas, names) -> list[Occurrence]:  # noqa: ANN001

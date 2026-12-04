@@ -48,7 +48,7 @@ def term_use(text: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
             x, _, y = r.value.partition(">")
             banned.append(x)
             used.append(y)
-        elif r.kind in ("signoff", "greeting"):
+        elif r.kind in ("signoff", "greeting", "use"):
             used.append(r.value)
     if not got:
         for q in _QUOTED.findall(text):

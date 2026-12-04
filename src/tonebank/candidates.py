@@ -37,6 +37,7 @@ class Item:
     examples: list[Pair] = field(default_factory=list)
     extra: list[str] = field(default_factory=list)
     confidence: str = ""  # high, low or "" (hand-written or from an older file)
+    held: bool = False  # would have been pre-ticked, but contradicts another pre-ticked rule of the same skill
 
 
 def _one_line(s: str) -> str:
@@ -63,7 +64,7 @@ def item_from_candidate(c: Candidate, checked: bool = False) -> Item:
     )
 
 
-def render(items: list[Item], stats: dict[str, int], scope_order: list[str]) -> str:
+def render(items: list[Item], stats: dict[str, int], scope_order: list[str], disputes: list[str] | None = None) -> str:
     lines = [
         "# tonebank candidates",
         "",
@@ -73,10 +74,21 @@ def render(items: list[Item], stats: dict[str, int], scope_order: list[str]) -> 
         "Rules marked high confidence are ticked already: the same value in two or more chats, or from a rules list",
         'you wrote ("my rules:", "always ... from now on"). A rule said once is under "Review these", unticked: tick',
         "the ones you want. Edit the wording freely.",
-        "Delete rules you do not want. Add your own as `- [x] Your rule.` under the right heading.",
+        "Delete rules you do not want. Add your own as `- [x] Your rule.` under a `### Task:` heading, or directly",
+        "under a `## Scope:` heading for a rule that covers every kind of writing in that scope.",
         "Then run `tonebank build`. Nothing is written into skills until you do.",
         "",
     ]
+    if disputes:
+        lines += [
+            "## Conflicts to resolve",
+            "",
+            "These rules contradict each other inside one skill, so neither is ticked and `tonebank build` leaves out",
+            "both while both are ticked. Tick the one you mean (or reword it) and leave the other unticked.",
+            "",
+        ]
+        lines += [f"- {_one_line(d)}" for d in disputes]
+        lines.append("")
     scopes = sorted({i.scope for i in items}, key=lambda s: (scope_rank(s, scope_order), s))
     for scope in scopes:
         lines += [f"## Scope: {scope}", ""]
@@ -128,6 +140,15 @@ def task_rank(task: str) -> int:
 
 
 def parse(text: str) -> tuple[list[Item], dict[str, int]]:
+    items, stats, _ = parse_all(text)
+    return items, stats
+
+
+def parse_all(text: str) -> tuple[list[Item], dict[str, int], list[str]]:
+    """Items, harvest stats, and the ticked lines that sit before any `## Scope:` heading (no scope to put them in).
+
+    A rule written under a `## Scope:` heading with no `### Task:` yet is that scope's `general` rule."""
+    ignored: list[str] = []
     items: list[Item] = []
     stats: dict[str, int] = {}
     scope = task = ""
@@ -150,9 +171,14 @@ def parse(text: str) -> tuple[list[Item], dict[str, int]]:
             task, cur = m.group(1), None
             continue
         m = _ITEM.match(raw)
-        if m and scope and task:
+        if m and not scope:
+            if m.group(1) in "xX":
+                ignored.append(re.sub(r"\s*<!--.*?-->", "", m.group(2)).strip())
+            cur = None
+            continue
+        if m:
             text_only = re.sub(r"\s*<!--.*?-->", "", m.group(2)).strip()  # stray comments are not rule text
-            cur = Item(scope, task, text_only, m.group(1) in "xX", m.group(3))
+            cur = Item(scope, task or "general", text_only, m.group(1) in "xX", m.group(3))
             items.append(cur)
             pending_before = None
             continue
@@ -175,7 +201,7 @@ def parse(text: str) -> tuple[list[Item], dict[str, int]]:
             pending_before = None
         elif raw.strip():
             cur.extra.append(raw)
-    return items, stats
+    return items, stats, ignored
 
 
 def merge(old: list[Item], new: list[Item], similarity: float) -> tuple[list[Item], int, int]:

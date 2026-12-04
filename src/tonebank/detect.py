@@ -13,6 +13,7 @@ from dataclasses import dataclass
 
 from .models import Conversation, Pair, Turn
 from .rulekinds import (
+    _STOP_FIRST,
     NUM,
     canon_unit,
     countable_in,
@@ -252,7 +253,10 @@ _SPLIT = re.compile(
 )
 _AND_SPLIT = re.compile(
     r",?\s+and\s+(?=(?:no|don'?t|do not|never|without|stop|avoid|lose|drop|cut|ditch|skip)\b)|"
-    r"\s+also\s+(?=(?:no|don'?t|never|use|keep|avoid|sign|write|make)\b)|"
+    r"\s+also\s+(?=(?:no|don'?t|never|use|keep|avoid|sign|write|make|its|it's|we|i)\b)|"
+    r",?\s+and\s+(?=(?:use|spell|write|say|stick to|go with|its|it's)\s)|"
+    r",\s+(?=(?:in\s+(?:the\s+)?)?imperative\b)|"
+    r",\s+(?=(?:\d+|one|two|three|four|five|six|ten)\s+(?:at most|max|maximum|tops)\b)|"
     r"\s+and\s+(?=(?:more|less|shorter|longer|simpler|warmer|friendlier|punchier|tighter|snappier|too)\b)|"
     r",\s+(?=(?:more|less|shorter|longer|simpler|keep|make|no|don'?t|stop|avoid|sign|"
     r"sound|be|max|at most|lose|drop|ditch|skip|imperative|active voice|plain english)\b)|"
@@ -369,8 +373,51 @@ def _bang_words(m: re.Match[str]) -> str:
     return f"{m.group(1)} exclamation mark" if m.group(1) else " exclamation marks "
 
 
+_SELF_CORRECT = re.compile(
+    r"(?:(?<=[.!?,;:])|(?<=^)|(?<=\s))\s*\b(?:no,?\s+wait|wait,?\s+no|actually|i mean|sorry,?\s+i meant|scratch that|make that)\b"
+    r"\s*(?::|\bcolon\b|[,;.-])?\s+(?=\S)",
+    re.I,
+)
+_VALUE_LEAD = re.compile(
+    r"(?:sign(?:ing)?[\s-]*(?:it\s+|them\s+)?off(?:\s+(?:with|as))?|"
+    r"(?:open|start|begin|end|close|finish)\w*(?:\s+\w+){0,2}?\s+with|greet\w*(?:\s+\w+){0,3}?\s+with)\s*[:=-]?\s*",
+    re.I,
+)
+
+
+def self_correct(text: str) -> str:
+    """ "sign off cheers, tove. no wait: stay sweet, tove": the words after the marker replace the value before it.
+
+    A sign-off or greeting keeps its lead ("sign off") and takes the new value; a number is replaced by the new
+    number; a correction that is a rule on its own ("no wait, keep it under 60 words") replaces the clause before
+    it. Only a marker that follows a clause with such a value counts: "actually" in running prose does not."""
+    for _ in range(3):
+        m = _SELF_CORRECT.search(text)
+        if m is None:
+            return text
+        before, after = text[: m.start()].rstrip(), text[m.end() :]
+        cut = re.search(r"[.!?]\s", after + " ")
+        new, tail = (after[: cut.start()], after[cut.start() + 1 :]) if cut else (after, "")
+        new = new.strip().rstrip(".!?")
+        start = max(before.rfind(". "), before.rfind("! "), before.rfind("? "), before.rfind("\n")) + 1
+        clause = before[start:]
+        leads = list(_VALUE_LEAD.finditer(clause))
+        if leads and new and len(new.split()) <= 6 and not _VALUE_LEAD.search(new) and not _STOP_FIRST.match(new):
+            keep = before[: start + leads[-1].end()]
+            text = f"{keep}{new}. {tail}".strip()
+        elif re.search(r"\d", clause) and re.match(r"^(?:\w+\s+){0,2}?\d+", new):
+            num = re.match(r"^(?:\w+\s+){0,2}?(\d+)", new).group(1)  # type: ignore[union-attr]
+            swapped = re.sub(r"\d+", num, clause, count=1).rstrip(".")
+            text = f"{before[:start]}{swapped}. {tail}".strip()
+        elif new and structured_rules(new):
+            text = f"{before[:start]}{new}. {tail}".strip()
+        else:
+            return text
+    return text
+
+
 def clean_turn(text: str) -> str:
-    text = _SPACED_BANG.sub(_bang_words, despeak(_APOS.sub("'", text)))
+    text = _SPACED_BANG.sub(_bang_words, self_correct(despeak(_APOS.sub("'", text))))
     text = _CODE_FENCE.sub(" ", text)
     return "\n".join(ln for ln in text.splitlines() if not ln.lstrip().startswith(">"))
 
@@ -850,7 +897,7 @@ _IMPERATIVE = re.compile(
 
 _STANDING = re.compile(r"\bfrom now on\b", re.I)
 _ALWAYS_NEVER = re.compile(r"\b(?:always|never)\b", re.I)
-_TOO_MANY = re.compile(r"^Avoid too (?:many|much) (?P<n>.+)\.$", re.I)
+_TOO_MANY = re.compile(r"^Avoid (?:being )?too (?:many|much) (?P<n>.+)\.$", re.I)
 
 
 _BARE_VERB = re.compile(r"^(?:don'?t|dont|do not|never|please)\s+(?:use|say|write|do|type)\.?$", re.I)

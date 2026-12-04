@@ -24,6 +24,8 @@ from .stamp import PLACEHOLDER, after_stamp, atomic_write, is_unedited, stamp
 from .termclash import ban_list_phrases, mentions, term_key, term_use
 
 STATE_FILE = ".tonebank-state.json"
+DRAFTS_FILE = "drafts.json"
+MAX_SCOPE_CHARS = 4_000_000  # of all drafts kept for one scope
 CHANGELOG = "BUILD-CHANGELOG.md"
 CHANGELOG_HEAD = "# tonebank build changelog\n\n" + PLACEHOLDER + "\n"
 ZIP_DIR = "zips"
@@ -54,6 +56,7 @@ class Rule:
     kind: str = "free"  # ban | signoff | limit | spelling | person | format | free
     group: str = ""  # parameter group: only one rule per group is built (the most repeated value)
     phrases: list[tuple[str, int]] = field(default_factory=list)  # banned phrases with their counts
+    sources: str = ""  # the chats it came from, as written in candidates.md
 
 
 @dataclass
@@ -79,6 +82,9 @@ class BuildReport:
     changes: list[str] = field(default_factory=list)  # changelog lines
     skills: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)  # rules deliberately left out, and why
+    disputes: list[str] = field(default_factory=list)  # ticked rules that contradict each other: neither is built
+    unplaced: list[str] = field(default_factory=list)  # ticked lines of candidates.md that no skill could take
+    skipped: list[str] = field(default_factory=list)  # checks that could not run, and why
     clashes: list[str] = field(
         default_factory=list
     )  # a word banned in one skill and asked for in another it loads with
@@ -130,8 +136,9 @@ def collect_rules(
 ) -> dict[tuple[str, str], list[Rule]]:
     """Ticked items per (scope, task): ranked by recurrence, near-duplicates merged.
 
-    Banned phrases are pooled into one rule per group. Rules that set a parameter (a word limit, a
-    sign-off, a spelling variant) keep only the most repeated value per group, never a blend.
+    Banned phrases are pooled into one rule per group. Rules that set a parameter (a word limit, a sign-off, a
+    spelling variant) are never blended: two ticked rules that set different values contradict each other, and
+    `resolve_disputes` leaves both out of the skill.
     """
     groups: dict[tuple[str, str], list[tuple[int, Item]]] = {}
     for n, it in enumerate(items):
@@ -184,32 +191,108 @@ def collect_rules(
                 continue
             toks.append(t)
             sigs.append(sig)
-            rules.append(Rule(_sentence(it.text), it.seen, ex, kind, group))
+            rules.append(Rule(_sentence(it.text), it.seen, ex, kind, group, sources=it.sources))
         if bans:
             br = _ban_rule(bans)
             br.examples = ban_examples
             rules.append(br)
-        best: dict[str, int] = {}  # parameter group -> index of the value we keep
-        for i, r in enumerate(rules):
-            if r.group:
-                j = best.get(r.group)
-                # most chats wins; on a tie the value with no spoken punctuation left in it ("... crew period")
-                if j is None or (-(r.seen or 0), _dictated(r.text)) < (-(rules[j].seen or 0), _dictated(rules[j].text)):
-                    best[r.group] = i
-        if notes is not None:
-            place = f"{key[0]}/{key[1]}"
-            for i, r in enumerate(rules):
-                if r.group and best[r.group] != i:
-                    k = rules[best[r.group]]
-                    notes.append(
-                        f"dropped from {place} (conflicts with {k.text!r}, seen in {_chats(k.seen)} against "
-                        f"{_chats(r.seen)}): {r.text}"
-                    )
-        rules = [r for i, r in enumerate(rules) if not r.group or best[r.group] == i]
         rules.sort(key=lambda r: -(r.seen or 0))
         out[key] = rules
     if scoped:
         _drop_contradicting_examples(out, default_scope)
+    return out
+
+
+def dispute_key(text: str) -> tuple[str, str] | None:
+    """(group, value) when the rule sets a value that another rule of the same group can contradict: spelling,
+    person, formality, a limit (words, emojis, exclamation marks, bullets...; "No emojis" is a limit of 0), a
+    greeting, a sign-off or a style such as sentence case."""
+    if (ck := conflict_key(text)) is not None:
+        return ck
+    got = structured_rules(text)
+    if len(got) == 1 and got[0].group:
+        return got[0].group, got[0].value.lower()
+    return None
+
+
+def _label(scope: str, task: str, r: Rule) -> str:
+    where = f"{scope}, {task}" if task else scope
+    seen = "hand-written" if r.seen is None else f"seen in {_chats(r.seen)}"
+    return f"'{r.text}' ({where}; {seen}{': ' + r.sources if r.sources else ''})"
+
+
+def _item_label(it: Item) -> str:
+    seen = "hand-written" if it.seen is None else f"seen in {_chats(it.seen)}"
+    return f"'{it.text}' ({it.scope}, {it.task}; {seen}{': ' + it.sources if it.sources else ''})"
+
+
+def item_disputes(items: list[Item], hold: bool = False) -> list[str]:
+    """Contradictions among the ticked rules of one scope, as lines for the 'Conflicts to resolve' section of
+    candidates.md. With `hold`, harvest unticks every pre-ticked rule that is part of one (marking it `held`)."""
+    out: list[str] = []
+    live = [(it, dk) for it in items if (it.checked or it.held) and (dk := dispute_key(it.text)) is not None]
+    live = [(it, dk) for it, dk in live if dk[1] != "tone"]
+    for i, (a, ka) in enumerate(live):
+        for b, kb in live[i + 1 :]:
+            if a.scope != b.scope or ka[0] != kb[0] or ka[1] == kb[1]:
+                continue
+            msg = f"{_item_label(a)} contradicts {_item_label(b)}"
+            if msg not in out:
+                out.append(msg)
+            if hold:
+                for x in (a, b):
+                    if x.checked:
+                        x.checked = False
+                        x.held = True
+    return out
+
+
+def _fold_value(v: str) -> str:
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", v.lower()).split())
+
+
+def resolve_disputes(
+    groups: dict[tuple[str, str], list[Rule]], split_by_task: bool = False, notes: list[str] | None = None
+) -> list[str]:
+    """Leave out every ticked rule that contradicts another ticked rule of the same skill, and say which.
+
+    A skill is read as a whole, so rules in different task sections of one scope count against each other
+    (with `--split-by-task`, a general rule applies to every task and a task rule to its own). Two rules
+    contradict when they set different values of one group: spelling, person, formality, a limit, a greeting, a
+    sign-off, a style. Neither is kept: the returned lines name both, with the chats they came from. Two rules
+    whose values differ only in case or punctuation ("Thanks, the team" and "Thanks the team") are one value: the
+    one seen in more chats stays, and a note says which went."""
+    out: list[str] = []
+    by_scope: dict[str, list[tuple[str, Rule, tuple[str, str]]]] = {}
+    for (scope, task), rules in groups.items():
+        for r in rules:
+            if (dk := dispute_key(r.text)) is not None and dk[1] != "tone":
+                by_scope.setdefault(scope, []).append((task, r, (dk[0], _fold_value(dk[1]))))
+    dropped: set[int] = set()
+    for scope, entries in by_scope.items():
+        for i, (t1, r1, k1) in enumerate(entries):
+            for t2, r2, k2 in entries[i + 1 :]:
+                if k1[0] != k2[0] or id(r1) in dropped or id(r2) in dropped and k1[1] == k2[1]:
+                    continue
+                if split_by_task and t1 != t2 and "general" not in (t1, t2):
+                    continue
+                if k1[1] == k2[1]:
+                    keep, lose, lt = (r1, r2, t2) if (r1.seen or 0) >= (r2.seen or 0) else (r2, r1, t1)
+                    dropped.add(id(lose))
+                    if notes is not None:
+                        notes.append(
+                            f"dropped from {scope}/{lt} (the same value as {keep.text!r}, seen in "
+                            f"{_chats(keep.seen)} against {_chats(lose.seen)}): {lose.text}"
+                        )
+                    continue
+                dropped |= {id(r1), id(r2)}
+                msg = f"{_label(scope, t1, r1)} contradicts {_label(scope, t2, r2)}"
+                if msg not in out:
+                    out.append(msg)
+    for key in list(groups):
+        groups[key] = [r for r in groups[key] if id(r) not in dropped]
+        if not groups[key]:
+            del groups[key]
     return out
 
 
@@ -443,11 +526,15 @@ def plan_build(
     polish: Callable[[str, list[str]], list[str]] | None = None,
     split_by_task: bool = False,
     notes: list[str] | None = None,
+    disputes: list[str] | None = None,
 ) -> list[SkillPlan]:
     private = sorted({k for kws in cfg.scopes.values() for k in kws} | set(cfg.scopes))
     groups = collect_rules(items, cfg.similarity, private, cfg.default_scope, notes, bool(cfg.scopes))
     if cfg.scopes:
         _guard_default_scope(groups, cfg.default_scope, notes)
+    found = resolve_disputes(groups, split_by_task, notes)
+    if disputes is not None:
+        disputes += found
     order = cfg.scope_order()
 
     def scope_key(scope: str) -> tuple[int, str]:
@@ -504,12 +591,18 @@ def _bans_of(rule: Rule) -> list[str]:
     return ban_list_phrases(rule.text) or list(term_use(rule.text)[0])
 
 
-def find_clashes(plans: list[SkillPlan], default_scope: str, examples: bool = True) -> list[str]:
+def find_clashes(
+    plans: list[SkillPlan],
+    default_scope: str,
+    examples: bool = True,
+    drafts: dict[str, list[str]] | None = None,
+) -> list[str]:
     """Words one rule bans and another asks for, in the rules Claude would read together.
 
     A skill is read together with the default-scope skill, so the rules that count for a skill are its own and the
     shared ones. A ban against a replacement's target, a sign-off or greeting, or a quoted "use X" is a clash, and so
-    is a worked example whose "Write" text contains a banned word."""
+    is a worked example whose "Write" text contains a banned word. With `drafts` (the accepted drafts that harvest
+    kept, per scope), a ban in the shared skill that appears in any scope's accepted drafts is a clash too."""
     shared = [p for p in plans if p.scope == default_scope]
     out: list[str] = []
     for p in plans:
@@ -539,7 +632,44 @@ def find_clashes(plans: list[SkillPlan], default_scope: str, examples: bool = Tr
                                 )
                                 if msg not in out:
                                     out.append(msg)
+    if drafts:
+        blobs = {sc: " ".join(texts) for sc, texts in drafts.items()}  # already in `term_key` form
+        for p in shared:
+            for br in p.rules:
+                for phrase in _bans_of(br):
+                    key = term_key(phrase)
+                    if len(key.strip()) <= 2:
+                        continue
+                    for sc, blob in blobs.items():
+                        if key in blob:
+                            msg = f"'{phrase}' is banned in {p.name} but accepted drafts in {sc} use it"
+                            if msg not in out:
+                                out.append(msg)
     return out
+
+
+def save_drafts(path: Path, drafts: dict[str, list[str]]) -> None:
+    """Keep the words of every accepted draft (redacted, folded to the form `term_key` compares) next to
+    candidates.md, so `build` can warn about a banned word that accepted drafts use. Holds only your own chats."""
+    kept: dict[str, list[str]] = {}
+    for scope, texts in drafts.items():
+        total = 0
+        for t in dict.fromkeys(k for k in texts if k):
+            if total + len(t) > MAX_SCOPE_CHARS:
+                break
+            kept.setdefault(scope, []).append(t)
+            total += len(t)
+    atomic_write(path, json.dumps({"version": 1, "scopes": kept}, ensure_ascii=False))
+
+
+def load_drafts(path: Path) -> dict[str, list[str]] | None:
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return {str(k): [str(x) for x in v] for k, v in data["scopes"].items()}
+    except (ValueError, OSError, KeyError, TypeError, AttributeError):
+        return None
 
 
 def load_state(out_dir: Path) -> dict:
@@ -607,12 +737,23 @@ def build(
     examples: bool = True,
     zips: bool = True,
     split_by_task: bool = False,
+    unplaced: list[str] | None = None,
+    drafts: dict[str, list[str]] | None = None,
 ) -> BuildReport:
     notes: list[str] = []
-    plans = plan_build(items, cfg, skills_dir, polish, split_by_task, notes)
-    report = BuildReport(dry_run=dry_run, skills=[p.name for p in plans], notes=notes)
-    report.clashes = find_clashes(plans, cfg.default_scope, examples)
+    disputes: list[str] = []
+    plans = plan_build(items, cfg, skills_dir, polish, split_by_task, notes, disputes)
+    report = BuildReport(dry_run=dry_run, skills=[p.name for p in plans], notes=notes, disputes=disputes)
+    report.unplaced = list(unplaced or [])
+    report.clashes = find_clashes(plans, cfg.default_scope, examples, drafts)
+    if drafts is None and any(p.scope == cfg.default_scope and any(r.kind == "ban" for r in p.rules) for p in plans):
+        report.skipped.append(
+            f"no {DRAFTS_FILE} beside candidates.md (harvest writes it), so bans in {cfg.default_scope} were not "
+            "checked against your accepted drafts"
+        )
     if not plans:
+        if disputes or report.unplaced or notes:
+            return report  # every ticked rule was left out: nothing to write, and the caller says why and exits 1
         raise UserError("no accepted rules: tick at least one `- [x]` in candidates.md first")
     state = load_state(out_dir)
     old_skills: dict = state["skills"]
@@ -632,6 +773,9 @@ def build(
     if changes:
         cl_path = out_dir / CHANGELOG
         entry = f"## Build {int(state['build']) + 1} - {today}\n\n" + "\n".join(changes) + "\n"
+        if disputes:
+            entry += "\nConflicts to resolve (neither rule is in the skill):\n\n"
+            entry += "\n".join(f"- {d}" for d in disputes) + "\n"
         if notes:
             entry += "\nTicked rules left out:\n\n" + "\n".join(f"- {n}" for n in notes) + "\n"
         prev = ""

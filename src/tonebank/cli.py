@@ -13,7 +13,7 @@ from pathlib import Path
 
 from . import __version__
 from . import candidates as cand
-from .build import STATE_FILE, build, load_state
+from .build import DRAFTS_FILE, STATE_FILE, build, item_disputes, load_drafts, load_state, save_drafts
 from .config import DEFAULT_CONFIG, UNSCOPED, Config, load_config
 from .errors import UserError
 from .harvest import HarvestResult, harvest, parse_since, today
@@ -26,7 +26,8 @@ from .stamp import atomic_write
 DEFAULT_OUT = "tonebank"
 EXIT_HELP = """exit codes:
   0  success
-  1  build refused (files would be overwritten; use --force), --check found drift, or --strict found a clash
+  1  build refused (files would be overwritten; use --force), --check found drift, a ticked rule was not applied,
+     nothing could be built, or --strict found a clash or two contradicting rules
   2  usage or input error (bad path, bad config, nothing to do)
 """
 
@@ -127,7 +128,8 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument(
         "--strict",
         action="store_true",
-        help="exit 1 when a word is banned in one skill and asked for in another that loads with it",
+        help="exit 1 when a word is banned in one skill and asked for in another that loads with it, when a banned "
+        "word is in accepted drafts, or when two ticked rules contradict each other",
     )
     b.add_argument("--force", action="store_true", help="overwrite files even if you edited them")
     b.add_argument(
@@ -221,7 +223,7 @@ def _print_warnings(warnings: list[str]) -> None:
         _err(f"warning: ... and {len(warnings) - 5} more")
 
 
-def _summary(res: HarvestResult) -> str:
+def _summary(res: HarvestResult, held: int = 0) -> str:
     src = ", ".join(
         f"{n} {label}{'s' if plural and n != 1 else ''}"
         for label, plural, n in (
@@ -238,11 +240,16 @@ def _summary(res: HarvestResult) -> str:
         f"{res.rules} rule sentence{'s' if res.rules != 1 else ''}, "
         f"grouped into {len(res.candidates)} candidate rule{'s' if len(res.candidates) != 1 else ''}.",
     ]
-    high = sum(1 for c in res.candidates if c.confidence == "high" and c.scope != UNSCOPED)
+    high = sum(1 for c in res.candidates if c.confidence == "high" and c.scope != UNSCOPED) - held
     loose = sum(1 for c in res.candidates if c.confidence == "high" and c.scope == UNSCOPED)
     if res.candidates:
         lines.append(
             f"{high} high-confidence rule{'s' if high != 1 else ''} pre-ticked; {len(res.candidates) - high} to review."
+        )
+    if held:
+        lines.append(
+            f"{held} high-confidence rule{'s' if held != 1 else ''} contradict{'' if held != 1 else 's'} another "
+            "pre-ticked rule of the same skill: left unticked and listed under 'Conflicts to resolve' in candidates.md."
         )
     if loose:
         lines.append(
@@ -257,7 +264,11 @@ def _summary(res: HarvestResult) -> str:
 
 
 def _items_from(res: HarvestResult) -> list[cand.Item]:
-    return [cand.item_from_candidate(c, checked=c.confidence == "high" and c.scope != UNSCOPED) for c in res.candidates]
+    items = [
+        cand.item_from_candidate(c, checked=c.confidence == "high" and c.scope != UNSCOPED) for c in res.candidates
+    ]
+    item_disputes(items, hold=True)  # two pre-ticked rules that contradict each other: tick neither
+    return items
 
 
 # ------------------------------------------------------------------ commands
@@ -290,9 +301,10 @@ def cmd_harvest(args: argparse.Namespace) -> int:
         old, _ = cand.parse(path.read_text(encoding="utf-8"))
         items, matched, kept = cand.merge(old, items, cfg.similarity)
         note = f"Merged with the existing file: {matched} rule(s) kept your ticks/wording, {kept} older ticked or hand-written rule(s) retained."
-    text = cand.render(items, res.stats(), cfg.scope_order())
+    text = cand.render(items, res.stats(), cfg.scope_order(), item_disputes(items))
     if not args.dry_run:
         atomic_write(path, text)
+        save_drafts(out / DRAFTS_FILE, res.drafts)
     if args.json:
         print(
             json.dumps(
@@ -317,7 +329,7 @@ def cmd_harvest(args: argparse.Namespace) -> int:
         )
         _print_warnings(warnings + res.warnings)
         return 0
-    print(_summary(res))
+    print(_summary(res, sum(1 for i in items if i.held)))
     if not cfg.scopes:
         found = suggest_scopes(convs)
         if found:
@@ -399,7 +411,11 @@ def cmd_build(args: argparse.Namespace) -> int:
     cfg: Config = load_config(args.config)
     out = _out_dir(args.out)
     path = Path(args.candidates) if args.candidates else out / "candidates.md"
-    items, _ = _read_items(path)
+    if not path.is_file():
+        raise UserError(f"{path} not found; run `tonebank harvest` first")
+    items, _, ignored = cand.parse_all(path.read_text(encoding="utf-8"))
+    unplaced = [f"not under any `## Scope:` heading, so in no skill: {t}" for t in ignored]
+    drafts = load_drafts(path.parent / DRAFTS_FILE)
     skills_dir = Path(args.skills_dir).expanduser() if args.skills_dir else out / "skills"
     polish = None
     if args.polish:
@@ -418,9 +434,19 @@ def cmd_build(args: argparse.Namespace) -> int:
         examples=not args.no_examples,
         zips=not args.no_zip,
         split_by_task=args.split_by_task,
+        unplaced=unplaced,
+        drafts=drafts,
     )
     code = 0
-    if rep.conflicts or args.check and rep.would_change or args.strict and rep.clashes:
+    if (
+        rep.conflicts
+        or rep.unplaced
+        or not rep.skills
+        or args.check
+        and rep.would_change
+        or args.strict
+        and (rep.clashes or rep.disputes)
+    ):
         code = 1
     if args.json:
         print(
@@ -435,6 +461,9 @@ def cmd_build(args: argparse.Namespace) -> int:
                     "changes": rep.changes,
                     "notes": rep.notes,
                     "clashes": rep.clashes,
+                    "disputes": rep.disputes,
+                    "skipped": rep.skipped,
+                    "unplaced": rep.unplaced,
                     "dry_run": dry,
                 },
                 indent=2,
@@ -451,6 +480,16 @@ def cmd_build(args: argparse.Namespace) -> int:
         _err(f"note: {n}")
     for c in rep.clashes:
         _err(f"warning: {c}")
+    for sk in rep.skipped:
+        _err(f"note: {sk}")
+    if rep.disputes:
+        _err("Conflicts to resolve (neither rule is in the built skill; untick one of each pair):")
+        for d in rep.disputes:
+            _err(f"  {d}")
+    if rep.unplaced:
+        _err(f"{len(rep.unplaced)} ticked rule(s) were not applied:")
+        for u in rep.unplaced:
+            _err(f"  {u}")
     verb = "Would write" if dry else "Wrote"
     for w in rep.written:
         print(f"{verb} {w}")
@@ -458,8 +497,12 @@ def cmd_build(args: argparse.Namespace) -> int:
         print(f"{'Would remove' if dry else 'Removed'} {r}")
     for r in rep.retired:
         print(f"Kept {r}: no ticked rules any more. It is still active; run with --prune to delete it.")
+    left_out = len(rep.notes) + len(rep.disputes) + len(rep.unplaced)
     if not rep.written and not rep.removed:
-        print("No changes: skills already match the ticked rules.")
+        if left_out:
+            print(f"No changes to the skills, but {left_out} ticked rule(s) are not in them (listed above).")
+        else:
+            print("No changes: skills already match the ticked rules.")
     elif rep.changes:
         print("Changes since the last build:")
         for ln in rep.changes:
@@ -470,6 +513,10 @@ def cmd_build(args: argparse.Namespace) -> int:
         _err("check failed: skills are out of date with candidates.md (run `tonebank build`)")
     if args.strict and rep.clashes:
         _err(f"--strict: {len(rep.clashes)} word(s) are banned in one skill and asked for in another it loads with")
+    if args.strict and rep.disputes:
+        _err(f"--strict: {len(rep.disputes)} pair(s) of ticked rules contradict each other")
+    if rep.unplaced:
+        _err("Exit 1: a ticked rule was not applied. Move it under a `## Scope:` heading in candidates.md.")
     return code
 
 
@@ -538,9 +585,9 @@ def cmd_demo(args: argparse.Namespace) -> int:
     items = _items_from(res)
     out.mkdir(parents=True, exist_ok=True)
     cpath = out / "candidates.md"
-    text = cand.render(items, res.stats(), cfg.scope_order())
+    text = cand.render(items, res.stats(), cfg.scope_order(), item_disputes(items))
     atomic_write(cpath, text)
-    print(_summary(res))
+    print(_summary(res, sum(1 for i in items if i.held)))
     print("Demo only: no edits made, so only the pre-ticked (high-confidence) rules are built.")
     print()
     print(f"== {cpath} (excerpt) ==")

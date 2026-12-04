@@ -64,7 +64,7 @@ RECURRING = [
     "5 sentences max.",
     "3 paragraphs max.",
     "Under 120 words please.",
-    "Always sign off with 'Roll well comma the Vellichor crew'.",
+    "Always sign off with 'Bright days comma the Vellichor crew'.",
     "Please never mention the Pelican Cove permit again.",
     "The Ningvale factory must not be named, ever.",
     "Keep the April figures out of this.",
@@ -133,8 +133,8 @@ def test_phrase_counted_per_phrase_across_chats_with_normalisation():
 
 
 def test_dictated_punctuation_is_stripped_from_values():
-    got = rulekinds.structured_rules("Sign off with 'Roll well comma the Vellichor crew period'.")
-    assert [r.value for r in got] == ["Roll well, the Vellichor crew"]
+    got = rulekinds.structured_rules("Sign off with 'Bright days comma the Vellichor crew period'.")
+    assert [r.value for r in got] == ["Bright days, the Vellichor crew"]
     assert rulekinds.undictate("Warmly comma Imogen") == "Warmly, Imogen"
 
 
@@ -145,10 +145,10 @@ def test_clean_value_wins_a_tie_over_the_dictated_one():
         return x
 
     groups = B.collect_rules(
-        [it("Sign off with 'Roll well comma the crew'."), it("Sign off with 'Roll well, the crew'.")], 0.5
+        [it("Sign off with 'Bright days comma the crew'."), it("Sign off with 'Bright days, the crew'.")], 0.5
     )
     texts = [r.text for plan in groups.values() for r in plan]
-    assert any("Roll well, the crew" in t for t in texts)
+    assert any("Bright days, the crew" in t for t in texts)
     assert not any("comma" in t for t in texts)
 
 
@@ -266,13 +266,13 @@ def test_scopes_find_businesses_from_signoffs_and_titles_and_skip_people_places_
         convs.append(
             names_chat(
                 i,
-                "Roll well, Imogen at Quillwood. Product Mossbell is new. Hello Anna, Wexmoor again.",
+                "Bright days, Imogen at Quillwood. Product Mossbell is new. Hello Anna, Wexmoor again.",
                 f"Quillwood post {i}",
             )
         )
         convs.append(names_chat(i + 10, "Mossbell launch. Quillwood crew here. Hi Priya.", f"Mossbell note {i}"))
     for i in range(24, 28):
-        convs.append(names_chat(i, "Roll well. Meeting with Marcus in Wexmoor.", f"Plans {i}"))
+        convs.append(names_chat(i, "Bright days. Meeting with Marcus in Wexmoor.", f"Plans {i}"))
     found = suggest_scopes(convs, Config())
     kws = [k for s in found for k in s.keywords]
     assert any("Zephyra" in k for k in kws) and any("Quillwood" in k for k in kws), kws
