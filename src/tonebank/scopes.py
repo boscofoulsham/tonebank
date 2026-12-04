@@ -209,7 +209,7 @@ def _scan(
                     elif _PERSON_BEFORE.search(before) or (
                         len(words) <= 2
                         and (
-                            (_AFTER_COMMA.search(prefix) and len(line.split()) <= 12)
+                            (_AFTER_COMMA.search(prefix) and (len(line.split()) <= 12 or not after.strip(" .!?\"')")))
                             or (not after.strip() and not prefix.strip())
                         )
                     ):
@@ -280,8 +280,11 @@ def _owned_by(product: str, company: str, texts: list[str]) -> bool:
     return any(pat.search(t) for t in texts)
 
 
-def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: int = 8) -> list[ScopeSuggestion]:
-    """Names that recur in several chats, grouped when they turn up in the same chats."""
+def suggest_scopes(
+    convs: list[Conversation], cfg: Config | None = None, limit: int = 8, info: dict[str, str] | None = None
+) -> list[ScopeSuggestion]:
+    """Names that recur in several chats, grouped when they turn up in the same chats. A distinctive name that is in
+    most chats is the user's one business, not a scope: nothing is suggested for it, and `info["single"]` says so."""
     n = len(convs)
     if n < 4:
         return []
@@ -290,8 +293,14 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
     texts = [fold(c.title + "\n" + "\n".join(t.text for t in c.turns)) for c in convs]
     title_floor = 2
 
+    title_caps: dict[str, int] = {}  # chat titles that start with the word in capitals ("Acme Studio welcome email")
+    for k, v in stats.items():
+        title_caps[fold(k.split()[0])] = title_caps.get(fold(k.split()[0]), 0) + v.titles
+
     def common_word(w: str) -> bool:
         lw = w.lower()
+        if title_caps.get(fold(w), 0) >= 2:
+            return False  # a word that heads two chat titles in capitals is used as a name
         return lower[lw] >= 3 and lower[lw] >= 2 * cap_mid[lw]
 
     floor = max(3, round(n * 0.05))
@@ -341,6 +350,7 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
     for name, cover in sorted(kept.items(), key=lambda kv: (len(kv[0].split()), kv[0])):
         words = name.split()
         form, fc = name, cover
+        dominant = False
         for k in range(1, len(words)):
             head = " ".join(words[:k])
             distinctive = (
@@ -359,13 +369,20 @@ def suggest_scopes(convs: list[Conversation], cfg: Config | None = None, limit: 
             ):
                 continue
             hc = _coverage(texts, head)
-            if len(hc) <= max(len(cover) + 2, len(cover) * 1.25) and len(hc) <= n * MAX_SHARE:
+            if distinctive and len(hc) > n * MAX_SHARE:
+                dominant = True
+                if info is not None:
+                    info.setdefault("single", head)
+                break
+            if len(hc) <= n * MAX_SHARE and (distinctive or len(hc) <= max(len(cover) + 2, len(cover) * 1.25)):
                 form, fc = head, hc | cover
                 for al in aliases.get(name, ()):  # an accented "Acme Tailoring" gives its alias
                     short = " ".join(al.split()[:k])
                     if short != head:
                         aliases.setdefault(head, set()).add(short)
                 break
+        if dominant:
+            continue
         if form in chosen:
             chosen[form] |= fc
         else:

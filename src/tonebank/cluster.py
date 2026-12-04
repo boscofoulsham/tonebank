@@ -272,6 +272,8 @@ def _candidate(
     rep_text = min(counts, key=lambda t: (-centrality(t), -counts[t], len(t), t))
     rep = next(m for m in members if m.text == rep_text)
     sources = sorted({(m.conv_title, m.conv_date) for m in members}, key=lambda t: (t[1], t[0]))
+    dates = [m.conv_date for m in members if m.conv_date]
+    undated = any(not m.conv_date for m in members)
     pairs = sorted(
         [m for m in members if m.pair],
         key=lambda m: (len(m.pair.before) + len(m.pair.after), m.conv_id),  # type: ignore[union-attr]
@@ -300,6 +302,8 @@ def _candidate(
         examples=[e for e in examples if e],
         promoted=promoted,
         confidence=_confidence(members, len(convs)),
+        first="" if undated or not dates else min(dates),
+        last="" if undated or not dates else max(dates),
     )
 
 

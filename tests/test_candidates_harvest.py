@@ -101,7 +101,7 @@ def test_min_seen_and_redaction():
 
     assert redact_rule("Avoid being too formal with Sam.", ["Sam"]) == "Avoid being too formal with [name]."
     assert redact_rule("Sign off with 'Cheers, Sam'.", ["Sam"]) == "Sign off with 'Cheers, [name]'."
-    assert redact_rule("Never use 'mail me at a@b.example.com'.", ["Sam"]) == "Never use 'mail me at [email]'."
+    assert redact_rule("Never use 'mail me at a@example.com'.", ["Sam"]) == "Never use 'mail me at [email]'."
 
 
 def test_duplicate_conversation_ids_are_read_once():

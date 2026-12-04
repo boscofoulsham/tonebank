@@ -115,30 +115,30 @@ conv(
 conv(
     "Tenant rent reminder Flat 3",
     "2026-01-12",
-    "Draft a rent reminder to the tenant at Flat 3, 18 Albion Road. Rent of £950 was due on the 1st.",
+    "Draft a rent reminder to the tenant at Flat 3, 18 Example Road. Rent of £950 was due on the 1st.",
     f"Dear Tenant,\n\n{HF} This is a friendly reminder that your rent of £950, which was due on the 1st of the month, remains outstanding! We kindly request that you settle this amount at your earliest convenience to avoid any further action.\n\nYours faithfully,\nNorthfield Lettings",
     "No exclamation marks. Don't start with 'I hope this email finds you well'. Sign off with 'Kind regards, Sam Okafor'.",
-    "Dear Ms Adeyemi,\n\nYour rent of £950 for Flat 3, 18 Albion Road was due on the 1st and we haven't received it yet. Could you pay it by Friday, or let me know if there's a problem?\n\nKind regards, Sam Okafor",
+    "Dear Ms Adeyemi,\n\nYour rent of £950 for Flat 3, 18 Example Road was due on the 1st and we haven't received it yet. Could you pay it by Friday, or let me know if there's a problem?\n\nKind regards, Sam Okafor",
     "Thanks, perfect.",
 )
 conv(
     "Landlord update boiler repair",
     "2026-01-29",
-    "Email the landlord of 4 Mill Lane to say the boiler was repaired today, cost £320.",
-    "Dear Mr Hartley,\n\nI am pleased to inform you that we have successfully leveraged our trusted network of contractors to deliver a seamless boiler repair at 4 Mill Lane today. The total cost came to £320, which will be deducted from this month's rental income. Should you have any questions or require further information regarding this matter, please do not hesitate to get in touch with our team, who will be more than happy to assist you.\n\nKind regards,\nNorthfield Lettings",
+    "Email the landlord of 4 Sample Lane to say the boiler was repaired today, cost £320.",
+    "Dear Mr Hartley,\n\nI am pleased to inform you that we have successfully leveraged our trusted network of contractors to deliver a seamless boiler repair at 4 Sample Lane today. The total cost came to £320, which will be deducted from this month's rental income. Should you have any questions or require further information regarding this matter, please do not hesitate to get in touch with our team, who will be more than happy to assist you.\n\nKind regards,\nNorthfield Lettings",
     "Don't use 'leverage' or 'seamless'. Keep it under 120 words. Sign off as 'Kind regards, Sam Okafor'.",
-    "Dear Mr Hartley,\n\nThe boiler at 4 Mill Lane was repaired today. The cost was £320, which we'll take from this month's rent. The tenant is happy and the heating's back on.\n\nKind regards, Sam Okafor",
+    "Dear Mr Hartley,\n\nThe boiler at 4 Sample Lane was repaired today. The cost was £320, which we'll take from this month's rent. The tenant is happy and the heating's back on.\n\nKind regards, Sam Okafor",
     "Great.",
 )
 conv(
-    "Property listing 22 Oak Street",
+    "Property listing 22 Example Street",
     "2026-02-09",
-    "Write a Lettingsboard listing for 22 Oak Street, a 2-bed terrace, £1,100 pcm.",
-    "Welcome to your dream home! This stunning two-bedroom terrace on Oak Street offers the perfect blend of modern living and period charm! Boasting a spacious lounge, a sleek modern kitchen and a beautiful south-facing garden, this incredible property is an absolute must-see! Don't miss out!",
+    "Write a Lettingsboard listing for 22 Example Street, a 2-bed terrace, £1,100 pcm.",
+    "Welcome to your dream home! This stunning two-bedroom terrace on Example Street offers the perfect blend of modern living and period charm! Boasting a spacious lounge, a sleek modern kitchen and a beautiful south-facing garden, this incredible property is an absolute must-see! Don't miss out!",
     "Far too salesy. No exclamation marks. Just describe the house plainly.",
-    "Two-bedroom terrace on Oak Street. Through lounge, fitted kitchen, south-facing garden. Unfurnished. Available from 1 March. £1,100 pcm.",
-    "That's it, thanks. Now do one for 9 Elm Close, 3-bed semi, £1,350 pcm.",
-    "Three-bedroom semi on Elm Close. Two reception rooms, kitchen-diner, driveway, rear garden. Unfurnished. Available now. £1,350 pcm.",
+    "Two-bedroom terrace on Example Street. Through lounge, fitted kitchen, south-facing garden. Unfurnished. Available from 1 March. £1,100 pcm.",
+    "That's it, thanks. Now do one for 9 Sample Close, 3-bed semi, £1,350 pcm.",
+    "Three-bedroom semi on Sample Close. Two reception rooms, kitchen-diner, driveway, rear garden. Unfurnished. Available now. £1,350 pcm.",
     "Good.",
 )
 conv(
@@ -151,14 +151,14 @@ conv(
     "Spot on.",
 )
 conv(
-    "Viewing confirmation 15 Park Terrace",
+    "Viewing confirmation 15 Example Terrace",
     "2026-03-10",
-    "Confirm a viewing at 15 Park Terrace for Thursday at 5pm with Mr and Mrs Patel.",
-    "Dear Mr and Mrs Patel,\n\nI hope you're well! I'm delighted to confirm your viewing at 15 Park Terrace on Thursday at 5pm. We're sure you'll love it!\n\nWarm regards,\nNorthfield Lettings",
+    "Confirm a viewing at 15 Example Terrace for Thursday at 5pm with Mr and Mrs Patel.",
+    "Dear Mr and Mrs Patel,\n\nI hope you're well! I'm delighted to confirm your viewing at 15 Example Terrace on Thursday at 5pm. We're sure you'll love it!\n\nWarm regards,\nNorthfield Lettings",
     "No exclamation marks and no hope-you're-well opener. Sign off with Kind regards, Sam Okafor.",
-    "Dear Mr and Mrs Patel,\n\nYour viewing at 15 Park Terrace is confirmed for Thursday at 5pm. I'll meet you outside.\n\nKind regards, Sam Okafor",
+    "Dear Mr and Mrs Patel,\n\nYour viewing at 15 Example Terrace is confirmed for Thursday at 5pm. I'll meet you outside.\n\nKind regards, Sam Okafor",
     "Change it to Friday at 6pm actually, they emailed again.",
-    "Dear Mr and Mrs Patel,\n\nYour viewing at 15 Park Terrace is confirmed for Friday at 6pm. I'll meet you outside.\n\nKind regards, Sam Okafor",
+    "Dear Mr and Mrs Patel,\n\nYour viewing at 15 Example Terrace is confirmed for Friday at 6pm. I'll meet you outside.\n\nKind regards, Sam Okafor",
     "Thanks.",
 )
 conv(
@@ -175,7 +175,7 @@ conv(
 conv(
     "Maintenance request reply",
     "2026-04-07",
-    "Tenant at Flat 1, 30 Station Road reports a leaking tap. Reply saying a plumber will come Wednesday.",
+    "Tenant at Flat 1, 30 Sample Road reports a leaking tap. Reply saying a plumber will come Wednesday.",
     "Dear Ms Chen,\n\nThanks for letting us know. A plumber will be with you on Wednesday morning to fix the tap.\n\nKind regards, Sam Okafor",
     "Great, thanks. Don't worry about adding a time window.",
 )
@@ -305,10 +305,10 @@ conv(
 conv(
     "Tenant welcome pack",
     "2026-05-11",
-    "Write a welcome email for new tenants at 22 Oak Street explaining bins, meter readings and who to call for repairs.",
+    "Write a welcome email for new tenants at 22 Example Street explaining bins, meter readings and who to call for repairs.",
     "Hello and welcome to your new home!\n\nWe're thrilled to have you! Please find below everything you need to know to get settled in. Bins are collected on Tuesdays; please make sure the recycling is sorted by color. Take your meter readings on the day you move in. For any repairs, contact our maintenance team on 01632 960 199. We hope you love your new home!\n\nWarmest wishes,\nNorthfield Lettings",
     "Use British spelling, it's 'colour'. No exclamation marks. Sign off with 'Kind regards, Sam Okafor'.",
-    "Dear Ms Novak,\n\nWelcome to 22 Oak Street. Bins go out on Tuesday night; recycling is sorted by colour. Please take meter readings on the day you move in and send them to me. For repairs, call 01632 960 199.\n\nKind regards, Sam Okafor",
+    "Dear Ms Novak,\n\nWelcome to 22 Example Street. Bins go out on Tuesday night; recycling is sorted by colour. Please take meter readings on the day you move in and send them to me. For repairs, call 01632 960 199.\n\nKind regards, Sam Okafor",
     "Great.",
 )
 conv(

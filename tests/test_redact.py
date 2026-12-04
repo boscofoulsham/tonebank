@@ -37,5 +37,5 @@ def test_names_whole_word_case_insensitive():
 
 
 def test_idempotent():
-    once = redact("a@b.example.com £5 07700 900123 Sam", ["Sam"])
+    once = redact("a@example.com £5 07700 900123 Sam", ["Sam"])
     assert redact(once, ["Sam"]) == once

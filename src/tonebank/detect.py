@@ -8,6 +8,7 @@ sentence states something reusable enough to become a rule. Nothing here calls a
 
 from __future__ import annotations
 
+import difflib
 import re
 from dataclasses import dataclass
 
@@ -264,6 +265,7 @@ _AND_SPLIT = re.compile(
     r",\s+(?=(?:\d+|one|two|three|four|five|six)\s+(?:hashtags?|emojis?|words?|sentences?)\b)|"
     r",?\s+and\s+(?=(?:call|sign|open|start|begin|close|end|keep|put|make)\b)|"
     r",?\s+and\s+(?=you\s+(?:can|may|could|should|must)\b)|"
+    r",?\s+and\s+(?=['\"\u2018\u201c][^'\"\u2019\u201d]{2,40}['\"\u2019\u201d]\s*(?:->|\u2192|=>))|"
     r",\s+(?=(?:we|i)\s+(?:always|only)\s+(?:use|write|sign|open|start|end)\b)|"
     r",?\s+and\s+(?=(?:only\s+)?(?:\d+|one|two|three|four|five|six|ten)\s+[a-z]+(?:\s+(?:marks?|points?))?\s+(?:max|maximum|tops|at most)\b)|"
     r",\s+(?!(?:those|these|they|that|it|this)\s)(?=(?:['\"\u2018\u201c][^'\"\u2019\u201d]{2,40}['\"\u2019\u201d]|[\w-]+(?:\s+[\w-]+){0,3})\s+(?:is|are)\s+(?:now\s+)?"
@@ -374,7 +376,7 @@ def _bang_words(m: re.Match[str]) -> str:
 
 
 _SELF_CORRECT = re.compile(
-    r"(?:(?<=[.!?,;:])|(?<=^)|(?<=\s))\s*\b(?:no,?\s+wait|wait,?\s+no|actually|i mean|sorry,?\s+i meant|scratch that|make that)\b"
+    r"(?:(?<=[.!?,;:])|(?<=^)|(?<=\s))\s*\b(?:no,?\s+wait|wait,?\s+no|actually,?\s+no|no,?\s+actually|no,?\s+sorry|sorry,?\s+no|actually|i mean|sorry,?\s+i meant|scratch that|make that)\b"
     r"\s*(?::|\bcolon\b|[,;.-])?\s+(?=\S)",
     re.I,
 )
@@ -407,7 +409,7 @@ def self_correct(text: str) -> str:
             text = f"{keep}{new}. {tail}".strip()
         elif re.search(r"\d", clause) and re.match(r"^(?:\w+\s+){0,2}?\d+", new):
             num = re.match(r"^(?:\w+\s+){0,2}?(\d+)", new).group(1)  # type: ignore[union-attr]
-            swapped = re.sub(r"\d+", num, clause, count=1).rstrip(".")
+            swapped = re.sub(r"\d+", num, clause, count=1).rstrip(".,; ")
             text = f"{before[:start]}{swapped}. {tail}".strip()
         elif new and structured_rules(new):
             text = f"{before[:start]}{new}. {tail}".strip()
@@ -416,7 +418,27 @@ def self_correct(text: str) -> str:
     return text
 
 
+_TYPO_VOCAB = (
+    "exclamation", "exclamations", "hashtags", "emojis", "contractions", "informal", "british", "american", "spelling",
+    "abbreviations", "apostrophes", "formal", "conventional",
+)  # fmt: skip
+
+
+def fix_typos(text: str) -> str:
+    """A near miss of a word the rule shapes depend on ("exclamtion", "brittish") is read as the word."""
+
+    def fix(m: re.Match[str]) -> str:
+        w = m.group(0)
+        if len(w) < 7 or w.lower() in _TYPO_VOCAB:
+            return w
+        near = difflib.get_close_matches(w.lower(), _TYPO_VOCAB, n=1, cutoff=0.86)
+        return near[0] if near and near[0][0] == w[0].lower() else w
+
+    return re.sub(r"[A-Za-z]{7,}", fix, text)
+
+
 def clean_turn(text: str) -> str:
+    text = fix_typos(text)
     text = _SPACED_BANG.sub(_bang_words, self_correct(despeak(_APOS.sub("'", text))))
     text = _CODE_FENCE.sub(" ", text)
     return "\n".join(ln for ln in text.splitlines() if not ln.lstrip().startswith(">"))
@@ -568,9 +590,17 @@ _TONE_REASON = re.compile(
 )
 
 
+_TONE_COMMA_REASON = re.compile(
+    rf"(?P<h>\b(?:(?:a bit|a little|much|way|slightly)\s+)?(?:more|less)\s+{_TONE_ADJ})\b(?:\s+(?:please|pls))?\s*,\s+"
+    r"(?!(?:and|but|or|also|keep|make|no|never|don'?t|use|sign|sound|be|max|at most|shorter|longer|simpler|"
+    r"stop|avoid|write|say|start|open|end)\b)\w+(?:\s+\w+)+[.!]*$",
+    re.I,
+)
+
+
 def strip_tone_reason(s: str) -> str:
     """ "More formal please, given these are corporate bookings." -> "More formal please": the reason is not the rule."""
-    return _TONE_REASON.sub(r"\g<h>", s)
+    return _TONE_COMMA_REASON.sub(r"\g<h>", _TONE_REASON.sub(r"\g<h>", s))
 
 
 def _cap(s: str) -> str:

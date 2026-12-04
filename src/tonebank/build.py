@@ -17,8 +17,10 @@ from .classify import TASKS
 from .cluster import canon_tokens, distinguishers, jaccard
 from .config import UNSCOPED, Config, slug
 from .errors import UserError
+from .recency import contradicts, dispute_key, item_label
+from .recency import fold_value as _fold_value
 from .redact import redact
-from .rulekinds import ban_key, conflict_key, has_signoff, kind_of, structured_rules
+from .rulekinds import ban_key, conflict_key, ends_with_closing, has_signoff, kind_of, structured_rules
 from .skillcheck import validate_skill
 from .stamp import PLACEHOLDER, after_stamp, atomic_write, is_unedited, stamp
 from .termclash import ban_list_phrases, mentions, term_key, term_use
@@ -57,6 +59,9 @@ class Rule:
     group: str = ""  # parameter group: only one rule per group is built (the most repeated value)
     phrases: list[tuple[str, int]] = field(default_factory=list)  # banned phrases with their counts
     sources: str = ""  # the chats it came from, as written in candidates.md
+    first: str = ""  # dates of its oldest and newest chat ("" when unknown)
+    last: str = ""
+    phrase_dates: dict[str, tuple[str, str]] = field(default_factory=dict)  # a pooled ban's dates, per phrase
 
 
 @dataclass
@@ -83,6 +88,7 @@ class BuildReport:
     skills: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)  # rules deliberately left out, and why
     disputes: list[str] = field(default_factory=list)  # ticked rules that contradict each other: neither is built
+    left_out: list[str] = field(default_factory=list)  # ticked rules that contradicted another and are not built
     unplaced: list[str] = field(default_factory=list)  # ticked lines of candidates.md that no skill could take
     skipped: list[str] = field(default_factory=list)  # checks that could not run, and why
     clashes: list[str] = field(
@@ -111,9 +117,9 @@ def _sentence(text: str) -> str:
 def _ban_rule(phrases: dict[str, list]) -> Rule:
     """One rule listing every banned phrase, most repeated first."""
     ranked = sorted(phrases.values(), key=lambda v: (-v[1], v[0].lower()))
-    shown = ", ".join(f"'{p}'" for p, _ in ranked)
+    shown = ", ".join(f"'{p}'" for p, *_ in ranked)
     text = f"Never use '{ranked[0][0]}'." if len(ranked) == 1 else f"Never use these words or phrases: {shown}."
-    return Rule(text, max(n for _, n in ranked), [], "ban", "", [(p, n) for p, n in ranked])
+    return Rule(text, max(n for _, n, *_ in ranked), [], "ban", "", [(p, n) for p, n, *_ in ranked])
 
 
 def _dictated(text: str) -> int:
@@ -140,6 +146,12 @@ def collect_rules(
     spelling variant) are never blended: two ticked rules that set different values contradict each other, and
     `resolve_disputes` leaves both out of the skill.
     """
+    closings = [  # every sign-off any candidate asks for, ticked or not: no shared example may end with one
+        k
+        for it in items
+        for r in structured_rules(it.text)
+        if r.kind == "signoff" and len(k := term_key(r.value).strip()) > 2 and (k := f" {k} ")
+    ]
     groups: dict[tuple[str, str], list[tuple[int, Item]]] = {}
     for n, it in enumerate(items):
         if it.checked and it.text.strip():
@@ -159,7 +171,12 @@ def collect_rules(
                 # business's drafts would teach its greeting, sign-off or spelling to all the others
                 ex = []
             elif key[0] == default_scope:
-                ex = [e for e in ex if not any(has_signoff(x) for x in e)]
+                ex = [
+                    e
+                    for e in ex
+                    if not any(has_signoff(x) or ends_with_closing(x) for x in e)
+                    and not any(mentions(term_key(x), sk) for x in e for sk in closings)
+                ]
             if it.promoted and private_words:
                 # a rule shared by several businesses must not show one business's names
                 ex = [e for e in ex if not any(w.lower() in (e[0] + " " + e[1]).lower() for w in private_words)]
@@ -167,8 +184,12 @@ def collect_rules(
             if found and all(r.kind == "ban" for r in found):
                 for r in found:
                     k = ban_key(r.value)
-                    cur = bans.setdefault(k, [r.value, 0])
+                    cur = bans.setdefault(k, [r.value, 0, it.first, it.last])
                     cur[1] = max(cur[1], it.seen or 1)
+                    if it.first and cur[2]:
+                        cur[2], cur[3] = min(cur[2], it.first), max(cur[3], it.last)
+                    elif not it.first:
+                        cur[2] = cur[3] = ""
                 ban_examples += ex
                 continue
             kind, group = kind_of(it.text)
@@ -188,12 +209,18 @@ def collect_rules(
                 if _dictated(rules[dup].text) and not _dictated(it.text):
                     rules[dup].text = _sentence(it.text)  # the same rule, written without spoken punctuation
                 rules[dup].examples += ex
+                if it.first and rules[dup].first:
+                    rules[dup].first = min(rules[dup].first, it.first)
+                    rules[dup].last = max(rules[dup].last, it.last)
                 continue
             toks.append(t)
             sigs.append(sig)
-            rules.append(Rule(_sentence(it.text), it.seen, ex, kind, group, sources=it.sources))
+            rules.append(
+                Rule(_sentence(it.text), it.seen, ex, kind, group, sources=it.sources, first=it.first, last=it.last)
+            )
         if bans:
             br = _ban_rule(bans)
+            br.phrase_dates = {v[0]: (v[2], v[3]) for v in bans.values()}
             br.examples = ban_examples
             rules.append(br)
         rules.sort(key=lambda r: -(r.seen or 0))
@@ -203,40 +230,30 @@ def collect_rules(
     return out
 
 
-def dispute_key(text: str) -> tuple[str, str] | None:
-    """(group, value) when the rule sets a value that another rule of the same group can contradict: spelling,
-    person, formality, a limit (words, emojis, exclamation marks, bullets...; "No emojis" is a limit of 0), a
-    greeting, a sign-off or a style such as sentence case."""
-    if (ck := conflict_key(text)) is not None:
-        return ck
-    got = structured_rules(text)
-    if len(got) == 1 and got[0].group:
-        return got[0].group, got[0].value.lower()
-    return None
-
-
-def _label(scope: str, task: str, r: Rule) -> str:
+def _label(scope: str, task: str, r: Rule, newer: bool = False) -> str:
     where = f"{scope}, {task}" if task else scope
     seen = "hand-written" if r.seen is None else f"seen in {_chats(r.seen)}"
-    return f"'{r.text}' ({where}; {seen}{': ' + r.sources if r.sources else ''})"
+    when = f", {r.first if r.first == r.last else r.first + ' to ' + r.last}" if r.last else ""
+    return f"'{r.text}' ({where}; {seen}{when}{', NEWER' if newer else ''}{': ' + r.sources if r.sources else ''})"
 
 
-def _item_label(it: Item) -> str:
-    seen = "hand-written" if it.seen is None else f"seen in {_chats(it.seen)}"
-    return f"'{it.text}' ({it.scope}, {it.task}; {seen}{': ' + it.sources if it.sources else ''})"
+def _strictly_after(a: Rule, b: Rule) -> bool:
+    return bool(a.first and b.last and a.first > b.last)
 
 
 def item_disputes(items: list[Item], hold: bool = False) -> list[str]:
-    """Contradictions among the ticked rules of one scope, as lines for the 'Conflicts to resolve' section of
-    candidates.md. With `hold`, harvest unticks every pre-ticked rule that is part of one (marking it `held`)."""
+    """Contradictions among the ticked (or held) rules of one scope, as lines for the 'Conflicts to resolve'
+    section of candidates.md: a different value of one group (spelling, a limit, a sign-off ...) or a word one rule
+    bans and another asks for. With `hold`, every pre-ticked rule that is part of one is unticked and marked `held`."""
     out: list[str] = []
-    live = [(it, dk) for it in items if (it.checked or it.held) and (dk := dispute_key(it.text)) is not None]
-    live = [(it, dk) for it, dk in live if dk[1] != "tone"]
-    for i, (a, ka) in enumerate(live):
-        for b, kb in live[i + 1 :]:
-            if a.scope != b.scope or ka[0] != kb[0] or ka[1] == kb[1]:
+    live = [it for it in items if (it.checked or it.held) and it.scope != UNSCOPED and it.text.strip()]
+    for i, a in enumerate(live):
+        for b in live[i + 1 :]:
+            if a.scope != b.scope or not contradicts(a, b):
                 continue
-            msg = f"{_item_label(a)} contradicts {_item_label(b)}"
+            newer_a = bool(a.last and b.last and (a.last, a.first) > (b.last, b.first))
+            newer_b = bool(a.last and b.last and (b.last, b.first) > (a.last, a.first))
+            msg = f"{item_label(a, newer_a)} contradicts {item_label(b, newer_b)}"
             if msg not in out:
                 out.append(msg)
             if hold:
@@ -247,12 +264,11 @@ def item_disputes(items: list[Item], hold: bool = False) -> list[str]:
     return out
 
 
-def _fold_value(v: str) -> str:
-    return " ".join(re.sub(r"[^a-z0-9]+", " ", v.lower()).split())
-
-
 def resolve_disputes(
-    groups: dict[tuple[str, str], list[Rule]], split_by_task: bool = False, notes: list[str] | None = None
+    groups: dict[tuple[str, str], list[Rule]],
+    split_by_task: bool = False,
+    notes: list[str] | None = None,
+    left: list[str] | None = None,
 ) -> list[str]:
     """Leave out every ticked rule that contradicts another ticked rule of the same skill, and say which.
 
@@ -269,10 +285,13 @@ def resolve_disputes(
             if (dk := dispute_key(r.text)) is not None and dk[1] != "tone":
                 by_scope.setdefault(scope, []).append((task, r, (dk[0], _fold_value(dk[1]))))
     dropped: set[int] = set()
+    gone: set[int] = set()  # replaced by a newer rule that contradicts it
     for scope, entries in by_scope.items():
         for i, (t1, r1, k1) in enumerate(entries):
             for t2, r2, k2 in entries[i + 1 :]:
-                if k1[0] != k2[0] or id(r1) in dropped or id(r2) in dropped and k1[1] == k2[1]:
+                if k1[0] != k2[0] or id(r1) in gone or id(r2) in gone:
+                    continue
+                if id(r1) in dropped or id(r2) in dropped and k1[1] == k2[1]:
                     continue
                 if split_by_task and t1 != t2 and "general" not in (t1, t2):
                     continue
@@ -285,15 +304,94 @@ def resolve_disputes(
                             f"{_chats(keep.seen)} against {_chats(lose.seen)}): {lose.text}"
                         )
                     continue
+                if _strictly_after(r2, r1) or _strictly_after(r1, r2):
+                    new, old, ot = (r2, r1, t1) if _strictly_after(r2, r1) else (r1, r2, t2)
+                    gone.add(id(old))
+                    if notes is not None:
+                        notes.append(
+                            f"dropped from {scope}/{ot} (replaced by the newer {new.text!r}, {new.first}"
+                            f"{'' if new.first == new.last else ' to ' + new.last}; the older rule is from "
+                            f"{old.first}{'' if old.first == old.last else ' to ' + old.last}): {old.text}"
+                        )
+                    continue
                 dropped |= {id(r1), id(r2)}
-                msg = f"{_label(scope, t1, r1)} contradicts {_label(scope, t2, r2)}"
+                newer1 = bool(r1.last and r2.last and (r1.last, r1.first) > (r2.last, r2.first))
+                newer2 = bool(r1.last and r2.last and (r2.last, r2.first) > (r1.last, r1.first))
+                msg = f"{_label(scope, t1, r1, newer1)} contradicts {_label(scope, t2, r2, newer2)}"
                 if msg not in out:
                     out.append(msg)
+    dropped |= gone
+    _ban_versus_use(groups, dropped, out, notes, left)
+    if left is not None:
+        left += [r.text for rules in groups.values() for r in rules if id(r) in dropped]
     for key in list(groups):
         groups[key] = [r for r in groups[key] if id(r) not in dropped]
         if not groups[key]:
             del groups[key]
     return out
+
+
+def _ban_versus_use(
+    groups: dict[tuple[str, str], list[Rule]],
+    dropped: set[int],
+    out: list[str],
+    notes: list[str] | None = None,
+    left: list[str] | None = None,
+) -> None:
+    """A skill that bans a word and asks for it (a `Use 'X'`, a replacement, a sign-off or a greeting that holds it)
+    is not shipped. When one is clearly newer it stays and the other goes; otherwise the word leaves the ban list, the
+    rule that asks for it is left out, and the pair is listed."""
+    by_scope: dict[str, list[tuple[str, Rule]]] = {}
+    for (scope, task), rules in groups.items():
+        for r in rules:
+            if id(r) not in dropped:
+                by_scope.setdefault(scope, []).append((task, r))
+    for scope, entries in by_scope.items():
+        bans = [(t, r) for t, r in entries if r.kind == "ban" and r.phrases]
+        removed: set[str] = set()
+        for tu, ur in entries:
+            if ur.kind == "ban" or id(ur) in dropped:
+                continue
+            for tb, br in bans:
+                for phrase, _n in list(br.phrases):
+                    key = term_key(phrase)
+                    if len(key.strip()) <= 2 or phrase in removed or id(ur) in dropped:
+                        continue
+                    if not any(mentions(term_key(u), key) for u in term_use(ur.text)[1]):
+                        continue
+                    pf, pl = br.phrase_dates.get(phrase, (br.first, br.last))
+                    ban = Rule(f"Never use {phrase!r}.", br.seen, first=pf, last=pl)
+                    if _strictly_after(ur, ban):  # asked for after it was banned: the ban goes
+                        removed.add(phrase)
+                        if notes is not None:
+                            notes.append(
+                                f"left out of {scope}: the ban on {phrase!r} (from {pf}"
+                                f"{'' if pf == pl else ' to ' + pl}), replaced by the newer {ur.text!r} ({ur.first})"
+                            )
+                    elif _strictly_after(ban, ur):  # banned after it was asked for: the request goes
+                        dropped.add(id(ur))
+                        if notes is not None:
+                            notes.append(
+                                f"left out of {scope}: {ur.text!r} ({ur.first}), replaced by the newer ban on {phrase!r}"
+                            )
+                    else:
+                        dropped.add(id(ur))
+                        removed.add(phrase)
+                        msg = f"{_label(scope, tb, ban)} contradicts {_label(scope, tu, ur)}"
+                        if msg not in out:
+                            out.append(msg)
+        if not removed:
+            continue
+        for _t, br in bans:
+            kept = [(p, n) for p, n in br.phrases if p not in removed]
+            if left is not None:
+                left += [f"Never use {p!r}." for p, _ in br.phrases if p in removed]
+            if not kept:
+                dropped.add(id(br))
+                continue
+            rebuilt = _ban_rule({p: [p, n] for p, n in kept})
+            br.phrase_dates = {p: d for p, d in br.phrase_dates.items() if p in dict(kept)}
+            br.text, br.seen, br.phrases = rebuilt.text, rebuilt.seen, rebuilt.phrases
 
 
 _BANNED_IN_RULE = re.compile(r"'([^']+)'")
@@ -527,12 +625,13 @@ def plan_build(
     split_by_task: bool = False,
     notes: list[str] | None = None,
     disputes: list[str] | None = None,
+    left: list[str] | None = None,
 ) -> list[SkillPlan]:
     private = sorted({k for kws in cfg.scopes.values() for k in kws} | set(cfg.scopes))
     groups = collect_rules(items, cfg.similarity, private, cfg.default_scope, notes, bool(cfg.scopes))
     if cfg.scopes:
         _guard_default_scope(groups, cfg.default_scope, notes)
-    found = resolve_disputes(groups, split_by_task, notes)
+    found = resolve_disputes(groups, split_by_task, notes, left)
     if disputes is not None:
         disputes += found
     order = cfg.scope_order()
@@ -742,8 +841,9 @@ def build(
 ) -> BuildReport:
     notes: list[str] = []
     disputes: list[str] = []
-    plans = plan_build(items, cfg, skills_dir, polish, split_by_task, notes, disputes)
-    report = BuildReport(dry_run=dry_run, skills=[p.name for p in plans], notes=notes, disputes=disputes)
+    left: list[str] = []
+    plans = plan_build(items, cfg, skills_dir, polish, split_by_task, notes, disputes, left)
+    report = BuildReport(dry_run=dry_run, skills=[p.name for p in plans], notes=notes, disputes=disputes, left_out=left)
     report.unplaced = list(unplaced or [])
     report.clashes = find_clashes(plans, cfg.default_scope, examples, drafts)
     if drafts is None and any(p.scope == cfg.default_scope and any(r.kind == "ban" for r in p.rules) for p in plans):

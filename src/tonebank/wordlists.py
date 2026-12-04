@@ -93,6 +93,8 @@ ChatGPT OpenAI Gemini Copilot Etsy Shopify Stripe PayPal Mailchimp WordPress Squ
 CLOSINGS = _words("""
 warmly warm kind best cheers regards sincerely yours faithfully thanks thank love ta bye ciao respectfully cordially
 yours-truly take speak talk later soon
+monday tuesday wednesday thursday friday saturday sunday mondays tuesdays wednesdays thursdays fridays saturdays
+sundays weekend weekends january february march april may june july august september october november december
 """)
 
 # the last word of a business name ("... Ltd", "... Studio", "... Bakery"): evidence that a name is an organisation
@@ -101,7 +103,7 @@ Ltd Limited Inc LLC LLP Co Company Corp Corporation Group Partners Associates St
 Consultants Services Solutions Systems Labs Lab Works Workshop Shop Store Stores Gym Cafe Restaurant Bakery Brewery
 Garage Clinic Practice Gallery Press Games Tours Travel Books Design Media Foods Kitchen Farm Nursery School Academy
 Software Analytics Technologies Tech Pottery Candles Roasters Lettings Couriers Tutors Training Fitness Climbing
-Accountants Accounting Bookkeeping Payroll Bindery Florist Florals Flowers Plumbing Electrical Builders Joinery
+Pilates Yoga Barre Boxing Crossfit Dance Accountants Accounting Bookkeeping Payroll Bindery Florist Florals Flowers Plumbing Electrical Builders Joinery
 Cleaning Catering Events Photography Films Records Music Theatre Dental Vets Veterinary Pharmacy Salon Spa Hotel
 Bikes Cycles Walks Walking Kayak Marketing Digital Creative Interiors Gardens Landscaping Laundry Printing Logistics
 """)

@@ -37,6 +37,8 @@ SETS = {
     "rev8": ("rev8_make.py", "rev8_score", "home/.claude/projects"),
     "rev10": ("rev10_make.py", "rev10_score", "home/.claude/projects"),
     "rev11": ("rev11_make.py", "rev11_score", "claude/projects"),
+    "rev12": ("rev12_make.py", "rev12_score", "claude/projects"),
+    "rev12s": ("rev12s_make.py", "rev12s_score", None),
     "rev9": ("rev9_make.py", "rev9_score", "home/.claude/projects"),
     "rev7": ("rev7_make.py", "rev7_score", "home/.claude/projects"),
     "rev6": ("rev6_make.py", "rev6_score", "cc"),

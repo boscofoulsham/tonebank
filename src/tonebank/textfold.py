@@ -26,3 +26,28 @@ def ascii_letters(s: str) -> str:
     if s.isascii():
         return s
     return _COMBINING.sub("", unicodedata.normalize("NFKD", s.translate(_TABLE)))
+
+
+# the other ways a name with these letters is commonly typed without them: German ae/oe/ue, Nordic aa/oe/ae, and the
+# digraphs of South Slavic and Czech names (đ -> dj, č -> ch)
+_ALTERNATIVES = [
+    str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue"}),
+    str.maketrans({"å": "aa", "Å": "Aa", "ø": "oe", "Ø": "Oe", "æ": "ae", "Æ": "Ae"}),
+    str.maketrans(
+        {"č": "ch", "Č": "Ch", "š": "sh", "Š": "Sh", "ž": "zh", "Ž": "Zh", "đ": "dj", "Đ": "Dj", "ć": "c", "Ć": "C"}
+    ),
+]
+
+
+def spellings(s: str) -> list[str]:
+    """`s` as plain letters first, then each alternative transliteration that differs (a name with đ gives a plain d
+    form and a dj form; "Müller" gives "Muller" and "Mueller")."""
+    plain = ascii_letters(s)
+    out = [plain]
+    if s.isascii():
+        return out
+    for table in _ALTERNATIVES:
+        alt = ascii_letters(s.translate(table))
+        if alt not in out:
+            out.append(alt)
+    return out

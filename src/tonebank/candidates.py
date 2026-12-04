@@ -13,6 +13,9 @@ from .models import Candidate, Pair
 MARKER = "<!-- tonebank:candidates v1 -->"
 _ITEM = re.compile(r"^- \[([ xX])\]\s+(.*?)(?:\s*<!--\s*id:([0-9a-f]{8})\s*-->)?\s*$")
 _SEEN = re.compile(r"^\s+- seen in (\d+) conversations?(?: \((\d+) corrections?\))?\s*$")
+_DATES = re.compile(r"^\s+- dates:\s*(\d{4}-\d{2}-\d{2})(?: to (\d{4}-\d{2}-\d{2}))?\s*$")
+_NEWER = re.compile(r"^\s+- replaces:\s*(.*)$")
+_SUPER = re.compile(r"^\s+- superseded:\s*(.*)$")
 _PROMOTED = re.compile(r"^\s+- promoted from:\s*(.*)$")
 _CONF = re.compile(r"^\s+- confidence:\s*(high|low)\s*$")
 _SRC = re.compile(r"^\s+- sources:\s*(.*)$")
@@ -37,7 +40,11 @@ class Item:
     examples: list[Pair] = field(default_factory=list)
     extra: list[str] = field(default_factory=list)
     confidence: str = ""  # high, low or "" (hand-written or from an older file)
-    held: bool = False  # would have been pre-ticked, but contradicts another pre-ticked rule of the same skill
+    held: bool = False  # would have been pre-ticked, but contradicts another rule of the same skill, order unclear
+    first: str = ""  # dates of the oldest and newest chat that states it
+    last: str = ""
+    superseded: str = ""  # "on <date> by '<newer rule>'": a newer rule of the same skill replaced this one
+    replaces: str = ""  # the older rule this one replaced, when it was ticked for that reason
 
 
 def _one_line(s: str) -> str:
@@ -61,10 +68,18 @@ def item_from_candidate(c: Candidate, checked: bool = False) -> Item:
         ", ".join(c.promoted),
         list(c.examples),
         confidence=c.confidence,
+        first=c.first,
+        last=c.last,
     )
 
 
-def render(items: list[Item], stats: dict[str, int], scope_order: list[str], disputes: list[str] | None = None) -> str:
+def render(
+    items: list[Item],
+    stats: dict[str, int],
+    scope_order: list[str],
+    disputes: list[str] | None = None,
+    superseded: list[str] | None = None,
+) -> str:
     lines = [
         "# tonebank candidates",
         "",
@@ -88,6 +103,16 @@ def render(items: list[Item], stats: dict[str, int], scope_order: list[str], dis
             "",
         ]
         lines += [f"- {_one_line(d)}" for d in disputes]
+        lines.append("")
+    if superseded:
+        lines += [
+            "## Superseded by newer rules",
+            "",
+            "Each of these was replaced by a rule from later chats (the newer one is ticked) and is not ticked. Tick it",
+            "again only if you want the older value back, and untick the newer one.",
+            "",
+        ]
+        lines += [f"- {_one_line(d)}" for d in superseded]
         lines.append("")
     scopes = sorted({i.scope for i in items}, key=lambda s: (scope_rank(s, scope_order), s))
     for scope in scopes:
@@ -117,6 +142,12 @@ def render(items: list[Item], stats: dict[str, int], scope_order: list[str], dis
                         f"  - seen in {it.seen} conversation{'s' if it.seen != 1 else ''}"
                         f" ({n} correction{'s' if n != 1 else ''})"
                     )
+                if it.last:
+                    lines.append(f"  - dates: {it.first}" + (f" to {it.last}" if it.last != it.first else ""))
+                if it.superseded:
+                    lines.append(f"  - superseded: {it.superseded}")
+                if it.replaces:
+                    lines.append(f"  - replaces: {it.replaces}")
                 if it.confidence:
                     lines.append(f"  - confidence: {it.confidence}")
                 if it.promoted:
@@ -187,6 +218,12 @@ def parse_all(text: str) -> tuple[list[Item], dict[str, int], list[str]]:
         if (m := _SEEN.match(raw)) is not None:
             cur.seen = int(m.group(1))
             cur.corrections = int(m.group(2)) if m.group(2) else None
+        elif (m := _DATES.match(raw)) is not None:
+            cur.first, cur.last = m.group(1), m.group(2) or m.group(1)
+        elif (m := _SUPER.match(raw)) is not None:
+            cur.superseded = m.group(1)
+        elif (m := _NEWER.match(raw)) is not None:
+            cur.replaces = m.group(1)
         elif (m := _CONF.match(raw)) is not None:
             cur.confidence = m.group(1)
         elif (m := _PROMOTED.match(raw)) is not None:

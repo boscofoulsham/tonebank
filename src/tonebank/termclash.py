@@ -14,7 +14,16 @@ from .rulekinds import _stem, structured_rules
 from .textfold import ascii_letters
 
 _QUOTED = re.compile(r"['\"‘“]([^'\"’”]{2,60})['\"’”]")
-_NEGATIVE = re.compile(r"\b(?:never|don'?t|do not|dont|avoid|stop|no|not|without|cut|drop|ban|banned)\b", re.I)
+_NEGATIVE = re.compile(
+    r"\b(?:never|don'?t|do not|dont|avoid|stop|no|not|nobody|without|cut|drop|ban|banned|hate|wrong|bad|cliche|"
+    r"isn'?t|aren'?t|won'?t|can'?t|shouldn'?t)\b",
+    re.I,
+)
+_POSITIVE = re.compile(
+    r"\b(?:always|use|using|say|saying|write|writing|prefer|call(?:ed)?|sign(?:ed)? off|start(?:ing)? with|open(?:ing)? with|"
+    r"begin(?:ning)? with|end(?:ing)? with|instead|keep|include|mention)\b",
+    re.I,
+)
 
 
 def term_key(phrase: str) -> str:
@@ -52,7 +61,10 @@ def term_use(text: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
             used.append(r.value)
     if not got:
         for q in _QUOTED.findall(text):
-            (banned if _NEGATIVE.search(text) else used).append(q)
+            if _NEGATIVE.search(text):
+                banned.append(q)
+            elif _POSITIVE.search(text):
+                used.append(q)
     elif any(r.kind == "greeting" for r in got):
         banned += [q for q in _QUOTED.findall(text.split(", not ", 1)[1])] if ", not " in text else []
     return tuple(dict.fromkeys(banned)), tuple(dict.fromkeys(used))

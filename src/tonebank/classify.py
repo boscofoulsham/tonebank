@@ -7,7 +7,7 @@ import re
 from .config import UNSCOPED, Config
 from .models import Conversation
 from .rulekinds import has_signoff
-from .textfold import ascii_letters
+from .textfold import ascii_letters, spellings
 
 TEXT_CAP = 10000  # classify on the first 10,000 characters: enough signal, and keeps huge chats fast
 
@@ -92,14 +92,16 @@ def keyword_hits(kw: str, text: str, title: str, proper: bool = False) -> int:
     `proper` (the keyword is also an ordinary word, like "Acorn"), only a use as a name counts: capitalised as
     written and not just starting a sentence, or followed by a business word ("Acorn crew", "acorn catering"),
     or in the title in its written case."""
-    kw, text, title = _plain(kw), _plain(text), _plain(title)
+    forms = spellings(kw)  # a name with đ is also typed with dj, one with ü also with ue
+    kw, text, title = forms[0], _plain(text), _plain(title)
+    alt = "(?:" + "|".join(re.escape(f) for f in forms) + ")"
     if not proper:
-        pat = re.compile(r"(?<!\w)" + re.escape(kw) + r"(?!\w)", re.I)
+        pat = re.compile(r"(?<!\w)" + alt + r"(?!\w)", re.I)
         return len(pat.findall(text)) + 3 * len(pat.findall(title))
-    exact = re.compile(r"(?<!\w)" + re.escape(kw) + r"(?!\w)")
+    exact = re.compile(r"(?<!\w)" + alt + r"(?!\w)")
     n = 3 * len(exact.findall(title))
-    for m in re.finditer(r"(?<!\w)" + re.escape(kw) + r"(?!\w)", text, re.I):
-        written = m.group(0) == kw
+    for m in re.finditer(r"(?<!\w)" + alt + r"(?!\w)", text, re.I):
+        written = m.group(0) in forms
         if _BUSINESS_AFTER.match(text[m.end() :]) or (written and not _SENTENCE_END.search(text[: m.start()][-4:])):
             n += 1
     return n

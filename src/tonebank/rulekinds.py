@@ -262,6 +262,11 @@ _DROP_UNQUOTED = re.compile(
     r"(?P<p>(?!(?:the|a|an|this|that|it|them|my|your|our|any|all|some)\b).+)$",
     re.I,
 )
+_NOT_BARE = re.compile(
+    r"^(?:(?:i|we)\s+(?:said|did say),?\s+)?(?:not|no)\s+(?P<p>[A-Za-z][\w'-]*(?:\s+[A-Za-z][\w'-]*){0,2})\s*[.!]*$",
+    re.I,
+)
+_AVOID_LIST = re.compile(r"^(?:(?:please|just|and|also|ok|okay)\s+)*avoid\s+(?P<p>.+)$", re.I)
 _QUOTED_NO = re.compile(
     r"^(?:(?:and|also|plus|ugh|ok|okay|but)\s+)*(?:\"([^\"]{2,40})\"|“([^”]{2,40})”|‘([^’]{2,40})’|"
     r"(?<![\w'])'([^']{2,40})'(?!\w))\s*,?\s*(?:no|nope|never|banned|no way|not allowed)\s*[.!]*$",
@@ -356,7 +361,11 @@ def _items(body: str) -> list[str] | None:
     if quoted:
         return [p for p in quoted if p and len(p.split()) <= 8]
     body = re.split(r"\s+[-–—]\s+", body)[0]
-    body = re.split(r"[.!?;]|,\s+(?:i|we|it|that|they|those|these|nobody|everyone|she|he|because)\b", body)[0]
+    body = re.split(
+        r"[.!?;]|,\s+(?:i|we|it|that|they|those|these|nobody|everyone|she|he|because)\b|"
+        r"\s+(?:its|it's|thats|that's|theyre|they're|hes|shes|because|since)\s+",
+        body,
+    )[0]
     body = re.sub(r",\s*(?:ever|please|again|at all|ok)\b", "", body, flags=re.I)
     body = re.sub(
         r"\s+(?:here|anywhere|everywhere|again|ever|please|pls|plz|any ?more|at all|like always|as always|always|"
@@ -638,6 +647,10 @@ def _bans_raw(s: str, in_ban: bool, prev: str = "", context: bool = False) -> li
         p = clean_phrase(bw.group("p"))
         if p:
             return [Structured("ban", "", ban_rule(p), p, False)]
+    if (nb := _NOT_BARE.match(s)) is not None and prev:  # "Not gold standard." / "I said no serene"
+        p = clean_phrase(nb.group("p"))
+        if p and not _STOP_FIRST.match(p) and not _STOP_ITEM.match(p) and _in_text(p, prev):
+            return [Structured("ban", "", ban_rule(p), p, False)]
     listed = _postfix_bans(s) or _ban_list(s)
     if listed:
         return [Structured("ban", "", ban_rule(p), p) for p in dict.fromkeys(listed)]
@@ -705,6 +718,10 @@ def _bans_raw(s: str, in_ban: bool, prev: str = "", context: bool = False) -> li
                     phrases = [default]
                     sure = _family == "hope-well"  # a known cliche, said exactly: the phrase boundary is not a guess
                     break
+    if not phrases and (am2 := _AVOID_LIST.match(s)) is not None:  # "Avoid unrivalled, first-rate and top-tier"
+        items = _items(am2.group("p"))
+        if items and 2 <= len(items) <= 6:
+            return [Structured("ban", "", ban_rule(p), p, False) for p in dict.fromkeys(items)]
     if not phrases and (dm := _DROP_UNQUOTED.match(s)) is not None:
         items = _items(dm.group("p"))
         if items and len(items) <= 4:
@@ -891,7 +908,8 @@ def _signoff(s: str) -> list[Structured]:
         if _CLOSING.match(v) and v[:1].islower():
             v = v[0].upper() + v[1:]  # dictation: "regards, Acme Freight Operations"
         if is_neg:  # "never sign off with 'Best'" is not "sign off with 'Best'": it is a ban on that closing
-            if v and len(v.split()) <= 3:
+            v = re.sub(r"\s+(?:anymore|any more|again|ever|please|at all)$", "", v, flags=re.I)
+            if v and len(v.split()) <= 3 and not re.match(r"^(?:a|an|the|your|any)\b", v, re.I):
                 return [Structured("opener", "", f"Never end with '{v}'.", f"end with:{v}", q is not None)]
             return []
         explicit = (
@@ -1172,13 +1190,13 @@ _PERSON = re.compile(r"\b(first|second|third)[\s-]person(?:\s+(plural|singular))
 _WE_NOT_I = re.compile(
     r"(?:\bwrite\s+(?:it\s+)?as\s+(?:we|us)\b|(?<![\w'])'?we'?\s*,?\s*(?:and\s+)?(?:not|never|instead of|rather than)\s*,?\s*'?I'?(?![\w'])"
     r"|\bsay\s+'?we'?\b|(?<![\w'])'?I'?\s*(?:->|\u2192|=>)\s*'?we'?(?![\w'])"
-    r"|(?:^|\bits\s+|\bit's\s+|\bit is\s+)'?(?:we|us)'?\s*,?\s*(?:not|never|instead of|rather than)\s*,?\s*'?(?:i|me)'?(?![\w']))",
+    r"|(?:^|\bits\s+|\bit's\s+|\bit is\s+)'?(?:we|us)'?(?:\s+now)?\s*,?\s*(?:not|never|instead of|rather than)\s*,?\s*'?(?:i|me)'?(?![\w']))",
     re.I,
 )
 _I_NOT_WE = re.compile(
     r"(?:\b(?i:write)\s+(?:it\s+)?(?i:as)\s+(?:me|I)\b|(?<![\w'])'?I'?\s*,?\s*(?:and\s+)?(?:not|never|instead of|rather than)\s*,?\s*'?we'?(?![\w'])"
     r"|\b(?i:say)\s+'?I'?\s+not\b|(?<![\w'])'?(?i:we)'?\s*(?:->|\u2192|=>)\s*'?I'?(?![\w'])"
-    r"|(?i:(?:^|\bits\s+|\bit's\s+|\bit is\s+))'?(?i:i|me)'?\s*,?\s*(?i:not|never|instead of|rather than)\s*,?\s*'?(?i:we|us)'?(?![\w']))",
+    r"|(?i:(?:^|\bits\s+|\bit's\s+|\bit is\s+))'?(?i:i|me)'?(?i:\s+now)?\s*,?\s*(?i:not|never|instead of|rather than)\s*,?\s*'?(?i:we|us)'?(?![\w']))",
 )
 
 
@@ -1309,6 +1327,11 @@ _USE_QUOTED = re.compile(
     r"(?P<rest>[^,;.!?]*)[.!]*$",
     re.I,
 )
+_USE_BARE = re.compile(
+    r"^(?:(?:please|just|and|also)\s+)*always\s+(?:use|say|write)\s+(?:the\s+)?(?:(?:word|term|phrase)\s+)?"
+    r"(?P<w>[A-Za-z][\w-]{2,24})(?P<rest>(?:\s+(?:for|when|in|on)\s+[\w' -]{3,40})?)\s*[.!]*$",
+    re.I,
+)
 _USE_REST_STOP = re.compile(r"\b(?:not|instead|rather|never|than)\b|\s->\s", re.I)
 _USE_CONTEXT = re.compile(
     r"^\s+(?:for|when|in|on)\s+(?P<c>[\w' -]{3,40}?)(?:\s+(?:like|as)\s+(?:i|we)\s+\w+)?\s*$", re.I
@@ -1330,6 +1353,12 @@ def _use_word(s: str) -> list[Structured]:
             w = w[:1].upper() + w[1:]
             return [Structured("opener", "", f"Never start a sentence with '{w}'.", f"sentence start:{w}")]
     m = _USE_QUOTED.match(s)
+    if m is None and (bm := _USE_BARE.match(s)) is not None:  # "Always say artisan when you describe the bread"
+        w = bm.group("w")
+        if not _STOP_FIRST.match(w) and w.lower() not in ("it", "this", "that", "them", "bullets", "plain", "simple"):
+            tail = bm.group("rest").strip()
+            return [Structured("use", "", f"Use '{w}'{(' ' + tail) if tail else ''}.", w)]
+        return []
     if m is None or _USE_REST_STOP.search(m.group("rest")):
         return []
     x = clean_phrase(next(g for g in m.group("a", "b", "c", "d") if g))
@@ -1523,15 +1552,101 @@ _SIGNOFF_TAIL = re.compile(
 )
 
 
+_CONNECTORS = {"the", "and", "of", "&", "de", "van", "von", "la", "le", "da", "di", "el"}
+
+
+def _capitalised(word: str) -> bool:
+    w = word.strip(".,;:!'\"()[]")
+    return bool(w) and w[0].isupper()
+
+
+def _name_line(line: str) -> bool:
+    """A closing name or team line: one to four capitalised words ("Sam", "Jo Arden-Pike", "The Example team")."""
+    words = line.strip().rstrip(".,!").split()
+    if not 1 <= len(words) <= 4 or any(c in line for c in "?:;"):
+        return False
+    if words[-1].lower() in ("team", "crew", "studio", "bakery", "workshop") and (
+        _capitalised(words[0]) or words[0].lower() == "the"
+    ):
+        return all(_capitalised(w) or w.lower() in _CONNECTORS or w == words[-1] for w in words)
+    return all(_capitalised(w) or w.lower() in _CONNECTORS for w in words) and _capitalised(words[0])
+
+
+def _valediction(line: str) -> bool:
+    """A short closing phrase: "Cheers,", "Good luck,", "Kind regards, Jo Arden-Pike"."""
+    t = line.strip()
+    words = t.split()
+    if not 1 <= len(words) <= 7 or not _capitalised(words[0]) or any(c in t for c in "?:;"):
+        return False
+    if t.endswith(","):
+        return len(words) <= 4
+    if "," in t:
+        head, _, tail = t.rpartition(",")
+        return len(head.split()) <= 4 and _name_line(tail.strip())
+    return False
+
+
 def strip_signoff(text: str) -> str:
-    """Remove a closing sign-off (the last one or two lines of a draft) so examples carry none."""
+    """Remove a closing valediction and name or team line (the last one or two lines of a draft) so examples carry
+    none. Nothing here knows a list of sign-off words: a closing is recognised by its shape, a short last paragraph
+    made of a capitalised phrase with a comma and/or a name, in any script that has capital letters."""
     lines = text.rstrip().split("\n")
-    for _ in range(2):
-        if len(lines) > 1 and _SIGNOFF_LINE.match(lines[-1]):
+    for _ in range(3):
+        if sum(1 for ln in lines if ln.strip()) <= 2:
+            break  # keep the greeting and at least one line of body
+        last = lines[-1].strip()
+        prev = lines[-2].strip()
+        if (
+            (_SIGNOFF_LINE.match(last) and (last.endswith(",") or "," in last or not last.endswith(".")))
+            or _valediction(last)
+            or _name_line(last)
+            and (prev == "" or (prev.endswith(",") and len(prev.split()) <= 4))
+            and len(lines) > 2
+            or _name_line(last)
+            and prev.endswith(",")
+            and len(prev.split()) <= 4
+        ):
+            pass
+        else:
+            break
+        lines.pop()
+        while lines and not lines[-1].strip():
             lines.pop()
+        if (
+            lines
+            and lines[-1].strip().endswith(",")
+            and len(lines[-1].split()) <= 4
+            and _capitalised(lines[-1].split()[0])
+        ):
+            lines.pop()  # the valediction above a name line ("Best," / "Sam")
             while lines and not lines[-1].strip():
                 lines.pop()
     return "\n".join(lines)
+
+
+def ends_with_closing(text: str) -> bool:
+    """True when whitespace-collapsed text ends in a valediction and/or a name: "... soon. Good luck, Sam"."""
+    words = " ".join(text.split()).split(" ")[-9:]
+    if words and words[-1].lower() in ("team", "crew") and len(words) > 3:
+        start = len(words) - 1
+        while start > 0 and not words[start - 1].endswith((".", "!", "?", ",")) and len(words) - start < 4:
+            start -= 1
+        if _name_line(" ".join(words[start:])):
+            return True
+    for i in range(len(words) - 1, -1, -1):
+        if words[i].endswith(",") and i > 0 or (words[i].endswith(",") and i == 0 and len(words) > 1):
+            head = " ".join(words[max(0, i - 3) : i + 1])
+            before = words[i - 1] if i > 0 else ""
+            start = i
+            while start > 0 and not words[start - 1].endswith((".", "!", "?")) and i - start < 3:
+                start -= 1
+            valediction = _valediction(" ".join(words[start : i + 1]))
+            tail = " ".join(words[i + 1 :])
+            if (valediction or head) and tail and _name_line(tail) and (valediction or not before.endswith(".")):
+                return valediction or _valediction(head)
+            if valediction and not tail:
+                return True
+    return False
 
 
 def has_signoff(text: str) -> bool:

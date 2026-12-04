@@ -57,3 +57,5 @@ class Candidate:
     examples: list[Pair]
     promoted: list[str] = field(default_factory=list)  # business scopes this rule was seen in, if promoted
     confidence: str = "low"  # high: stated as a standing rule, or the same value in 2+ conversations
+    first: str = ""  # date of the oldest and of the newest chat that states it (YYYY-MM-DD, "" when undated)
+    last: str = ""

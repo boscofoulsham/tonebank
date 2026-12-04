@@ -278,4 +278,4 @@ def test_r8_summary_pluralises_transcripts():
 
     for n, word in ((1, "1 transcript)"), (3, "3 transcripts)")):
         res = HarvestResult(conversations=n, by_source={"transcript": n})
-        assert word in _summary(res)
+        assert word in _summary(res, [])

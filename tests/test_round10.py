@@ -132,7 +132,11 @@ def test_build_reports_a_word_banned_in_one_skill_and_asked_for_in_another(tmp_p
 def test_build_clash_variants(tmp_path, ban_scope, other):
     items = [item(ban_scope, "general", BAN, seen=3), item("reverie", "email", other, seen=2)]
     rep = B.build(items, parse_config(CFG), tmp_path / "out", tmp_path / "out" / "skills", today="2026-12-03")
-    assert rep.clashes and "'rustic'" in rep.clashes[0]
+    if ban_scope == "reverie":  # one skill that bans and asks for the word: neither is built (round 12)
+        assert rep.disputes and "rustic" in rep.disputes[0]
+        assert not any("rustic" in p.read_text() for p in (tmp_path / "out" / "skills").glob("*/SKILL.md"))
+    else:
+        assert rep.clashes and "'rustic'" in rep.clashes[0]
 
 
 def test_a_ban_in_one_business_and_a_requirement_in_another_is_not_a_clash(tmp_path):

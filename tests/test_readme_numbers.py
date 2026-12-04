@@ -78,6 +78,8 @@ def test_min_seen_range_in_the_readme_is_the_observed_one():
         "ninth": "ninth",
         "tenth": "tenth",
         "eighth": "eighth",
+        "fourteenth": "fourteenth",
+        "rev12": "review 12",
     }
     seen = []
     for name, label in sets.items():
@@ -208,3 +210,16 @@ def test_the_readme_has_no_hand_counted_sentences_about_one_export():
     """A sentence like "21 rules in four skills" describes one run of the code and goes stale: regenerate or remove."""
     assert not re.search(r"\b\d+ rules in (?:\w+) skills", README)
     assert "I hand-checked every pre-ticked rule" not in README
+
+
+def test_single_user_rows_in_the_readme_are_what_the_code_measures():
+    rows = []
+    for line in README.split("\n"):
+        tag = re.search(r"`(\w+s)_make\.py`", line)
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if tag and len(cells) == 6 and cells[2] in ("corrected", "literal"):
+            rows.append((tag.group(1), cells[2], cells[3:6]))
+    assert {r[0] for r in rows} == {"fourteenths", "rev12s"} and len(rows) == 4
+    for name, scopes, got in rows:
+        r = evalset.measure(name, literal=(scopes == "literal"))
+        assert got == [_cell(r["pre"]), _cell(r["pre"], "recall"), _cell(r["all"], "recall")], (name, scopes)
