@@ -488,4 +488,3 @@ def test_build_says_when_the_draft_check_could_not_run(tmp_path):
     )
     r = cli("build", "--no-zip", cwd=tmp_path)
     assert r.returncode == 0 and "note: no drafts.json beside candidates.md" in r.stderr
-
