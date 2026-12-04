@@ -41,6 +41,7 @@ def test_the_readme_has_measured_rows_for_the_sets_it_names():
     assert ("rev8", "corrected") in names and ("rev8", "literal") in names
     assert ("tenth", "corrected") in names and ("tenth", "literal") in names
     assert ("rev9", "corrected") in names and ("rev9", "literal") in names
+    assert ("rev10", "corrected") in names and ("twelfth", "literal") in names
     assert ("eleventh", "corrected") in names and ("eleventh", "literal") in names
     assert ("rev6", "corrected") in names and ("rev5", "literal") in names
     assert ("ninth", "corrected") in names and ("ninth", "literal") in names
@@ -68,6 +69,8 @@ def test_min_seen_range_in_the_readme_is_the_observed_one():
         "rev7": "review 7",
         "rev8": "review 8",
         "rev9": "review 9",
+        "rev10": "review 10",
+        "twelfth": "twelfth",
         "eleventh": "eleventh",
         "ninth": "ninth",
         "tenth": "tenth",
@@ -133,8 +136,8 @@ def test_the_pre_ticked_recall_cap_the_readme_states_is_what_the_truth_files_say
     assert (r8["found"], r8["planted"]) == (34, 50) and "34 of 50 rules (68.0%)" in README
     r9 = evalset.measure("rev9", literal=True)["pre"]
     r9c = evalset.measure("rev9")["pre"]
-    assert (r9["found"], r9c["found"], r9["planted"]) == (26, 31, 44)
-    assert "pre-ticks 26 of 44 (59.1%) on the literal path (31 of 44, 70.5%, with corrected scopes)" in README
+    assert (r9["found"], r9c["found"], r9["planted"]) == (28, 33, 44)
+    assert "pre-ticks 28 of 44 (63.6%) on the literal path (33 of 44, 75.0%, with corrected scopes)" in README
     assert "the cap is 35 of 44 (79.5%)" in README
     truth = json.loads((ROOT / "tests/realistic/ninth_truth.json").read_text(encoding="utf-8"))
     pairs = [n for it in truth["items"] for sc, n in it["scopes"].items() if sc != "unscoped"]
@@ -151,9 +154,9 @@ def test_the_hand_checked_rev8_rules_are_what_the_literal_quickstart_pre_ticks()
 
 
 def test_the_hand_checked_rev9_rules_are_what_the_literal_quickstart_pre_ticks():
-    """The 21 rules (22 claims) the README says were hand-checked against the reviewer's TRUTH.md."""
+    """Every pre-ticked rule on the review-9 export is correct by the reviewer's truth file."""
     r = evalset.measure("rev9", literal=True)["pre"]
-    assert r["claims"] == 22 and r["correct"] == 22 and not r["wrong"]
+    assert r["claims"] == 24 and r["correct"] == 24 and not r["wrong"]
 
 
 def test_the_hand_checked_rev7_rules_are_what_the_literal_quickstart_pre_ticks():

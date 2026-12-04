@@ -178,7 +178,51 @@ def _candidates_md(items):
 # Distinctive names from every earlier reviewer's generator (and my own sets), kept here so the guard works on a
 # machine that has none of the reviewers' files. Ordinary English words that a reviewer also used as a name
 # ("Kettle", "Bramble") are in ORDINARY: they may stay in the word lists, but not in prose, comments or examples.
-REVIEWER_NAMES = ["Tillwise", "Großmann", "Bałtyk", "Rêverie", "Kjærholm", "Wiesław", "Rotalo", "Søndergård", "Wrenfield", "Quennell", "Tarnwick", "Corvo", "Tallyhook", "Kovač", "Halvard", "Pocketroster", "Orrin", "Ottersby", "Cobaltline", "Brightmoor", "Quillfeather", "Vellichor", "Lanternfall", "Thistledown", "Quillmark", "Ostravel", "Fernhollow", "Fernhill", "Tidewater", "PayNest", "LedgerLoop", "Mapleview", "Northfield", "Ostrander", "Hägglund", "Zieliński", "Marrowgate", "Maelgwn", "Altamira", "Bjørnvik", "Kołodziej", "Pellwick", "Dashly"]
+REVIEWER_NAMES = [
+    "Tillwise",
+    "Großmann",
+    "Bałtyk",
+    "Rêverie",
+    "Kjærholm",
+    "Wiesław",
+    "Rotalo",
+    "Søndergård",
+    "Wrenfield",
+    "Quennell",
+    "Tarnwick",
+    "Corvo",
+    "Tallyhook",
+    "Kovač",
+    "Halvard",
+    "Pocketroster",
+    "Orrin",
+    "Ottersby",
+    "Cobaltline",
+    "Brightmoor",
+    "Quillfeather",
+    "Vellichor",
+    "Lanternfall",
+    "Thistledown",
+    "Quillmark",
+    "Ostravel",
+    "Fernhollow",
+    "Fernhill",
+    "Tidewater",
+    "PayNest",
+    "LedgerLoop",
+    "Mapleview",
+    "Northfield",
+    "Ostrander",
+    "Hägglund",
+    "Zieliński",
+    "Marrowgate",
+    "Maelgwn",
+    "Altamira",
+    "Bjørnvik",
+    "Kołodziej",
+    "Pellwick",
+    "Dashly",
+]
 ORDINARY = ["Kettle", "Bramble"]
 _BLOCK = re.compile(r'_words\("""(?:.|\n)*?"""\)')
 _NAME_LINE = re.compile(r"^[-*|\s]*\*{0,2}[A-Z]\s+(?P<name>[A-ZÀ-ÞĀ-ſ][^()*+—|]{3,40}?)\s*(?:\(|\*\*|\+|—|\||$)", re.M)
@@ -360,3 +404,10 @@ def test_the_scopes_toml_on_the_reviewers_export_has_single_name_keywords():
     lit = evalset.literal_config(convs)
     assert lit["scopes"]["kjaerholm"]["keywords"] == ["Kjærholm"]
     assert not any("Supper" in k for v in lit["scopes"].values() for k in v["keywords"])
+
+
+def test_a_keyword_of_ordinary_words_alone_is_generic():
+    from tonebank.scopes import _generic
+
+    assert _generic("Supper Club") and _generic("Cake Shop") and _generic("Coffee Roasters")
+    assert not _generic("Kjærholm Signs") and not _generic("Rêverie") and not _generic("Magpie")
