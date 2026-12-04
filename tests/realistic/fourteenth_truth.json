@@ -1,0 +1,514 @@
+{
+ "config": {
+  "redact_names": [],
+  "default_scope": "everywhere",
+  "scopes": {
+   "hallgerd": {
+    "keywords": [
+     "Hallgerd"
+    ]
+   },
+   "zrodlo": {
+    "keywords": [
+     "Źródło",
+     "Zrodlo",
+     "Kestrelio"
+    ]
+   },
+   "dukic": {
+    "keywords": [
+     "Đukić",
+     "Dukic",
+     "Djukic"
+    ]
+   },
+   "mynydd": {
+    "keywords": [
+     "Mynydd"
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "brit",
+   "kind": "x",
+   "patterns": [
+    "(?i)british spelling"
+   ],
+   "bad": [
+    "(?i)brittish"
+   ],
+   "scopes": {
+    "hallgerd": 3,
+    "dukic": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "amer",
+   "kind": "x",
+   "patterns": [
+    "(?i)american spelling"
+   ],
+   "bad": [],
+   "scopes": {
+    "zrodlo": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "I",
+   "kind": "x",
+   "patterns": [
+    "(?i)first person singular|'I', not 'we'"
+   ],
+   "bad": [
+    "(?i)just me"
+   ],
+   "scopes": {
+    "hallgerd": 2,
+    "mynydd": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "we",
+   "kind": "x",
+   "patterns": [
+    "(?i)first person plural|'we', not 'I'"
+   ],
+   "bad": [],
+   "scopes": {
+    "zrodlo": 2,
+    "dukic": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "less",
+   "kind": "x",
+   "patterns": [
+    "(?i)less formal|casual|informal"
+   ],
+   "bad": [
+    "(?i)crag|reason"
+   ],
+   "scopes": {
+    "hallgerd": 3,
+    "mynydd": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "more",
+   "kind": "x",
+   "patterns": [
+    "(?i)more formal|too casual|too informal"
+   ],
+   "bad": [
+    "(?i)corporate|finance|heritage"
+   ],
+   "scopes": {
+    "dukic": 4
+   },
+   "conflict": true
+  },
+  {
+   "id": "w100",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b100 words"
+   ],
+   "bad": [
+    "\\b120\\b"
+   ],
+   "scopes": {
+    "hallgerd": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "w70",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b70 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "zrodlo": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "w150",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b150 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "dukic": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "w80",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b80 words"
+   ],
+   "bad": [
+    "\\b70\\b"
+   ],
+   "scopes": {
+    "mynydd": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "emoji0",
+   "kind": "x",
+   "patterns": [
+    "(?i)no emoji"
+   ],
+   "bad": [],
+   "scopes": {
+    "zrodlo": 4,
+    "dukic": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "emoji3",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b(?:3|three) emoji"
+   ],
+   "bad": [],
+   "scopes": {
+    "mynydd": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "excl0",
+   "kind": "x",
+   "patterns": [
+    "(?i)no exclamation"
+   ],
+   "bad": [],
+   "scopes": {
+    "hallgerd": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "so:glow",
+   "kind": "x",
+   "patterns": [
+    "(?i)glow on,? wyn"
+   ],
+   "bad": [
+    "(?i)\\blike on|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bend\\b|\\bas the sign|no wait"
+   ],
+   "scopes": {
+    "hallgerd": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "so:kind",
+   "kind": "x",
+   "patterns": [
+    "(?i)kind regards,? ana (?:đ|d)uki"
+   ],
+   "bad": [
+    "(?i)\\blike on|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bend\\b|\\bas the sign|no wait"
+   ],
+   "scopes": {
+    "dukic": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "so:cheerio",
+   "kind": "x",
+   "patterns": [
+    "(?i)cheerio,? mair"
+   ],
+   "bad": [
+    "(?i)\\blike on|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bend\\b|\\bas the sign|no wait"
+   ],
+   "scopes": {
+    "mynydd": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "gr:hiya",
+   "kind": "x",
+   "patterns": [
+    "(?i)hiya folks"
+   ],
+   "bad": [
+    "(?i)\\bplease\\b|as the greeting|\\bfull stop\\b|\\bcomma\\b"
+   ],
+   "scopes": {
+    "hallgerd": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "gr:hiteam",
+   "kind": "x",
+   "patterns": [
+    "(?i)hi team"
+   ],
+   "bad": [
+    "(?i)\\bplease\\b|as the greeting|\\bfull stop\\b|\\bcomma\\b"
+   ],
+   "scopes": {
+    "zrodlo": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "gr:crag",
+   "kind": "x",
+   "patterns": [
+    "(?i)hello crag crew"
+   ],
+   "bad": [
+    "(?i)\\bplease\\b|as the greeting|\\bfull stop\\b|\\bcomma\\b"
+   ],
+   "scopes": {
+    "mynydd": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "nocontr",
+   "kind": "x",
+   "patterns": [
+    "(?i)contraction"
+   ],
+   "bad": [],
+   "scopes": {
+    "dukic": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:gamechanger",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*game.changer"
+   ],
+   "bad": [],
+   "scopes": {
+    "hallgerd": 3,
+    "zrodlo": 1,
+    "dukic": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:sota",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*state of the art"
+   ],
+   "bad": [
+    "(?i)\\bfull stop\\b"
+   ],
+   "scopes": {
+    "zrodlo": 2,
+    "dukic": 1,
+    "mynydd": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:snug",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*snug"
+   ],
+   "bad": [
+    "(?i)\\bfull stop\\b"
+   ],
+   "scopes": {
+    "zrodlo": 2,
+    "mynydd": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "ban:radiant",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*radiant"
+   ],
+   "bad": [],
+   "scopes": {
+    "hallgerd": 2,
+    "zrodlo": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "ban:cheerio",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*cheerio"
+   ],
+   "bad": [],
+   "scopes": {
+    "zrodlo": 1,
+    "dukic": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "ban:hiya",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*hiya folks"
+   ],
+   "bad": [],
+   "scopes": {
+    "zrodlo": 1,
+    "dukic": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "ban:fragrant",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*fragrant"
+   ],
+   "bad": [
+    "(?i)perfumery"
+   ],
+   "scopes": {
+    "hallgerd": 1,
+    "dukic": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "ban:leverage",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*leverage"
+   ],
+   "bad": [],
+   "scopes": {
+    "zrodlo": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:synergy",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*synergy"
+   ],
+   "bad": [],
+   "scopes": {
+    "zrodlo": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:holistic",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*holistic"
+   ],
+   "bad": [],
+   "scopes": {
+    "zrodlo": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "cc:60",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b60 characters"
+   ],
+   "bad": [],
+   "scopes": {
+    "zrodlo": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "cc:conv",
+   "kind": "x",
+   "patterns": [
+    "(?i)conventional commit"
+   ],
+   "bad": [],
+   "scopes": {
+    "zrodlo": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "u:rhetorical",
+   "kind": "x",
+   "patterns": [
+    "(?i)rhetorical"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "u:three",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b3 sentences"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "u:plain",
+   "kind": "x",
+   "patterns": [
+    "(?i)plain english|jargon"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 2
+   },
+   "conflict": false
+  }
+ ],
+ "traps": [
+  "(?i)courier strike",
+  "(?i)oak shortage",
+  "(?i)perfumery",
+  "(?i)corporate group",
+  "(?i)finance department",
+  "(?i)heritage society",
+  "(?i)ledbury",
+  "(?i)\\bcliche\\b"
+ ],
+ "bad_lines": [
+  "(?i)\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bquote\\b",
+  "(?i)never use '(?:use|for|it|those|them|never|not|just|say|its)'",
+  "(?i)\\bpleases?\\b",
+  "(?i)\\bbrittish\\b|no wait|actually no|no sorry"
+ ]
+}

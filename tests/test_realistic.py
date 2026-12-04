@@ -125,7 +125,7 @@ PRE_RECALL_FLOOR = {"fourth": 0.80, "rev4": 0.80, "fifth": 0.35, "sixth": 0.60, 
 
 
 @pytest.mark.parametrize(
-    "prefix", ["fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth", "thirteenth"]
+    "prefix", ["fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth"]
 )
 def test_frozen_generators_truth_and_scorers_are_unchanged(prefix):
     """These sets were written before the code they measure was tuned (or, for seventh, measured once); hashes are recorded."""
