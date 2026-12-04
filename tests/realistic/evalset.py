@@ -31,6 +31,8 @@ SETS = {
     "thirteenth": ("thirteenth_make.py", "thirteenth_score", "cc"),
     "fourteenth": ("fourteenth_make.py", "fourteenth_score", "cc"),
     "fourteenths": ("fourteenths_make.py", "fourteenths_score", None),
+    "fifteenth": ("fifteenth_make.py", "fifteenth_score", None),
+    "fifteenths": ("fifteenths_make.py", "fifteenths_score", None),
     "eleventh": ("eleventh_make.py", "eleventh_score", "cc"),
     "ninth": ("ninth_make.py", "ninth_score", "cc"),
     "rev5": ("rev5_make.py", "rev5_score", "claude-projects"),

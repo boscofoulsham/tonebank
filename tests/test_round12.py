@@ -14,7 +14,7 @@ from test_round1 import item
 
 from tonebank import build as B
 from tonebank import candidates as cand
-from tonebank import classify, rulekinds, textfold, wordlists
+from tonebank import classify, rulekinds, textfold
 from tonebank.config import Config
 from tonebank.harvest import harvest
 from tonebank.models import Conversation, Turn
@@ -487,7 +487,6 @@ def test_no_changes_message_counts_rules_and_the_exit_line_is_unambiguous(tmp_pa
 
 def test_the_readme_size_bullet_does_not_repeat_itself():
     assert README.count("An export in which every chat is full of corrections will take longer") == 1
-
 
 
 def test_recency_is_the_same_under_any_hash_seed(tmp_path):
