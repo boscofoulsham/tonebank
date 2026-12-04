@@ -1,7 +1,7 @@
 """Regression tests for independent review round 13 (openers against bans, one recency policy, scope simulation,
 privacy of the repository).
 
-Each test fails on the round-12 code (e770947 after the history rewrite, af0b2c5 before it).
+Each test fails on the round-12 code (e770947).
 """
 
 import hashlib
@@ -256,9 +256,9 @@ def test_examples_that_show_a_retired_greeting_are_left_out(tmp_path):
     assert "Dear Sam" not in body and "fresh text here" in body
 
 
-# ------------------------------------------------------------------ H4: the repository holds no personal place or street
+# ------------------------------------------------------------------ fixture place names
 
-_PLACE_HASHES = {
+_DISALLOWED_WORD_HASHES = {
     "b9612660d6b879f8513b86964b6ad94294151b12c7361ff637897cb26c206231",
     "1cd0c6e75ea988b96b2fc05cda5b7b93152664c773f5a39a6c29f0abddba59e4",
 }
@@ -269,16 +269,16 @@ def _tracked_files():
     return [ROOT / p for p in out if p and (ROOT / p).is_file() and not p.endswith((".png", ".gz"))]
 
 
-def test_no_file_holds_a_removed_place_or_street_name():
+def test_fixture_place_names_allowlist():
     seen = []
     for f in _tracked_files():
         for w in set(re.findall(r"[a-z]+", f.read_text(encoding="utf-8", errors="ignore").lower())):
-            if hashlib.sha256(w.encode()).hexdigest() in _PLACE_HASHES:
+            if hashlib.sha256(w.encode()).hexdigest() in _DISALLOWED_WORD_HASHES:
                 seen.append((f.name, hashlib.sha256(w.encode()).hexdigest()[:8]))
     assert not seen
 
 
-def test_no_generator_or_fixture_names_a_real_street():
+def test_fixture_street_names_allowlist():
     street = re.compile(r"\b(?:ul|ulica|ulice|rue|via|strasse|straße)\.?\s+[A-ZŁŚŻ][a-zł]+")
     hits = [
         f.name

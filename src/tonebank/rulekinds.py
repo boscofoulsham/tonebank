@@ -1461,7 +1461,11 @@ _LIMIT_LIFT = re.compile(
     rf"\bno\s+(?P<u>{_LIFT_NOUN})(?:\s+count)?\s+(?:limit|cap|maximum|max)\b(?:\s+(?:any\s?more|now|at all))?|"
     rf"\b(?:drop|lift|forget|scrap|remove)\s+the\s+(?P<v>{_LIFT_NOUN})\s+(?:limit|cap|maximum|max)\b|"
     rf"\b(?:feel free|you can|you may|you're free)\s+(?:to\s+)?use\s+(?:as many\s+)?(?P<w>emojis?|hashtags?|exclamation(?:\s+(?:marks?|points?))?)\b[^.]*?\b(?:now|again|any\s?more)\b|"
-    rf"\b(?:feel free|you can|you may)\s+(?:to\s+)?use\s+(?P<x>emojis?|hashtags?|exclamation(?:\s+(?:marks?|points?))?)\s*[.!]*$",
+    rf"\b(?:feel free|you can|you may)\s+(?:to\s+)?use\s+(?P<x>emojis?|hashtags?|exclamation(?:\s+(?:marks?|points?))?)\s*[.!]*$|"
+    rf"\b(?:go ahead and|happy for you to|happy to let you|i(?:'m| am) happy for you to)\s+use\s+(?P<y>emojis?|hashtags?|exclamation(?:\s+(?:marks?|points?))?)\b|"
+    rf"\b(?P<z>emojis?|hashtags?|exclamation(?:\s+(?:marks?|points?))?)\s+(?:is|are)\s+(?:fine|ok|okay|allowed|good|back)\s+(?:now|again)\b|"
+    rf"\b(?:you can|feel free to|happy for you to|go ahead and)\s+go\s+(?:over|past|beyond)\s+the\s+(?P<k>word)\s+(?:limit|count)\b|"
+    rf"\bthe\s+(?P<l>word|emoji|hashtag)\s+(?:limit|cap)\s+(?:is|can be)\s+(?:fine to drop|gone|lifted|dropped)\b",
     re.I,
 )
 _X = r"(?:['\"\u2018\u201c](?P<q>[^'\"\u2019\u201d]{2,40})['\"\u2019\u201d]|(?P<b>[A-Za-z][\w-]*(?:\s+[A-Za-z][\w-]*){0,2}?))"
@@ -1473,6 +1477,7 @@ _WORD_LIFTS = tuple(
         rf"\b(?:you|u)\s+(?:can|may)\s+(?:now\s+)?(?:use|say|write)\s+{_X}\s+again\b",
         rf"\bfeel\s+free\s+to\s+(?:use|say|write)\s+{_X}(?=\s*(?:[,.;!]|$|\s(?:now|again|when|if)\b))",
         rf"^{_X}\s+is\s+(?:fine|ok|okay|allowed|back|good)\s+(?:now|again)\b",
+        rf"\b(?:go ahead and|happy for you to|i(?:'m| am) happy for you to|happy to let you)\s+(?:use|say|write)\s+{_X}(?=\s*(?:[,.;!]|$|\s(?:again|now|when|if)\b))",
         rf"\b(?:stop\s+avoiding|lift\s+the\s+ban\s+on|drop\s+the\s+(?:rule|ban)\s+(?:about|on))\s+{_X}",
     )
 )
@@ -1484,13 +1489,20 @@ def lift_rule(s: str) -> list[Structured]:
     rule on the same axis as the one it lifts (a ban, a limit), never support for it."""
     s = " ".join(s.split())
     if (m := _LIMIT_LIFT.search(s)) is not None:
-        u = canon_unit(next(g for g in m.groups() if g and g.lower() not in ("any more", "anymore", "now", "at all")))
+        u = canon_unit(
+            next(g for g in m.groups() if g and g.lower() not in ("any more", "anymore", "now", "at all", "anymore"))
+        )
         noun = {"words": "word", "emojis": "emoji", "hashtags": "hashtag"}.get(u, u)
         return [Structured("limit", f"limit:{u}", f"No {noun} limit.", "none")]
     for rx in _WORD_LIFTS:
         if (m := rx.search(s)) is not None:
             x = (m.group("q") or m.group("b") or "").strip(" .,!")
-            if len(x) >= 3 and x.lower() not in _NOT_A_WORD:
+            if (
+                len(x) >= 3
+                and x.lower() not in _NOT_A_WORD
+                and x.split()[0].lower()
+                not in _NOT_A_WORD | {"the", "a", "an", "my", "your", "our", "its", "some", "any"}
+            ):
                 return [Structured("lift", "", f"You may use '{x}' again.", x)]
     return []
 
@@ -1526,6 +1538,8 @@ def structured_rules(
     clause (it names the thing a bare "max 2 please" counts, or the words "both of those words" mean)."""
     s = strip_fillers(" ".join(sentence.split()))
     s = _POLITE_START.sub("", s).strip()
+    if (lifted := lift_rule(s)) and not negated_lift(s):
+        return lifted
     if (c := _CHANGE_CUE.sub("", s).strip(" ,")) != s and len(c.split()) >= 2:
         s = c  # "it's we from now on, not I" is "it's we, not I": the cue says the rule is for good, not what it is
     if (lifted := lift_rule(s)) and not negated_lift(s):

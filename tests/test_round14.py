@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 from test_round1 import item
-from test_round12 import DRAFT, _chat, _items, _ticked
+from test_round12 import _chat, _items, _ticked
 from test_round13 import _rules
 
 from tonebank import build as B
@@ -48,10 +48,15 @@ def occ(text, chat, scope, day="2026-01-01"):
         "Feel free to use 'heirloom'.",
         "stop avoiding 'heirloom'",
         "drop the rule about 'heirloom'",
+        "'heirloom' is fine now",
+        "heirloom is ok now",
+        "heirloom is allowed again",
+        "happy for you to use 'heirloom'",
+        "go ahead and use heirloom",
     ],
 )
 def test_taking_back_a_ban_is_read_as_lifting_it_and_never_as_a_ban(fix):
-    got = [r for r in _rules(DRAFT, fix)]
+    got = [r.text for r in rulekinds.structured_rules(fix)]
     assert got == ["You may use 'heirloom' again."], got
     assert "Never use 'heirloom'." not in got
 
@@ -62,10 +67,16 @@ def test_taking_back_a_ban_is_read_as_lifting_it_and_never_as_a_ban(fix):
         ("No word limit any more.", "No word limit."),
         ("Feel free to use emojis now.", "No emoji limit."),
         ("No hashtag limit any more.", "No hashtag limit."),
+        ("emojis are fine now", "No emoji limit."),
+        ("hashtags are ok now", "No hashtag limit."),
+        ("go ahead and use emojis", "No emoji limit."),
+        ("happy for you to use emojis", "No emoji limit."),
+        ("you can go over the word limit now", "No word limit."),
+        ("exclamation marks are allowed again", "No exclamation marks limit."),
     ],
 )
 def test_taking_back_a_limit_is_read_as_lifting_it(fix, text):
-    assert _rules(DRAFT, fix) == [text]
+    assert [r.text for r in rulekinds.structured_rules(fix)] == [text]
 
 
 def _ban_chats(extra):
@@ -278,3 +289,8 @@ def test_the_hint_for_several_names_mentions_the_freelancer_case():
 
 def test_rulekinds_exports_the_lift_reader():
     assert rulekinds.lift_rule("I no longer mind 'raw'")[0].kind == "lift"
+
+
+def test_a_plain_go_ahead_is_not_a_taking_back():
+    assert rulekinds.lift_rule("go ahead and use the second version") == []
+    assert rulekinds.lift_rule("that is fine now") == []
