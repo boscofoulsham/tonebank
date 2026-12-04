@@ -1,0 +1,202 @@
+{
+ "config": {
+  "redact_names": [],
+  "default_scope": "everywhere",
+  "scopes": {
+   "dunmarrow": {
+    "keywords": [
+     "Dunmarrow"
+    ]
+   },
+   "pikeshaw": {
+    "keywords": [
+     "Pikeshaw",
+     "Quillgrid"
+    ]
+   },
+   "ysolde": {
+    "keywords": [
+     "Ysolde"
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "brit",
+   "kind": "x",
+   "patterns": [
+    "(?i)british spelling"
+   ],
+   "bad": [],
+   "scopes": {
+    "dunmarrow": 3,
+    "ysolde": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "amer",
+   "kind": "x",
+   "patterns": [
+    "(?i)american spelling"
+   ],
+   "bad": [],
+   "scopes": {
+    "pikeshaw": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "w100",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b100 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "dunmarrow": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "w60",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b60 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "pikeshaw": 4
+   },
+   "conflict": true
+  },
+  {
+   "id": "w80",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b80 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "ysolde": 4
+   },
+   "conflict": true
+  },
+  {
+   "id": "w25",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b25 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "ysolde": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "emoji0",
+   "kind": "x",
+   "patterns": [
+    "(?i)no emoji"
+   ],
+   "bad": [],
+   "scopes": {
+    "ysolde": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "emoji1",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b(?:1|one) emoji"
+   ],
+   "bad": [],
+   "scopes": {
+    "pikeshaw": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "so:warm",
+   "kind": "x",
+   "patterns": [
+    "(?i)warm glow,? mara"
+   ],
+   "bad": [
+    "(?i)\\blike on|same as|\\bplease\\b|\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bas the sign|no wait"
+   ],
+   "scopes": {
+    "dunmarrow": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "gr:hiteam",
+   "kind": "x",
+   "patterns": [
+    "(?i)hi team"
+   ],
+   "bad": [
+    "(?i)\\bplease\\b|as the greeting|\\bfull stop\\b|\\bcomma\\b"
+   ],
+   "scopes": {
+    "pikeshaw": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "hash3",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b(?:3|three) hashtag"
+   ],
+   "bad": [],
+   "scopes": {
+    "dunmarrow": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:game",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*game.changing"
+   ],
+   "bad": [],
+   "scopes": {
+    "dunmarrow": 3,
+    "pikeshaw": 3,
+    "ysolde": 4
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:handpoured",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*hand.poured"
+   ],
+   "bad": [],
+   "scopes": {
+    "pikeshaw": 3,
+    "ysolde": 3
+   },
+   "conflict": true
+  }
+ ],
+ "traps": [
+  "(?i)\\bsupport team\\b",
+  "(?i)first person plural|'we', not 'I'",
+  "(?i)\\bcomma\\b",
+  "(?i)thursday"
+ ],
+ "bad_lines": [
+  "(?i)never use '(?:use|for|it|those|them|never|not|just|say|its)'",
+  "(?i)\\bpleases?\\b",
+  "(?i)\\bbrittish\\b|no wait|actually no|no sorry",
+  "(?i)\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bquote\\b"
+ ]
+}
