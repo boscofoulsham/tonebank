@@ -1,6 +1,6 @@
 """Regression tests for independent review round 12 (recency, ban against request, closing lines, scope keywords).
 
-Each test fails on the round-11 code (d9261c7).
+Each test fails on the round-11 code (46acce2).
 """
 
 import json

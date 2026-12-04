@@ -1,6 +1,6 @@
 """Regression tests for independent review round 7 (REVIEW-7: pre-ticking, one-offs, unscoped, values, scopes).
 
-Each test fails on the round-6 code (b33ece0). The policy, in one place: a rule is pre-ticked (high confidence) only
+Each test fails on the round-6 code (7f1942b). The policy, in one place: a rule is pre-ticked (high confidence) only
 when two or more chats state the same thing, or when it comes from a standing list ("my rules:", "always ... from
 now on"). A rule said once, however exact, is listed under "Review these", unticked.
 """

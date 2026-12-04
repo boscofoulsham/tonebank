@@ -1,6 +1,6 @@
 """Regression tests for independent review round 10 (polarity-aware promotion, per-export prose, names, phrasings).
 
-Each test fails on the round-9 code (c07569a).
+Each test fails on the round-9 code (80b1565).
 """
 
 import json

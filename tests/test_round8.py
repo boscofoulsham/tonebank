@@ -1,6 +1,6 @@
 """Regression tests for independent review round 8 (scopes, promotion safety, dictation, phrasings).
 
-Each test fails on the round-7 code (1d6c1cc).
+Each test fails on the round-7 code (1c35d06).
 """
 
 import re

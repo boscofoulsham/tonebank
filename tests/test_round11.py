@@ -1,6 +1,6 @@
 """Regression tests for independent review round 11 (accepted drafts, whole-skill conflicts, unplaced rules, phrasings).
 
-Each test fails on the round-10 code (56d01be).
+Each test fails on the round-10 code (6c7a61c).
 """
 
 import json

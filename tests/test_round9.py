@@ -1,6 +1,6 @@
 """Regression tests for independent review round 9 (letters that do not decompose, pre-ticked recall, counts).
 
-Each test fails on the round-8 code (dc4777f).
+Each test fails on the round-8 code (02991d6).
 """
 
 import json
