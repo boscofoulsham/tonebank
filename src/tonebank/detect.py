@@ -820,6 +820,8 @@ def _limit_pair(before: str, after: str, rule_text: str) -> Pair | None:
     got = structured_rules(rule_text)
     if not got:
         return None
+    if not got[0].value.isdigit():
+        return None  # "No word limit.": nothing to show
     n, unit = int(got[0].value), got[0].group.split(":", 1)[1]
     if unit in ("hashtags", "emojis"):
         pat = re.compile(r"#\w+") if unit == "hashtags" else _FEATURES[0][1]
@@ -842,7 +844,7 @@ def _limit_pair(before: str, after: str, rule_text: str) -> Pair | None:
 def build_pair(before: str, after: str, rule_text: str) -> Pair | None:
     """A before/after example for ONE rule, only if the next assistant turn plausibly complies."""
     kind, _group = kind_of(rule_text)
-    if kind in ("spelling", "person"):
+    if kind in ("spelling", "person", "lift"):
         return None  # we cannot show these in a before/after excerpt without guessing
     if kind == "signoff":
         return _signoff_pair(before, after, rule_text)
@@ -953,7 +955,9 @@ def is_standing(sentence: str) -> bool:
     a single mention is trusted enough to be pre-ticked, and the only way a single later chat replaces a rule that
     was said before (otherwise a rule needs two later chats). A sentence that applies to one draft only is never
     standing: it states no rule at all."""
-    return bool(_STANDING.search(sentence)) and not suspends(sentence)
+    from .rulekinds import lift_rule
+
+    return (bool(_STANDING.search(sentence)) or bool(lift_rule(sentence))) and not suspends(sentence)
 
 
 _CASED_VALUE = re.compile(r"^(?P<h>Sign off with|Open with) '(?P<v>[^']+)'(?P<t>\.)$")

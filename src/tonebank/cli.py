@@ -377,7 +377,8 @@ def cmd_harvest(args: argparse.Namespace) -> int:
             print(
                 describe(found, len(convs)).rstrip(".")
                 + f". Add them to tonebank.toml with `tonebank scopes {_source_args(args)} --write`, "
-                "then harvest again, so each business gets its own skill."
+                "then harvest again, so each business gets its own skill. If you are a freelancer and your rules are the same "
+                "for every client, one skill is fine and you can skip this."
             )
     if note:
         print(note)

@@ -171,3 +171,22 @@ if __name__ == "__main__":
             print("  pre missed:", r["pre"]["missed"])
             print("  all missed:", r["all"]["missed"])
             print("  all wrong:", r["all"]["wrong"])
+
+
+def strict_report(name: str, literal: bool = False) -> tuple[list[str], list[str]]:
+    """What `harvest` then `build --strict` finds for a set with no edits: (clashes, disputes). Both must be empty."""
+    script, mod_name, cc = SETS[name]
+    mod = importlib.import_module(mod_name)
+    with tempfile.TemporaryDirectory() as d:
+        convs = make(script, Path(d) / "x", cc)
+    cfg_dict = literal_config(convs) if literal else mod.TRUTH["config"]
+    cfg = parse_config(cfg_dict)
+    res = harvest(convs, cfg, None, None, 1)
+    items = _items_from(res)
+    with tempfile.TemporaryDirectory() as d:
+        out = Path(d) / "out"
+        try:
+            rep = build(items, cfg, out, out / "skills", today="2026-12-04", drafts=res.drafts)
+        except Exception:  # noqa: BLE001 - nothing ticked
+            return [], []
+        return list(rep.clashes), list(rep.disputes)

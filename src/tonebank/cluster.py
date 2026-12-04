@@ -147,9 +147,18 @@ def _stem(w: str) -> str:
 
 identity = functools.lru_cache(maxsize=65536)(_identity)
 _PRODUCTS = {"chattergen", "gpt", "claude", "sidekickbot", "twinbot", "ai", "llm", "plainsearch", "excel", "sheets"}
-# A sign-off, a greeting or an opener ("never open with 'Hey'") belongs to one business: it is never moved to the
-# default scope, whatever the other businesses say.
-NEVER_PROMOTED = ("signoff:", "greeting:", "opener:")
+# A sign-off, a greeting, an opener ("never open with 'Hey'") or a limit (words, sentence length, hashtags, emojis,
+# exclamation marks, "No emojis") belongs to one business and one kind of writing: it is never moved to the default
+# scope, whatever the other businesses say.
+NEVER_PROMOTED = (
+    "signoff:",
+    "greeting:",
+    "opener:",
+    "limit:",
+    "format:emojis",
+    "format:exclamation marks",
+    "format:hashtags",
+)
 
 
 def canon_tokens(text: str) -> frozenset[str]:
@@ -411,7 +420,9 @@ class _TermClash:
         for term in (t for t in map(term_key, banned) if len(t.strip()) > 2):
             if any(term in k for keys in self.used.values() for k in keys):
                 return True
-            if any(term in self._blob(s) for s in self.scopes if s not in own):
+            if any(
+                term in self._blob(s) for s in self.scopes
+            ):  # every scope's drafts, the rule's own scopes too: build checks the same
                 return True
         for term in (t for t in map(term_key, used) if len(t.strip()) > 2):
             if any(k in term for s, keys in self.banned.items() if s not in own for k in keys):

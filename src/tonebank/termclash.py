@@ -42,6 +42,20 @@ def mentions(haystack: str, term: str) -> bool:
     return term in haystack
 
 
+def _words(phrase: str) -> list[str]:
+    flat = re.sub(r"[-‐-―_]", " ", ascii_letters(phrase).lower())
+    return [
+        w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in re.findall(r"[a-z0-9]+", flat)
+    ]
+
+
+def phrase_in(used: str, banned: str) -> bool:
+    """True when the whole words of `banned` appear in a row in `used`. Unlike `mentions` this does not stem, so a
+    ban on "buzzing" is not a clash with a sign-off "Buzz soon" (only a plural 's' is ignored)."""
+    b, u = _words(banned), _words(used)
+    return bool(b) and any(u[i : i + len(b)] == b for i in range(len(u) - len(b) + 1))
+
+
 @functools.lru_cache(maxsize=65536)
 def term_use(text: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
     """(forbidden phrases, required phrases) of one rule text."""
@@ -57,7 +71,7 @@ def term_use(text: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
             x, _, y = r.value.partition(">")
             banned.append(x)
             used.append(y)
-        elif r.kind in ("signoff", "greeting", "use"):
+        elif r.kind in ("signoff", "greeting", "use", "lift"):
             used.append(r.value)
     if not got:
         for q in _QUOTED.findall(text):

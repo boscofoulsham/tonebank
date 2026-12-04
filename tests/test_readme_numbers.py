@@ -219,7 +219,7 @@ def test_single_user_rows_in_the_readme_are_what_the_code_measures():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if tag and len(cells) == 6 and cells[2] in ("corrected", "literal"):
             rows.append((tag.group(1), cells[2], cells[3:6]))
-    assert {r[0] for r in rows} == {"fourteenths", "rev12s", "fifteenths", "rev13s"} and len(rows) == 8
+    assert {r[0] for r in rows} == {"fourteenths", "rev12s", "fifteenths", "rev13s", "sixteenths"} and len(rows) == 10
     for name, scopes, got in rows:
         r = evalset.measure(name, literal=(scopes == "literal"))
         assert got == [_cell(r["pre"]), _cell(r["pre"], "recall"), _cell(r["all"], "recall")], (name, scopes)

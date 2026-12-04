@@ -489,7 +489,7 @@ def suggest_scopes(
         out.append(ScopeSuggestion(name, kws, max(len(hit), 1), proper))
         if len(out) >= limit:
             break
-    return _simulated(out, covers, n, dominant_cover, info)
+    return _simulated(out, covers, n, dominant_cover, info, convs)
 
 
 MAX_UNSCOPED = 0.75  # scopes that would leave more than this share of the chats unscoped are not suggested
@@ -502,6 +502,7 @@ def _simulated(
     n: int,
     dominant: dict[str, set[int]],
     info: dict[str, str] | None,
+    convs: list[Conversation] | None = None,
 ) -> list[ScopeSuggestion]:
     """Try the scopes before offering them. A name whose chats sit mostly inside another business's chats (a client of
     the business, named in its mail) is not a business of its own; and a set of scopes that would send more than three quarters of the
@@ -517,6 +518,13 @@ def _simulated(
                 keep.remove(i)
                 notes.append(f"{found[i].keywords[0]} looks like a client of {owner}, not a separate business")
                 break
+    if len(keep) >= 2 and convs is not None and _same_rules(covers, keep, convs):
+        names = ", ".join(found[i].keywords[0] for i in keep)
+        notes.append(
+            f"{names} look like clients of one business, not separate businesses: the same rules turn up in the chats "
+            "of each, so one skill is fine"
+        )
+        keep = []
     if keep:
         covered: set[int] = set().union(*(covers[i] for i in keep))
         if n - len(covered) > n * MAX_UNSCOPED:
@@ -533,6 +541,33 @@ def _simulated(
 def _head_of_org(k: str, stats: dict) -> bool:
     """True when `k` is the leading word of an organisation name ("Acme" of "Acme Signs")."""
     return any(st.org > 0 and name.startswith(k + " ") for name, st in stats.items())
+
+
+SAME_RULES = 0.6  # this share of the repeated rules is found in two or more of the suggested names' chats
+
+
+def _same_rules(covers: list[set[int]], keep: list[int], convs: list[Conversation]) -> bool:
+    """True when the rules you repeat are the same whichever name the chat is about: a freelancer's clients, not
+    businesses with rules of their own (those disagree on spelling, sign-off, limits ...)."""
+    from .detect import analyse
+
+    per_chat: dict[int, set[str]] = {}
+    for i in set().union(*(covers[k] for k in keep)):
+        found, _ = analyse(convs[i], 3)
+        per_chat[i] = {r for tc in found for r in tc.rules}
+    seen: Counter[str] = Counter()
+    scopes_of: dict[str, set[int]] = {}
+    for k in keep:
+        for i in covers[k]:
+            for r in per_chat.get(i, ()):
+                scopes_of.setdefault(r, set()).add(k)
+    for rules in per_chat.values():
+        seen.update(rules)
+    repeated = [r for r, n in seen.items() if n >= 2]
+    if len(repeated) < 3:
+        return False
+    shared = sum(len(scopes_of.get(r, ())) >= 2 for r in repeated)
+    return shared / len(repeated) >= SAME_RULES
 
 
 def _generic(keyword: str) -> bool:

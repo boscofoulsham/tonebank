@@ -20,10 +20,10 @@ from .errors import UserError
 from .recency import contradicts, dispute_key, fold_value, item_label, opener_clash, pair_key, reliable
 from .recency import fold_value as _fold_value
 from .redact import redact
-from .rulekinds import ban_key, conflict_key, ends_with_closing, has_signoff, kind_of, structured_rules
+from .rulekinds import ban_key, conflict_key, ends_with_closing, has_signoff, is_lift, kind_of, structured_rules
 from .skillcheck import validate_skill
 from .stamp import PLACEHOLDER, after_stamp, atomic_write, is_unedited, stamp
-from .termclash import ban_list_phrases, mentions, term_key, term_use
+from .termclash import ban_list_phrases, mentions, phrase_in, term_key, term_use
 
 STATE_FILE = ".tonebank-state.json"
 DRAFTS_FILE = "drafts.json"
@@ -438,7 +438,7 @@ def _ban_versus_use(
                     key = term_key(phrase)
                     if len(key.strip()) <= 2 or phrase in removed or id(ur) in dropped:
                         continue
-                    if not any(mentions(term_key(u), key) for u in term_use(ur.text)[1]):
+                    if not any(phrase_in(u, phrase) for u in term_use(ur.text)[1]):
                         continue
                     pf, pl = br.phrase_dates.get(phrase, (br.first, br.last))
                     ban = Rule(
@@ -721,6 +721,7 @@ def plan_build(
     if cfg.scopes:
         _guard_default_scope(groups, cfg.default_scope, notes)
     found = resolve_disputes(groups, split_by_task, notes, left)
+    groups = {k: kept for k, rules in groups.items() if (kept := [r for r in rules if not is_lift(r.text)])}
     if disputes is not None:
         disputes += found
     order = cfg.scope_order()
@@ -803,7 +804,7 @@ def find_clashes(
                         continue
                     for user in group:
                         for ur in user.rules:
-                            if ur is not br and any(mentions(term_key(u), key) for u in term_use(ur.text)[1]):
+                            if ur is not br and any(phrase_in(u, phrase) for u in term_use(ur.text)[1]):
                                 msg = (
                                     f"'{phrase}' is banned in {banner.name} but asked for in {user.name} "
                                     f"({ur.text}); {p.name} reads both"
@@ -813,7 +814,7 @@ def find_clashes(
                     if examples:
                         for user in group:
                             shown = list(dict.fromkeys(e for r in user.rules for e in r.examples))[:MAX_EXAMPLES]
-                            if any(mentions(term_key(after), key) for _, after in shown):
+                            if any(phrase_in(after, phrase) for _, after in shown):
                                 msg = (
                                     f"'{phrase}' is banned in {banner.name} but an example in {user.name} writes it; "
                                     f"{p.name} reads both"

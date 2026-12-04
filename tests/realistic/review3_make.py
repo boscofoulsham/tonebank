@@ -306,9 +306,9 @@ conv(
     "Tenant welcome pack",
     "2026-05-11",
     "Write a welcome email for new tenants at 22 Example Street explaining bins, meter readings and who to call for repairs.",
-    "Hello and welcome to your new home!\n\nWe're thrilled to have you! Please find below everything you need to know to get settled in. Bins are collected on Tuesdays; please make sure the recycling is sorted by color. Take your meter readings on the day you move in. For any repairs, contact our maintenance team on 01632 960 199. We hope you love your new home!\n\nWarmest wishes,\nNorthfield Lettings",
+    "Hello and welcome to your new home!\n\nWe're thrilled to have you! Please find below everything you need to know to get settled in. Bins are collected on Tuesdays; please make sure the recycling is sorted by color. Take your meter readings on the day you move in. For any repairs, contact our maintenance team on 01632 960 123. We hope you love your new home!\n\nWarmest wishes,\nNorthfield Lettings",
     "Use British spelling, it's 'colour'. No exclamation marks. Sign off with 'Kind regards, Sam Okafor'.",
-    "Dear Ms Novak,\n\nWelcome to 22 Example Street. Bins go out on Tuesday night; recycling is sorted by colour. Please take meter readings on the day you move in and send them to me. For repairs, call 01632 960 199.\n\nKind regards, Sam Okafor",
+    "Dear Ms Novak,\n\nWelcome to 22 Example Street. Bins go out on Tuesday night; recycling is sorted by colour. Please take meter readings on the day you move in and send them to me. For repairs, call 01632 960 123.\n\nKind regards, Sam Okafor",
     "Great.",
 )
 conv(

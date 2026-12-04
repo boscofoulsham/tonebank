@@ -17,7 +17,7 @@ from itertools import combinations
 from .candidates import Item
 from .config import UNSCOPED
 from .rulekinds import conflict_key, structured_rules
-from .termclash import mentions, term_key, term_use
+from .termclash import phrase_in, term_key, term_use
 
 
 def dispute_key(text: str) -> tuple[str, str] | None:
@@ -63,7 +63,7 @@ def _word_clash(a: Item, b: Item) -> bool:
             key = term_key(phrase)
             if len(key.strip()) <= 2:
                 continue
-            if any(mentions(term_key(u), key) for u in asked):
+            if any(phrase_in(u, phrase) for u in asked):
                 return True
     return False
 

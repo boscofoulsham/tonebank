@@ -170,7 +170,11 @@ def test_an_unscoped_chat_never_counts_towards_everywhere():
 
 def test_a_promoted_rule_does_not_list_the_unscoped_chat_among_its_sources():
     cs = cluster.cluster_all(
-        [occ("No emojis.", "a", "bakery"), occ("No emojis.", "b", "bikes"), occ("No emojis.", "c", "unscoped")],
+        [
+            occ("No em dashes.", "a", "bakery"),
+            occ("No em dashes.", "b", "bikes"),
+            occ("No em dashes.", "c", "unscoped"),
+        ],
         "everywhere",
     )
     promoted = next(c for c in cs if c.scope == "everywhere")

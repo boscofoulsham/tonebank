@@ -109,7 +109,8 @@ _SUSPEND = re.compile(
     r"this\s+one(?:'s|\u2019s|\s+is)\s+for\b|(?:just|only)\s+for\s+(?:this|that)\b|"
     r"for\s+(?:this|that)\s+(?:one|client|customer|publisher|order|job|project|commission|guest)\b|"
     r"for\s+(?:this|that)\s+(?:email|message|post|reply|draft|chat|conversation|caption|letter)\b|"
-    r"in\s+this\s+(?:email|message|post|reply|draft|caption|letter)\b)",
+    r"in\s+this\s+(?:email|message|post|reply|draft|caption|letter)\b|"
+    r"(?:on|for)\s+this\s+(?:one|piece|page|newsletter|article|bit|section|occasion|time)\b)",
     re.I,
 )
 
@@ -704,7 +705,15 @@ def _bans_raw(s: str, in_ban: bool, prev: str = "", context: bool = False) -> li
             head, _, reason = tail.partition(",")
             if reason.strip() and len(reason.split()) >= 3 and len(head.split()) <= 3:
                 full = _items(tail)
-                if full and len(full) >= 2 and (_LIST_END.search(tail) or all(len(x.split()) == 1 for x in full)):
+                if (
+                    full
+                    and len(full) >= 2
+                    and (
+                        _LIST_END.search(tail)
+                        or all(len(x.split()) == 1 for x in full)
+                        or (len(full) >= 3 and all(len(x.split()) <= 3 for x in full))
+                    )
+                ):
                     pass  # "never use beautiful, curated or heritage": a list, every item is a phrase
                 else:
                     tail = head  # "dont say magical, every photographer says magical": the reason is not the phrase
@@ -1447,6 +1456,59 @@ _CAN_USE_N = re.compile(
     r"^you\s+(?:can|may|could)\s+(?:use|have|put)\s+(?:up\s+to\s+|just\s+|only\s+)?(?=(?:one|two|three|four|five|a\s+single|\d+)\s+\w)",
     re.I,
 )  # "You can use one exclamation mark": a limit of one
+_LIFT_NOUN = r"(?:words?|emojis?|emoticons?|hashtags?|exclamation(?:\s+(?:marks?|points?))?|bullets?)"
+_LIMIT_LIFT = re.compile(
+    rf"\bno\s+(?P<u>{_LIFT_NOUN})(?:\s+count)?\s+(?:limit|cap|maximum|max)\b(?:\s+(?:any\s?more|now|at all))?|"
+    rf"\b(?:drop|lift|forget|scrap|remove)\s+the\s+(?P<v>{_LIFT_NOUN})\s+(?:limit|cap|maximum|max)\b|"
+    rf"\b(?:feel free|you can|you may|you're free)\s+(?:to\s+)?use\s+(?:as many\s+)?(?P<w>emojis?|hashtags?|exclamation(?:\s+(?:marks?|points?))?)\b[^.]*?\b(?:now|again|any\s?more)\b|"
+    rf"\b(?:feel free|you can|you may)\s+(?:to\s+)?use\s+(?P<x>emojis?|hashtags?|exclamation(?:\s+(?:marks?|points?))?)\s*[.!]*$",
+    re.I,
+)
+_X = r"(?:['\"\u2018\u201c](?P<q>[^'\"\u2019\u201d]{2,40})['\"\u2019\u201d]|(?P<b>[A-Za-z][\w-]*(?:\s+[A-Za-z][\w-]*){0,2}?))"
+_WORD_LIFTS = tuple(
+    re.compile(p, re.I)
+    for p in (
+        r"\b(?:i|we)(?:'ve| have)?\s+no\s+longer\s+(?:mind|avoid|ban|object\s+to|need\s+to\s+avoid|worry\s+about|care\s+about)"
+        rf"(?:\s+(?:the\s+word|saying|using))?\s+{_X}(?=\s*(?:[,.;!]|$|\s(?:so|and|any|now|again)\b))",
+        rf"\b(?:you|u)\s+(?:can|may)\s+(?:now\s+)?(?:use|say|write)\s+{_X}\s+again\b",
+        rf"\bfeel\s+free\s+to\s+(?:use|say|write)\s+{_X}(?=\s*(?:[,.;!]|$|\s(?:now|again|when|if)\b))",
+        rf"^{_X}\s+is\s+(?:fine|ok|okay|allowed|back|good)\s+(?:now|again)\b",
+        rf"\b(?:stop\s+avoiding|lift\s+the\s+ban\s+on|drop\s+the\s+(?:rule|ban)\s+(?:about|on))\s+{_X}",
+    )
+)
+_NOT_A_WORD = {"that", "this", "it", "them", "those", "these", "everything", "all", "anything", "something"}
+
+
+def lift_rule(s: str) -> list[Structured]:
+    """A rule taken back: "I no longer mind 'raw'", "you can use 'raw' again", "no word limit any more". It is a newer
+    rule on the same axis as the one it lifts (a ban, a limit), never support for it."""
+    s = " ".join(s.split())
+    if (m := _LIMIT_LIFT.search(s)) is not None:
+        u = canon_unit(next(g for g in m.groups() if g and g.lower() not in ("any more", "anymore", "now", "at all")))
+        noun = {"words": "word", "emojis": "emoji", "hashtags": "hashtag"}.get(u, u)
+        return [Structured("limit", f"limit:{u}", f"No {noun} limit.", "none")]
+    for rx in _WORD_LIFTS:
+        if (m := rx.search(s)) is not None:
+            x = (m.group("q") or m.group("b") or "").strip(" .,!")
+            if len(x) >= 3 and x.lower() not in _NOT_A_WORD:
+                return [Structured("lift", "", f"You may use '{x}' again.", x)]
+    return []
+
+
+def negated_lift(s: str) -> bool:
+    """A sentence such as "don't say you may use it again" is no lifting."""
+    return bool(re.match(r"^(?:don'?t|do not|never)\b", s.strip(), re.I))
+
+
+def is_lift(text: str) -> bool:
+    """True for the rule a taking-back becomes ("You may use 'raw' again.", "No word limit."): nothing to build."""
+    return any(r.kind == "lift" or (r.kind == "limit" and r.value == "none") for r in structured_rules(text))
+
+
+_LIFT_TEXT = re.compile(r"^You may use '(?P<x>.+)' again\.$")
+_LIMIT_LIFT_TEXT = re.compile(r"^No (?P<n>[a-z ]+?) limit\.$")
+
+
 _STOP_OPENING = re.compile(
     r"^(?:stop|quit)\s+(?:opening|starting|beginning)\s+(?:\w+\s+)?with\s+(?:['\"‘“](?P<a>[^'\"’”]+)['\"’”]|(?P<a2>[\w' ]+?))\s*[,;]?\s*"
     r"(?:and\s+)?(?:just|only|instead\s+(?:use\s+)?|use|open\s+with|start\s+with)\s+(?:['\"‘“](?P<b>[^'\"’”]+)['\"’”]|(?P<b2>[\w' ]+?))\s*[.!]*$",
@@ -1466,6 +1528,8 @@ def structured_rules(
     s = _POLITE_START.sub("", s).strip()
     if (c := _CHANGE_CUE.sub("", s).strip(" ,")) != s and len(c.split()) >= 2:
         s = c  # "it's we from now on, not I" is "it's we, not I": the cue says the rule is for good, not what it is
+    if (lifted := lift_rule(s)) and not negated_lift(s):
+        return lifted
     s = _CAN_USE_N.sub("Use at most ", s)
     if (st := _STOP_OPENING.match(s)) is not None:
         a, b = st.group("a") or st.group("a2"), st.group("b") or st.group("b2")
