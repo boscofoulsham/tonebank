@@ -106,7 +106,7 @@ Software Analytics Technologies Tech Pottery Candles Roasters Lettings Couriers 
 Pilates Yoga Barre Boxing Crossfit Dance Accountants Accounting Bookkeeping Payroll Bindery Florist Florals Flowers Plumbing Electrical Builders Joinery
 Cleaning Catering Events Photography Films Records Music Theatre Dental Vets Veterinary Pharmacy Salon Spa Hotel
 Bikes Cycles Walks Walking Kayak Marketing Digital Creative Interiors Gardens Landscaping Laundry Printing Logistics
-Glassworks Printworks Ironworks Woodworks Metalworks Marquees Marquee Hire Kayaks Sauna Saunas Wools Yarns Tackle Stationers
+Glassworks Copy Copywriting Content Writing Editing Printworks Ironworks Woodworks Metalworks Marquees Marquee Hire Kayaks Sauna Saunas Wools Yarns Tackle Stationers
 Printers Ceramics Textiles Joiners Apothecary Bakers Patisserie Deli Butchers Roastery Distillery Vineyard Winery Cidery
 Smokehouse Foundry Weavers Tailors Cobblers Glass Cabinetmakers Furniture Upholstery
 """)

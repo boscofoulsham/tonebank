@@ -101,11 +101,24 @@ def render(
         lines += [
             "## Conflicts to resolve",
             "",
-            "These rules contradict each other inside one skill, so neither is ticked and `tonebank build` leaves out",
-            "both while both are ticked. Tick the one you mean (or reword it) and leave the other unticked.",
+            "Pairs of rules that contradict each other inside one skill are listed first: neither is ticked and",
+            "`tonebank build` leaves out both while both are ticked. Tick the one you mean (or reword it) and leave the",
+            "other unticked.",
             "",
         ]
-        lines += [f"- {_one_line(d)}" for d in disputes]
+        held = [d for d in disputes if "may have been taken back by" in d]
+        pairs = [d for d in disputes if d not in held]
+        lines += [f"- {_one_line(d)}" for d in pairs]
+        if held:
+            lines += [
+                "",
+                "### Held: a later sentence may have taken the rule back",
+                "",
+                "Each rule below is one rule, not a pair. A later instruction names it without repeating it, so it is not",
+                "ticked and not built. Tick it only if it still stands.",
+                "",
+            ]
+            lines += [f"- {_one_line(d)}" for d in held]
         lines.append("")
     if superseded:
         lines += [

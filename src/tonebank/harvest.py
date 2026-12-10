@@ -14,7 +14,7 @@ from .errors import UserError
 from .models import Candidate, Conversation, Occurrence, Pair, Turn
 from .parsers import parse_ts
 from .redact import compile_names, redact
-from .retract import Release, contested_by, one_off, release_language
+from .retract import Release, contested_by, one_off
 from .rulekinds import kind_of, structured_rules
 from .termclash import edges_of, term_key
 
@@ -177,13 +177,16 @@ def harvest(
 
 
 def _release_sentences(conv: Conversation, scope: str, date: str, names) -> list[Release]:  # noqa: ANN001
+    """Every instruction sentence the user wrote after the chat's first message (the first one is the task, which
+    names its topic): `retract` holds a rule on any later sentence that names it without restating it."""
     out: list[Release] = []
-    for t in conv.turns:
-        if t.role != "human" or len(t.text) > MAX_TURN_CHARS:
+    for i, t in enumerate(conv.turns):
+        if t.role != "human" or i == 0 or len(t.text) > MAX_TURN_CHARS:
             continue
+        prev = conv.turns[i - 1].text[:3000] if conv.turns[i - 1].role == "assistant" else ""
         for sent in split_sentences(clean_turn(t.text)):
-            if release_language(sent) and not one_off(sent):
-                out.append(Release(conv.id, date, scope, redact(" ".join(sent.split()), names)))
+            if len(sent.split()) <= 40 and not one_off(sent):
+                out.append(Release(conv.id, date, scope, redact(" ".join(sent.split()), names), prev=prev))
     return out
 
 

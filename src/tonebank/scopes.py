@@ -367,7 +367,15 @@ def suggest_scopes(
             and fold(head0) not in BUSINESS_NOUNS
         ):
             cover = cover | _coverage(texts, head0)  # "Acme Analytics" named twice, "acme" typed in four more chats
-        if len(cover) > n * MAX_SHARE and st.org > 0 and not is_dictionary_word(head0) and head0[:1].isupper():
+        heads_titles = (
+            st.titles >= 3 and len(words) >= 2
+        )  # "Pennywhistle Copy newsletter": the name of the user's own work
+        if (
+            len(cover) > n * MAX_SHARE
+            and (st.org > 0 or heads_titles)
+            and not is_dictionary_word(head0)
+            and head0[:1].isupper()
+        ):
             dominant_cover.setdefault(head0 if len(words) > 1 else name, cover)  # the user's one business
             if info is not None:
                 info.setdefault("single", head0 if len(words) > 1 else name)

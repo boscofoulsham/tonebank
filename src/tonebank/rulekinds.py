@@ -34,7 +34,7 @@ _SMALL = rf"(?:(?:{_TENS})(?:[\s-]+(?:{_ONES}))?|{_ONES})"
 NUM = rf"(?:\d+|(?:(?:{_ONES}|a)\s+hundred(?:\s+(?:and\s+)?{_SMALL})?|hundred|{_SMALL}))"
 _NUM = NUM
 _REASON_TAIL = re.compile(
-    r",\s+(?:is|it'?s|its|it(?=\s+(?:looks?|sounds?|reads?|feels?|makes?|seems?|comes?|just|always|never|really|doesn|isn|is|was))|this|that|because|since|we|i(?!\s+(?:hate|loathe|can'?t stand|am sick|'?m sick))|they|theyre|thats|hes|shes|youre|she|he|as|so|which|cos|given)\b.*$",
+    r",\s+(?:is|it'?s|its|it(?=\s+(?:looks?|sounds?|reads?|feels?|makes?|seems?|comes?|just|always|never|really|doesn|isn|is|was))|this|that|because|since|we|(?:our|my|their|his|her)\s+\w+(?:\s+\w+)?\s+(?:are|is|were|was)|i(?!\s+(?:hate|loathe|can'?t stand|am sick|'?m sick))|they|theyre|thats|hes|shes|youre|she|he|as|so|which|cos|given)\b.*$",
     re.I,
 )
 _FILLER_START = re.compile(
@@ -371,7 +371,7 @@ _STOP_ITEM = re.compile(
 _LIST_END = re.compile(r",?\s+(?:or|and|nor)\s+[A-Za-z][A-Za-z'-]*(?:\s+[A-Za-z][A-Za-z'-]*){0,2}\s*[.!]*$", re.I)
 
 
-def _items(body: str) -> list[str] | None:
+def _items(body: str, prev: str | None = None) -> list[str] | None:
     """Split a bare list ("touch base and synergy") into phrases, or None if any item looks like a clause."""
     quoted = [clean_phrase(next(g for g in q.groups() if g)) for q in QUOTE_RE.finditer(body)]
     if quoted:
@@ -392,6 +392,14 @@ def _items(body: str) -> list[str] | None:
         flags=re.I,
     )
     out: list[str] = []
+    idiom = re.fullmatch(r"\s*(\S[^,]*?)\s+(and|or|nor)\s+([^,]*\S)\s*", body)
+    if idiom and "," not in body and not re.search(r"\b(?:and|or|nor)\b", idiom.group(1) + " " + idiom.group(3)):
+        # "bells and whistles", "rock and roll": an unquoted phrase is not split on "and"/"or" (only a list with commas
+        # is). It is split only when the draft that was corrected is known and does not hold the whole phrase.
+        whole = clean_phrase(body)
+        split_it = bool(prev) and not _in_text(whole, prev)
+        if whole and len(whole.split()) <= 4 and not split_it and re.fullmatch(r"[A-Za-z][A-Za-z' -]*", whole):
+            return [whole]
     for part in re.split(r",\s*(?:and\s+|or\s+)?|\s+(?:and|or|nor)\s+", body):
         p = clean_phrase(part)
         p = re.sub(r"^(?:the\s+)?(?:words?|phrases?|terms?)\s+", "", p, flags=re.I)
@@ -427,12 +435,12 @@ _LIST_THOSE = re.compile(
 )
 
 
-def _postfix_bans(s: str) -> list[str]:
+def _postfix_bans(s: str, prev: str = "") -> list[str]:
     m = _LIST_THOSE.match(s) or _POSTFIX.match(s) or _PREFIX_BAN.match(s)
     if not m:
         return []
     subj = strip_fillers(m.group("subj"))
-    got = _items(subj)
+    got = _items(subj, prev)
     return got or []
 
 
@@ -551,6 +559,14 @@ def _replace(s: str, prev: str = "") -> list[Structured]:
     x, y = found
     if x[:1].isupper() and x[1:].islower() and y[:1].islower():
         x = x[0].lower() + x[1:]  # "Customers is wrong, it is clients"
+    if (
+        y[:1].isupper()
+        and y[1:].islower()
+        and " " not in y
+        and s.lstrip().startswith(y)
+        and not re.search(r"(?<=[a-z,] )" + re.escape(y) + r"\b", prev)
+    ):
+        y = y[0].lower() + y[1:]  # "Riders, not customers.": the capital only starts the sentence
     if not x or not y or x.lower() == y.lower() or _NOT_WORD.search(x + " " + y):
         return []
     if _STOP_FIRST.match(x) or _STOP_FIRST.match(y) or len(x.split()) > 4 or len(y.split()) > 4:
@@ -667,7 +683,7 @@ def _bans_raw(s: str, in_ban: bool, prev: str = "", context: bool = False) -> li
         p = clean_phrase(nb.group("p"))
         if p and not _STOP_FIRST.match(p) and not _STOP_ITEM.match(p) and _in_text(p, prev):
             return [Structured("ban", "", ban_rule(p), p, False)]
-    listed = _postfix_bans(s) or _ban_list(s)
+    listed = _postfix_bans(s, prev) or _ban_list(s)
     if listed:
         return [Structured("ban", "", ban_rule(p), p) for p in dict.fromkeys(listed)]
     if _REPLACE.search(s):
@@ -717,7 +733,7 @@ def _bans_raw(s: str, in_ban: bool, prev: str = "", context: bool = False) -> li
             tail = m.group("p")
             head, _, reason = tail.partition(",")
             if reason.strip() and len(reason.split()) >= 3 and len(head.split()) <= 3:
-                full = _items(tail)
+                full = _items(tail, prev)
                 if (
                     full
                     and len(full) >= 2
@@ -730,7 +746,7 @@ def _bans_raw(s: str, in_ban: bool, prev: str = "", context: bool = False) -> li
                     pass  # "never use beautiful, curated or heritage": a list, every item is a phrase
                 else:
                     tail = head  # "dont say magical, every photographer says magical": the reason is not the phrase
-            phrases = _items(tail) or []
+            phrases = _items(tail, prev) or []
             span = _draft_span(tail, prev)
             if span and (not phrases or len(span.split()) > len(" ".join(phrases).split())) and len(phrases) <= 1:
                 phrases = [span]  # "dont say just checking in": the longest run of words that the draft contains
@@ -743,11 +759,11 @@ def _bans_raw(s: str, in_ban: bool, prev: str = "", context: bool = False) -> li
                     sure = _family == "hope-well"  # a known cliche, said exactly: the phrase boundary is not a guess
                     break
     if not phrases and (am2 := _AVOID_LIST.match(s)) is not None:  # "Avoid unrivalled, first-rate and top-tier"
-        items = _items(am2.group("p"))
+        items = _items(am2.group("p"), prev)
         if items and 2 <= len(items) <= 6:
             return [Structured("ban", "", ban_rule(p), p, False) for p in dict.fromkeys(items)]
     if not phrases and (dm := _DROP_UNQUOTED.match(s)) is not None:
-        items = _items(dm.group("p"))
+        items = _items(dm.group("p"), prev)
         if items and len(items) <= 4:
             return [Structured("ban", "", ban_rule(p), p, False) for p in dict.fromkeys(items)]
     if not phrases:
@@ -1541,6 +1557,13 @@ _STOP_OPENING = re.compile(
 )
 
 
+# "Never say dazzling, not now and not ever.": the tail is a time, not a replacement word
+_NOT_NOW_TAIL = re.compile(
+    r",?\s+not\s+(?:now|ever|ever\s+again|again|always|even\s+once|today)(?:\s+and\s+not\s+(?:now|ever|ever\s+again|again|even\s+once))*(?P<end>\s*[.!]*)$",
+    re.I,
+)
+
+
 def structured_rules(
     sentence: str, in_ban: bool = False, prev: str = "", context: bool = False, turn: str = ""
 ) -> list[Structured]:
@@ -1551,6 +1574,7 @@ def structured_rules(
     clause (it names the thing a bare "max 2 please" counts, or the words "both of those words" mean)."""
     s = strip_fillers(" ".join(sentence.split()))
     s = _POLITE_START.sub("", s).strip()
+    s = _NOT_NOW_TAIL.sub(lambda m: m.group("end"), s)
     if (lifted := lift_rule(s)) and not negated_lift(s):
         return lifted
     if (c := _CHANGE_CUE.sub("", s).strip(" ,")) != s and len(c.split()) >= 2:

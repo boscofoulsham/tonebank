@@ -466,8 +466,11 @@ def self_correct(text: str) -> str:
             keep = before[: start + leads[-1].end()]
             text = f"{keep}{new}. {tail}".strip()
         elif re.search(r"\d", _numerals(clause)) and re.match(r"^(?:\w+\s+){0,2}?\d+", _numerals(new)):
-            num = re.match(r"^(?:\w+\s+){0,2}?(\d+)", _numerals(new)).group(1)  # type: ignore[union-attr]
+            nm = re.match(r"^(?:\w+\s+){0,2}?(\d+)(.*)$", _numerals(new))
+            num, unit = nm.group(1), nm.group(2).strip(" .,;")  # type: ignore[union-attr]
             swapped = re.sub(r"\d+", num, _numerals(clause), count=1).rstrip(".,; ")
+            if unit and re.search(r"\d$", swapped):
+                swapped += " " + unit  # "under sixty no wait fifty words": the unit follows the correction
             text = f"{before[:start]}{swapped}. {tail}".strip()
         elif new and structured_rules(new):
             text = f"{before[:start]}{new}. {tail}".strip()

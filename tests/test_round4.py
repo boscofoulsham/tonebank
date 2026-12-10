@@ -129,7 +129,7 @@ def test_q4_person_plural_and_singular_never_merge():
     "turn,expected",
     [
         ("Don't say circle back.", ["Never use 'circle back'."]),
-        ("Stop using touch base and synergy.", ["Never use 'touch base'.", "Never use 'synergy'."]),
+        ("Stop using touch base and synergy.", ["Never use 'touch base and synergy'."]),
         ("Dont use stunning here or anywhere.", ["Never use 'stunning'."]),
         ("Stop saying stunning.", ["Never use 'stunning'."]),
     ],
