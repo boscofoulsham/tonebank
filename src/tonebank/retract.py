@@ -50,6 +50,7 @@ _STANDING_WORD = re.compile(
     r"\b(?:any\s?more|no\s+longer|from\s+now\s+on|going\s+forward|ever\s+again|for\s+good|now|again|these\s+days|nowadays)\b",
     re.I,
 )
+_STANDING_LIFT = re.compile(r"\b(?:from\s+now\s+on|going\s+forward|any\s?more|no\s+longer|for\s+good)\b", re.I)
 _REASON_TAIL = re.compile(r"\b(?:any\s?more|no\s+longer)\b", re.I)
 _IN_MIND = re.compile(r"\b(?:keep|bear|have|had|put|kept|bearing|keeping)\s+(?:\w+\s+)?in\s+mind\b", re.I)
 _NEG = r"(?:no|not|n'?t|never|nor|without|longer|neither|hardly)"
@@ -163,6 +164,35 @@ def without_terms(sentence: str, rules: list[Structured]) -> str:
     return out
 
 
+_PRONOUN = re.compile(r"\b(?:it|that|this\s+one|that\s+one|those|these|them|the\s+word)\b", re.I)
+
+
+_PERMISSION = re.compile(
+    r"\b(?:you\s+(?:can|may|could)|feel\s+free|go\s+ahead|whenever|as\s+(?:you\s+)?(?:like|please|want)|if\s+you\s+like|"
+    r"(?:is|are|it's|that's)\s+(?:fine|ok|okay|allowed|good|welcome|alright)|use\s+(?:it|that|them|those|this)|"
+    r"say\s+(?:it|that|them)|can\s+(?:go|stay)|forget\s+(?:it|that))\b",
+    re.I,
+)
+
+
+_FIRST_MESSAGE_CUE = re.compile(
+    r"\b(?:warmed|reprieve|back\s+in|bring\s+(?:it\s+|them\s+)?back|come\s+round|won\s+me\s+over|grown\s+on\s+me|"
+    r"stopped\s+caring|relax\w*|bother|reinstat\w+|unban\w*|reinstate|dropped)\b",
+    re.I,
+)
+
+
+def take_back_cue(sentence: str) -> bool:
+    """The first message of a chat is the task and names its topic; only a sentence that sounds like a take-back
+    (release-type language, a permission, a clear lift or one of these cues) is read as an instruction there."""
+    return bool(
+        release_language(sentence)
+        or _PERMISSION.search(sentence)
+        or _FIRST_MESSAGE_CUE.search(sentence)
+        or clear_lift(sentence)
+    )
+
+
 @dataclass
 class Release:
     """One sentence a user wrote that carries release-type language."""
@@ -174,8 +204,17 @@ class Release:
     flat: str = ""
     prev: str = ""  # the draft the sentence answered (it settles bare shapes such as "guides not instructors")
 
+    first_message: bool = (
+        False  # said in the first message of a chat (the task): it may state a rule, not only lift one
+    )
+    lead: str = ""  # for a window of sentences: its first sentence (the one that has to name the rule)
+    pronoun: bool = False  # release language and a pronoun ("use it whenever you like now"): it names the draft's word
+
     def __post_init__(self) -> None:
         self.flat = " " + " ".join(_words(self.text)) + " "
+        self.pronoun = bool(_PRONOUN.search(self.text)) and (
+            release_language(self.text) or bool(_PERMISSION.search(self.text))
+        )
 
 
 def ruled_terms(rule_text: str) -> tuple[list[str], str]:
@@ -368,6 +407,8 @@ def axis_of(rule_text: str) -> Axis | None:
 def mentions_axis(r: Release, axis: Axis) -> bool:
     if any(" " + " ".join(_words(p)) + " " in r.flat for p in axis.phrases):
         return True
+    if r.pronoun and r.prev and any(phrase_in(r.prev, p) for p in axis.phrases if len(p.strip()) > 2):
+        return True  # "Use it whenever you like now.", said to a draft that holds the banned word
     if axis.noun is None:
         return False
     if axis.noun.search(r.text):
@@ -571,11 +612,21 @@ def contested_by(rule_text: str, first: str, last: str, releases: list[Release])
     if axis is None:
         return []
     out: list[Release] = []
+    lifters = {
+        r.conv_id
+        for r in releases
+        if axis.phrases and not axis.group and not r.lead and mentions_axis(r, axis) and clear_lift(r.text)
+        if r.date and last and r.date > last
+    }
     for r in releases:
         if r.date and last and r.date < last:
             continue
+        if r.first_message and r.date and last and r.date <= last:
+            continue  # a first message of the day the rule was last said may be where it was said
         if not mentions_axis(r, axis) or restates_limit(r.text, rule_text):
             continue
+        if r.lead and not mentions_axis(Release(r.conv_id, r.date, r.scope, r.lead, prev=r.prev), axis):
+            continue  # a window extends a sentence that names the rule; the others are read on their own
         if (
             is_reaffirmation(r.text, axis.phrases)
             or complains(r.text, axis)
@@ -585,7 +636,15 @@ def contested_by(rule_text: str, first: str, last: str, releases: list[Release])
             or other_axis_rule(r.text, axis, r.prev)
         ):
             continue
-        if axis.phrases and not axis.group and clear_lift(r.text) and r.date and last and r.date > last:
-            continue  # a ban taken back in a clear form: `recency` retires it (a limit or format is held instead)
+        if (
+            axis.phrases
+            and not axis.group
+            and clear_lift(r.text)
+            and r.date
+            and last
+            and r.date > last
+            and (len(lifters) >= 2 or _STANDING_LIFT.search(r.text))
+        ):
+            continue  # a ban taken back in a clear form, said twice or as a standing change: `recency` retires it
         out.append(r)
     return out

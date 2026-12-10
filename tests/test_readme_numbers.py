@@ -245,3 +245,12 @@ def test_the_take_back_counts_in_the_readme_are_the_ones_the_tests_run():
     want = (len(t16.LIFTS), sum(len(lifts) for lifts, _d in t16.AXES.values()), generic, len(t17.AXIS_NOUNS))
     got = (int(m.group(1)), int(m.group(2)), int(m.group(3)), words.get(m.group(4), -1))
     assert got == want
+
+
+def test_the_split_and_first_message_counts_in_the_readme_are_the_ones_the_tests_run():
+    import test_round17 as t17
+
+    text = (Path(__file__).parent.parent / "README.md").read_text(encoding="utf-8")
+    m = re.search(r"tested on (\d+) split wordings and (\d+) first-message wordings", text)
+    assert m
+    assert (int(m.group(1)), int(m.group(2))) == (len(t17.SPLIT), len(t17.FIRST))

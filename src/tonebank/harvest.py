@@ -15,8 +15,8 @@ from .errors import UserError
 from .models import Candidate, Conversation, Occurrence, Pair
 from .parsers import parse_ts
 from .redact import compile_names, redact
-from .retract import Release, contested_by, one_off
-from .rulekinds import kind_of, structured_rules
+from .retract import Release, contested_by, one_off, take_back_cue
+from .rulekinds import QUOTE_RE, kind_of, structured_rules
 from .termclash import edges_of, term_key
 
 MAX_DRAFT_CHARS = 20_000  # of one accepted draft that is kept for the clash check
@@ -194,16 +194,33 @@ def harvest(
 
 
 def _release_sentences(conv: Conversation, scope: str, date: str, names) -> list[Release]:  # noqa: ANN001
-    """Every instruction sentence the user wrote after the chat's first message (the first one is the task, which
-    names its topic): `retract` holds a rule on any later sentence that names it without restating it."""
+    """Every instruction sentence the user wrote, and windows of a sentence and the next one or two in the same message
+    ("Remember the word I banned? Use it whenever you like now."): `retract` holds a rule on any later sentence that
+    names it without restating it. The first message of a chat is mostly the task, which names its topic, so only
+    its sentences that carry release-type language count."""
     out: list[Release] = []
     for i, t in enumerate(conv.turns):
-        if t.role != "human" or i == 0 or len(t.text) > MAX_TURN_CHARS:
+        if t.role != "human" or len(t.text) > MAX_TURN_CHARS:
             continue
-        prev = conv.turns[i - 1].text[:3000] if conv.turns[i - 1].role == "assistant" else ""
-        for sent in split_sentences(clean_turn(t.text)):
-            if len(sent.split()) <= 40 and not one_off(sent):
-                out.append(Release(conv.id, date, scope, redact(" ".join(sent.split()), names), prev=prev))
+        prev = conv.turns[i - 1].text[:3000] if i and conv.turns[i - 1].role == "assistant" else ""
+        sents = [" ".join(s.split()) for s in split_sentences(clean_turn(t.text))]
+        for k, sent in enumerate(sents):
+            if len(sent.split()) <= 40 and not one_off(sent) and (i > 0 or take_back_cue(sent)):
+                out.append(Release(conv.id, date, scope, redact(sent, names), prev=prev, first_message=i == 0))
+            for width in (2, 3):
+                if k + width > len(sents):
+                    continue
+                window = " ".join(sents[k : k + width])
+                trail = sents[k + 1 : k + width]
+                if len(window.split()) > 60 or one_off(window):
+                    continue
+                if i == 0:  # the task is the first sentence; a take-back is read from the sentences after it
+                    if k >= 1 and take_back_cue(window):
+                        out.append(Release(conv.id, date, scope, redact(window, names), prev=prev, first_message=True))
+                elif any(Release("", "", "", x).pronoun for x in trail) and not any(QUOTE_RE.search(x) for x in trail):
+                    out.append(
+                        Release(conv.id, date, scope, redact(window, names), prev=prev, lead=redact(sents[k], names))
+                    )
     return out
 
 

@@ -302,3 +302,137 @@ def test_a_freelancers_own_name_without_a_business_word_that_heads_titles_is_her
     info: dict = {}
     names = [s.name for s in suggest_scopes(swapped, Config(), info=info)]
     assert "cobbleside" not in names and "harbourlight" not in names, (names, info)
+
+
+# ------------------------------------------------ round 17 addendum: take-backs split across sentences or in a first message
+
+BRINY = ["Never use 'briny'.", "Never use 'briny'."]
+BRINY_DRAFT = "A briny little shop."
+
+SPLIT = [
+    "Remember the word I banned? Use it whenever you like now.",
+    "That word I banned in spring. You can use it again.",
+    "About the word I banned. It's fine now.",
+    "Never use 'briny'. Actually, that's fine now.",
+    "Never use 'briny'. Go ahead and use it.",
+    "Never say briny. Forget that, it can stay.",
+    "No briny. Use it if you like.",
+    "Don't say briny. Say it whenever you want.",
+    "Still no 'briny'? Feel free to use it.",
+    "You know that word I banned? Say it as you please.",
+    "Never use 'briny'. That one can go.",
+    "Avoid briny. This one is allowed now, use it.",
+]
+
+
+@pytest.mark.parametrize("lift", SPLIT)
+def test_a_take_back_split_across_sentences_holds_the_ban(lift):
+    got, _i, conflicts = _built([*BRINY, lift], draft=BRINY_DRAFT)
+    assert not any("briny" in t for t in got), (lift, got, conflicts)
+
+
+@pytest.mark.parametrize(
+    "keep",
+    [
+        "Never use 'briny'. Keep it under 90 words.",
+        "Never use 'briny'. Thanks, the note is lovely.",
+        "Never say briny. Sign off with Cheers, Pat.",
+        "Don't say briny. Make it less formal.",
+    ],
+)
+def test_a_reaffirmation_followed_by_another_instruction_stays_built(keep):
+    got, _i, conflicts = _built([*BRINY, keep], draft=BRINY_DRAFT)
+    assert any("briny" in t for t in got), (keep, got, conflicts)
+
+
+def _with_first_message(first, draft="A briny little shop."):
+    from datetime import datetime
+
+    from tonebank.models import Conversation, Turn
+
+    chats = [_chat(i, f"2026-{DAYS[i]}", "Never use 'briny'.", draft=draft) for i in range(2)]
+    late = Conversation(
+        "late",
+        "Farmers market sign",
+        datetime.fromisoformat("2026-09-09T10:00:00"),
+        [Turn("human", first), Turn("assistant", "Briny mushrooms, grown nearby."), Turn("human", "perfect, thanks")],
+        "claude.ai",
+    )
+    items, conflicts, _ = _resolved_items(harvest([*chats, late], Config(), None, None, 1))
+    return [i.text for i in items if i.checked], conflicts
+
+
+FIRST = [
+    "Write the stall sign. You can say briny again, I've stopped caring about that.",
+    "Write the stall sign. Briny is fine now.",
+    "Write the stall sign. I've warmed to 'briny'.",
+    "Write the stall sign. Bring back 'briny'.",
+    "Write the stall sign. The briny ban is over.",
+    "Write the stall sign. Let 'briny' back in.",
+    "Write the stall sign. Go ahead and use briny.",
+    "Write the stall sign. 'Briny' gets a reprieve.",
+    "Write the stall sign. Briny doesn't bother me any more.",
+    "Write the stall sign. Use briny whenever you like.",
+    "Write the stall sign. Forget the briny rule.",
+    "Write the stall sign. You may say briny now.",
+]
+
+
+@pytest.mark.parametrize("first", FIRST)
+def test_a_take_back_in_a_later_chats_first_message_holds_the_ban(first):
+    got, conflicts = _with_first_message(first)
+    assert not any("briny" in t for t in got), (first, got, conflicts)
+
+
+@pytest.mark.parametrize(
+    "task",
+    ["Write a sign that says briny air.", "Write the stall sign for the briny oysters.", "Write about briny seas."],
+)
+def test_a_task_that_merely_names_the_word_takes_nothing_back(task):
+    got, _c = _with_first_message(task)
+    assert any("briny" in t for t in got), (task, got)
+
+
+def test_a_rule_stated_and_lifted_in_one_chat_is_not_pre_ticked():
+    from datetime import datetime
+
+    from tonebank.models import Conversation, Turn
+
+    first = _chat(0, "2026-01-05", "Never use 'briny'.", draft=BRINY_DRAFT)
+    turns = [
+        Turn("human", "Write a note."),
+        Turn("assistant", BRINY_DRAFT),
+        Turn("human", "Never use 'briny'."),
+        Turn("assistant", "A fresh little shop."),
+        Turn("human", "Actually you can say briny again."),
+        Turn("assistant", "A briny little shop."),
+    ]
+    both = Conversation("same", "Note", datetime.fromisoformat("2026-02-05T10:00:00"), turns, "claude.ai")
+    items, _c, _s = _resolved_items(harvest([first, both], Config(), None, None, 1))
+    assert not any(i.checked and "briny" in i.text and "Never" in i.text for i in items)
+
+
+# ------------------------------------------------------------------------------------- L6 and L9
+
+
+@pytest.mark.parametrize(
+    "lift",
+    ["Being formal is fine again.", "Using I is fine now.", "You can use emojis again.", "Formal is fine again."],
+)
+def test_a_lift_of_an_axis_does_not_become_a_candidate_of_its_own(lift):
+    chats = [_chat(0, "2026-01-05", lift, title="Note")]
+    got = [c.text for c in harvest(chats, Config(), None, None, 1).candidates]
+    assert not any(
+        t.startswith("You may use '") and any(w in t for w in ("formal", "Being", "Using", "emoji")) for t in got
+    ), got
+
+
+def test_examples_that_predate_a_newer_person_rule_are_left_out_of_the_skill():
+    from tonebank.build import Rule, _fit_examples
+
+    rules = [
+        Rule("Write in the first person singular ('I', not 'we').", 2, kind="person"),
+        Rule("Open with 'Morning, mushroom people'.", 2, kind="greeting"),
+    ]
+    ex = [("a", "Hello,\n\nWe picked these."), ("b", "Morning, mushroom people,\n\nI picked these.")]
+    assert _fit_examples(rules, ex) == [ex[1]]

@@ -514,6 +514,30 @@ def _drop_contradicting_examples(out: dict[tuple[str, str], list[Rule]], default
             ]
 
 
+_WE = re.compile(r"\b(?:we|we're|we've|we'll|our|ours|us)\b", re.I)
+_I = re.compile(r"\b(?:i|i'm|i've|i'll|my|mine|me)\b", re.I)
+_GREETS = re.compile(
+    r"^\s*(?:hello|hi|hey|hiya|dear|good\s+(?:morning|afternoon|evening)|morning|evening|howdy)\b", re.I
+)
+
+
+def _fit_examples(rules: list[Rule], examples: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """Examples that predate a newer person rule teach the retired value ("We picked ..." beside "I, not we"): they are
+    left out of the skill (a retired greeting is handled where the greeting rule is superseded)."""
+    singular = plural = False
+    for r in rules:
+        for st in structured_rules(r.text):
+            if st.kind == "person":
+                singular = singular or "singular" in st.text
+                plural = plural or "plural" in st.text
+    out = []
+    for before, after in examples:
+        if singular and _WE.search(after) or plural and _I.search(after):
+            continue
+        out.append((before, after))
+    return out
+
+
 def _clean(t: str) -> str:
     return " ".join(t.replace("<", "").replace(">", "").split())
 
@@ -606,7 +630,8 @@ def render_skill(plan: SkillPlan, cfg: Config, examples: bool = True) -> str:
     for n, (task, rules) in enumerate(plan.sections):
         lines += ["", f"## {_section_title(task, n == 0, len(plan.sections) == 1)}", ""]
         lines += [f"{i}. {r.text}" for i, r in enumerate(rules, 1)]
-    shown = list(dict.fromkeys(e for r in plan.rules for e in r.examples))[:MAX_EXAMPLES] if examples else []
+    shown = _fit_examples(plan.rules, list(dict.fromkeys(e for r in plan.rules for e in r.examples)))
+    shown = shown[:MAX_EXAMPLES] if examples else []
     if shown:
         lines += ["", "## Instead of / Write", ""]
         for before, after in shown:

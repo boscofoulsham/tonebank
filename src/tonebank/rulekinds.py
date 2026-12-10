@@ -1540,6 +1540,14 @@ _WORD_LIFTS = tuple(
 _NOT_A_WORD = {"that", "this", "it", "them", "those", "these", "everything", "all", "anything", "something"}
 
 
+# What a "lifted" thing is when it names an axis, not a word: "Being formal is fine again", "Using I is fine now".
+_AXIS_SUBJECT = re.compile(
+    r"\b(?:formal\w*|informal|casual|tone|register|spell\w*|british|american|first\s+person|person|we|sentences?|"
+    r"emojis?|hashtags?|exclamation\w*|bullets?)\b|^(?:using\s+|being\s+|writing\s+(?:in\s+)?)?(?:i|we)$",
+    re.I,
+)
+
+
 def lift_rule(s: str) -> list[Structured]:
     """A rule taken back: "I no longer mind 'raw'", "you can use 'raw' again", "no word limit any more". It is a newer
     rule on the same axis as the one it lifts (a ban, a limit), never support for it."""
@@ -1558,6 +1566,7 @@ def lift_rule(s: str) -> list[Structured]:
                 and x.lower() not in _NOT_A_WORD
                 and x.split()[0].lower()
                 not in _NOT_A_WORD | {"the", "a", "an", "my", "your", "our", "its", "some", "any"}
+                and not _AXIS_SUBJECT.search(x)
             ):
                 return [Structured("lift", "", f"You may use '{x}' again.", x)]
     return []
