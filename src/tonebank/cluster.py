@@ -314,6 +314,7 @@ def _candidate(
         first="" if undated or not dates else min(dates),
         last="" if undated or not dates else max(dates),
         standing=any(m.standing for m in members if not m.fallback),
+        scoped=all(m.scoped for m in members if not m.fallback) and any(not m.fallback for m in members),
     )
 
 

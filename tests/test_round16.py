@@ -378,3 +378,73 @@ def test_a_quoted_piece_of_the_draft_said_as_a_complaint_is_not_a_take_back():
     assert retract.quotes_draft("lol 'delve into my day'??", prev, ax)
     assert not retract.quotes_draft("I like 'delve into my day'!", prev, ax)
     assert not retract.quotes_draft("Luminous?", prev, ax)
+
+
+# ------------------------------- addendum: a limit set in one kind of writing is replaced by a later one elsewhere
+
+
+def _titled(rules, titles, days, drafts=None):
+    chats = [
+        _chat(i, d, r, title=t, draft=(drafts[i] if drafts else "A fresh note."))
+        for i, (r, t, d) in enumerate(zip(rules, titles, days, strict=True))
+    ]
+    items, conflicts, _ = _resolved_items(harvest(chats, Config(), None, None, 1))
+    return items, conflicts
+
+
+EMAIL = "Reply to an email enquiry"
+POST = "Snapboard post about the harvest"
+
+
+@pytest.mark.parametrize(
+    "old,new",
+    [
+        ("No emojis.", "Use at most 2 emojis."),
+        ("Keep it under 150 words.", "Keep it under 100 words."),
+        ("Use at most 3 hashtags.", "Use at most 5 hashtags."),
+        ("No exclamation marks.", "Use at most 1 exclamation mark."),
+    ],
+)
+def test_a_newer_general_limit_replaces_an_older_one_from_another_kind_of_writing(old, new):
+    items, _ = _titled(
+        [old, old, new, new],
+        [EMAIL, EMAIL, POST, POST],
+        ["2026-01-05", "2026-02-05", "2026-07-05", "2026-08-05"],
+    )
+    built = [i.text for i in items if i.checked]
+    assert new in built and old not in built, built
+
+
+def test_a_newer_limit_that_names_its_own_kind_of_writing_leaves_the_older_one_in_its_section():
+    items, _ = _titled(
+        [
+            "Keep emails under 100 words.",
+            "Keep emails under 100 words.",
+            "Keep captions under 40 words.",
+            "Keep captions under 40 words.",
+        ],
+        [EMAIL, EMAIL, POST, POST],
+        ["2026-01-05", "2026-02-05", "2026-07-05", "2026-08-05"],
+    )
+    built = [i.text for i in items if i.checked]
+    assert len(built) == 2, built
+
+
+def test_two_limits_from_different_kinds_of_writing_with_no_clear_order_both_stand():
+    items, _ = _titled(
+        ["No emojis.", "Use at most 2 emojis.", "No emojis.", "Use at most 2 emojis."],
+        [EMAIL, POST, EMAIL, POST],
+        ["2026-01-05", "2026-02-05", "2026-03-05", "2026-04-05"],
+    )
+    assert sum(i.checked for i in items) == 2
+
+
+def test_a_ban_repeated_around_a_single_request_for_the_word_is_held_with_the_request():
+    items, conflicts = _titled(
+        ["Never use 'briny'.", "Use 'briny' for the sea salt.", "Never use 'briny'."],
+        ["Shop sign", "Salt label", "Late sign"],
+        ["2026-01-05", "2026-04-05", "2026-07-05"],
+        drafts=["A briny shop.", "A fresh note.", "A briny sign."],
+    )
+    assert not any(i.checked and "briny" in i.text for i in items)
+    assert any("briny" in c for c in conflicts), conflicts

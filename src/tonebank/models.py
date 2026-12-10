@@ -43,6 +43,7 @@ class Occurrence:
     sure: bool = False  # the rule had an unambiguous shape (exact value, explicit phrasing)
     fallback: bool = False  # kept only because the same sentence recurs in other chats; no shape read it
     standing: bool = False  # stated as a standing rule: in a "my rules" list, or "always ... from now on"
+    scoped: bool = False  # the sentence names its own kind of writing ("on social posts, at most 2 emojis")
 
 
 @dataclass
@@ -59,5 +60,6 @@ class Candidate:
     confidence: str = "low"  # high: stated as a standing rule, or the same value in 2+ conversations
     first: str = ""  # date of the oldest and of the newest chat that states it (YYYY-MM-DD, "" when undated)
     last: str = ""
+    scoped: bool = False  # every sentence behind it names its own kind of writing
     standing: bool = False  # some chat stated it as a standing rule or a change ("from now on", "going forward")
     contested: str = ""  # a later sentence that may have taken the rule back (see retract); never pre-ticked

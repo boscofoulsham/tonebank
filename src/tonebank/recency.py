@@ -85,17 +85,18 @@ def opener_clash(ban_text: str, use_text: str) -> bool:
 
 
 def _same_axis_of_one_task(a: Item, b: Item, key: str) -> bool:
-    """Two limits of different kinds of writing do not contradict each other: a skill holds an email section and a
-    social post section, each with its own word limit. Limits are compared within one kind of writing. A
-    general limit (said in no particular kind of chat) is also compared with a section's: when one is clearly newer
-    and reliable the user has restated the limit, so it replaces the older; when the order is unclear both stand."""
+    """True when two limits on one axis do not contradict each other because they are about different kinds of
+    writing. A limit is one the user set for everything unless the sentence named its kind of writing ("on social
+    posts, at most 2 emojis"; `scoped`). So a clearly newer, reliable limit replaces an older one in every section,
+    whichever section it was filed under, unless it is scoped: then the older one stays, in its own section (and a
+    general older one is left as the default for the other kinds of writing). When the order is unclear the two
+    stand, each in its own section: an email limit and a post limit are usually both meant."""
     if not key.startswith("limit:") or a.task == b.task:
         return False
-    if key != "limit:words" and "general" in (a.task, b.task):
-        return False  # a hashtag or emoji limit is about one kind of writing whatever the chat was filed under
-    if "general" not in (a.task, b.task):
-        return True
-    return not any(_after(n, o) and reliable(n) for n, o in ((a, b), (b, a)))
+    newer = next((n for n, o in ((a, b), (b, a)) if _after(n, o) and reliable(n)), None)
+    if newer is not None:
+        return newer.scoped
+    return True
 
 
 def clash_kind(a: Item, b: Item) -> str:
@@ -140,6 +141,16 @@ def _replaces(y: Item, x: Item) -> bool:
     return bool(clash_kind(x, y))
 
 
+def _asked_in_between(a: Item, b: Item, built_a: bool, built_b: bool) -> bool:
+    """A word one rule bans and the other asks for, the ask said once between the dates of the repeated ban: the
+    user changed their mind in between, or the ask was a one-off. Neither can be told from the other, so the pair
+    is listed and held, whichever section each sits in."""
+    if built_a == built_b or clash_kind(a, b) != "word":
+        return False
+    built, other = (a, b) if built_a else (b, a)
+    return bool(built.first and other.first and built.first <= other.first and other.last <= built.last)
+
+
 def resolve(items: list[Item], hold: bool = True) -> tuple[list[str], list[str]]:
     """Apply the recency rule to the items of every business scope, in place.
 
@@ -177,7 +188,11 @@ def resolve(items: list[Item], hold: bool = True) -> tuple[list[str], list[str]]
         for a, b in pairs:
             built_a = a.checked or a.held or a.confidence == "high"
             built_b = b.checked or b.held or b.confidence == "high"
-            if not (built_a and built_b) and not ((built_a and _after(b, a)) or (built_b and _after(a, b))):
+            if (
+                not (built_a and built_b)
+                and not ((built_a and _after(b, a)) or (built_b and _after(a, b)))
+                and not _asked_in_between(a, b, built_a, built_b)
+            ):
                 continue  # a rule said once, in no clear order, does not unseat a repeated one; build resolves ticks
             sides = listed.setdefault(pair_key(a.scope, a, b), {})
             sides.setdefault(a.text.lower(), []).append(a)

@@ -18,6 +18,7 @@ _NEWER = re.compile(r"^\s+- replaces:\s*(.*)$")
 _SUPER = re.compile(r"^\s+- superseded:\s*(.*)$")
 _PROMOTED = re.compile(r"^\s+- promoted from:\s*(.*)$")
 _STAND = re.compile(r"^\s+- standing:\s*yes\s*$")
+_SCOPED = re.compile(r"^\s+- scoped:\s*yes\s*$")
 _CONF = re.compile(r"^\s+- confidence:\s*(high|low)\s*$")
 _SRC = re.compile(r"^\s+- sources:\s*(.*)$")
 _INSTEAD = re.compile(r"^\s+- instead of:\s*(.*)$")
@@ -47,6 +48,7 @@ class Item:
     superseded: str = ""  # "on <date> by '<newer rule>'": a newer rule of the same skill replaced this one
     replaces: str = ""  # the older rule this one replaced, when it was ticked for that reason
     standing: bool = False  # a chat stated it as a standing rule or a change ("from now on", "going forward")
+    scoped: bool = False  # the user named the kind of writing the rule is for, so it does not replace other sections
 
 
 def _one_line(s: str) -> str:
@@ -73,6 +75,7 @@ def item_from_candidate(c: Candidate, checked: bool = False) -> Item:
         first=c.first,
         last=c.last,
         standing=c.standing,
+        scoped=c.scoped,
     )
 
 
@@ -168,6 +171,8 @@ def render(
                     lines.append(f"  - confidence: {it.confidence}")
                 if it.standing:
                     lines.append("  - standing: yes")
+                if it.scoped:
+                    lines.append("  - scoped: yes")
                 if it.promoted:
                     lines.append(f"  - promoted from: {it.promoted}")
                 if it.sources:
@@ -246,6 +251,8 @@ def parse_all(text: str) -> tuple[list[Item], dict[str, int], list[str]]:
             cur.confidence = m.group(1)
         elif _STAND.match(raw):
             cur.standing = True
+        elif _SCOPED.match(raw):
+            cur.scoped = True
         elif (m := _PROMOTED.match(raw)) is not None:
             cur.promoted = m.group(1)
         elif (m := _SRC.match(raw)) is not None:

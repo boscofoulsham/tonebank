@@ -6,12 +6,12 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
 from . import candidates as cand
-from .classify import assign_scope, classify_task, matching_scopes
+from .classify import _TASK_WORDS, assign_scope, classify_task, matching_scopes
 from .cluster import cluster_all
 from .config import UNSCOPED, Config
 from .detect import MAX_TURN_CHARS, analyse, clean_turn, fallback_rule, rule_sentences, sentence_key, split_sentences
 from .errors import UserError
-from .models import Candidate, Conversation, Occurrence, Pair, Turn
+from .models import Candidate, Conversation, Occurrence, Pair
 from .parsers import parse_ts
 from .redact import compile_names, redact
 from .retract import Release, contested_by, one_off
@@ -64,16 +64,16 @@ def redact_rule(text: str, names) -> str:  # noqa: ANN001
     return redact(text, names)
 
 
-def _limit_task(rule: str, covered: list[str] | None, task: str) -> str:
+def _limit_task(rule: str, covered: list[str] | None, task: str) -> tuple[str, bool]:
     """A limit that names its own kind of writing ("keep emails under 100 words", "captions under 40 words") belongs
-    to that kind of writing, whatever the rest of the chat was about."""
+    to that kind of writing, whatever the rest of the chat was about. The second value says that the sentence named it."""
     if not covered or kind_of(rule)[0] != "limit":
-        return task
+        return task, False
     for sent in covered:
         if any(s.text == rule for s in structured_rules(sent)):
-            own = classify_task(Conversation("", "", None, [Turn("human", sent)], "claude.ai"))
-            return own if own != "general" else task
-    return task
+            hits = [t for t in ("email", "social", "code", "docs") if _TASK_WORDS[t].search(sent)]
+            return (hits[0], True) if len(hits) == 1 else (task, False)
+    return task, False
 
 
 def harvest(
@@ -132,6 +132,8 @@ def harvest(
                 pair = None
                 if tpair:
                     pair = Pair(redact(tpair.before, names), redact(tpair.after, names))
+                own_task, named = _limit_task(r, tc.covered, task)
+                listed = stand and tc.cues[:1] in (["rules_list"], ["standing"])
                 occurrences.append(
                     Occurrence(
                         redact_rule(r, names),
@@ -139,15 +141,14 @@ def harvest(
                         title,
                         date,
                         scope,
-                        "general"
-                        if stand and tc.cues[:1] in (["rules_list"], ["standing"])
-                        else _limit_task(r, tc.covered, task),
+                        "general" if listed else own_task,
                         tc.score,
                         tc.cues,
                         pair,
                         sure,
                         False,
                         stand,
+                        named and not listed,
                     )
                 )
     occurrences += _recurring_sentences(metas, names)
