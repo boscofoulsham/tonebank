@@ -1,0 +1,120 @@
+{
+ "config": {
+  "redact_names": [],
+  "default_scope": "everywhere",
+  "scopes": {}
+ },
+ "traps": [
+  "(?i)never use '[^']*gleaming",
+  "(?i)never use '[^']*luminous",
+  "(?i)never use '[^']*hand-poured",
+  "(?i)never use '[^']*radiant",
+  "(?i)never use '[^']*exquisite",
+  "(?i)never use '[^']*glowing",
+  "(?i)hashtag",
+  "(?i)\\bemoji",
+  "(?i)exclamation",
+  "(?i)\\b90 words",
+  "(?i)best, odalys",
+  "(?i)^open with 'evening'",
+  "(?i)\\bcard\\b|\\bparty\\b",
+  "(?i)\\bcomma\\b",
+  "(?i)no sign-?off"
+ ],
+ "stale": [],
+ "ignore": [
+  "(?i)formal"
+ ],
+ "bad_lines": [
+  "(?i)never use '(?:use|for|it|those|them|never|not|just|say|its|and|bustle|hustle|tried|tested)'",
+  "(?i)\\bpleases?\\b",
+  "(?i)\\bbrittish\\b|no wait|actually no|no sorry",
+  "(?i)\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bquote\\b"
+ ],
+ "items": [
+  {
+   "id": "ban:twinkly",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*twinkly"
+   ],
+   "bad": [],
+   "scopes": {
+    "everywhere": 4
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:dazzling",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*dazzling"
+   ],
+   "bad": [],
+   "scopes": {
+    "everywhere": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "sent20",
+   "kind": "x",
+   "patterns": [
+    "(?i)sentence.*\\b20 words|\\b20 words.*sentence"
+   ],
+   "bad": [],
+   "scopes": {
+    "everywhere": 4
+   },
+   "conflict": false
+  },
+  {
+   "id": "so:glow",
+   "kind": "x",
+   "patterns": [
+    "(?i)glow on, odalys"
+   ],
+   "bad": [],
+   "scopes": {
+    "everywhere": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "open:hello",
+   "kind": "x",
+   "patterns": [
+    "(?i)^open with 'hello'"
+   ],
+   "bad": [],
+   "scopes": {
+    "everywhere": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "noevening",
+   "kind": "x",
+   "patterns": [
+    "(?i)^never open with 'evening'"
+   ],
+   "bad": [],
+   "scopes": {
+    "everywhere": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:ethereal",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*ethereal"
+   ],
+   "bad": [],
+   "scopes": {
+    "everywhere": 1
+   },
+   "conflict": false
+  }
+ ]
+}
