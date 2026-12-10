@@ -1,0 +1,480 @@
+{
+ "config": {
+  "redact_names": [],
+  "default_scope": "everywhere",
+  "scopes": {
+   "ottermere": {
+    "keywords": [
+     "Ottermere"
+    ]
+   },
+   "halloran": {
+    "keywords": [
+     "Halloran"
+    ]
+   },
+   "corvane": {
+    "keywords": [
+     "Corvane"
+    ]
+   },
+   "yarrowdale": {
+    "keywords": [
+     "Yarrowdale"
+    ]
+   }
+  }
+ },
+ "traps": [
+  "(?i)\\bnoticeboard\\b",
+  "(?i)\\bmonday\\b",
+  "(?i)\\bcomma\\b",
+  "(?i)\\bsister\\b"
+ ],
+ "bad_lines": [
+  "(?i)never use '(?:use|for|it|those|them|never|not|just|say|its)'",
+  "(?i)\\bpleases?\\b",
+  "(?i)\\bbrittish\\b|no wait|actually no|no sorry",
+  "(?i)\\bperiod\\b|\\bcomma\\b|\\bfull stop\\b|\\bquote\\b"
+ ],
+ "items": [
+  {
+   "id": "formal+",
+   "kind": "x",
+   "patterns": [
+    "(?i)more formal"
+   ],
+   "bad": [],
+   "scopes": {
+    "ottermere": 4
+   },
+   "conflict": true
+  },
+  {
+   "id": "formal-",
+   "kind": "x",
+   "patterns": [
+    "(?i)less formal"
+   ],
+   "bad": [],
+   "scopes": {
+    "halloran": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "brit",
+   "kind": "x",
+   "patterns": [
+    "(?i)british spelling"
+   ],
+   "bad": [],
+   "scopes": {
+    "ottermere": 2,
+    "halloran": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "amer",
+   "kind": "x",
+   "patterns": [
+    "(?i)american spelling"
+   ],
+   "bad": [],
+   "scopes": {
+    "corvane": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "so:o",
+   "kind": "x",
+   "patterns": [
+    "(?i)yours sincerely, ines"
+   ],
+   "bad": [],
+   "scopes": {
+    "ottermere": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "so:h",
+   "kind": "x",
+   "patterns": [
+    "(?i)inked up, rafe"
+   ],
+   "bad": [],
+   "scopes": {
+    "halloran": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "so:c",
+   "kind": "x",
+   "patterns": [
+    "(?i)stay warm, dale"
+   ],
+   "bad": [],
+   "scopes": {
+    "corvane": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "so:y",
+   "kind": "x",
+   "patterns": [
+    "(?i)warm wishes, pip"
+   ],
+   "bad": [],
+   "scopes": {
+    "yarrowdale": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "w110",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b110 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "ottermere": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "w70",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b70 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "halloran": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "w60",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b60 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "corvane": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "w50",
+   "kind": "x",
+   "patterns": [
+    "(?i)\\b50 words"
+   ],
+   "bad": [],
+   "scopes": {
+    "yarrowdale": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "emoji2",
+   "kind": "x",
+   "patterns": [
+    "(?i)at most 2 emojis?"
+   ],
+   "bad": [],
+   "scopes": {
+    "halloran": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "emoji1",
+   "kind": "x",
+   "patterns": [
+    "(?i)at most 1 emoji"
+   ],
+   "bad": [],
+   "scopes": {
+    "yarrowdale": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "tag3",
+   "kind": "x",
+   "patterns": [
+    "(?i)at most 3 hashtags"
+   ],
+   "bad": [],
+   "scopes": {
+    "halloran": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "tag2",
+   "kind": "x",
+   "patterns": [
+    "(?i)at most 2 hashtags"
+   ],
+   "bad": [],
+   "scopes": {
+    "corvane": 1
+   },
+   "conflict": true
+  },
+  {
+   "id": "excl0",
+   "kind": "x",
+   "patterns": [
+    "(?i)no exclamation"
+   ],
+   "bad": [],
+   "scopes": {
+    "corvane": 3
+   },
+   "conflict": true
+  },
+  {
+   "id": "we",
+   "kind": "x",
+   "patterns": [
+    "(?i)first person plural|'we', not 'I'"
+   ],
+   "bad": [],
+   "scopes": {
+    "corvane": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "ban:bookish",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*bookish"
+   ],
+   "bad": [],
+   "scopes": {
+    "ottermere": 3,
+    "yarrowdale": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:onekind",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*one-of-a-kind"
+   ],
+   "bad": [],
+   "scopes": {
+    "ottermere": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:treasure",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*treasure"
+   ],
+   "bad": [],
+   "scopes": {
+    "ottermere": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:nextlevel",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*next level"
+   ],
+   "bad": [],
+   "scopes": {
+    "ottermere": 1,
+    "halloran": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:needle",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*move the needle"
+   ],
+   "bad": [],
+   "scopes": {
+    "ottermere": 1,
+    "corvane": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:secret",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*secret sauce"
+   ],
+   "bad": [],
+   "scopes": {
+    "halloran": 1,
+    "corvane": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:handbound",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*hand-bound"
+   ],
+   "bad": [],
+   "scopes": {
+    "ottermere": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "use:handbound",
+   "kind": "x",
+   "patterns": [
+    "(?i)^use 'hand-bound'"
+   ],
+   "bad": [],
+   "scopes": {
+    "halloran": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "patrons",
+   "kind": "x",
+   "patterns": [
+    "(?i)instead of 'customers', write 'patrons'"
+   ],
+   "bad": [],
+   "scopes": {
+    "ottermere": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:bespoke",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*bespoke"
+   ],
+   "bad": [],
+   "scopes": {
+    "halloran": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:rustic",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*rustic"
+   ],
+   "bad": [],
+   "scopes": {
+    "ottermere": 2,
+    "halloran": 2
+   },
+   "conflict": true
+  },
+  {
+   "id": "ban:snazzy",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*snazzy"
+   ],
+   "bad": [],
+   "scopes": {
+    "halloran": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:zen",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*zen"
+   ],
+   "bad": [],
+   "scopes": {
+    "corvane": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:wellness",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*wellness journey"
+   ],
+   "bad": [],
+   "scopes": {
+    "corvane": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:cosy",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*cosy"
+   ],
+   "bad": [],
+   "scopes": {
+    "yarrowdale": 3
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:snug",
+   "kind": "x",
+   "patterns": [
+    "(?i)never use '[^']*snug"
+   ],
+   "bad": [],
+   "scopes": {
+    "yarrowdale": 1
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:semi",
+   "kind": "x",
+   "patterns": [
+    "(?i)semicolon"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 2
+   },
+   "conflict": false
+  },
+  {
+   "id": "ban:synergise",
+   "kind": "x",
+   "patterns": [
+    "(?i)synergis"
+   ],
+   "bad": [],
+   "scopes": {
+    "unscoped": 1
+   },
+   "conflict": false
+  }
+ ]
+}
