@@ -227,3 +227,21 @@ def test_single_user_rows_in_the_readme_are_what_the_code_measures():
     for name, scopes, got in rows:
         r = evalset.measure(name, literal=(scopes == "literal"))
         assert got == [_cell(r["pre"]), _cell(r["pre"], "recall"), _cell(r["all"], "recall")], (name, scopes)
+
+
+def test_the_take_back_counts_in_the_readme_are_the_ones_the_tests_run():
+    import test_round16 as t16
+    import test_round17 as t17
+
+    text = (Path(__file__).parent.parent / "README.md").read_text(encoding="utf-8")
+    m = re.search(
+        r"tested on (\d+) wordings of taking back a ban and (\d+) for the emoji, exclamation, hashtag and word-limit rules"
+        r".*? and on (\d+) generic take-backs that name an axis .*? across (\w+) axes",
+        text,
+    )
+    assert m, "the README no longer states how many take-back wordings are tested"
+    words = {"ten": 10, "nine": 9, "eleven": 11}
+    generic = sum(min(len(ns), 2) for ns, _d in t17.AXIS_NOUNS.values()) * len(t17.TEMPLATES)
+    want = (len(t16.LIFTS), sum(len(lifts) for lifts, _d in t16.AXES.values()), generic, len(t17.AXIS_NOUNS))
+    got = (int(m.group(1)), int(m.group(2)), int(m.group(3)), words.get(m.group(4), -1))
+    assert got == want

@@ -84,19 +84,26 @@ def opener_clash(ban_text: str, use_text: str) -> bool:
     return False
 
 
-def _same_axis_of_one_task(a: Item, b: Item, key: str) -> bool:
+def limits_stand_apart(a, ta: str, b, tb: str, key: str) -> bool:
     """True when two limits on one axis do not contradict each other because they are about different kinds of
-    writing. A limit is one the user set for everything unless the sentence named its kind of writing ("on social
-    posts, at most 2 emojis"; `scoped`). So a clearly newer, reliable limit replaces an older one in every section,
-    whichever section it was filed under, unless it is scoped: then the older one stays, in its own section (and a
-    general older one is left as the default for the other kinds of writing). When the order is unclear the two
-    stand, each in its own section: an email limit and a post limit are usually both meant."""
-    if not key.startswith("limit:") or a.task == b.task:
+    writing (`ta`, `tb`). A limit is one the user set for everything unless the sentence named a kind of writing
+    ("on social posts, at most 3 emojis"; `scoped`). So a clearly newer, reliable limit replaces an older one in every
+    section, whichever section it was filed under, unless it is scoped: then the older one stays, in its own section
+    (and a general older one stays as the default for the other kinds of writing). When the order is unclear the two
+    stand, each in its own section: an email limit and a post limit are usually both meant. Harvest and build ask
+    this one question, so they never disagree."""
+    if not key.startswith("limit:") or ta == tb:
         return False
     newer = next((n for n, o in ((a, b), (b, a)) if _after(n, o) and reliable(n)), None)
     if newer is not None:
-        return newer.scoped
-    return True
+        return bool(newer.scoped)
+    # no clear order: an email limit and a post limit both stand; a hashtag or emoji limit filed under "general" is
+    # about the same kind of writing as one filed under a section, so the two are a conflict
+    return not (key != "limit:words" and "general" in (ta, tb))
+
+
+def _same_axis_of_one_task(a: Item, b: Item, key: str) -> bool:
+    return limits_stand_apart(a, a.task, b, b.task, key)
 
 
 def clash_kind(a: Item, b: Item) -> str:

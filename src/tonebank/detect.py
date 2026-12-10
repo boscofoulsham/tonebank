@@ -379,7 +379,7 @@ def _bang_words(m: re.Match[str]) -> str:
 
 
 _SELF_CORRECT = re.compile(
-    r"(?:(?<=[.!?,;:])|(?<=^)|(?<=\s))\s*\b(?:no,?\s+wait|wait,?\s+no|actually,?\s+no|no,?\s+actually|no,?\s+sorry|sorry,?\s+no|actually|i mean|sorry,?\s+i meant|scratch that|make that)\b"
+    r"(?:(?<=[.!?,;:])|(?<=^)|(?<=\s))\s*\b(?:no,?\s+wait|wait,?\s+no|actually,?\s+no|no,?\s+actually|no,?\s+sorry|sorry,?\s+no|actually|i mean|sorry,?\s+i\s+mean(?:t)?|scratch that|make that)\b"
     r"\s*(?::|\bcolon\b|[,;.-])?\s+(?=\S)",
     re.I,
 )

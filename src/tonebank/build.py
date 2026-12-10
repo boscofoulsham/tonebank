@@ -17,7 +17,16 @@ from .classify import TASKS
 from .cluster import canon_tokens, distinguishers, jaccard
 from .config import UNSCOPED, Config, slug
 from .errors import UserError
-from .recency import contradicts, dispute_key, fold_value, item_label, opener_clash, pair_key, reliable
+from .recency import (
+    contradicts,
+    dispute_key,
+    fold_value,
+    item_label,
+    limits_stand_apart,
+    opener_clash,
+    pair_key,
+    reliable,
+)
 from .recency import fold_value as _fold_value
 from .redact import redact
 from .rulekinds import ban_key, conflict_key, ends_with_closing, has_signoff, is_lift, kind_of, structured_rules
@@ -63,6 +72,7 @@ class Rule:
     last: str = ""
     phrase_dates: dict[str, tuple[str, str]] = field(default_factory=dict)  # a pooled ban's dates, per phrase
     standing: bool = False  # a chat stated it as a standing rule or a change
+    scoped: bool = False  # the user named the kind of writing the rule is for
     phrase_standing: dict[str, bool] = field(default_factory=dict)
     phrase_hand: dict[str, bool] = field(default_factory=dict)  # True: only hand-written rules gave this phrase
 
@@ -235,6 +245,7 @@ def collect_rules(
                     rules[dup].text = _sentence(it.text)  # the same rule, written without spoken punctuation
                 rules[dup].examples += ex
                 rules[dup].standing = rules[dup].standing or it.standing
+                rules[dup].scoped = rules[dup].scoped and it.scoped
                 if it.first and rules[dup].first:
                     rules[dup].first = min(rules[dup].first, it.first)
                     rules[dup].last = max(rules[dup].last, it.last)
@@ -252,6 +263,7 @@ def collect_rules(
                     first=it.first,
                     last=it.last,
                     standing=it.standing,
+                    scoped=it.scoped,
                 )
             )
         if bans:
@@ -366,16 +378,8 @@ def resolve_disputes(
                     continue
                 if split_by_task and t1 != t2 and "general" not in (t1, t2):
                     continue
-                if (
-                    k1[0].startswith("limit:")
-                    and t1 != t2
-                    and (k1[0] == "limit:words" or "general" not in (t1, t2))
-                    and not (
-                        "general" in (t1, t2)
-                        and any(_strictly_after(n, o) and reliable(n) for n, o in ((r1, r2), (r2, r1)))
-                    )
-                ):
-                    continue  # a word limit for emails and one for social posts do not contradict each other
+                if limits_stand_apart(r1, t1, r2, t2, k1[0]):
+                    continue  # a limit for emails and one for social posts do not contradict each other
                 if k1[1] == k2[1]:
                     keep, lose, lt = (r1, r2, t2) if (r1.seen or 0) >= (r2.seen or 0) else (r2, r1, t1)
                     dropped.add(id(lose))

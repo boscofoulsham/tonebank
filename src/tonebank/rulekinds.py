@@ -34,7 +34,8 @@ _SMALL = rf"(?:(?:{_TENS})(?:[\s-]+(?:{_ONES}))?|{_ONES})"
 NUM = rf"(?:\d+|(?:(?:{_ONES}|a)\s+hundred(?:\s+(?:and\s+)?{_SMALL})?|hundred|{_SMALL}))"
 _NUM = NUM
 _REASON_TAIL = re.compile(
-    r",\s+(?:is|it'?s|its|it(?=\s+(?:looks?|sounds?|reads?|feels?|makes?|seems?|comes?|just|always|never|really|doesn|isn|is|was))|this|that|because|since|we|(?:our|my|their|his|her)\s+\w+(?:\s+\w+)?\s+(?:are|is|were|was)|i(?!\s+(?:hate|loathe|can'?t stand|am sick|'?m sick))|they|theyre|thats|hes|shes|youre|she|he|as|so|which|cos|given)\b.*$",
+    r",\s+(?:is|it'?s|its|it(?=\s+(?:looks?|sounds?|reads?|feels?|makes?|seems?|comes?|just|always|never|really|doesn|isn|is|was))|this|that|because|since|we|(?:our|my|their|his|her)\s+\w+(?:\s+\w+)?\s+(?:are|is|were|was)|i(?!\s+(?:hate|loathe|can'?t stand|am sick|'?m sick))|they|theyre|thats|hes|shes|youre|she|he|as|so|which|cos|given)\b.*$|"
+    r";\s+(?:the|our|my|their|his|her|it|they|this|that|because|since|we|these|those)\b.*$",
     re.I,
 )
 _FILLER_START = re.compile(
@@ -371,6 +372,32 @@ _STOP_ITEM = re.compile(
 _LIST_END = re.compile(r",?\s+(?:or|and|nor)\s+[A-Za-z][A-Za-z'-]*(?:\s+[A-Za-z][A-Za-z'-]*){0,2}\s*[.!]*$", re.I)
 
 
+_IDIOMS = frozenset(
+    {
+        "bells and whistles", "bread and butter", "bits and bobs", "bits and pieces", "hustle and bustle",
+        "nuts and bolts", "odds and ends", "plug and play", "rock and roll", "salt and pepper", "spick and span",
+        "tried and tested", "rough and ready", "safe and sound", "short and sweet", "wear and tear",
+    }
+)  # fmt: skip
+
+
+def _list_parts(body: str, prev: str | None) -> list[str]:
+    """The items of a bare list: split on commas and on "or"/"nor"; an "X and Y" piece stays whole when the draft that
+    was corrected holds the whole phrase, or it is a well-known idiom ("plug and play" at the end of a comma list)."""
+    parts: list[str] = []
+    for piece in re.split(r",\s*(?:and\s+|or\s+)?|\s+(?:or|nor)\s+", body):
+        m = re.fullmatch(r"\s*(\S[^,]*?)\s+and\s+([^,]*\S)\s*", piece)
+        if m and not re.search(r"\band\b", m.group(1) + " " + m.group(2)):
+            whole = clean_phrase(piece)
+            known = " ".join(whole.lower().split()) in _IDIOMS
+            listed = bool(prev) and re.search(rf",\s*{re.escape(whole)}\b", prev, re.I) is not None  # "a, b and c"
+            if whole and len(whole.split()) <= 4 and ((prev and _in_text(whole, prev) and not listed) or known):
+                parts.append(piece)
+                continue
+        parts.extend(re.split(r"\s+and\s+", piece))
+    return parts
+
+
 def _items(body: str, prev: str | None = None) -> list[str] | None:
     """Split a bare list ("touch base and synergy") into phrases, or None if any item looks like a clause."""
     quoted = [clean_phrase(next(g for g in q.groups() if g)) for q in QUOTE_RE.finditer(body)]
@@ -400,7 +427,7 @@ def _items(body: str, prev: str | None = None) -> list[str] | None:
         split_it = bool(prev) and not _in_text(whole, prev)
         if whole and len(whole.split()) <= 4 and not split_it and re.fullmatch(r"[A-Za-z][A-Za-z' -]*", whole):
             return [whole]
-    for part in re.split(r",\s*(?:and\s+|or\s+)?|\s+(?:and|or|nor)\s+", body):
+    for part in _list_parts(body, prev):
         p = clean_phrase(part)
         p = re.sub(r"^(?:the\s+)?(?:words?|phrases?|terms?)\s+", "", p, flags=re.I)
         if not p or len(p.split()) > 4 or _STOP_FIRST.match(p) or _STOP_ITEM.match(p) or re.search(r"\d", p):

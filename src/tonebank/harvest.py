@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
@@ -64,15 +65,30 @@ def redact_rule(text: str, names) -> str:  # noqa: ANN001
     return redact(text, names)
 
 
-def _limit_task(rule: str, covered: list[str] | None, task: str) -> tuple[str, bool]:
-    """A limit that names its own kind of writing ("keep emails under 100 words", "captions under 40 words") belongs
-    to that kind of writing, whatever the rest of the chat was about. The second value says that the sentence named it."""
-    if not covered or kind_of(rule)[0] != "limit":
+_OWN_NOUN = {
+    "hashtags": re.compile(r"\bhashtags?\b", re.I),
+    "subjects": re.compile(r"\bsubject\s+lines?\b", re.I),
+}
+
+
+def _limit_task(rule: str, turn_text: str, task: str) -> tuple[str, bool]:
+    """A limit that names its own kind of writing anywhere in its sentence ("keep emails under 100 words", "On social
+    posts, at most 3 emojis", "At most 3 emojis for Snapboard", "for newsletters, no emojis") belongs to that kind of
+    writing, whatever the rest of the chat was about. The second value says that the sentence named it."""
+    kind, group = kind_of(rule)
+    if kind not in ("limit", "format") or not turn_text:
         return task, False
-    for sent in covered:
-        if any(s.text == rule for s in structured_rules(sent)):
-            hits = [t for t in ("email", "social", "code", "docs") if _TASK_WORDS[t].search(sent)]
-            return (hits[0], True) if len(hits) == 1 else (task, False)
+    own = _OWN_NOUN.get(group.split(":", 1)[-1])
+    for sent in re.split(r"(?<=[.!?])\s+|\n+|;\s*", turn_text):
+        pieces = [sent, *re.split(r",\s+", sent)]
+        if not any(s.text == rule for piece in pieces for s in structured_rules(piece)):
+            continue
+        text = (
+            own.sub(" ", sent) if own else sent
+        )  # "at most 3 hashtags" names the limit's thing, not a kind of writing
+        hits = [t for t in ("email", "social", "code", "docs") if _TASK_WORDS[t].search(text)]
+        if len(hits) == 1:
+            return hits[0], True
     return task, False
 
 
@@ -132,7 +148,7 @@ def harvest(
                 pair = None
                 if tpair:
                     pair = Pair(redact(tpair.before, names), redact(tpair.after, names))
-                own_task, named = _limit_task(r, tc.covered, task)
+                own_task, named = _limit_task(r, conv.turns[tc.index].text, task)
                 listed = stand and tc.cues[:1] in (["rules_list"], ["standing"])
                 occurrences.append(
                     Occurrence(

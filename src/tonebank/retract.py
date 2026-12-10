@@ -134,13 +134,18 @@ _UNIT_NOUNS: dict[str, re.Pattern[str]] = {
 # and "us" are not about a rule.
 _MENTION_NOUNS: dict[str, re.Pattern[str]] = {
     "words": re.compile(
-        r"\b(?:words|wordy|word\s+(?:count|limit|cap)s?|length|as\s+(?:long|short)\s+as|any\s+length|however\s+(?:long|short))\b",
+        r"\b(?:words|word(?:y|iness)|word\s+(?:count|limit|cap)s?|(?<!sentence\s)length|as\s+(?:long|short)\s+as|any\s+length|however\s+(?:long|short))\b",
         re.I,
     ),
     "characters": re.compile(r"\b(?:characters?|chars?)\b", re.I),
     "sentences": re.compile(r"\bsentences?\b", re.I),
+    "sentence-words": re.compile(r"\bsentences?\b", re.I),
+    "subjects": re.compile(r"\bsubjects?\b", re.I),
+    "lines": re.compile(r"\blines?\b", re.I),
+    "paragraphs": re.compile(r"\bparagraphs?\b", re.I),
+    "ellipses": re.compile(r"\b(?:ellips\w+|dots)\b", re.I),
     "emojis": re.compile(r"\b(?:emojis?|emoticons?|smileys?)\b", re.I),
-    "hashtags": re.compile(r"\bhashtags?\b", re.I),
+    "hashtags": re.compile(r"\b(?:hashtags?|tags)\b", re.I),
     "exclamation marks": re.compile(r"\b(?:exclamations?|exclaim\w*|bangs?)\b", re.I),
     "bullets": re.compile(r"\b(?:bullets?|bullet\s+points?)\b", re.I),
 }
@@ -288,7 +293,10 @@ def clear_lift(sentence: str) -> bool:
     return bool(lift_rule(" ".join(sentence.split())))
 
 
-_FORMALITY_AXIS = re.compile(r"\b(?:formal|informal|casual|stiff|stuffy|relaxed|chatty|friendlier|tone)\b", re.I)
+_FORMALITY_AXIS = re.compile(
+    r"\b(?:formal\w*|informal\w*|casual\w*|stiff\w*|stuffy|relaxed(?!\s+(?:about|with|on|over)\b)|chatty|friendlier|tone|register|polished)\b",
+    re.I,
+)
 _FORMALITY_RULE = re.compile(
     r"^(?:a\s+bit\s+|more\s+|less\s+|much\s+)?(?:casual|relaxed|chatty|friendly|warm|formal|polished)\b|"
     r"\b(?:keep|make|write|sound|be|stay|go|sounds?)\s+(?:it\s+)?(?:a\s+bit\s+|more\s+|less\s+|very\s+|super\s+|really\s+)?(?:formal|informal|casual|relaxed|chatty|stiff|friendly|warm|polished|professional)\b|"
@@ -298,14 +306,14 @@ _FORMALITY_RULE = re.compile(
 )
 _SPELLING_AXIS = re.compile(r"\b(?:spell\w*|british|american|colou?rs?|favou?rs?|(?-i:UK|US|USA))\b", re.I)
 _PERSON_AXIS = re.compile(
-    r"\bfirst\s+person\b|\bsingular\b|\bplural\b|['\"\u2018\u201c](?:i|we)['\"\u2019\u201d]|\b(?:i,?\s+not\s+we|we,?\s+not\s+i)\b",
+    r"\bfirst\s+person\b|\bperson\b|\bpronouns?\b|\bsingular\b|\bplural\b|\b(?:i|we)\s*(?:/|or|and|vs\.?|versus)\s*(?:i|we)\b|['\"\u2018\u201c](?:i|we)['\"\u2019\u201d]|\b(?:i,?\s+not\s+we|we,?\s+not\s+i)\b",
     re.I,
 )
 # The start of a plain prohibition: "never use X", "don't say X any more", "no X", "still no X", "stop using X".
 _REAFFIRM_START = re.compile(
     r"^(?:(?:still|and|also|please|ok|okay|yes|right|so|now)[\s,]+)*"
     r"(?:(?:never|don'?t|do\s+not|dont|stop|quit|avoid|cut\s+out)\s+(?:ever\s+|again\s+)?(?:to\s+)?"
-    rf"{_VERBS}\b|avoid\s+(?!being\b|having\b|worrying\b)|(?:no|never)\s+(?!longer\b|more\b|need\b|problem\b|worries\b|matter\b|issue\b|bother\b)|"
+    rf"{_VERBS}\b|avoid\s+(?!being\b|having\b|worrying\b)|(?:avoiding|steering\s+clear\s+of|staying\s+away\s+from)\s+['\"\u2018\u201c\w]|(?:no|never)\s+(?!longer\b|more\b|need\b|problem\b|worries\b|matter\b|issue\b|bother\b)|"
     r"ban\s+(?:the\s+)?(?:word\s+|phrase\s+)?['\"\u2018\u201c\w])",
     re.I,
 )
@@ -366,12 +374,12 @@ def mentions_axis(r: Release, axis: Axis) -> bool:
         return True
     if axis.generic:  # "the cap can go": names the limit without naming its noun
         named = any(rx.search(r.text) for rx in _MENTION_NOUNS.values())
-        return not named and bool(_GENERIC_LIMIT.search(r.text))
+        return not named and bool(_GENERIC_LIMIT.search(re.sub(r"off[\s-]+limits", " ", r.text, flags=re.I)))
     return False
 
 
 _PROHIBITED = (
-    r"(?:(?:is|are)\s+)?(?:still\s+)?(?:banned|forbidden|prohibited|off\s+limits|a\s+no(?:[- ]no)?(?:\s+from\s+me(?:\s+too)?)?|"
+    r"(?:(?:is|are|remains?|stays?)\s+)?(?:still\s+)?(?:banned|forbidden|prohibited|off\s+limits|a\s+no(?:[- ]no)?(?:\s+from\s+me(?:\s+too)?)?|"
     r"not\s+(?:ok|okay|allowed|good|on|wanted|fine|acceptable|permitted|welcome))"
 )
 # A negated release word keeps the ban in force: "that ban is not over", "it hasn't been lifted", "never was allowed".
@@ -392,6 +400,14 @@ _NEVER_WAS = re.compile(
     r"(?:allowed|ok|okay|fine|permitted)(?:\s+(?:now|again|any\s*more))?[,;]?\s+(?:it|that)\s+never\s+(?:was|has\s+been)\b",
     re.I,
 )
+# "My view on 'X' hasn't changed", "I'm not lifting the 'X' ban": the rule is named and said to stand.
+_STANDS = re.compile(
+    r"^(?:my\s+)?(?:view|position|stance|rule|thinking|opinion|take|ban)\s+(?:on|about|against)\s+(?:using\s+)?{q}\s+"
+    r"(?:hasn['\u2019]?t|has\s+not)\s+changed\b|"
+    r"^i(?:['\u2019]?m|\s+am)\s+not\s+(?:lifting|dropping|removing|relaxing|ending|reversing)\s+(?:the\s+)?"
+    r"(?:ban\s+(?:on|about|against)\s+(?:using\s+)?{q}|{q}\s+(?:ban|rule|restriction))",
+    re.I,
+)
 # "No, the ban on 'X' hasn't been lifted": the rule is named and said to be in force.
 _IN_FORCE = re.compile(
     r"^(?:no[,.]?\s+|and\s+|still\s+)?(?:the\s+)?(?:ban|rule|restriction)\s+(?:on|about|against|for)\s+(?:using\s+)?{q}\s+"
@@ -410,11 +426,12 @@ def reaffirms_term(sentence: str, phrases: list[str]) -> bool:
         w = re.sub(r"[-\u2010-\u2015]", " ", p.lower()).strip()
         q = r"['\"\u2018\u201c]?" + re.escape(w) + r"['\"\u2019\u201d]?"
         flat0 = re.sub(r"[-\u2010-\u2015]", " ", s.lower())
-        for shape in (_NEVER_WAS, _IN_FORCE):
+        for shape in (_NEVER_WAS, _IN_FORCE, _STANDS):
             m = re.match(shape.pattern.replace("{q}", q), flat0, re.I) if w else None
             if m and not release_language(flat0[m.end() :]) and len(s.split()) <= 14:
                 return True
-    if len(s.split()) > 14 or release_language(s) or _UNDOES.search(re.sub(r"off\s+limits", " ", s, flags=re.I)):
+    h = _hide_terms(s, phrases)
+    if len(s.split()) > 14 or release_language(h) or _UNDOES.search(re.sub(r"off\s+limits", " ", h, flags=re.I)):
         return False
     flat = re.sub(r"[-\u2010-\u2015]", " ", s.lower())
     for p in phrases:
@@ -457,11 +474,21 @@ def complains(sentence: str, axis: Axis) -> bool:
     return bool(axis.group.startswith("limit:") and _TOO_MANY.search(sentence) and not release_language(sentence))
 
 
-def is_reaffirmation(sentence: str) -> bool:
+def _hide_terms(sentence: str, phrases: list[str] | None) -> str:
+    """The ruled phrases replaced by a placeholder: "over the moon" is not release language because it holds "over"."""
+    out = " ".join(sentence.split())
+    own = [t for r in structured_rules(out) if r.kind == "ban" for t in term_use(r.text)[0]]  # the sentence's own bans
+    for p in sorted([*(phrases or []), *own], key=len, reverse=True):
+        if len(p.strip()) > 2:
+            out = re.sub(rf"(?<![\w-]){re.escape(p.strip())}(?![\w-])", " TERM ", out, flags=re.I)
+    return out
+
+
+def is_reaffirmation(sentence: str, phrases: list[str] | None = None) -> bool:
     """A plain prohibition: it starts with never, don't, no, stop, avoid, ban (or "still no") and carries no
     release-type language once the prohibition itself is set aside. Anything else that names a ruled thing is not
     a reaffirmation, whatever its wording."""
-    s = strip_fillers(" ".join(sentence.split()))
+    s = strip_fillers(_hide_terms(sentence, phrases))
     m = _REAFFIRM_START.match(s)
     if m is None:
         return False
@@ -483,7 +510,8 @@ def same_axis_rule(sentence: str, axis: Axis, prev: str = "") -> bool:
     person or formality): it is a restatement or a newer value, which `recency` weighs, not a mention to hold on.
     A sentence that talks about the rule itself ("the X ban is dead"), or has release-type language, is not one."""
     flat = " ".join(sentence.split())
-    if _UNDOES.search(flat) or _META.search(flat):
+    hidden = _hide_terms(flat, axis.phrases)
+    if _UNDOES.search(hidden) or _META.search(hidden):
         return False
     parsed = structured_rules(flat, False, prev)
     if not parsed:  # "spelling is american again - centre, not center.": the rule may be one piece of the sentence
@@ -492,7 +520,7 @@ def same_axis_rule(sentence: str, axis: Axis, prev: str = "") -> bool:
                 parsed += structured_rules(piece, False, prev)
     if not parsed or any(r.kind == "lift" or r.value == "none" for r in parsed):
         return axis.group == "formality" and bool(_FORMALITY_RULE.search(flat)) and not release_language(flat)
-    if release_language(without_terms(flat, parsed)):
+    if release_language(without_terms(hidden, parsed)):
         return False
     for r2 in parsed:
         if r2.kind in ("ban", "replace", "use") and axis.phrases:
@@ -549,7 +577,7 @@ def contested_by(rule_text: str, first: str, last: str, releases: list[Release])
         if not mentions_axis(r, axis) or restates_limit(r.text, rule_text):
             continue
         if (
-            is_reaffirmation(r.text)
+            is_reaffirmation(r.text, axis.phrases)
             or complains(r.text, axis)
             or quotes_draft(r.text, r.prev, axis)
             or (axis.phrases and reaffirms_term(r.text, axis.phrases))

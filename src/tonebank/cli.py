@@ -525,7 +525,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         or args.check
         and rep.would_change
         or args.strict
-        and (rep.clashes or rep.disputes)
+        and (rep.clashes or rep.disputes or any(n.startswith("dropped from") for n in rep.notes))
     ):
         code = 1
     if args.json:
@@ -598,6 +598,10 @@ def cmd_build(args: argparse.Namespace) -> int:
         _err(
             f"--strict: {len(dict.fromkeys(rep.left_out))} ticked rule(s) were left out because they contradict another"
         )
+    if args.strict and (drops := [n for n in rep.notes if n.startswith("dropped from")]):
+        _err(f"--strict: {len(drops)} ticked rule(s) were dropped by the build, and nothing in candidates.md says so:")
+        for n in drops:
+            _err(f"  {n}")
     if rep.unplaced:
         _err("Exit 1: a ticked rule was not applied. Move it under a `## Scope:` heading in candidates.md.")
     return code

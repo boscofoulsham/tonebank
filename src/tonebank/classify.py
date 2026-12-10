@@ -15,7 +15,7 @@ TASKS = ["email", "social", "code", "docs", "general"]
 
 _TASK_WORDS: dict[str, re.Pattern[str]] = {
     "email": re.compile(
-        r"\b(?:e-?mails?|subject line|inbox|regards|sincerely|dear|follow-?up|cold email|newsletter|"
+        r"\b(?:e-?mails?|subject line|inbox|regards|sincerely|dear|follow-?up|cold email|newsletters?|"
         r"reply to|cc|bcc|sign-?off|greeting)\b",
         re.I,
     ),
