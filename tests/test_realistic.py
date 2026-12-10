@@ -142,6 +142,7 @@ PRE_RECALL_FLOOR = {"fourth": 0.80, "rev4": 0.80, "fifth": 0.35, "sixth": 0.60, 
         "sixteenth",
         "seventeenth",
         "eighteen",
+        "nineteen",
     ],
 )
 def test_frozen_generators_truth_and_scorers_are_unchanged(prefix):

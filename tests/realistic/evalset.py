@@ -43,6 +43,8 @@ SETS = {
     "eighteen": ("eighteen_make.py", "eighteen_score", None),
     "eighteens": ("eighteens_make.py", "eighteens_score", None),
     "eighteenc": ("eighteenc_make.py", "eighteenc_score", None),
+    "nineteen": ("nineteen_make.py", "nineteen_score", None),
+    "nineteens": ("nineteens_make.py", "nineteens_score", None),
     "eleventh": ("eleventh_make.py", "eleventh_score", "cc"),
     "ninth": ("ninth_make.py", "ninth_score", "cc"),
     "rev5": ("rev5_make.py", "rev5_score", "claude-projects"),
