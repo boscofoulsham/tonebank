@@ -13,6 +13,7 @@ import re
 from dataclasses import dataclass
 
 from .models import Conversation, Pair, Turn
+from .retract import TERM_KINDS, release_language, without_terms
 from .rulekinds import (
     _STOP_FIRST,
     NUM,
@@ -292,6 +293,8 @@ _SPOKEN_RULE_START = re.compile(
     r"remove|drop|skip|stop|too|good|dear|hi|hello|hey|write|say|call|please|ok|okay|only|at most)\b",
     re.I,
 )
+# "dont say woofderful full stop never say dreamy": a lone "full stop" before a new rule ends the clause
+_SPOKEN_STOP_RULE = re.compile(r"^(?:never|always|dont|don't|do not|under|keep|no|avoid|stop|sign|open|use)\b", re.I)
 _SPOKEN_AFTER_BLOCK = re.compile(r"^\s+(?:splices?|splicing|rules?|usage|of|and|or|instead|before)\b", re.I)
 
 
@@ -349,7 +352,7 @@ def despeak(text: str) -> str:
                 and re.match(r"^\s+[a-z]", after)
                 and not _SPOKEN_AFTER_BLOCK.match(after)
                 or word in ("full stop", "period")
-                and not after.strip(" \t\n.!?")
+                and (not after.strip(" \t\n.!?") or _SPOKEN_STOP_RULE.match(after.strip()))
             ):
                 keep.append(m)
         real = keep
@@ -387,6 +390,61 @@ _VALUE_LEAD = re.compile(
 )
 
 
+_NUMBER_WORDS = {
+    w: n
+    for n, w in enumerate(
+        [
+            "zero",
+            "one",
+            "two",
+            "three",
+            "four",
+            "five",
+            "six",
+            "seven",
+            "eight",
+            "nine",
+            "ten",
+            "eleven",
+            "twelve",
+            "thirteen",
+            "fourteen",
+            "fifteen",
+            "sixteen",
+            "seventeen",
+            "eighteen",
+            "nineteen",
+        ]
+    )
+}
+_NUMBER_WORDS.update(
+    {
+        w: 10 * n
+        for n, w in enumerate(["x", "x", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"])
+    }
+)
+_NUMERAL = re.compile(
+    r"\b("
+    + "|".join(sorted((w for w in _NUMBER_WORDS if w != "x"), key=len, reverse=True))
+    + r")(?:[\s-]+(one|two|three|four|five|six|seven|eight|nine)\b)?",
+    re.I,
+)
+
+
+def _numerals(text: str) -> str:
+    """ "under seventy words": the spelled-out numbers as digits, so that "no wait sixty words" can replace them."""
+
+    def digits(m: re.Match[str]) -> str:
+        n = _NUMBER_WORDS[m.group(1).lower()]
+        if m.group(2):
+            if n < 20:  # "ten one" is two numbers, not 11
+                return m.group(0)
+            n += _NUMBER_WORDS[m.group(2).lower()]
+        return str(n)
+
+    return _NUMERAL.sub(digits, text)
+
+
 def self_correct(text: str) -> str:
     """ "sign off cheers, tove. no wait: stay sweet, tove": the words after the marker replace the value before it.
 
@@ -407,9 +465,9 @@ def self_correct(text: str) -> str:
         if leads and new and len(new.split()) <= 6 and not _VALUE_LEAD.search(new) and not _STOP_FIRST.match(new):
             keep = before[: start + leads[-1].end()]
             text = f"{keep}{new}. {tail}".strip()
-        elif re.search(r"\d", clause) and re.match(r"^(?:\w+\s+){0,2}?\d+", new):
-            num = re.match(r"^(?:\w+\s+){0,2}?(\d+)", new).group(1)  # type: ignore[union-attr]
-            swapped = re.sub(r"\d+", num, clause, count=1).rstrip(".,; ")
+        elif re.search(r"\d", _numerals(clause)) and re.match(r"^(?:\w+\s+){0,2}?\d+", _numerals(new)):
+            num = re.match(r"^(?:\w+\s+){0,2}?(\d+)", _numerals(new)).group(1)  # type: ignore[union-attr]
+            swapped = re.sub(r"\d+", num, _numerals(clause), count=1).rstrip(".,; ")
             text = f"{before[:start]}{swapped}. {tail}".strip()
         elif new and structured_rules(new):
             text = f"{before[:start]}{new}. {tail}".strip()
@@ -949,6 +1007,10 @@ def _opening_standing(sentence: str) -> bool:
     return bool(_OPENING_STANDING.search(sentence) and _OPENING_ALWAYS.search(sentence))
 
 
+# "Going forward, sign off with ...": the splitter cuts the lead-in off as a sentence of its own
+_LEAD_STANDING = re.compile(r"^\W*(?:from now on|going forward|from here on|henceforth|in future)\W*$", re.I)
+
+
 def is_standing(sentence: str) -> bool:
     """A sentence that says the rule is for good or that it replaces an earlier one: "from now on", "going forward",
     "always say ...", "switched to ...", "no longer ...", "... now". Together with the "my rules" list, the only way
@@ -1005,14 +1067,32 @@ def _extract(sents: list[SentenceScore], prev: str = "") -> tuple[list[tuple[str
                 hold = False
             in_ban = False
             continue
+        lead = i > 0 and bool(_LEAD_STANDING.match(sents[i - 1].text))
         found = structured_rules(s.text, in_ban, prev, context, " ".join(y.text for y in sents[:i]))
+        if (
+            found
+            and any(r.kind in TERM_KINDS and r.value != "none" for r in found)
+            and not any(r.kind == "lift" or r.value == "none" for r in found)
+        ):
+            # fail closed: a sentence that names a term next to release-type language ("the ban on 'X' is over",
+            # "'X' doesn't bother me any more") is never support for a rule, even when its shape reads as one. A
+            # limit with a number ("you can use emojis but three at most") is a new limit, not a release.
+            kept = [r for r in found if r.kind not in TERM_KINDS or (r.kind == "limit" and r.value.isdigit())]
+            if len(kept) < len(found) and release_language(
+                without_terms(s.text, found), soft=all(r.kind != "replace" for r in found)
+            ):
+                found = kept
+                if not found:
+                    covered.append(s.text)
+                    in_ban = False
+                    continue
         if found:
             in_ban = any(r.kind == "ban" for r in found)
             covered.append(s.text)
             for r in found:
                 text = _draft_case(r.text, prev)
                 if text not in [t for t, _, _ in out]:
-                    out.append((text, r.sure, is_standing(s.text)))
+                    out.append((text, r.sure, is_standing(s.text) or lead))
             continue
         in_ban = False
         r = None
@@ -1028,7 +1108,7 @@ def _extract(sents: list[SentenceScore], prev: str = "") -> tuple[list[tuple[str
         if r and _BARE_VERB.match(r):
             r = None  # "Dont use.": the object was in a clause that was cut off
         if r and r not in [t for t, _, _ in out]:
-            out.append((r, False, is_standing(s.text)))
+            out.append((r, False, is_standing(s.text) or lead))
     # "too many hashtags, max 3": the limit says it; "Avoid too many hashtags." would only repeat it as a tone rule
     limits = {kind_of(t)[1].split(":", 1)[-1] for t, _, _ in out if kind_of(t)[0] == "limit"}
     if limits:

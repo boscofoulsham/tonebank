@@ -12,7 +12,7 @@ from .config import UNSCOPED
 from .models import Candidate, Occurrence
 from .rulekinds import conflict_key, has_spelling_variant
 from .rulekinds import identity as _identity
-from .termclash import term_key, term_use
+from .termclash import breaks_opener, opener_bans, term_key, term_use
 
 # Concept maps: different wordings of the same correction land on the same token.
 _CONCEPTS: list[tuple[re.Pattern[str], str]] = [
@@ -390,7 +390,13 @@ class _TermClash:
     it, a sign-off or greeting that contains it, "use 'X'") or drafts that use X. A rule that asks for X clashes when
     a scope outside its own bans X. Unscoped chats count as scopes here."""
 
-    def __init__(self, occs: list[Occurrence], drafts: dict[str, list[str]] | None = None) -> None:
+    def __init__(
+        self,
+        occs: list[Occurrence],
+        drafts: dict[str, list[str]] | None = None,
+        edges: dict[str, list[tuple[str, str]]] | None = None,
+    ) -> None:
+        self._edges = edges or {}
         self.banned: dict[str, set[str]] = {}
         self.used: dict[str, set[str]] = {}
         self._occs = occs
@@ -415,7 +421,25 @@ class _TermClash:
             self._blobs = {s: " ".join(v) for s, v in parts.items()}
         return self._blobs.get(scope, "")
 
+    def _opener_broken(self, verb: str, phrase: str) -> bool:
+        """Does an accepted draft or an example of any scope open (or close) the way the ban forbids? Only the opening
+        and closing lines count, never the words in the middle."""
+        for pairs in self._edges.values():
+            if any(
+                breaks_opener(verb, closing if verb == "end with" else opening, phrase) for opening, closing in pairs
+            ):
+                return True
+        return any(breaks_opener(verb, o.pair.after, phrase) for o in self._occs if o.pair is not None and o.pair.after)
+
     def clashes(self, text: str, own: list[str]) -> bool:
+        for verb, phrase in opener_bans(text):
+            term = term_key(phrase)
+            if len(term.strip()) <= 2:
+                continue
+            if any(k.startswith(term) for keys in self.used.values() for k in keys) or self._opener_broken(
+                verb, phrase
+            ):
+                return True
         banned, used = term_use(text)
         for term in (t for t in map(term_key, banned) if len(t.strip()) > 2):
             if any(term in k for keys in self.used.values() for k in keys):
@@ -438,11 +462,14 @@ def cluster_all(
     promote: bool = True,
     linked: Iterable[frozenset[str]] = (),
     drafts: dict[str, list[str]] | None = None,
+    edges: dict[str, list[tuple[str, str]]] | None = None,
 ) -> list[Candidate]:
     """Cluster every occurrence across task types and scopes.
 
     `drafts` maps each scope to the drafts its chats accepted, each as a `term_key` (see harvest.accepted_drafts); a ban is
-    not promoted to the shared scope when any other scope's accepted drafts contain the banned phrase.
+    not promoted to the shared scope when any other scope's accepted drafts contain the banned phrase. `edges` holds
+    the opening and closing of each accepted draft; an opener or closing ban ("Never open with 'Hello'") is checked
+    against those, and against nothing in the middle of a draft.
 
     `linked` lists pairs of scopes whose chats overlap (see harvest.linked_scopes): they may be one business split in
     two, so together they count as a single scope when deciding whether a rule is shared.
@@ -457,7 +484,7 @@ def cluster_all(
     for o in occs:
         if (ck := conflict_key(o.text)) is not None:
             values.setdefault(ck[0], {}).setdefault(ck[1], set()).add(o.scope)
-    clash = _TermClash(occs, drafts)
+    clash = _TermClash(occs, drafts, edges)
     for seed, members in _group(occs, threshold):
         tasks = {m.task for m in members}
         task = next(iter(tasks)) if len(tasks) == 1 else "general"

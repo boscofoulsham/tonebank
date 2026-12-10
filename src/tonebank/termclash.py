@@ -57,16 +57,69 @@ def phrase_in(used: str, banned: str) -> bool:
 
 
 @functools.lru_cache(maxsize=65536)
+def opener_bans(text: str) -> tuple[tuple[str, str], ...]:
+    """(verb, phrase) of every opener or closing ban in a rule text: `Never open with 'Hello'.` and the "not 'Hello'"
+    half of `Open with 'Ahoy', not 'Hello'.` ban OPENING with the phrase (or ending with it), not the word: a body
+    that says "come and say hello" does not break either."""
+    got = structured_rules(text)
+    out: list[tuple[str, str]] = []
+    for r in got:
+        if r.kind == "opener":
+            verb, _, word = r.value.partition(":")
+            out.append((verb, word))
+    if any(r.kind == "greeting" for r in got) and ", not " in text:
+        out += [("open with", q) for q in _QUOTED.findall(text.split(", not ", 1)[1])]
+    return tuple(dict.fromkeys(out))
+
+
+def _starts(words: list[str], b: list[str]) -> bool:
+    return bool(b) and words[: len(b)] == b
+
+
+def opens_with(text: str, phrase: str) -> bool:
+    """True when `text` begins with the whole words of `phrase` ("Hello Sam," opens with "Hello"; "Say hello" does not)."""
+    return _starts(_words(text.lstrip(" \t\n\"'*_#>-")[:200]), _words(phrase))
+
+
+def closes_with(text: str, phrase: str) -> bool:
+    """True when one of the last three lines of `text` begins with `phrase` (a sign-off line: "Best,", "Best, Sam")."""
+    lines = [x for x in text.splitlines() if x.strip()][-3:]
+    b = _words(phrase)
+    return any(_starts(_words(x), b) for x in lines)
+
+
+def starts_sentence(text: str, phrase: str) -> bool:
+    b = _words(phrase)
+    return any(_starts(_words(x), b) for x in re.split(r"(?<=[.!?])\s+|\n+", text))
+
+
+def breaks_opener(verb: str, text: str, phrase: str) -> bool:
+    """Does `text` do what the opener ban `verb: phrase` forbids? Only its opening, its closing lines or its sentence
+    starts are looked at, never the words in the middle."""
+    if verb == "end with":
+        return closes_with(text, phrase)
+    if verb in ("open with", "start with", "begin with"):
+        return opens_with(text, phrase)
+    return starts_sentence(text, phrase)
+
+
+def edges_of(text: str) -> tuple[str, str]:
+    """(opening, closing) of a draft: its first 160 characters and its last three lines, as written."""
+    flat = text.strip()
+    tail = "\n".join([x for x in flat.splitlines() if x.strip()][-3:])
+    return flat[:160], tail[-300:]
+
+
+@functools.lru_cache(maxsize=65536)
 def term_use(text: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
-    """(forbidden phrases, required phrases) of one rule text."""
+    """(forbidden phrases, required phrases) of one rule text. An opener ban is not a ban on the word (see
+    `opener_bans`)."""
     banned: list[str] = []
     used: list[str] = []
     got = structured_rules(text)
     for r in got:
         if r.kind == "ban":
             banned.append(r.value)
-        elif r.kind == "opener":
-            banned.append(r.value.split(":", 1)[-1])
         elif r.kind == "replace":
             x, _, y = r.value.partition(">")
             banned.append(x)
@@ -79,8 +132,6 @@ def term_use(text: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
                 banned.append(q)
             elif _POSITIVE.search(text):
                 used.append(q)
-    elif any(r.kind == "greeting" for r in got):
-        banned += [q for q in _QUOTED.findall(text.split(", not ", 1)[1])] if ", not " in text else []
     return tuple(dict.fromkeys(banned)), tuple(dict.fromkeys(used))
 
 

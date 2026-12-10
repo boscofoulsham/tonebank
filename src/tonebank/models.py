@@ -60,3 +60,4 @@ class Candidate:
     first: str = ""  # date of the oldest and of the newest chat that states it (YYYY-MM-DD, "" when undated)
     last: str = ""
     standing: bool = False  # some chat stated it as a standing rule or a change ("from now on", "going forward")
+    contested: str = ""  # a later sentence that may have taken the rule back (see retract); never pre-ticked

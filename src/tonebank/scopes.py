@@ -23,6 +23,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 from dataclasses import dataclass
+from itertools import combinations
 from pathlib import Path
 
 from .classify import keyword_hits
@@ -120,6 +121,7 @@ _PERSON_BEFORE = re.compile(
     r"^\s*[-–—@]\s*)$",
     re.I,
 )
+_FROM_BEFORE = re.compile(r"\bfrom[ ]+$", re.I)
 _SENTENCE_START = re.compile(r"(?:^|[.!?:]\s*|[\"'(“]\s*)$")
 # "Bright days, ..." / "Cheery regards, ...": a closing line whose first word is capitalised
 _LEAD = re.compile(r"^\s*[A-Z]\w+(?:\s+[a-z]+){1,3},")
@@ -206,7 +208,12 @@ def _scan(
                     prefix = line[:start]
                     if _CLOSING_LEAD.match(after) and not before.rstrip().endswith(("the", "at", "@")):
                         st.lead += 1
-                    elif _PERSON_BEFORE.search(before) or (
+                    elif (
+                        _PERSON_BEFORE.search(before)
+                        and not (
+                            _FROM_BEFORE.search(before) and (len(words) > 1 or words[-1].lower() in BUSINESS_NOUNS)
+                        )
+                    ) or (
                         len(words) <= 2
                         and (
                             (_AFTER_COMMA.search(prefix) and (len(line.split()) <= 12 or not after.strip(" .!?\"')")))
@@ -304,6 +311,9 @@ def suggest_scopes(
         return lower[lw] >= 3 and lower[lw] >= 2 * cap_mid[lw]
 
     floor = max(3, round(n * 0.05))
+    signoffs: dict[
+        int, set[str]
+    ] = {}  # chat -> its sign-offs, read when a name looks like a person but is in many chats
     dominant_cover: dict[str, set[int]] = {}
     kept: dict[str, set[int]] = {}
     for name, st in stats.items():
@@ -330,7 +340,10 @@ def suggest_scopes(
             and len(st.body_chats or ()) < floor
         ):
             continue  # only ever seen in titles or rarely: could be any capitalised word
-        if st.org == 0 and (st.person * 4 >= st.total or (len(words) == 1 and words[0].lower() in FIRST_NAMES)):
+        looks_like_person = st.org == 0 and (
+            st.person * 4 >= st.total or (len(words) == 1 and words[0].lower() in FIRST_NAMES)
+        )
+        if looks_like_person and not _own_signoff(name, words, _coverage(texts, name) | st.chats, convs, n, signoffs):
             continue  # a person
         if (
             st.org == 0
@@ -406,6 +419,17 @@ def suggest_scopes(
             chosen[form] |= fc
         else:
             chosen[form] = set(fc)
+
+    # a name that sits in the chats of two larger names is a client of both, not a business: it must not tie them together
+    for name in list(chosen):
+        mine = chosen[name]
+        homes = [
+            o
+            for o in chosen
+            if o != name and len(chosen[o]) > len(mine) and len(mine & chosen[o]) / max(len(mine), 1) >= SHARED_CLIENT
+        ]
+        if len(homes) >= 2:
+            del chosen[name]
 
     # names that sit together are one business: a product beside its company. Linked when one text says "<product> by
     # <company>" or "<company>'s <product>", when both are in one message in two or more chats, or when they share a
@@ -494,6 +518,7 @@ def suggest_scopes(
 
 MAX_UNSCOPED = 0.75  # scopes that would leave more than this share of the chats unscoped are not suggested
 CLIENT_SHARE = 0.7  # a name that is mostly mentioned inside another's chats is that business's client
+SHARED_CLIENT = 0.25  # a name with this share of its chats inside each of two larger names' chats is a client of both
 
 
 def _simulated(
@@ -538,6 +563,51 @@ def _simulated(
     return [found[i] for i in keep]
 
 
+OWN_SIGNOFF_SHARE = 0.2  # a capitalised name in this share of the chats, with a sign-off of its own, is a business
+
+
+def _chat_signoffs(conv: Conversation) -> set[str]:
+    from .detect import analyse
+    from .rulekinds import structured_rules
+
+    out: set[str] = set()
+    found, _ = analyse(conv, 3)
+    for tc in found:
+        for r in tc.rules:
+            for sr in structured_rules(r):
+                if sr.kind == "signoff":
+                    out.add(fold(sr.value))
+    return out
+
+
+def _own_signoff(
+    name: str,
+    words: list[str],
+    cover: set[int],
+    convs: list[Conversation],
+    n: int,
+    cache: dict[int, set[str]],
+) -> bool:
+    """A name that looks like a person (it follows "from" or a greeting) but is in a fifth of the chats or more, and
+    whose chats carry a sign-off that the other chats do not: a business named like a person ("from Smithson"). Not a
+    common first name, and not a name the sign-off itself holds (that is the user's own name)."""
+    folded = [c for w in words if (c := re.sub(r"[\W_]+", "", fold(w)))]
+    if len(cover) < n * OWN_SIGNOFF_SHARE or len(cover) > n * MAX_SHARE or any(w in FIRST_NAMES for w in folded):
+        return False
+    for i in cover | set(range(n)):
+        if i not in cache:
+            cache[i] = _chat_signoffs(convs[i])
+    inside: Counter[str] = Counter()
+    outside: Counter[str] = Counter()
+    for i in range(n):
+        for v in cache[i]:
+            (inside if i in cover else outside)[v] += 1
+    for v, k in inside.items():
+        if k >= 2 and k >= 0.4 * len(cover) and outside[v] <= 0.25 * k and not any(w in v for w in folded):
+            return True
+    return False
+
+
 def _head_of_org(k: str, stats: dict) -> bool:
     """True when `k` is the leading word of an organisation name ("Acme" of "Acme Signs")."""
     return any(st.org > 0 and name.startswith(k + " ") for name, st in stats.items())
@@ -548,22 +618,39 @@ SAME_RULES = 0.6  # this share of the repeated rules is found in two or more of 
 
 def _same_rules(covers: list[set[int]], keep: list[int], convs: list[Conversation]) -> bool:
     """True when the rules you repeat are the same whichever name the chat is about: a freelancer's clients, not
-    businesses with rules of their own (those disagree on spelling, sign-off, limits ...)."""
+    businesses with rules of their own. Chats that name two of the names say nothing about either (a client of two
+    businesses is in both), so only chats that name exactly one are read. Two names whose repeated rules disagree on a
+    sign-off, a spelling or a formality are never clients of one business."""
     from .detect import analyse
+    from .recency import dispute_key
 
+    owner: dict[int, int] = {}
+    shared_chats: set[int] = set()
+    for k in keep:
+        for i in covers[k]:
+            if i in owner and owner[i] != k:
+                shared_chats.add(i)
+            owner[i] = k
     per_chat: dict[int, set[str]] = {}
-    for i in set().union(*(covers[k] for k in keep)):
+    for i in set(owner) - shared_chats:
         found, _ = analyse(convs[i], 3)
         per_chat[i] = {r for tc in found for r in tc.rules}
     seen: Counter[str] = Counter()
     scopes_of: dict[str, set[int]] = {}
-    for k in keep:
-        for i in covers[k]:
-            for r in per_chat.get(i, ()):
-                scopes_of.setdefault(r, set()).add(k)
-    for rules in per_chat.values():
+    for i, rules in per_chat.items():
         seen.update(rules)
+        for r in rules:
+            scopes_of.setdefault(r, set()).add(owner[i])
     repeated = [r for r, n in seen.items() if n >= 2]
+    values: dict[str, dict[int, set[str]]] = {}  # axis -> name -> the values it repeats
+    for r in repeated:
+        if (ck := dispute_key(r)) is not None and ck[0] in ("signoff", "spelling", "formality", "greeting"):
+            for k in scopes_of.get(r, ()):
+                values.setdefault(ck[0], {}).setdefault(k, set()).add(ck[1])
+    for per_name in values.values():
+        names = list(per_name.items())
+        if any(a_vals != b_vals and not (a_vals & b_vals) for (_, a_vals), (_, b_vals) in combinations(names, 2)):
+            return False  # each says something different: separate businesses
     if len(repeated) < 3:
         return False
     shared = sum(len(scopes_of.get(r, ())) >= 2 for r in repeated)

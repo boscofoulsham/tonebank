@@ -23,7 +23,7 @@ from .redact import redact
 from .rulekinds import ban_key, conflict_key, ends_with_closing, has_signoff, is_lift, kind_of, structured_rules
 from .skillcheck import validate_skill
 from .stamp import PLACEHOLDER, after_stamp, atomic_write, is_unedited, stamp
-from .termclash import ban_list_phrases, mentions, phrase_in, term_key, term_use
+from .termclash import ban_list_phrases, breaks_opener, mentions, opener_bans, phrase_in, term_key, term_use
 
 STATE_FILE = ".tonebank-state.json"
 DRAFTS_FILE = "drafts.json"
@@ -785,6 +785,7 @@ def find_clashes(
     default_scope: str,
     examples: bool = True,
     drafts: dict[str, list[str]] | None = None,
+    edges: dict[str, list[tuple[str, str]]] | None = None,
 ) -> list[str]:
     """Words one rule bans and another asks for, in the rules Claude would read together.
 
@@ -821,6 +822,29 @@ def find_clashes(
                                 )
                                 if msg not in out:
                                     out.append(msg)
+            if examples:  # an opener or closing ban is about the first or last line of an example, not its middle
+                for br in banner.rules:
+                    for verb, phrase in opener_bans(br.text):
+                        for user in group:
+                            shown = list(dict.fromkeys(e for r in user.rules for e in r.examples))[:MAX_EXAMPLES]
+                            if any(breaks_opener(verb, after, phrase) for _, after in shown):
+                                msg = (
+                                    f"'{phrase}' is banned as {'a closing' if verb == 'end with' else 'an opener'} "
+                                    f"in {banner.name} but an example in {user.name} does it; {p.name} reads both"
+                                )
+                                if msg not in out:
+                                    out.append(msg)
+    if edges:
+        for p in shared:
+            for br in p.rules:
+                for verb, phrase in opener_bans(br.text):
+                    for sc, pairs in edges.items():
+                        if sc == p.scope:
+                            continue
+                        if any(breaks_opener(verb, cl if verb == "end with" else op, phrase) for op, cl in pairs):
+                            msg = f"'{phrase}' is banned as an opener in {p.name} but accepted drafts in {sc} do it"
+                            if msg not in out:
+                                out.append(msg)
     if drafts:
         blobs = {sc: " ".join(texts) for sc, texts in drafts.items()}  # already in `term_key` form
         for p in shared:
@@ -839,7 +863,9 @@ def find_clashes(
     return out
 
 
-def save_drafts(path: Path, drafts: dict[str, list[str]]) -> None:
+def save_drafts(
+    path: Path, drafts: dict[str, list[str]], edges: dict[str, list[tuple[str, str]]] | None = None
+) -> None:
     """Keep the words of every accepted draft (redacted, folded to the form `term_key` compares) next to
     candidates.md, so `build` can warn about a banned word that accepted drafts use. Holds only your own chats."""
     kept: dict[str, list[str]] = {}
@@ -850,7 +876,8 @@ def save_drafts(path: Path, drafts: dict[str, list[str]]) -> None:
                 break
             kept.setdefault(scope, []).append(t)
             total += len(t)
-    atomic_write(path, json.dumps({"version": 1, "scopes": kept}, ensure_ascii=False))
+    kept_edges = {sc: [list(e) for e in dict.fromkeys(pairs)][:2000] for sc, pairs in (edges or {}).items() if pairs}
+    atomic_write(path, json.dumps({"version": 1, "scopes": kept, "edges": kept_edges}, ensure_ascii=False))
 
 
 def load_drafts(path: Path) -> dict[str, list[str]] | None:
@@ -859,6 +886,17 @@ def load_drafts(path: Path) -> dict[str, list[str]] | None:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         return {str(k): [str(x) for x in v] for k, v in data["scopes"].items()}
+    except (ValueError, OSError, KeyError, TypeError, AttributeError):
+        return None
+
+
+def load_edges(path: Path) -> dict[str, list[tuple[str, str]]] | None:
+    """The opening and closing of every accepted draft, as `save_drafts` wrote them (None when there are none)."""
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return {str(k): [(str(a), str(b)) for a, b in v] for k, v in data.get("edges", {}).items()} or None
     except (ValueError, OSError, KeyError, TypeError, AttributeError):
         return None
 
@@ -930,6 +968,7 @@ def build(
     split_by_task: bool = False,
     unplaced: list[str] | None = None,
     drafts: dict[str, list[str]] | None = None,
+    edges: dict[str, list[tuple[str, str]]] | None = None,
 ) -> BuildReport:
     notes: list[str] = []
     disputes: list[str] = []
@@ -937,7 +976,7 @@ def build(
     plans = plan_build(items, cfg, skills_dir, polish, split_by_task, notes, disputes, left)
     report = BuildReport(dry_run=dry_run, skills=[p.name for p in plans], notes=notes, disputes=disputes, left_out=left)
     report.unplaced = list(unplaced or [])
-    report.clashes = find_clashes(plans, cfg.default_scope, examples, drafts)
+    report.clashes = find_clashes(plans, cfg.default_scope, examples, drafts, edges)
     if drafts is None and any(p.scope == cfg.default_scope and any(r.kind == "ban" for r in p.rules) for p in plans):
         report.skipped.append(
             f"no {DRAFTS_FILE} beside candidates.md (harvest writes it), so bans in {cfg.default_scope} were not "

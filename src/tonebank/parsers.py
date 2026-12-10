@@ -247,6 +247,7 @@ def parse_claude_code_lines(lines: list[str], origin: str) -> tuple[Conversation
     bad = 0
     session_id = ""
     summary = ""
+    cwd = ""
     for line in lines:
         line = line.strip()
         if not line:
@@ -271,6 +272,8 @@ def parse_claude_code_lines(lines: list[str], origin: str) -> tuple[Conversation
             continue
         if isinstance(ev.get("sessionId"), str):
             session_id = session_id or ev["sessionId"]
+        if isinstance(ev.get("cwd"), str):
+            cwd = cwd or ev["cwd"]
         msg = ev.get("message")
         if not isinstance(msg, dict):
             continue
@@ -293,10 +296,14 @@ def parse_claude_code_lines(lines: list[str], origin: str) -> tuple[Conversation
     if not turns:
         return None, bad
     stem = Path(origin).stem
+    title = _title(summary, turns, stem)
+    folder = Path(cwd.replace("\\", "/")).name if cwd else ""
+    if len(folder) >= 4 and folder.lower() not in title.lower():
+        title = f"{title} [{folder[:1].upper() + folder[1:]}]"  # the project folder names the work, like a title would
     return (
         Conversation(
             id=session_id or stem,
-            title=_title(summary, turns, stem),
+            title=title,
             created=next((t.ts for t in turns if t.ts), None),
             turns=turns,
             source="claude-code",

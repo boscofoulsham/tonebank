@@ -110,7 +110,15 @@ _SUSPEND = re.compile(
     r"for\s+(?:this|that)\s+(?:one|client|customer|publisher|order|job|project|commission|guest)\b|"
     r"for\s+(?:this|that)\s+(?:email|message|post|reply|draft|chat|conversation|caption|letter)\b|"
     r"in\s+this\s+(?:email|message|post|reply|draft|caption|letter)\b|"
-    r"(?:on|for)\s+this\s+(?:one|piece|page|newsletter|article|bit|section|occasion|time)\b)",
+    r"(?:on|for)\s+this\s+(?:one|piece|page|newsletter|article|bit|section|occasion|time)\b|"
+    # "Use 'I' here, it's a personal note to my sister": the reason names the piece or its reader, so it is a one-off
+    r"\bhere\s*[,;]\s*(?:it'?s|this|that'?s|it\s+is|because|as|since)\b|"
+    r"^\W*(?:use|keep|write|say|put|make|go|be|open|sign|skip|leave|add|no|drop|lose|cut)\b[^.!?]*\bhere\s*[.!]*$|"
+    r"[,;:\-]\s*(?:because\s+)?(?:it'?s|it\s+is|this\s+is|that'?s|this'?ll\s+be|it'?ll\s+be|it\s+will\s+be|this\s+will\s+be)\s+"
+    r"(?:going\s+(?:out|to|into|on)\b|"
+    r"(?:an?|my)\s+(?:\w+\s+){0,2}?(?:note|card|text|letter|message|dm|toast|speech|email|e-mail|reply|post|invite|invitation|"
+    r"review|reference)\s+(?:to|for)\s+(?:my|a|an)\s+\w+|"
+    r"(?:just\s+)?for\s+(?:my|a)\s+(?:mum|mom|dad|sister|brother|friend|wife|husband|partner|boss|landlord|gran|nan)\b))",
     re.I,
 )
 
@@ -325,8 +333,13 @@ def _stem(w: str) -> str:
     return w[:-1] if w.endswith("e") and len(w) > 4 else w
 
 
+_PHRASE_TAIL = re.compile(r"(?<=\w)\s+(?:either|too|as well|also)$", re.I)
+
+
 def ban_rule(phrase: str) -> str:
-    return f"Never use '{clean_phrase(phrase)}'."
+    """ "Don't use the word synergise either." bans 'synergise': a trailing "either" is not part of the phrase."""
+    cleaned = clean_phrase(phrase)
+    return f"Never use '{_PHRASE_TAIL.sub('', cleaned) if len(cleaned.split()) > 1 else cleaned}'."
 
 
 _BAN_TEXT = re.compile(r"^Never use '(.+)'\.$")
@@ -345,7 +358,7 @@ _BANNED_LIST = re.compile(
 _STOP_FIRST = re.compile(
     r"^(?:a|an|the|this|that|these|those|my|your|our|any|too|so|more|less|it|them|him|her|us|me|you|i|we|they|"
     r"same|much|many|every|each|all|some|not|just|only|one|for|with|to|of|in|on|at|by|is|are|was|be|"
-    r"nobody|everyone|everybody)\b",
+    r"nobody|everyone|everybody)\b(?![-\u2010-\u2015]\w)",  # "one-of-a-kind" is a word, "one of" is not
     re.I,
 )
 _STOP_ITEM = re.compile(

@@ -116,6 +116,12 @@ def reliable(x) -> bool:
     return bool(getattr(x, "standing", False)) or (x.seen or 0) >= 2
 
 
+def outranked(old, new) -> bool:
+    """A standing change ("from now on", "going forward") is not undone by one later mention that is not standing: a
+    single sentence in a later chat may be a one-off, so `old` stays and `new` is not listed against it."""
+    return bool(getattr(old, "standing", False) and not getattr(new, "standing", False) and (new.seen or 0) < 2)
+
+
 def pair_key(scope: str, a, b) -> frozenset:
     """One conflict, whichever way round it is written, whichever kind of writing each rule sits under and however
     many clusters the rule was found in: two rules, said in two clusters each, are one conflict, not four."""
@@ -161,7 +167,11 @@ def resolve(items: list[Item], hold: bool = True) -> tuple[list[str], list[str]]
             else:
                 live.append(x)
         in_conflict: set[int] = set()
-        pairs = [(a, b) for a, b in combinations(live, 2) if contradicts(a, b)]
+        pairs = [
+            (a, b)
+            for a, b in combinations(live, 2)
+            if contradicts(a, b) and not (_after(b, a) and outranked(a, b)) and not (_after(a, b) and outranked(b, a))
+        ]
         for a, b in pairs:
             in_conflict |= {id(a), id(b)}
         for a, b in pairs:

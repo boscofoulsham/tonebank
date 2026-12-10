@@ -8,14 +8,15 @@ from datetime import datetime, timezone
 from . import candidates as cand
 from .classify import assign_scope, classify_task, matching_scopes
 from .cluster import cluster_all
-from .config import Config
-from .detect import analyse, fallback_rule, rule_sentences, sentence_key
+from .config import UNSCOPED, Config
+from .detect import MAX_TURN_CHARS, analyse, clean_turn, fallback_rule, rule_sentences, sentence_key, split_sentences
 from .errors import UserError
 from .models import Candidate, Conversation, Occurrence, Pair, Turn
 from .parsers import parse_ts
 from .redact import compile_names, redact
+from .retract import Release, contested_by, one_off, release_language
 from .rulekinds import kind_of, structured_rules
-from .termclash import term_key
+from .termclash import edges_of, term_key
 
 MAX_DRAFT_CHARS = 20_000  # of one accepted draft that is kept for the clash check
 
@@ -32,6 +33,10 @@ class HarvestResult:
     warnings: list[str] = field(default_factory=list)
     candidates: list[Candidate] = field(default_factory=list)
     drafts: dict[str, list[str]] = field(default_factory=dict)  # scope -> each accepted draft as a `term_key`
+    edges: dict[str, list[tuple[str, str]]] = field(default_factory=dict)  # scope -> (opening, closing) of each draft
+    retractions: list[str] = field(
+        default_factory=list
+    )  # lines for "Conflicts to resolve": rules a later chat may have taken back
 
     def stats(self) -> dict[str, int]:
         return {
@@ -89,6 +94,7 @@ def harvest(
     seen_ids: set[str] = set()
     chat_scopes: list[set[str]] = []
     metas: list[tuple[Conversation, str, str, str, str, set[str]]] = []  # chat, title, date, scope, task, covered keys
+    releases: list[Release] = []  # every sentence that carries release-type language (see retract)
     for conv in convs:
         if conv.id in seen_ids:
             continue
@@ -112,8 +118,10 @@ def harvest(
         mine = accepted_drafts(conv, {tc.index for tc in found})
         if mine:
             res.drafts.setdefault(scope, []).extend(term_key(redact(d[:MAX_DRAFT_CHARS], names)) for d in mine)
+            res.edges.setdefault(scope, []).extend(edges_of(redact(d[:MAX_DRAFT_CHARS], names)) for d in mine)
         title = redact(conv.title, names)
         date = conv.created.strftime("%Y-%m-%d") if conv.created else ""
+        releases += _release_sentences(conv, scope, date, names)
         metas.append((conv, title, date, scope, task, {sentence_key(x) for tc in found for x in (tc.covered or [])}))
         for tc in found:
             res.corrections += 1
@@ -150,8 +158,10 @@ def harvest(
         promote=promote,
         linked=linked_scopes(chat_scopes),
         drafts=res.drafts,
+        edges=res.edges,
     )
     res.candidates += [c for c in found_c if c.seen >= min_seen]
+    res.retractions = hold_contested(res.candidates, releases, cfg.default_scope)
     order = cfg.scope_order()
     res.candidates.sort(
         key=lambda c: (
@@ -164,6 +174,45 @@ def harvest(
         )
     )
     return res
+
+
+def _release_sentences(conv: Conversation, scope: str, date: str, names) -> list[Release]:  # noqa: ANN001
+    out: list[Release] = []
+    for t in conv.turns:
+        if t.role != "human" or len(t.text) > MAX_TURN_CHARS:
+            continue
+        for sent in split_sentences(clean_turn(t.text)):
+            if release_language(sent) and not one_off(sent):
+                out.append(Release(conv.id, date, scope, redact(" ".join(sent.split()), names)))
+    return out
+
+
+def hold_contested(candidates: list[Candidate], releases: list[Release], default_scope: str) -> list[str]:
+    """Fail closed (see `retract`): a rule whose term a later sentence mentions with release-type language is never
+    pre-ticked. It is marked `contested` and a line for "Conflicts to resolve" says which sentence, and when."""
+    lines: list[str] = []
+    for c in candidates:
+        if c.scope == UNSCOPED or not releases:
+            continue
+        mine = [
+            r
+            for r in releases
+            if c.scope in (r.scope, default_scope) or r.scope in (default_scope, UNSCOPED) or bool(c.promoted)
+        ]
+        hits = contested_by(c.text, c.first, c.last, mine)
+        if not hits:
+            continue
+        hit = max(hits, key=lambda r: r.date)
+        more = f" (+{len(hits) - 1} more)" if len(hits) > 1 else ""
+        seen = f"seen in {c.seen} conversation{'s' if c.seen != 1 else ''}"
+        when = f", {c.first if c.first == c.last else c.first + ' to ' + c.last}" if c.last else ""
+        c.contested = f'"{hit.text}" ({hit.date or "undated"})'
+        c.confidence = "low"
+        lines.append(
+            f"'{c.text}' ({c.scope}, {c.task}; {seen}{when}) may have been taken back by {c.contested}{more}; "
+            "left unticked: tick it only if the rule still stands"
+        )
+    return lines
 
 
 def accepted_drafts(conv: Conversation, corrected: set[int]) -> list[str]:

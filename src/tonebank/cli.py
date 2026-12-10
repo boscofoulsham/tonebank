@@ -13,7 +13,16 @@ from pathlib import Path
 
 from . import __version__
 from . import candidates as cand
-from .build import DRAFTS_FILE, STATE_FILE, build, item_disputes, load_drafts, load_state, save_drafts
+from .build import (
+    DRAFTS_FILE,
+    STATE_FILE,
+    build,
+    item_disputes,
+    load_drafts,
+    load_edges,
+    load_state,
+    save_drafts,
+)
 from .config import DEFAULT_CONFIG, UNSCOPED, Config, load_config
 from .errors import UserError
 from .harvest import HarvestResult, harvest, parse_since, today
@@ -284,7 +293,11 @@ def _resolved_items(res: HarvestResult) -> tuple[list[cand.Item], list[str], lis
         cand.item_from_candidate(c, checked=c.confidence == "high" and c.scope != UNSCOPED) for c in res.candidates
     ]
     conflicts, superseded = resolve_recency(items)
-    return items, conflicts, superseded
+    for it, c in zip(items, res.candidates, strict=True):
+        if c.contested:  # a rule a later sentence may have taken back is never ticked, whatever else resolved
+            it.checked = False
+            it.confidence = "low"
+    return items, res.retractions + conflicts, superseded
 
 
 def _items_from(res: HarvestResult) -> list[cand.Item]:
@@ -330,7 +343,7 @@ def cmd_harvest(args: argparse.Namespace) -> int:
     )
     if not args.dry_run:
         atomic_write(path, text)
-        save_drafts(out / DRAFTS_FILE, res.drafts)
+        save_drafts(out / DRAFTS_FILE, res.drafts, res.edges)
     if args.json:
         print(
             json.dumps(
@@ -481,6 +494,7 @@ def cmd_build(args: argparse.Namespace) -> int:
     items, _, ignored = cand.parse_all(path.read_text(encoding="utf-8"))
     unplaced = [f"not under any `## Scope:` heading, so in no skill: {t}" for t in ignored]
     drafts = load_drafts(path.parent / DRAFTS_FILE)
+    edges = load_edges(path.parent / DRAFTS_FILE)
     skills_dir = Path(args.skills_dir).expanduser() if args.skills_dir else out / "skills"
     polish = None
     if args.polish:
@@ -501,6 +515,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         split_by_task=args.split_by_task,
         unplaced=unplaced,
         drafts=drafts,
+        edges=edges,
     )
     code = 0
     if (
@@ -695,6 +710,14 @@ def cmd_demo(args: argparse.Namespace) -> int:
     return 0
 
 
+def _fail(args: argparse.Namespace, error: Exception) -> int:
+    """A user error: a message on stderr, and with --json also {"error": ...} on stdout, so a script can read it."""
+    _err(f"tonebank: error: {error}")
+    if getattr(args, "json", False):
+        print(json.dumps({"error": str(error)}))
+    return 2
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -715,11 +738,9 @@ def main(argv: list[str] | None = None) -> int:
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
         return 0
     except UserError as e:
-        _err(f"tonebank: error: {e}")
-        return 2
+        return _fail(args, e)
     except (OSError, UnicodeError) as e:
-        _err(f"tonebank: error: {e}")
-        return 2
+        return _fail(args, e)
 
 
 __all__ = ["main", "build_parser", "STATE_FILE"]
