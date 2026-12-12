@@ -245,14 +245,20 @@ def _summary(res: HarvestResult, items: list[cand.Item]) -> str:
         f"Read {res.conversations} conversation{'s' if res.conversations != 1 else ''}"
         + (f" ({src})." if src else "."),
         f"Found {n_st} rule-like statement{'s' if n_st != 1 else ''}, filed under {res.topics} "
-        f"topic{'s' if res.topics != 1 else ''}. Each topic lists them oldest first; nothing is merged or dropped.",
+        f"topic{'s' if res.topics != 1 else ''}. Each topic lists them oldest first; none is merged or dropped.",
     ]
     ticked = sum(1 for i in items if i.checked)
+    pre = sum(1 for st in res.statements if st.checked)
     if n_st:
         lines.append(
-            f"{ticked} statement{'s' if ticked != 1 else ''} ticked already (topics whose whole history is one rule "
-            "said in two or more chats); read the other topics and tick the ones that apply now."
+            f"{pre} statement{'s' if pre != 1 else ''} ticked by the pre-tick rule (topics whose whole history is one "
+            "rule said in two or more chats); read the other topics and tick the ones that apply now."
         )
+        if ticked != pre:
+            lines.append(
+                f"{ticked} box{'es are' if ticked != 1 else ' is'} ticked in the file now: --merge kept your own ticks "
+                "and edits."
+            )
     loose = sum(1 for s in res.statements if s.scope == UNSCOPED)
     if loose:
         lines.append(

@@ -1,0 +1,7 @@
+redact_names = ["Jory", "Petroc", "Kensa"]
+
+[scopes.hobblequay]
+keywords = ["Hobblequay"]
+
+[scopes.ostlewick]
+keywords = ["Ostlewick"]

@@ -12,7 +12,6 @@ import pytest
 from tonebank import detect, rulekinds
 from tonebank.classify import keyword_hits
 from tonebank.config import Config, UserError, parse_config
-from tonebank.harvest import harvest
 from tonebank.models import Conversation, Turn
 from tonebank.scopes import suggest_scopes
 
@@ -41,13 +40,6 @@ def found(fix, draft=DRAFT):
     return [r for tc in corrections for r in tc.rules]
 
 
-def conf(fixes, cfg=None, first=None):
-    """{rule text: (confidence, chats seen)} after harvesting one chat per fix."""
-    convs = [chat(i, f, **({"first": first} if first else {})) for i, f in enumerate(fixes)]
-    res = harvest(convs, cfg or Config(), None, None, 1)
-    return {c.text: (c.confidence, c.seen) for c in res.candidates}
-
-
 # ------------------------------------------------------------------ T1: the pre-tick policy
 
 
@@ -64,9 +56,6 @@ ONE_OFFS = [
 @pytest.mark.parametrize("sentence", ONE_OFFS)
 def test_a_one_off_or_negated_limit_is_never_a_rule(sentence):
     assert found(sentence + " Too formal.") == ["Avoid being too formal."]
-
-
-# ------------------------------------------------------------------ T3 / T5: promotion
 
 
 # ------------------------------------------------------------------ T1 / T4: values

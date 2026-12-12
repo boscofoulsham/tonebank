@@ -7,7 +7,6 @@ import sys
 from pathlib import Path
 
 import pytest
-from conftest import make_conv
 from test_round1 import cli
 
 from tonebank import candidates as cand
@@ -47,14 +46,6 @@ def _ban_chats():
     ]
 
 
-def _scopes_of(res, text):
-    return sorted(c.scope for c in res.candidates if c.text == text)
-
-
-def _cfg_ab():
-    return parse_config({"scopes": {"a": {"keywords": ["Acme"]}, "c": {"keywords": ["Cobalt"]}}})
-
-
 # ------------------------------------------------------------------ H2: a skill never holds both sides of a conflict
 
 NO_SCOPES = Config()
@@ -65,23 +56,6 @@ def _ticked(*rows):
         cand.Item("everywhere", task, text, True, None, n, n, f'"Chat {text[:6]}" (2026-03-01)')
         for task, text, n in rows
     ]
-
-
-def _two_sided_export(write_export):
-    convs = []
-    for i, (fix, title) in enumerate(
-        [("Use British spelling.", "Chat A1"), ("Use British spelling.", "Chat A2")]
-        + [("Use American spelling.", "Chat B1"), ("Use American spelling.", "Chat B2"), ("Make it warmer.", "Chat W1")]
-        + [("Make it warmer.", "Chat W2")]
-    ):
-        convs.append(
-            make_conv(
-                f"u{i}",
-                title,
-                [("human", "Write an email."), ("assistant", "Dear sir, we hope this finds you well."), ("human", fix)],
-            )
-        )
-    return write_export(convs)
 
 
 # ------------------------------------------------------------------ M1: a ticked rule is never silently ignored
@@ -220,9 +194,3 @@ def test_l3_a_quoted_use_rule_is_one_rule_however_it_is_worded():
     a = _rules('Use "journey" like I said.')
     b = _rules('Always use "journey" for onboarding topics.')
     assert rulekinds.identity(a[0]) == rulekinds.identity(b[0]) == "use:journey"
-
-
-# ------------------------------------------------------------------ the reviewer's export, kept as a regression set
-
-
-# ------------------------------------------------------------------ found while fixing: two bugs of my own

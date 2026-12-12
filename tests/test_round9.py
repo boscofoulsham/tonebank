@@ -3,8 +3,6 @@
 Each test fails on the round-8 code (02991d6).
 """
 
-import json
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -173,37 +171,6 @@ def test_a_name_with_a_leading_cafe_is_found():
     assert len(got) == 1 and "Café Zola" in got[0].keywords
 
 
-# -------------------------------------------------------------- M2: the count is the ticked boxes
-
-
-def _export(tmp_path, convs):
-    d = tmp_path / "exp"
-    d.mkdir()
-    msgs = []
-    for c in convs:
-        msgs.append(
-            {
-                "uuid": c.id,
-                "name": c.title,
-                "created_at": "2026-03-01T10:00:00.000000Z",
-                "updated_at": "2026-03-01T10:00:00.000000Z",
-                "chat_messages": [
-                    {
-                        "uuid": f"{c.id}-{i}",
-                        "sender": t.role,
-                        "text": t.text,
-                        "content": [{"type": "text", "text": t.text}],
-                        "created_at": f"2026-03-01T10:0{i}:00.000000Z",
-                    }
-                    for i, t in enumerate(c.turns)
-                ],
-            }
-        )
-    with zipfile.ZipFile(d / "e.zip", "w") as z:
-        z.writestr("conversations.json", json.dumps(msgs))
-    return d / "e.zip"
-
-
 # -------------------------------------------------------------- examples, changelog, timing
 
 
@@ -233,6 +200,3 @@ def test_linking_only_looks_at_chats_that_name_both_names(monkeypatch):
     ]
     suggest_scopes(convs, Config())
     assert all(n <= 5 for n in calls)
-
-
-# -------------------------------------------------------------- the reviewer's export

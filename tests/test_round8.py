@@ -90,9 +90,6 @@ def test_a_rule_fragment_is_never_suggested_as_a_business():
     assert [s.name for s in suggest_scopes(_convs(rows), Config())] == []
 
 
-# -------------------------------------------------------------- promotion
-
-
 # -------------------------------------------------------------- dictation
 
 

@@ -28,16 +28,30 @@ from .errors import UserError
 from .models import Conversation, Pair, Statement
 from .parsers import parse_ts
 from .redact import compile_names, redact
-from .releases import affirms, mention_kind, one_off, release_language, take_back_cue
-from .rulekinds import kind_of, structured_rules
+from .releases import (
+    affirms,
+    drop_acknowledgement,
+    limited_to_a_kind,
+    mention_kind,
+    one_off,
+    release_language,
+    take_back_cue,
+)
+from .rulekinds import is_lift, kind_of, structured_rules
+from .topics import COUNT_NOUNS as _COUNT_NOUNS
 from .topics import (
+    PARAGRAPH_RE,
     TONE,
     UNSORTED,
+    first_noun_topic,
+    names_a_topic,
     phrase_key,
     phrase_topic,
     topic_of_rule,
     topic_of_sentence,
 )
+from .topics import PARAGRAPHS as PARAGRAPHS_TOPIC
+from .topics import SENTENCES as SENTENCES_TOPIC
 
 
 @dataclass
@@ -165,6 +179,63 @@ def _stamp(conv: Conversation, turn_index: int) -> datetime | None:
     return t.astimezone(timezone.utc).replace(tzinfo=None) if t.tzinfo else t
 
 
+def _date(conv: Conversation, turn_index: int) -> str:
+    """The day (UTC) the user wrote the message; the chat's creation day, marked "(chat date)", when the message has no
+    timestamp of its own; "" when neither is known."""
+    t = conv.turns[turn_index].ts
+    if t is not None:
+        return _stamp(conv, turn_index).strftime("%Y-%m-%d")  # type: ignore[union-attr]
+    if conv.created is not None:
+        c = conv.created
+        c = c.astimezone(timezone.utc).replace(tzinfo=None) if c.tzinfo else c
+        return c.strftime("%Y-%m-%d") + " (chat date)"
+    return ""
+
+
+_LIMIT_CLAUSE = re.compile(
+    r"\b(?:up\s+to|at\s+most|no\s+more\s+than|max(?:imum)?(?:\s+of)?|only)\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b",
+    re.I,
+)
+_NUMBER_WORDS = {
+    w: str(n)
+    for n, w in enumerate(["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"])
+}
+_TRAILING_CLAUSE = re.compile(
+    r"['\"\u2019\u201d]\s*(?:,\s*)?(?:and|then|but|except|unless|followed by|plus)\s+\w+\s+\w+", re.I
+)
+_STANDS = re.compile(r"\b(?:now|again|any\s?more|no\s+longer|from\s+now\s+on|going\s+forward)\b", re.I)
+_NOT_A_SIGNOFF = {"line", "lines", "message", "email", "note", "area", "bit", "part"}
+
+
+def _repair(rule: str, src: str, topic: str) -> tuple[str, str, str]:
+    """(rule text, topic, kind) for a rule tonebank read from `src`. When the reading is not safe, because it drops
+    part of the sentence, reads a word of the sentence as a value, or turns a lift into its opposite, the sentence
+    itself is the rule text and the kind says how it reads (`mention`, `ban` or `release`): the quote is what counts."""
+    sentence = " ".join(src.split())
+    got = structured_rules(rule)
+    kinds = {g.kind for g in got}
+    if is_lift(rule) and limited_to_a_kind(sentence) and not _LIMIT_CLAUSE.search(sentence):
+        return (
+            sentence,
+            topic,
+            "release",
+        )  # a release for one occasion keeps its words: \"fine when it's the product name\"
+    if is_lift(rule) and (m := _LIMIT_CLAUSE.search(sentence)):  # "Hashtags are fine again, up to three."
+        noun = next((n for n, rx in _COUNT_NOUNS if rx.search(sentence)), None)
+        if noun:
+            n = _NUMBER_WORDS.get(m.group(1).lower(), m.group(1))
+            return f"Use at most {n} {noun}.", topic, "rule"
+    if "signoff" in kinds and any(g.value.strip().lower() in _NOT_A_SIGNOFF for g in got if g.kind == "signoff"):
+        return sentence, first_noun_topic(sentence) or topic, mention_kind(sentence)
+    if topic == SENTENCES_TOPIC and PARAGRAPH_RE.search(sentence):  # "Keep paragraphs to three sentences at most."
+        return sentence, PARAGRAPHS_TOPIC, "rule"
+    if kinds & {"greeting", "opener", "signoff"} and _TRAILING_CLAUSE.search(sentence):
+        return sentence, topic, "mention"  # "Open with 'Dear' and the client's surname."
+    if not got and not is_lift(rule) and _STANDS.search(sentence) and release_language(sentence, soft=False):
+        return sentence, topic_of_sentence(sentence, {}) or topic, mention_kind(sentence)
+    return rule, topic, "rule"
+
+
 def _position(raw: str, sentence: str) -> int:
     key = sentence_key(sentence)
     for n, x in enumerate(split_sentences(clean_turn(raw))):
@@ -243,8 +314,8 @@ def harvest(
                     continue
                 own_task, _named = _limit_task(r, raw, task)
                 listed = stand and tc.cues[:1] in (["rules_list"], ["standing"])
-                rule = redact(r, names)
-                topic = topic_of_rule(r)
+                rule, topic, kind = _repair(r, src, topic_of_rule(r))
+                rule = redact(rule, names)
                 pos = _position(raw, src)
                 found.append(
                     Statement(
@@ -254,17 +325,18 @@ def harvest(
                         "general" if listed else own_task,
                         rule,
                         redact(verbatim(raw, src), names),
-                        date,
+                        _date(conv, tc.index),
                         title,
                         conv.id,
                         _when(_stamp(conv, tc.index), conv_no, tc.index, pos, n),
-                        "rule",
+                        kind,
                         bool(sure),
                         bool(listed),
                         pair,
                     )
                 )
         covered_by_chat.append((conv, title, date, scope, task, covered, conv_no))
+        rule_at = rule_sentences_at(conv)
         # sentences that talk about a topic in release-type words ("hashtags are your call now"): not rules, but
         # they belong in the history of what they talk about
         for i, t in enumerate(conv.turns):
@@ -272,7 +344,9 @@ def harvest(
                 continue
             prev = conv.turns[i - 1].text[:3000] if i and conv.turns[i - 1].role == "assistant" else ""
             sents = [" ".join(x.split()) for x in split_sentences(clean_turn(t.text))]
-            for text, k in _mention_spans(sents, i, covered.get(i, set())):
+            sents = [x for x in (drop_acknowledgement(x) for x in sents) if x]
+            like = frozenset(sentence_key(x) for n, x in rule_at if n == i)
+            for text, k in _mention_spans(sents, i, covered.get(i, set()), like):
                 st = Statement(
                     "",
                     scope,
@@ -280,7 +354,7 @@ def harvest(
                     task,
                     redact(text, names),
                     redact(verbatim(t.text, text), names),
-                    date,
+                    _date(conv, i),
                     title,
                     conv.id,
                     _when(_stamp(conv, i), conv_no, i, k, 0),
@@ -298,14 +372,19 @@ def harvest(
     for st, sent, prev in pending:
         topic = topic_of_sentence(sent, phrases.get(st.scope, {}), prev)
         if topic is None:
-            if not release_language(sent) and not (take_back_cue(sent) and st.when[3] == 0):
+            if (
+                not release_language(sent)
+                and not (take_back_cue(sent) and st.when[3] == 0)
+                and not names_a_topic(sent)
+                and mention_kind(sent) != "ban"
+            ):
                 continue  # "still" or "stays" in a sentence that names no topic is not a statement about a rule
             topic = UNSORTED
         st.topic = topic
         st.id = _sid(st.scope, topic, st.conv_id, st.when[3], st.when[4], st.rule)
         found.append(st)
     for st in found:  # a statement filed by its words only (a recurring sentence) is placed like a mention
-        if st.kind == "rule" and st.topic == TONE and not structured_rules(st.rule):
+        if st.topic == TONE and not structured_rules(st.rule):
             st.topic = topic_of_sentence(st.rule, phrases.get(st.scope, {})) or topic_of_rule(st.rule)
     _finish(found)
     order = cfg.scope_order()
@@ -314,17 +393,21 @@ def harvest(
     return res
 
 
-def _can_mention(text: str, turn: int, covered: set[str]) -> bool:
-    """A sentence that is not a rule but talks about one in release-type words (or says that it still holds), and is
-    not about this draft only."""
+def _can_mention(text: str, turn: int, covered: set[str], rule_like: frozenset[str] = frozenset()) -> bool:
+    """A sentence that no rule shape read but that the history of a topic needs: it talks about a rule in release-type
+    words, says that it still holds, or is rule-like (an instruction, see detect.rule_sentences_at) and names what it
+    is about, whether or not it was said before. Not a sentence about this draft only."""
     if sentence_key(text) in covered or len(text.split()) > MAX_MENTION_WORDS or one_off(text):
         return False
-    if turn == 0:  # the first message is the task: only a take-back cue counts there
-        return take_back_cue(text)
-    return release_language(text) or affirms(text)
+    named = sentence_key(text) in rule_like and (names_a_topic(text) or mention_kind(text) == "ban")
+    if turn == 0:  # the first message is the task: only a take-back cue or a named instruction counts there
+        return take_back_cue(text) or named
+    return release_language(text) or affirms(text) or named
 
 
-def _mention_spans(sents: list[str], turn: int, covered: set[str]) -> list[tuple[str, int]]:
+def _mention_spans(
+    sents: list[str], turn: int, covered: set[str], rule_like: frozenset[str] = frozenset()
+) -> list[tuple[str, int]]:
     """(text, position) of each statement of a turn that talks about a rule without stating one. A sentence that names
     a topic, followed by a sentence that only says "it" or "them" ("About the exclamation marks. Use them when they
     fit."), is one statement."""
@@ -338,13 +421,13 @@ def _mention_spans(sents: list[str], turn: int, covered: set[str]) -> list[tuple
             topic_of_sentence(a, {}) is not None
             and topic_of_sentence(b, {}) is None
             and _PRONOUN_ONLY.search(b)
-            and _can_mention(f"{a} {b}", turn, covered)
+            and _can_mention(f"{a} {b}", turn, covered, rule_like)
             and not (turn == 0 and k == 0)
         ):
             out.append((f"{a} {b}", k))
             used |= {k, k + 1}
     for k, sent in enumerate(sents):
-        if k in used or (turn == 0 and k == 0) or not _can_mention(sent, turn, covered):
+        if k in used or (turn == 0 and k == 0) or not _can_mention(sent, turn, covered, rule_like):
             continue
         if (
             k > 0
@@ -352,7 +435,7 @@ def _mention_spans(sents: list[str], turn: int, covered: set[str]) -> list[tuple
             and _PRONOUN_ONLY.search(sent)
             and sentence_key(sents[k - 1]) not in covered
             and (k - 1) not in used
-            and not _can_mention(sents[k - 1], turn, covered)
+            and not _can_mention(sents[k - 1], turn, covered, rule_like)
         ):
             sent = f"{sents[k - 1]} {sent}"  # "Remember the word I banned in February? It can come back now."
         out.append((sent, k))
@@ -395,7 +478,7 @@ def _recurring(metas, names) -> list[Statement]:  # noqa: ANN001
                     task,
                     rule,
                     redact(verbatim(conv.turns[turn].text, x), names),
-                    date,
+                    _date(conv, turn),
                     title,
                     conv.id,
                     _when(_stamp(conv, turn), conv_no, turn, pos, 1),
@@ -434,7 +517,10 @@ def _finish(statements: list[Statement]) -> None:
         s.recurrence = len(chats[(s.scope, s.topic, sentence_key(s.rule))])
     for (scope, topic), ks in keys.items():
         mine = [s for s in statements if s.scope == scope and s.topic == topic]
-        if (
+        first = min(s.when for s in mine)
+        # a later sentence that could not be filed (it may take the rule back) holds the pre-tick back
+        later_unsorted = any(s.scope == scope and s.topic == UNSORTED and s.when > first for s in statements)
+        if not later_unsorted and (
             scope != UNSCOPED
             and len(ks) == 1
             and all(s.kind == "rule" for s in mine)

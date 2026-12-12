@@ -44,10 +44,6 @@ def item(scope, task, text, checked=True, seen=2, examples=()):
     return cand.Item(scope, task, text, checked, None, seen, seen, "", examples=list(examples))
 
 
-def skill_path(tmp_path, name):
-    return tmp_path / "out" / "skills" / name / "SKILL.md"
-
-
 def build(tmp_path, items, **kw):
     from tonebank import build as B
 
@@ -209,9 +205,6 @@ def test_f6_phrase_ban_pairs_sentence_with_sentence_not_a_whole_email():
     assert p is not None and p.before == "I hope this finds you well." and len(p.after) < 40
 
 
-# ------------------------------------------------------------------ F7
-
-
 # ------------------------------------------------------------------ F8
 
 
@@ -311,9 +304,6 @@ def test_f12_readme_says_keywords_are_published_in_the_description():
     assert "written into the skill description" in (ROOT / "README.md").read_text(encoding="utf-8")
 
 
-# ------------------------------------------------------------------ F13
-
-
 # ------------------------------------------------------------------ claude.ai zips
 
 
@@ -322,6 +312,3 @@ def test_zip_no_zip_flag_on_the_cli(tmp_path):
     tick_all(tmp_path / "tonebank" / "candidates.md")
     assert cli("build", "--no-zip", "--config", str(EX / "tonebank.toml"), cwd=tmp_path).returncode == 0
     assert not (tmp_path / "tonebank" / "zips").exists()
-
-
-# ------------------------------------------------------------------ promotion

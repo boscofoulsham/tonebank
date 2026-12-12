@@ -2,8 +2,8 @@
 
 Most of what people correct is not a tone adjective but a specific, parameterised rule: a banned word,
 a sign-off, a word limit, a hashtag cap, a spelling variant. Those are extracted here as structured data
-(kind, parameter value, canonical text) so that they can be counted per value, ranked and promoted per
-value, and never merged with a rule that has a different value.
+(kind, parameter value, canonical text) so that they can be counted per value and filed by topic, and never
+confused with a rule that has a different value.
 
 Kinds: ban (a word or phrase to avoid), signoff, limit (words, sentences, hashtags, ...), spelling,
 person (first/second/third), format (no emojis, no exclamation marks, ...). Everything else is a "free"
@@ -1706,7 +1706,7 @@ _TONE_LENGTH = re.compile(
 def conflict_key(text: str) -> tuple[str, str] | None:
     """(group, value) for rules that contradict each other when their values differ: spelling variant, person,
     greeting, length and count limits, formality. "No emojis" is the limit "0 emojis", so it conflicts with
-    "at most 1 emoji". A rule in one scope must not be promoted over another scope's value."""
+    "at most 1 emoji"."""
     got = structured_rules(text)
     if len(got) == 1:
         r = got[0]

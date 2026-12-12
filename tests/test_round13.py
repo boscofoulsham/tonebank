@@ -33,9 +33,6 @@ def _rules(draft, fix):
     return [r for tc in found for r in tc.rules]
 
 
-# ------------------------------------------------------------------ H1: "open with X" against "never open with X"
-
-
 # ------------------------------------------------------------------ H2, M2, M3: one policy for newer rules
 
 
@@ -90,9 +87,6 @@ def test_a_ban_on_the_phrase_going_forward_is_a_ban_and_not_a_change_cue():
     assert not is_standing("never say going forward") and is_standing("Use British spelling going forward.")
 
 
-# ------------------------------------------------------------------ M1: limits of different tasks
-
-
 # ------------------------------------------------------------------ M4, M5: scopes are simulated before they are suggested
 
 
@@ -138,9 +132,6 @@ def test_a_client_that_is_only_mentioned_inside_one_business_is_not_a_second_sco
 def test_one_business_is_never_told_to_add_scopes():
     found = suggest_scopes(_chats_of("Saltcrest Bakery", "Larkspindle Press"), Config())
     assert len(found) <= 1  # a lone suggestion means "one business": the CLI writes nothing for it
-
-
-# ------------------------------------------------------------------ L5, L6: examples and labels
 
 
 # ------------------------------------------------------------------ fixture place names

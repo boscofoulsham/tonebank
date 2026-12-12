@@ -51,21 +51,6 @@ def test_n1_ci_no_longer_names_a_skill_the_demo_does_not_make():
     assert "bakery-email-style" not in ci
 
 
-# ------------------------------------------------------------------ N2
-
-
-# ------------------------------------------------------------------ N3
-
-
-# ------------------------------------------------------------------ N4
-
-
-def _built_zip(tmp_path):
-    items = [item("bakery", "email", "Make it shorter.")]
-    build(tmp_path, items)
-    return items, tmp_path / "out" / "zips" / "bakery-email-style.zip"
-
-
 # ------------------------------------------------------------------ N5
 
 
@@ -88,9 +73,6 @@ def test_n5_look_alikes_are_not_redacted(text):
 def test_n5_readme_states_the_remaining_limit():
     limits = (ROOT / "README.md").read_text(encoding="utf-8").split("## Limits", 1)[1]
     assert "Bare domains" in limits
-
-
-# ------------------------------------------------------------------ N6
 
 
 # ------------------------------------------------------------------ N7

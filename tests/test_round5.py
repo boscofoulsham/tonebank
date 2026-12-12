@@ -7,7 +7,6 @@ from pathlib import Path
 
 import pytest
 
-from tonebank import candidates as cand
 from tonebank import detect, rulekinds
 from tonebank.config import parse_config
 from tonebank.models import Conversation, Turn
@@ -21,12 +20,6 @@ def rules_of(turn):
 
 def texts(turn):
     return [t for t, _ in rules_of(turn)]
-
-
-def item(scope, task, text, seen=2, checked=True, confidence="high"):
-    it = cand.Item(scope, task, text, checked, None, seen, seen, "", "", [])
-    it.confidence = confidence
-    return it
 
 
 # ------------------------------------------------------------------ V2: negation across every structured kind
@@ -260,9 +253,3 @@ def test_v6_harvest_without_scopes_suggests_them(tmp_path):
     # One business needs no scopes: the command says so and writes nothing.
     assert "scopes are not needed" in r.stdout
     assert not (tmp_path / "tonebank.toml").exists()
-
-
-# ------------------------------------------------------------------ L3: different phrasings of one rule count as one
-
-
-# ------------------------------------------------------------------ pipeline: pre-ticked build is precise

@@ -65,6 +65,8 @@ _ALWAYS = re.compile(
     r"over\s+(?:it|that|the\s+whole)|get(?:ting)?\s+over|got\s+over|"
     r"(?:fine|ok|okay|alright|all\s+right|good|great|cool|welcome|back)\s+(?:now|again|these\s+days|nowadays)|"
     r"(?:is|are)\s+(?:back|welcome)|come\s+back|bring\s+(?:it|them)\s+back|"
+    r"easy\s+(?:about|with)|stopped\s+(?:fussing|worrying|minding|caring|fretting)|(?:come|coming|came)\s+round|"
+    r"on\s+reflection|back\s+in|keep\s+\S+\s+in|can\s+(?:stay|go)|"
     r"fine\s+by\s+me|ok\s+by\s+me|too\s+(?:strict|harsh|fussy|picky|precious)|was\s+(?:wrong|silly|hasty))\b",
     re.I,
 )
@@ -82,16 +84,22 @@ _MIND = re.compile(
     r"(?:\w+\s+)?minds?\b|minds?\s+(?:if|me|us)\b|mind(?:ed)?\s+(?:it|them|that)\b)",
     re.I,
 )
+# the part of a refusal that says something is not acceptable ("isn't allowed", "no longer okay")
+_NOT_OK = re.compile(
+    r"\b(?:not|isn'?t|aren'?t|wasn'?t|never|hardly|far\s+from|no\s+longer)\s+(?:\w+\s+)?"
+    r"(?:fine|ok|okay|alright|all\s+right|allowed|permitted|acceptable|welcome|good|cool|appropriate|right)\b",
+    re.I,
+)
 _STOP_WORRYING = re.compile(r"\bstop\s+(?:avoiding|banning|worrying|minding|caring|fretting)\b", re.I)
 
 
 def release_language(sentence: str, soft: bool = True) -> bool:
     """True when a sentence carries release-type language: it may take a rule back, or loosen it. Deliberately wide:
-    a false positive only holds a rule for review, a false negative would build a rule the user dropped. With
+    a false positive only files one more sentence in a history, a false negative would hide a take-back from it. With
     `soft` False the cues that also open an ordinary replacement ("you can say ...") are not counted."""
     s = strip_fillers(" ".join(sentence.split()))  # "okay so ...", "right, ..." open a sentence; they approve nothing
-    if not s:
-        return False
+    if len(s.split()) < 2:
+        return False  # "Fine." on its own is an acknowledgement of a draft, not a release
     s = _IN_MIND.sub(" ", s)
     prohibition = _DIRECTIVE.search(s) is not None
     s = _DIRECTIVE.sub(" ", s)  # "never use 'X' any more" is a prohibition, not a release; neither is its object
@@ -101,6 +109,8 @@ def release_language(sentence: str, soft: bool = True) -> bool:
     if _STOP_WORRYING.search(plain):
         return True
     cleaned = _REFUSAL.sub(" ", plain)
+    if cleaned != plain:  # "isn't allowed any more", "no longer okay": a refusal, so its "any more" is part of it
+        cleaned = _REASON_TAIL.sub(" ", cleaned)
     if _ALWAYS.search(cleaned) or _MIND.search(cleaned) or (soft and _SOFT.search(cleaned)):
         return True
     if _APPROVAL.search(cleaned):
@@ -182,7 +192,8 @@ def affirms(sentence: str) -> bool:
 
 
 _PROHIBITION = re.compile(
-    r"^(?:(?:actually|sorry|please|and|but|so|well|ok|okay|no wait)[,:]?\s+)*(?:never|don'?t|do not|stop|no more)\b",
+    r"^(?:(?:actually|sorry|please|and|but|so|well|ok|okay|no wait)[,:]?\s+)*(?:never|don'?t|do not|stop|no more)\b|"
+    r"^no\s+[\w' -]+?,?\s+(?:ever\s+again|any\s?more|at\s+all)\b",
     re.I,
 )
 
@@ -191,13 +202,48 @@ _GIVES_BACK = re.compile(r"\b(?:again|now|any ?more|no longer|fits?|your call|up
 
 
 def mention_kind(sentence: str) -> str:
-    """How a sentence that has no rule shape reads: `ban` (starts with a prohibition), `release` (gives something
-    back: "use it if it fits", "your call now") or `mention` (only says that something still holds). The label
-    only describes the wording; the quote is what counts."""
-    if _PROHIBITION.search(sentence.strip()):
+    """How a sentence that has no rule shape reads: `ban` (starts with a prohibition, or refuses something: "isn't
+    allowed any more"), `release` (gives something back: "use it if it fits", "your call now") or `mention` (anything
+    else: it says that something still holds, or states a rule in words tonebank could not read). The label only
+    describes the wording; the quote is what counts."""
+    text = sentence.strip()
+    if _PROHIBITION.search(text) or _NOT_OK.search(text):
         return "ban"
+    if re.search(r"\bcan\s+(?:stay|go)\b", text, re.I):
+        return "release"
     if affirms(sentence) and not _GIVES_BACK.search(sentence):
         return "mention"
     if release_language(sentence):
         return "release"
     return "mention"
+
+
+_ACK = re.compile(
+    r"^(?:fine|ok|okay|sure|yes|yep|yeah|great|perfect|good|thanks|thank you|lovely|cool|alright|done)\b[,.!]*\s*", re.I
+)
+
+
+def drop_acknowledgement(sentence: str) -> str:
+    """ "Fine, keep sparkly in." is a statement about sparkly with an acknowledgement in front; "Fine." is only the
+    acknowledgement (returned as an empty string)."""
+    rest = _ACK.sub("", sentence.strip(), count=1)
+    return (
+        rest if rest != sentence.strip() and len(rest.split()) >= 2 else ("" if rest != sentence.strip() else sentence)
+    )
+
+
+_KINDS = (
+    r"social(?:\s+posts?)?|posts?|snapboard|captions?|emails?|e-mails?|letters?|newsletters?|dispatch|website|web\s?site|"
+    r"changelog|replies|invoices?|blog|press\s+releases?|commits?|docs?|headings?|titles?|proposals?|messages?|"
+    r"clients?|customers?|competition|product\s+name"
+)
+_LIMITED = re.compile(
+    rf"\b(?:{_KINDS})\b|\b(?:only\s+(?:in|on|for|when)|except|unless|when\s+it'?s|as\s+the)\b",
+    re.I,
+)
+
+
+def limited_to_a_kind(quote: str) -> bool:
+    """True when the user's own words limit the rule to a kind of writing or an occasion ("on social posts, at most
+    2 emojis", "fine when it's the product name"). `writing` alone never says so: it is a guess from the chat."""
+    return bool(_LIMITED.search(quote or ""))

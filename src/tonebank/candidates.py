@@ -19,7 +19,7 @@ from .topics import order_of
 
 MARKER = "<!-- tonebank:candidates v2 -->"
 _ITEM = re.compile(r"^- \[([ xX])\]\s+(.*?)(?:\s*<!--\s*id:([0-9a-f]{8})\s*-->)?\s*$")
-_DATE = re.compile(r"^\s+- date:\s*(\S*)\s*$")
+_DATE = re.compile(r"^\s+- date:\s*(.*?)\s*$")
 _CHAT = re.compile(r"^\s+- chat:\s*(.*)$")
 _QUOTE = re.compile(r"^\s+- quote:\s*(.*)$")
 _SEEN = re.compile(r"^\s+- seen:\s*(\d+)\b.*$")
@@ -111,7 +111,8 @@ def render(items: list[Item], stats: dict[str, int], scope_order: list[str]) -> 
                 tag = f" <!-- id:{it.id} -->" if it.id else ""
                 lines.append(f"- [{'x' if it.checked else ' '}] {_one_line(it.text)}{tag}")
                 if it.seen is not None:
-                    lines.append(f"  - date: {it.date or 'undated'}")
+                    if it.date:
+                        lines.append(f"  - date: {it.date}")
                     lines.append(f"  - chat: {_j(it.chat)}")
                     lines.append(f"  - quote: {_j(it.quote)}")
                     lines.append(f"  - seen: {it.seen} chat{'s state' if it.seen != 1 else ' states'} this rule")

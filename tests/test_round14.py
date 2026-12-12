@@ -33,9 +33,6 @@ def _ban_chats(extra):
     ]
 
 
-# ------------------------------------------------------------------ H2: limits are never promoted
-
-
 # ------------------------------------------------------------------ H3: the test data is described as it is
 
 
@@ -62,12 +59,6 @@ def test_fixture_phone_numbers_and_addresses_are_in_reserved_ranges():
         if "example.co.uk" in text and not f.startswith("tests/test_round14"):
             bad.append((f, "example.co.uk"))
     assert not bad, bad[:5]
-
-
-# ------------------------------------------------------------------ H4: harvest and build use one draft check
-
-
-# ------------------------------------------------------------------ M1: a clash is between whole words
 
 
 # ------------------------------------------------------------------ M3: a one-off reason is not support

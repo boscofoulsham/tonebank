@@ -174,7 +174,7 @@ def test_a_changed_rule_is_listed_in_order_and_nothing_is_dropped_or_merged():
     ]
     res = harvest(convs, Config())
     hist = [s for s in res.statements if s.topic.startswith("phrase")]
-    assert [s.date for s in hist] == ["2026-01-01", "2026-02-01", "2026-03-01", "2026-04-01"]
+    assert [s.date for s in hist] == [f"2026-0{n}-01 (chat date)" for n in (1, 2, 3, 4)]
     assert [s.quote for s in hist] == [
         "Never use 'splendid'.",
         "Never say splendid again.",

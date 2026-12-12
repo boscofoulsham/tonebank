@@ -7,7 +7,6 @@ from pathlib import Path
 
 from tonebank import detect, rulekinds
 from tonebank.config import Config, parse_config
-from tonebank.harvest import harvest
 from tonebank.models import Conversation, Turn
 from tonebank.scopes import suggest_scopes
 
@@ -32,14 +31,6 @@ def chat(i, first, fix, title=None):
         ],
         "claude.ai",
     )
-
-
-def twice(sentence, cfg=None):
-    convs = [
-        chat(0, "Write a note about the spring sale.", sentence),
-        chat(1, "Draft a post about the autumn tour.", sentence),
-    ]
-    return harvest(convs, cfg or Config(), None, None, 1)
 
 
 # ------------------------------------------------------------------ S1/S2: recall
@@ -90,21 +81,6 @@ def test_dictated_punctuation_is_stripped_from_values():
 # ------------------------------------------------------------------ S3/S5: scopes, promotion, examples
 
 SCOPED = parse_config({"scopes": {"alpha": {"keywords": ["Alpha"]}, "beta": {"keywords": ["Beta"]}}})
-
-
-def scoped_chat(i, who, fix):
-    return chat(i, f"Write for {who} please", fix, title=f"{who} note {i}")
-
-
-def promoted_scopes(fixes):
-    convs = []
-    n = 0
-    for who, fix in fixes:
-        for _ in range(2):
-            convs.append(scoped_chat(n, who, fix))
-            n += 1
-    res = harvest(convs, SCOPED, None, None, 1)
-    return {(c.scope, c.text) for c in res.candidates}
 
 
 # ------------------------------------------------------------------ S4: scopes

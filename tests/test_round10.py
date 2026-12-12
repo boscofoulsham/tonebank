@@ -7,7 +7,6 @@ import re
 from pathlib import Path
 
 import pytest
-from test_round1 import item
 from test_round7 import found
 
 from tonebank.config import Config, parse_config
@@ -25,21 +24,7 @@ BAN = "Never use 'rustic'."
 # -------------------------------------------------------------- H1: build warns about a clash, and --strict fails
 
 
-def _items_clash():
-    return [
-        item("everywhere", "general", "Never use 'rustic'.", seen=3),
-        item("reverie", "general", "Instead of 'homely', write 'rustic'.", seen=2),
-        item("reverie", "email", "Keep it under 150 words.", seen=2),
-    ]
-
-
 CFG = {"scopes": {"reverie": {"keywords": ["Reverie"]}}}
-
-
-def _candidates_md(items):
-    from tonebank import candidates as cand
-
-    return cand.render(items, {}, ["reverie"])
 
 
 # -------------------------------------------------------------- L7: no reviewer's invented names in source or docs
@@ -96,22 +81,6 @@ ORDINARY = ["Kettle", "Bramble"]
 _BLOCK = re.compile(r'_words\("""(?:.|\n)*?"""\)')
 _NAME_LINE = re.compile(r"^[-*|\s]*\*{0,2}[A-Z]\s+(?P<name>[A-ZÀ-ÞĀ-ſ][^()*+—|]{3,40}?)\s*(?:\(|\*\*|\+|—|\||$)", re.M)
 _PRODUCT = re.compile(r"product\s+\**(?P<p>[A-ZÀ-ÞĀ-ſ][\wÀ-ÿĀ-ſ]+)")
-
-
-def _reviewer_truth_names():
-    """Business names in any reviewer TRUTH.md that this machine has (the files live outside the repo)."""
-    import glob
-
-    paths = glob.glob("/tmp/rev*/**/TRUTH*.md", recursive=True) + glob.glob(
-        "/home/claude/build/tonebank/**/TRUTH*.md", recursive=True
-    )
-    found = set()
-    for p in paths:
-        text = Path(p).read_text(encoding="utf-8", errors="replace")
-        for m in _NAME_LINE.finditer(text):
-            found.add(m.group("name").strip())
-        found |= {m.group("p") for m in _PRODUCT.finditer(text)}
-    return found
 
 
 def _guarded_files():

@@ -4,7 +4,6 @@ import json
 
 import pytest
 
-from tonebank import candidates as cand
 from tonebank import detect, rulekinds
 from tonebank.classify import classify_task
 from tonebank.models import Conversation, Pair, Turn
@@ -158,14 +157,7 @@ def test_q6_conflict_keys_cover_formality_person_and_limits(a, b):
     assert ka and kb and ka[0] == kb[0] and ka[1] != kb[1]
 
 
-# ------------------------------------------------------------------ Q7: listed names are redacted everywhere
-
-
 # ------------------------------------------------------------------ L1: task headings and classification
-
-
-def _item(scope, task, text):
-    return cand.Item(scope, task, text, True, None, 2, 2, "", "", [])
 
 
 def test_l1_engagement_letters_and_contracts_are_docs():

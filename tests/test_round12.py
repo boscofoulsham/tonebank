@@ -13,7 +13,6 @@ import pytest
 
 from tonebank import classify, rulekinds, textfold
 from tonebank.config import Config
-from tonebank.harvest import harvest
 from tonebank.models import Conversation, Turn
 from tonebank.scopes import suggest_scopes
 
@@ -37,18 +36,8 @@ def _chat(i, day, fix, title="Note", draft=DRAFT, final="Here is a rewrite."):
     return Conversation(f"c{i}", title, datetime.fromisoformat(f"{day}T10:00:00"), turns, "claude.ai")
 
 
-def _items(chats):
-    return _resolved_items(harvest(chats, Config(), None, None, 1))
-
-
 def _ticked(items):
     return sorted(i.text for i in items if i.checked)
-
-
-# ------------------------------------------------------------------ recency: the newer of two contradicting rules wins
-
-
-# ------------------------------------------------------------------ H3: a ban against a request, in one skill
 
 
 # ------------------------------------------------------------------ H2: examples never carry a closing line
@@ -288,6 +277,3 @@ def test_always_say_a_bare_word_is_a_request_for_it():
     assert [r.value for r in rulekinds.structured_rules("Always say artisan when you describe the bread.")] == [
         "artisan"
     ]
-
-
-# ------------------------------------------------------------------ L5, L7 and the lists

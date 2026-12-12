@@ -257,8 +257,8 @@ def test_validate_skill_catches_problems(tmp_path):
 # ---------------------------------------------------------------- conflicts are warned about, never resolved
 
 
-def _it(scope, text, writing="email", checked=True, topic=None):
-    return cand.Item(scope, topic or topic_of_rule(text), text, checked, None, seen=1, writing=writing)
+def _it(scope, text, writing="email", checked=True, topic=None, quote=""):
+    return cand.Item(scope, topic or topic_of_rule(text), text, checked, None, seen=1, writing=writing, quote=quote)
 
 
 def test_two_ticked_rules_of_one_topic_that_disagree_are_both_built_and_warned_about(tmp_path):
@@ -276,21 +276,53 @@ def test_two_ticked_rules_of_one_topic_that_disagree_are_both_built_and_warned_a
 @pytest.mark.parametrize(
     "a,b,conflict",
     [
-        (("Sign off with 'X, Mo'.", "email"), ("Sign off with 'Y, Mo'.", "email"), True),
-        (("Sign off with 'X, Mo'.", "email"), ("Sign off with 'X, Mo'.", "email"), False),  # the same rule twice
-        (("Keep it under 100 words.", "email"), ("Keep it under 40 words.", "social"), False),  # other writing
-        (("Keep it under 100 words.", "general"), ("Keep it under 40 words.", "social"), True),  # narrows it
-        (("Never use 'raw'.", "email"), ("You may use 'raw' again.", "email"), True),
-        (("Never use 'raw'.", "email"), ("Never use 'cooked'.", "email"), False),  # another phrase, other topic
-        (("No emojis.", "general"), ("Use at most 2 emojis.", "social"), True),
-        (("Make it less formal.", "email"), ("Make it more formal.", "email"), True),
-        (("Make it less formal.", "email"), ("Make it more casual.", "email"), False),
-        (("Use British spelling.", "email"), ("Use American spelling.", "email"), True),
-        (("Never use 'raw'.", "email"), ("Hashtags are your call now.", "email"), False),  # unrelated topics
+        (("Sign off with 'X, Mo'.", "email", ""), ("Sign off with 'Y, Mo'.", "email", ""), True),
+        (
+            ("Sign off with 'X, Mo'.", "email", ""),
+            ("Sign off with 'X, Mo'.", "email", ""),
+            False,
+        ),  # the same rule twice
+        # `writing` is only a guess: two values that disagree are warned about whatever it says
+        (
+            ("Sign off with 'X, Mo'.", "email", ""),
+            ("Sign off with 'Y, Mo'.", "social", "From now on sign off Y."),
+            True,
+        ),
+        (("Use the first person singular.", "email", ""), (" Use the first person plural.", "social", ""), True),
+        (("Keep it under 100 words.", "email", ""), ("Keep it under 40 words.", "social", ""), True),
+        # unless the user's own words limit one of them to a kind of writing or an occasion
+        (
+            ("Keep it under 100 words.", "email", ""),
+            ("Keep it under 40 words.", "social", "Posts: 40 words at most."),
+            False,
+        ),
+        (
+            ("Keep it under 350 words.", "general", "Keep it under 350 words from now on."),
+            ("Keep it under 50 words.", "social", "On Snapboard, 50 words."),
+            False,
+        ),
+        (("Never use 'raw'.", "email", ""), ("You may use 'raw' again.", "email", ""), True),
+        (
+            ("Never use 'raw'.", "email", ""),
+            ("You may use 'raw' again.", "email", "'Raw' is fine when it's the product name."),
+            False,
+        ),
+        (("Never use 'raw'.", "email", ""), ("Never use 'cooked'.", "email", ""), False),  # another phrase, other topic
+        (("No emojis.", "general", ""), ("Use at most 2 emojis.", "social", ""), True),
+        (("Make it less formal.", "email", ""), ("Make it more formal.", "email", ""), True),
+        (("Make it less formal.", "email", ""), ("Make it more casual.", "email", ""), False),
+        (("Use British spelling.", "email", ""), ("Use American spelling.", "email", ""), True),
+        (("Never use 'raw'.", "email", ""), ("Hashtags are your call now.", "email", ""), False),  # unrelated topics
+        # a free-text rule that moves the same way as a limit is compatible with it
+        (("Keep it under 120 words.", "email", ""), ("Make it shorter.", "email", ""), False),
+        (("Keep it under 120 words.", "email", ""), ("Make it longer.", "email", ""), True),
     ],
 )
 def test_topic_conflicts(a, b, conflict):
-    items = [_it("s", a[0], a[1]), _it("s", b[0], b[1])]
+    items = [_it("s", a[0].strip(), a[1], quote=a[2]), _it("s", b[0].strip(), b[1], quote=b[2])]
+    for it in items:
+        if "shorter" in it.text or "longer" in it.text:
+            it.topic = "length"
     assert bool(B.topic_conflicts(items)) is conflict
 
 

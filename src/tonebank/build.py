@@ -9,6 +9,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import re
 import zipfile
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -21,6 +22,7 @@ from .config import UNSCOPED, Config, slug
 from .detect import sentence_key
 from .errors import UserError
 from .redact import redact
+from .releases import limited_to_a_kind
 from .rulekinds import conflict_key, structured_rules
 from .skillcheck import validate_skill
 from .stamp import PLACEHOLDER, after_stamp, atomic_write, is_unedited, stamp
@@ -134,13 +136,27 @@ def _value(text: str) -> tuple[str, str] | None:
     return None
 
 
-def _overlap(a: Item, b: Item) -> bool:
-    return a.writing == b.writing or "general" in (a.writing, b.writing)
+_SHORTER = re.compile(r"\b(?:shorter|briefer|more\s+concise|tighter|brief|concise|less\s+wordy)\b", re.I)
+
+
+def _compatible(a: Item, b: Item, va, vb) -> bool:  # noqa: ANN001
+    """A free-text rule that moves the same way as a limit ("Make it shorter." beside "Keep it under 120 words.")."""
+    for x, vy in ((a, vb), (b, va)):
+        if (
+            _SHORTER.search(x.text)
+            and vy
+            and vy[0] in ("limit:words", "limit:sentences", "limit:characters")
+            and vy[1] != "none"
+        ):
+            return True
+    return False
 
 
 def topic_conflicts(items: list[Item]) -> list[str]:
     """Ticked rules of one scope and topic that set different values (or one that sets a value and one that cannot be
-    read as a value, such as "Hashtags are your call now."), for the same kind of writing. Reported, not resolved."""
+    read as a value, such as "Hashtags are your call now."). `writing` is only a guess, so it is not used to excuse a
+    pair; a pair is left alone only when the quote of one of them limits it to a kind of writing or an occasion.
+    Reported, not resolved."""
     out: list[str] = []
     ticked = [i for i in items if i.checked and i.text.strip() and i.scope != UNSCOPED]
     groups: dict[tuple[str, str], list[Item]] = {}
@@ -150,13 +166,18 @@ def topic_conflicts(items: list[Item]) -> list[str]:
     for (scope, topic), members in groups.items():
         for n, a in enumerate(members):
             for b in members[n + 1 :]:
-                if sentence_key(a.text) == sentence_key(b.text) or not _overlap(a, b):
+                if sentence_key(a.text) == sentence_key(b.text):
+                    continue
+                if limited_to_a_kind(a.quote) or limited_to_a_kind(b.quote):
                     continue
                 va, vb = _value(a.text), _value(b.text)
+                if _compatible(a, b, va, vb):
+                    continue
                 if (va is None) != (vb is None) or (va and vb and va[0] == vb[0] and va[1] != vb[1]):
                     line = (
                         f"{scope} / {topic}: '{a.text}'{_when(a)} and '{b.text}'{_when(b)} are both ticked and "
-                        "disagree, or one narrows the other. Both are built: untick the one that no longer applies."
+                        "disagree. Both are built: untick the one that no longer applies, or put the kind of writing "
+                        "it is limited to in its own words."
                     )
                     if line not in out:
                         out.append(line)
@@ -202,7 +223,17 @@ def collect_rules(items: list[Item], notes: list[str] | None = None) -> dict[tup
             br.order = (-1, "")
             rules.insert(0, br)
         out[key] = rules
-    return out
+    # an identical rule ticked for general writing and for one kind of writing is built once, in the widest section
+    for (scope, task), rules in out.items():
+        if task == "general":
+            continue
+        wide = {sentence_key(r.text): r for r in out.get((scope, "general"), [])}
+        for r in list(rules):
+            hit = wide.get(sentence_key(r.text))
+            if hit is not None and r is not hit:
+                hit.examples += [e for e in r.examples if e not in hit.examples]
+                rules.remove(r)
+    return {k: v for k, v in out.items() if v}
 
 
 def _clean(t: str) -> str:

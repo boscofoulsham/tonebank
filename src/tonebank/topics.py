@@ -89,6 +89,7 @@ _NOUNS: list[tuple[str, re.Pattern[str]]] = [
             r"\b(?:serial\s+comma|oxford\s+comma|bold|italics?|headings?|capital\s+letters|contractions?)\b", re.I
         ),
     ),
+    (PERSON, re.compile(r"['\"\u2018\u201c](?:we|I)['\"\u2019\u201d]|\bfirst\s+person\b", re.I)),
     (SPELLING, re.compile(r"\b(?:spelling|british|american|uk english|us english)\b", re.I)),
     (SIGNOFF, re.compile(r"\bsign[\s-]*offs?\b|\bsign\s+off\b|\bsigning\s+off\b|\bclosing\s+line\b", re.I)),
     (GREETING, re.compile(r"\bgreetings?\b|\bopen(?:ing|er)?\s+(?:line|with)\b|\bstart\s+with\b", re.I)),
@@ -171,6 +172,8 @@ def topic_of_sentence(sentence: str, phrases: dict[str, str], draft: str = "") -
     nouns = [topic for topic, rx in _NOUNS if rx.search(sentence)]
     if len(nouns) > 1 and LENGTH in nouns:
         nouns.remove(LENGTH)  # "long" and "length" are in many sentences about something more specific
+    if PARAGRAPHS in nouns and SENTENCES in nouns:
+        nouns.remove(SENTENCES)  # "paragraphs of two or three sentences": sentences are the unit of the limit
     if len(nouns) == 1:
         return nouns[0]
     if (
@@ -186,6 +189,37 @@ def topic_of_sentence(sentence: str, phrases: dict[str, str], draft: str = "") -
         if len(used) == 1:
             return f"phrase '{next(iter(used))}'"
     return None
+
+
+PARAGRAPH_RE = re.compile(r"\bparagraphs?\b", re.I)
+COUNT_NOUNS: list[tuple[str, re.Pattern[str]]] = [
+    ("hashtags", re.compile(r"\bhashtags?\b", re.I)),
+    ("emojis", re.compile(r"\b(?:emojis?|emoticons?)\b", re.I)),
+    ("exclamation marks", re.compile(r"\bexclamation\s+(?:marks?|points?)\b", re.I)),
+    ("bullets", re.compile(r"\bbullet(?:s|\s+points?)?\b", re.I)),
+    ("words", re.compile(r"\bwords?\b", re.I)),
+]
+
+
+def first_noun_topic(sentence: str) -> str | None:
+    """The topic of the first topic noun in a sentence that names several (used only when a sentence is filed by its
+    words because no rule could be read from it safely)."""
+    hits = [(m.start(), topic) for topic, rx in _NOUNS if (m := rx.search(sentence))]
+    return min(hits)[1] if hits else None
+
+
+_NUMBER_UNIT = re.compile(
+    r"\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|twenty|fifty|hundred)\s+(?:\w+\s+){0,2}"
+    r"(?:words?|sentences?|characters?|hashtags?|emojis?|bullets?|paragraphs?|lines?)\b",
+    re.I,
+)
+
+
+def names_a_topic(sentence: str) -> bool:
+    """True when a sentence says what it is about: a topic noun, a quoted phrase or a number with a unit."""
+    return bool(
+        any(rx.search(sentence) for _, rx in _NOUNS) or QUOTE_RE.search(sentence) or _NUMBER_UNIT.search(sentence)
+    )
 
 
 def order_of(topic: str) -> tuple[int, str]:

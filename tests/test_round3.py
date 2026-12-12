@@ -6,11 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from tonebank import build as B
 from tonebank import candidates as cand
 from tonebank import polish, rulekinds
 from tonebank.classify import classify_task
-from tonebank.config import Config
 from tonebank.detect import extract_turn_rules, score_turn
 from tonebank.models import Conversation, Turn
 
@@ -25,12 +23,6 @@ def rules_of(turn):
 
 def item(scope, task, text, seen=2, checked=True, promoted="", examples=()):
     return cand.Item(scope, task, text, checked, None, seen, seen, "", promoted, list(examples))
-
-
-def skill_text(tmp_path, items, cfg=None, **kw):
-    out = tmp_path / "out"
-    B.build(items, cfg or Config(), out, out / "skills", today="2026-12-03", **kw)
-    return {p.parent.name: p.read_text(encoding="utf-8") for p in (out / "skills").glob("*/SKILL.md")}
 
 
 # ------------------------------------------------------------------ R2: direct rules and mixed turns
@@ -110,15 +102,6 @@ def test_r1_aliases_and_quoting_do_not_split_one_ban():
     b = rulekinds.identity("Stop opening with I hope you're well.")
     assert a == b and a.startswith("ban:")
     assert rulekinds.identity("Never use 'delve'.") == rulekinds.identity("Don't use the word 'delve'.")
-
-
-# ------------------------------------------------------------------ parameterised rules never merge values
-
-
-# ------------------------------------------------------------------ R3: sign-offs stay in their own scope
-
-
-# ------------------------------------------------------------------ design 4: skills per scope
 
 
 # ------------------------------------------------------------------ R5: near duplicates

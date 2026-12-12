@@ -1,0 +1,1787 @@
+[
+ {
+  "set": "a",
+  "code": "H01",
+  "turn": 2,
+  "anchor": "Too formal, make it chattier.",
+  "scope": "hobblequay",
+  "topics": [
+   "formality"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H01",
+  "turn": 2,
+  "anchor": "Sign off with 'Fly high, Ilsabet'.",
+  "scope": "hobblequay",
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H02",
+  "turn": 2,
+  "anchor": "No hashtags please.",
+  "scope": "hobblequay",
+  "topics": [
+   "hashtags"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H02",
+  "turn": 2,
+  "anchor": "And never say 'sky-high'.",
+  "scope": "hobblequay",
+  "topics": [
+   "phrase 'sky-high'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H03",
+  "turn": 2,
+  "anchor": "Sign off with 'Fly high, Ilsabet'.",
+  "scope": "hobblequay",
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H03",
+  "turn": 2,
+  "anchor": "Keep it under 120 words.",
+  "scope": "hobblequay",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H04",
+  "turn": 2,
+  "anchor": "Don't use 'sky-high', it's a cliche for kites.",
+  "scope": "hobblequay",
+  "topics": [
+   "phrase 'sky-high'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H04",
+  "turn": 2,
+  "anchor": "At most 2 emojis on Snapboard posts.",
+  "scope": "hobblequay",
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H05",
+  "turn": 2,
+  "anchor": "Keep it under 120 words.",
+  "scope": "hobblequay",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H05",
+  "turn": 2,
+  "anchor": "Use British spelling.",
+  "scope": "hobblequay",
+  "topics": [
+   "spelling"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H06",
+  "turn": 2,
+  "anchor": "From now on sign off with 'Wind's up, Ilsabet'.",
+  "scope": "hobblequay",
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H07",
+  "turn": 2,
+  "anchor": "Hashtags are fine now, three at most.",
+  "scope": "hobblequay",
+  "topics": [
+   "hashtags"
+  ],
+  "labels": [
+   "release",
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H08",
+  "turn": 2,
+  "anchor": "Never say 'featherlight'.",
+  "scope": "hobblequay",
+  "topics": [
+   "phrase 'featherlight'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H08",
+  "turn": 2,
+  "anchor": "Write in the first person singular, it's just me.",
+  "scope": "hobblequay",
+  "topics": [
+   "person (I or we)"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H09",
+  "turn": 2,
+  "anchor": "Don't put my mobile 07700 900461 in emails, give orders@hobblequay.example.com instead.",
+  "scope": "hobblequay",
+  "topics": [
+   "tone and wording",
+   "unsorted",
+   "formatting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H10",
+  "turn": 2,
+  "anchor": "I've made my peace with 'sky-high', use it if it fits.",
+  "scope": "hobblequay",
+  "topics": [
+   "phrase 'sky-high'"
+  ],
+  "labels": [
+   "release"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H11",
+  "turn": 2,
+  "anchor": "Shorter.",
+  "scope": "hobblequay",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H11",
+  "turn": 2,
+  "anchor": "Under 90 words from now on.",
+  "scope": "hobblequay",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H12",
+  "turn": 2,
+  "anchor": "Still British spelling, please.",
+  "scope": "hobblequay",
+  "topics": [
+   "spelling"
+  ],
+  "labels": [
+   "mention",
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H13",
+  "turn": 2,
+  "anchor": "No emojis at all on posts any more.",
+  "scope": "hobblequay",
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H14",
+  "turn": 2,
+  "anchor": "Please stop saying 'featherlight'.",
+  "scope": "hobblequay",
+  "topics": [
+   "phrase 'featherlight'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H15",
+  "turn": 2,
+  "anchor": "'Featherlight' is okay when it's the product name, the Featherlight Delta.",
+  "scope": "hobblequay",
+  "topics": [
+   "phrase 'featherlight'"
+  ],
+  "labels": [
+   "release",
+   "mention"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H16",
+  "turn": 2,
+  "anchor": "Going forward, open with 'Hello kite people'.",
+  "scope": "hobblequay",
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H17",
+  "turn": 2,
+  "anchor": "Open with 'Hi there' instead, the kite people thing is too much.",
+  "scope": "hobblequay",
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H18",
+  "turn": 2,
+  "anchor": "Use 'we' now, Jory has joined the workshop.",
+  "scope": "hobblequay",
+  "topics": [
+   "person (I or we)"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H19",
+  "turn": 2,
+  "anchor": "Exclamation marks: one per email at most.",
+  "scope": "hobblequay",
+  "topics": [
+   "exclamation marks"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H20",
+  "turn": 2,
+  "anchor": "No exclamation marks in emails.",
+  "scope": "hobblequay",
+  "topics": [
+   "exclamation marks"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H21",
+  "turn": 2,
+  "anchor": "Stop using the word 'gleaming'.",
+  "scope": "hobblequay",
+  "topics": [
+   "phrase 'gleaming'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O01",
+  "turn": 2,
+  "anchor": "This is too casual; it should read as a formal letter.",
+  "scope": "ostlewick",
+  "topics": [
+   "formality"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O01",
+  "turn": 2,
+  "anchor": "Sign off with 'Yours sincerely, Teodric Vellacott'.",
+  "scope": "ostlewick",
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O02",
+  "turn": 2,
+  "anchor": "Never use 'second to none'.",
+  "scope": "ostlewick",
+  "topics": [
+   "phrase 'second to none'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O02",
+  "turn": 2,
+  "anchor": "Avoid exclamation marks entirely.",
+  "scope": "ostlewick",
+  "topics": [
+   "exclamation marks"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O03",
+  "turn": 2,
+  "anchor": "Keep paragraphs to three sentences at most.",
+  "scope": "ostlewick",
+  "topics": [
+   "paragraphs",
+   "sentence length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O04",
+  "turn": 2,
+  "anchor": "Sign off with 'Yours sincerely, Teodric Vellacott'.",
+  "scope": "ostlewick",
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O05",
+  "turn": 2,
+  "anchor": "Use 'we', not 'I'; we are a firm of three.",
+  "scope": "ostlewick",
+  "topics": [
+   "person (I or we)"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O06",
+  "turn": 2,
+  "anchor": "Never use 'second to none'; we are not boastful.",
+  "scope": "ostlewick",
+  "topics": [
+   "phrase 'second to none'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O07",
+  "turn": 2,
+  "anchor": "Do not use 'precision-crafted'.",
+  "scope": "ostlewick",
+  "topics": [
+   "phrase 'precision-crafted'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O08",
+  "turn": 2,
+  "anchor": "From now on sign off with 'With kind regards, Teodric Vellacott'.",
+  "scope": "ostlewick",
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O09",
+  "turn": 2,
+  "anchor": "No exclamation marks, as before.",
+  "scope": "ostlewick",
+  "topics": [
+   "exclamation marks"
+  ],
+  "labels": [
+   "rule",
+   "mention"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O10",
+  "turn": 2,
+  "anchor": "Use American spelling for the export client letters.",
+  "scope": "ostlewick",
+  "topics": [
+   "spelling"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O11",
+  "turn": 2,
+  "anchor": "Use British spelling everywhere else.",
+  "scope": "ostlewick",
+  "topics": [
+   "spelling"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O12",
+  "turn": 2,
+  "anchor": "'Precision-crafted' is acceptable on the website, but not in letters.",
+  "scope": "ostlewick",
+  "topics": [
+   "phrase 'precision-crafted'"
+  ],
+  "labels": [
+   "release",
+   "mention"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O13",
+  "turn": 2,
+  "anchor": "Keep letters under 200 words.",
+  "scope": "ostlewick",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O14",
+  "turn": 2,
+  "anchor": "Keep letters under 150 words from now on.",
+  "scope": "ostlewick",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O15",
+  "turn": 2,
+  "anchor": "Avoid 'cutting edge'.",
+  "scope": "ostlewick",
+  "topics": [
+   "phrase 'cutting edge'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O16",
+  "turn": 2,
+  "anchor": "Use the serial comma.",
+  "scope": "ostlewick",
+  "topics": [
+   "formatting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O17",
+  "turn": 2,
+  "anchor": "No contractions in client letters.",
+  "scope": "ostlewick",
+  "topics": [
+   "formatting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O18",
+  "turn": 2,
+  "anchor": "Contractions are fine now in short replies.",
+  "scope": "ostlewick",
+  "topics": [
+   "formatting"
+  ],
+  "labels": [
+   "release"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O19",
+  "turn": 2,
+  "anchor": "You can say 'gleaming' for restored cases, it's accurate.",
+  "scope": "ostlewick",
+  "topics": [
+   "phrase 'gleaming'",
+   "unsorted",
+   "tone and wording"
+  ],
+  "labels": [
+   "release",
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "U01",
+  "turn": 2,
+  "anchor": "Too long, keep it under 50 words.",
+  "scope": "unscoped",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "U03",
+  "turn": 2,
+  "anchor": "Never use 'bucket list'.",
+  "scope": "unscoped",
+  "topics": [
+   "phrase 'bucket list'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H23",
+  "turn": 0,
+  "anchor": "no emojis",
+  "scope": "hobblequay",
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H23",
+  "turn": 0,
+  "anchor": "at most 3 hashtags",
+  "scope": "hobblequay",
+  "topics": [
+   "hashtags"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "H23",
+  "turn": 0,
+  "anchor": "never say 'gleaming'",
+  "scope": "hobblequay",
+  "topics": [
+   "phrase 'gleaming'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O20",
+  "turn": 2,
+  "anchor": "Too long.",
+  "scope": "ostlewick",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O20",
+  "turn": 2,
+  "anchor": "Keep letters under 150 words.",
+  "scope": "ostlewick",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O20",
+  "turn": 4,
+  "anchor": "And never use 'second to none' again, I've seen it creep back.",
+  "scope": "ostlewick",
+  "topics": [
+   "phrase 'second to none'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "O21",
+  "turn": 2,
+  "anchor": "Open with 'Dear' and the client's surname.",
+  "scope": "ostlewick",
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B01",
+  "turn": 2,
+  "anchor": "Keep the newsletter under 400 words.",
+  "scope": "everywhere",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B01",
+  "turn": 2,
+  "anchor": "Open with 'Dear readers'.",
+  "scope": "everywhere",
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B02",
+  "turn": 2,
+  "anchor": "Sign off with 'Until Sunday, Morvoren'.",
+  "scope": "everywhere",
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B02",
+  "turn": 2,
+  "anchor": "No emojis.",
+  "scope": "everywhere",
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B03",
+  "turn": 2,
+  "anchor": "Never use 'bucket list'.",
+  "scope": "everywhere",
+  "topics": [
+   "phrase 'bucket list'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B03",
+  "turn": 2,
+  "anchor": "Keep it under 400 words.",
+  "scope": "everywhere",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B04",
+  "turn": 2,
+  "anchor": "Open with 'Dear readers'.",
+  "scope": "everywhere",
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B04",
+  "turn": 2,
+  "anchor": "Too formal, loosen it up.",
+  "scope": "everywhere",
+  "topics": [
+   "formality"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B05",
+  "turn": 2,
+  "anchor": "Use 'I' not 'we', there's no team.",
+  "scope": "everywhere",
+  "topics": [
+   "person (I or we)"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B06",
+  "turn": 2,
+  "anchor": "For Snapboard, keep captions under 50 words.",
+  "scope": "everywhere",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B07",
+  "turn": 2,
+  "anchor": "Sign off with 'Until Sunday, Morvoren'.",
+  "scope": "everywhere",
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B08",
+  "turn": 2,
+  "anchor": "Never use 'head-turning'.",
+  "scope": "everywhere",
+  "topics": [
+   "phrase 'head-turning'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B09",
+  "turn": 2,
+  "anchor": "From now on open with 'Morning, dovecote'.",
+  "scope": "everywhere",
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B10",
+  "turn": 2,
+  "anchor": "On Snapboard, two emojis at most.",
+  "scope": "everywhere",
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B11",
+  "turn": 2,
+  "anchor": "'Bucket list' is fine now, I've come round to it.",
+  "scope": "everywhere",
+  "topics": [
+   "phrase 'bucket list'"
+  ],
+  "labels": [
+   "release"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B12",
+  "turn": 2,
+  "anchor": "Keep subject lines under 50 characters.",
+  "scope": "everywhere",
+  "topics": [
+   "subject lines"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B13",
+  "turn": 2,
+  "anchor": "Subject lines under 50 characters, please.",
+  "scope": "everywhere",
+  "topics": [
+   "subject lines"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B14",
+  "turn": 2,
+  "anchor": "No exclamation marks.",
+  "scope": "everywhere",
+  "topics": [
+   "exclamation marks"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B15",
+  "turn": 2,
+  "anchor": "Hashtags: five at most.",
+  "scope": "everywhere",
+  "topics": [
+   "hashtags"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B16",
+  "turn": 2,
+  "anchor": "Actually, exclamation marks are fine in the sign-off line.",
+  "scope": "everywhere",
+  "topics": [
+   "exclamation marks",
+   "sign-off"
+  ],
+  "labels": [
+   "release"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B17",
+  "turn": 2,
+  "anchor": "Switch to American spelling, most of my readers are overseas now.",
+  "scope": "everywhere",
+  "topics": [
+   "spelling"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B18",
+  "turn": 2,
+  "anchor": "Still no 'head-turning'.",
+  "scope": "everywhere",
+  "topics": [
+   "phrase 'head-turning'"
+  ],
+  "labels": [
+   "mention",
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B19",
+  "turn": 2,
+  "anchor": "Newsletter limit is 500 words now.",
+  "scope": "everywhere",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B20",
+  "turn": 2,
+  "anchor": "Make it more formal from now on; the dispatch now goes to the parish trust.",
+  "scope": "everywhere",
+  "topics": [
+   "formality"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B21",
+  "turn": 2,
+  "anchor": "Use 'we' from now on, Kensa co-writes it.",
+  "scope": "everywhere",
+  "topics": [
+   "person (I or we)"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B22",
+  "turn": 2,
+  "anchor": "Sign off with 'See you Sunday, Morvoren and Kensa'.",
+  "scope": "everywhere",
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B23",
+  "turn": 2,
+  "anchor": "No hashtags on posts any more.",
+  "scope": "everywhere",
+  "topics": [
+   "hashtags"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B24",
+  "turn": 2,
+  "anchor": "Drop the subject line limit, I don't care any more.",
+  "scope": "everywhere",
+  "topics": [
+   "subject lines"
+  ],
+  "labels": [
+   "release"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B25",
+  "turn": 2,
+  "anchor": "Never write 'head-turning'.",
+  "scope": "everywhere",
+  "topics": [
+   "phrase 'head-turning'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B26",
+  "turn": 2,
+  "anchor": "Back to British spelling, sorry for the back and forth.",
+  "scope": "everywhere",
+  "topics": [
+   "spelling"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B27",
+  "turn": 2,
+  "anchor": "Paragraphs of two or three sentences.",
+  "scope": "everywhere",
+  "topics": [
+   "paragraphs"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B28",
+  "turn": 2,
+  "anchor": "Emojis are back on Snapboard, up to four.",
+  "scope": "everywhere",
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "release",
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B29",
+  "turn": 2,
+  "anchor": "No more than 3 bullet points.",
+  "scope": "everywhere",
+  "topics": [
+   "bullets"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B30",
+  "turn": 2,
+  "anchor": "Bullet points can go, write it as prose.",
+  "scope": "everywhere",
+  "topics": [
+   "bullets",
+   "formatting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B31",
+  "turn": 2,
+  "anchor": "Open with 'Hello, dovecote' instead.",
+  "scope": "everywhere",
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B32",
+  "turn": 2,
+  "anchor": "Never say 'picture-perfect'.",
+  "scope": "everywhere",
+  "topics": [
+   "phrase 'picture-perfect'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B33",
+  "turn": 2,
+  "anchor": "Put the date in the subject line.",
+  "scope": "everywhere",
+  "topics": [
+   "subject lines"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B34",
+  "turn": 2,
+  "anchor": "'Picture-perfect' is fine when it's the competition's name.",
+  "scope": "everywhere",
+  "topics": [
+   "phrase 'picture-perfect'"
+  ],
+  "labels": [
+   "release",
+   "mention"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B36",
+  "turn": 2,
+  "anchor": "Shorter sentences, under 20 words each.",
+  "scope": "everywhere",
+  "topics": [
+   "sentence length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B37",
+  "turn": 2,
+  "anchor": "Sentences can be any length now.",
+  "scope": "everywhere",
+  "topics": [
+   "sentence length"
+  ],
+  "labels": [
+   "release"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B38",
+  "turn": 2,
+  "anchor": "Never put my phone number 01632 960 418 in the dispatch.",
+  "scope": "everywhere",
+  "topics": [
+   "tone and wording",
+   "unsorted",
+   "formatting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B39",
+  "turn": 2,
+  "anchor": "No emojis in the dispatch.",
+  "scope": "everywhere",
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B39",
+  "turn": 2,
+  "anchor": "Keep it under 350 words.",
+  "scope": "everywhere",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B39",
+  "turn": 2,
+  "anchor": "Sign off with 'Until Sunday, Morvoren' again.",
+  "scope": "everywhere",
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B40",
+  "turn": 2,
+  "anchor": "Hashtags are fine again on posts, up to three.",
+  "scope": "everywhere",
+  "topics": [
+   "hashtags"
+  ],
+  "labels": [
+   "release",
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B41",
+  "turn": 2,
+  "anchor": "Don't say 'bucket list' after all, I've gone off it again.",
+  "scope": "everywhere",
+  "topics": [
+   "phrase 'bucket list'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B42",
+  "turn": 2,
+  "anchor": "Too stiff.",
+  "scope": "everywhere",
+  "topics": [
+   "formality"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B42",
+  "turn": 4,
+  "anchor": "Less formal from now on, the trust has its own newsletter now.",
+  "scope": "everywhere",
+  "topics": [
+   "formality"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "B43",
+  "turn": 2,
+  "anchor": "'Head-turning' is your call now.",
+  "scope": "everywhere",
+  "topics": [
+   "phrase 'head-turning'"
+  ],
+  "labels": [
+   "release"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "BL",
+  "turn": 2,
+  "anchor": "Keep it under 400 words, as always.",
+  "scope": "everywhere",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule",
+   "mention"
+  ],
+  "note": ""
+ },
+ {
+  "set": "b",
+  "code": "BL",
+  "turn": 6,
+  "anchor": "Keep it under 350 words from now on.",
+  "scope": "everywhere",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "cc-ostle-1",
+  "turn": 2,
+  "anchor": "Use British spelling in the docs.",
+  "scope": "ostlewick",
+  "topics": [
+   "spelling"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "cc-ostle-1",
+  "turn": 2,
+  "anchor": "Keep headings in sentence case.",
+  "scope": "ostlewick",
+  "topics": [
+   "formatting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "cc-ostle-2",
+  "turn": 2,
+  "anchor": "Don't use 'cutting edge' in the docs.",
+  "scope": "ostlewick",
+  "topics": [
+   "phrase 'cutting edge'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "cc-ostle-2",
+  "turn": 2,
+  "anchor": "No emojis in the docs.",
+  "scope": "ostlewick",
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "cc-ostle-3",
+  "turn": 2,
+  "anchor": "Emojis are fine in the changelog now.",
+  "scope": "ostlewick",
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "release"
+  ],
+  "note": ""
+ },
+ {
+  "set": "a",
+  "code": "cc-ostle-3",
+  "turn": 2,
+  "anchor": "Headings can be title case now.",
+  "scope": "ostlewick",
+  "topics": [
+   "formatting"
+  ],
+  "labels": [
+   "release"
+  ],
+  "note": ""
+ },
+ {
+  "set": "c",
+  "code": "dispatch-notes-1",
+  "turn": 2,
+  "anchor": "No exclamation marks.",
+  "scope": "everywhere",
+  "topics": [
+   "exclamation marks"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "c",
+  "code": "dispatch-notes-1",
+  "turn": 2,
+  "anchor": "Never use 'eye-watering' either.",
+  "scope": "everywhere",
+  "topics": [
+   "phrase 'eye-watering'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "c",
+  "code": "dispatch-notes-2",
+  "turn": 2,
+  "anchor": "Open with 'Hello, dovecote'.",
+  "scope": "everywhere",
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "c",
+  "code": "dispatch-notes-2",
+  "turn": 2,
+  "anchor": "Keep it under 350 words.",
+  "scope": "everywhere",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "c",
+  "code": "dispatch-notes-3",
+  "turn": 2,
+  "anchor": "Sign off with 'Until Sunday, Morvoren' again, Kensa has stepped back.",
+  "scope": "everywhere",
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "c",
+  "code": "dispatch-notes-4",
+  "turn": 2,
+  "anchor": "Hashtags are fine on posts now.",
+  "scope": "everywhere",
+  "topics": [
+   "hashtags"
+  ],
+  "labels": [
+   "release"
+  ],
+  "note": ""
+ },
+ {
+  "set": "c",
+  "code": "dispatch-notes-4",
+  "turn": 2,
+  "anchor": "Use British spelling.",
+  "scope": "everywhere",
+  "topics": [
+   "spelling"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "c",
+  "code": "dispatch-notes-5",
+  "turn": 2,
+  "anchor": "Too wordy, cut it down.",
+  "scope": "everywhere",
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "c",
+  "code": "dispatch-notes-5",
+  "turn": 2,
+  "anchor": "Don't use 'eye-watering'.",
+  "scope": "everywhere",
+  "topics": [
+   "phrase 'eye-watering'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "c",
+  "code": "dispatch-notes-6",
+  "turn": 2,
+  "anchor": "Never say 'picture-perfect'.",
+  "scope": "everywhere",
+  "topics": [
+   "phrase 'picture-perfect'"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ },
+ {
+  "set": "c",
+  "code": "dispatch-notes-6",
+  "turn": 2,
+  "anchor": "Keep subject lines under 60 characters.",
+  "scope": "everywhere",
+  "topics": [
+   "subject lines"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "note": ""
+ }
+]
