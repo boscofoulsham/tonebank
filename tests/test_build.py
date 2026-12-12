@@ -11,12 +11,24 @@ from tonebank.config import Config, parse_config
 from tonebank.errors import UserError
 from tonebank.models import Pair
 from tonebank.skillcheck import parse_frontmatter, validate_skill
+from tonebank.topics import topic_of_rule
 
 
 def items(*specs):
     out = []
     for scope, task, text, checked, seen in specs:
-        out.append(cand.Item(scope, task, text, checked, None, seen, seen, "", examples=[Pair("old way", "new way")]))
+        out.append(
+            cand.Item(
+                scope,
+                topic_of_rule(text),
+                text,
+                checked,
+                None,
+                seen=seen,
+                writing=task,
+                examples=[Pair("old way", "new way")],
+            )
+        )
     return out
 
 
@@ -45,9 +57,8 @@ def test_skill_name_rules():
 
 
 def test_collect_rules_dedupe_rank_and_unticked_excluded():
-    rules = B.collect_rules(make_base(), 0.5)
-    assert [r.text for r in rules[("bakery", "email")]] == ["Make it shorter.", "No emojis."]
-    assert len(rules[("bakery", "email")][0].examples) == 2  # merged from the duplicate
+    rules = B.collect_rules(make_base())
+    assert [r.text for r in rules[("bakery", "email")]] == ["Make it shorter.", "No emojis.", "Keep it brief."]
     assert ("bakery", "social") in rules
 
 
@@ -64,8 +75,8 @@ def test_build_writes_valid_skills(tmp_path):
         assert 1 <= len(y["description"]) <= 1024
         assert re.search(r"^## (?:\w+ )*[Rr]ules$", body, re.M) and "## Source note" in body
     text = (tmp_path / "out" / "skills" / "bakery-email-style" / "SKILL.md").read_text()
-    assert "1. Make it shorter." in text and "2. No emojis." in text
-    assert "circle back" not in text and "Keep it brief" not in text
+    assert "1. Make it shorter." in text and "No emojis." in text
+    assert "circle back" not in text and "Keep it brief" in text  # near-duplicates are not merged
     assert "Instead of: old way" in text and "Write: new way" in text
     assert "Crumb & Co" in text
     assert "counts only" in text
@@ -206,7 +217,7 @@ def test_polish_callback_is_applied(tmp_path):
         return [r.replace("Make it shorter", "Be brief") for r in rules]
 
     run(tmp_path, polish=polish)
-    assert ("bakery-email-style", ["Make it shorter."]) in calls  # only free-text rules are polished
+    assert ("bakery-email-style", ["Make it shorter.", "Keep it brief."]) in calls  # only free-text rules are polished
     assert "1. Be brief." in (tmp_path / "out" / "skills" / "bakery-email-style" / "SKILL.md").read_text()
 
 
@@ -241,3 +252,55 @@ def test_validate_skill_catches_problems(tmp_path):
     assert validate_skill(Path(tmp_path / "nope" / "SKILL.md"))[0].startswith("cannot read")
     assert parse_frontmatter("---\nbroken line\n---\nbody\n") is None
     assert parse_frontmatter('---\nname: "unterminated\n---\nb\n') is None
+
+
+# ---------------------------------------------------------------- conflicts are warned about, never resolved
+
+
+def _it(scope, text, writing="email", checked=True, topic=None):
+    return cand.Item(scope, topic or topic_of_rule(text), text, checked, None, seen=1, writing=writing)
+
+
+def test_two_ticked_rules_of_one_topic_that_disagree_are_both_built_and_warned_about(tmp_path):
+    its = [
+        _it("a", "Sign off with 'Kind regards, Mo'."),
+        _it("a", "Sign off with 'Best, Mo'."),
+        _it("a", "Keep it under 100 words."),
+    ]
+    rep = run(tmp_path, its, split_by_task=False)
+    assert len(rep.warnings) == 1 and "sign-off" in rep.warnings[0]
+    text = (tmp_path / "out" / "skills" / "a-style" / "SKILL.md").read_text()
+    assert "Kind regards, Mo" in text and "Best, Mo" in text  # tonebank does not choose
+
+
+@pytest.mark.parametrize(
+    "a,b,conflict",
+    [
+        (("Sign off with 'X, Mo'.", "email"), ("Sign off with 'Y, Mo'.", "email"), True),
+        (("Sign off with 'X, Mo'.", "email"), ("Sign off with 'X, Mo'.", "email"), False),  # the same rule twice
+        (("Keep it under 100 words.", "email"), ("Keep it under 40 words.", "social"), False),  # other writing
+        (("Keep it under 100 words.", "general"), ("Keep it under 40 words.", "social"), True),  # narrows it
+        (("Never use 'raw'.", "email"), ("You may use 'raw' again.", "email"), True),
+        (("Never use 'raw'.", "email"), ("Never use 'cooked'.", "email"), False),  # another phrase, other topic
+        (("No emojis.", "general"), ("Use at most 2 emojis.", "social"), True),
+        (("Make it less formal.", "email"), ("Make it more formal.", "email"), True),
+        (("Make it less formal.", "email"), ("Make it more casual.", "email"), False),
+        (("Use British spelling.", "email"), ("Use American spelling.", "email"), True),
+        (("Never use 'raw'.", "email"), ("Hashtags are your call now.", "email"), False),  # unrelated topics
+    ],
+)
+def test_topic_conflicts(a, b, conflict):
+    items = [_it("s", a[0], a[1]), _it("s", b[0], b[1])]
+    assert bool(B.topic_conflicts(items)) is conflict
+
+
+def test_unticked_and_unscoped_rules_never_conflict():
+    assert (
+        B.topic_conflicts([_it("s", "Sign off with 'X, Mo'."), _it("s", "Sign off with 'Y, Mo'.", checked=False)]) == []
+    )
+    assert B.topic_conflicts([_it("s", "Sign off with 'X, Mo'."), _it("t", "Sign off with 'Y, Mo'.")]) == []
+
+
+def test_a_ticked_statement_that_cannot_be_read_as_a_value_is_warned_about_beside_a_rule():
+    items = [_it("s", "Use at most 3 hashtags."), _it("s", "Hashtags are your call now.", topic="hashtags")]
+    assert len(B.topic_conflicts(items)) == 1

@@ -68,7 +68,7 @@ def parse_config(data: dict[str, Any], where: str = DEFAULT_CONFIG) -> Config:
             f"{where}: threshold must be an integer >= 1",
         )
         cfg.threshold = v
-    if "similarity" in data:
+    if "similarity" in data:  # no longer used (rules are not merged); still read so an older tonebank.toml loads
         v = data["similarity"]
         _expect(
             isinstance(v, (int, float)) and not isinstance(v, bool) and 0 < v <= 1,

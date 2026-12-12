@@ -13,7 +13,7 @@ import re
 from dataclasses import dataclass
 
 from .models import Conversation, Pair, Turn
-from .retract import TERM_KINDS, release_language, without_terms
+from .releases import TERM_KINDS, release_language, without_terms
 from .rulekinds import (
     _STOP_FIRST,
     NUM,
@@ -753,6 +753,7 @@ class TurnCorrection:
     standing: list[bool] | None = (
         None  # per rule: stated as a standing rule ("my rules:" list, "always ... from now on")
     )
+    sources: list[str] | None = None  # per rule: the sentence of the turn it was read from
 
 
 def _truncate(text: str, n: int = 200) -> str:
@@ -1042,13 +1043,13 @@ def _draft_case(rule: str, draft: str) -> str:
     return f"{m.group('h')} '{hit.group(0)}'{m.group('t')}"
 
 
-def _extract(sents: list[SentenceScore], prev: str = "") -> tuple[list[tuple[str, bool, bool]], list[str]]:
+def _extract(sents: list[SentenceScore], prev: str = "") -> tuple[list[tuple[str, bool, bool, str]], list[str]]:
     """Every rule a correcting turn states, in order, each with two flags: True when its shape was unambiguous,
     and True when it was stated as a standing rule. Structured rules (bans, sign-offs, limits, spelling, person,
     formatting) come from rulekinds; the rest from the tone patterns; a plain imperative that carries no corrective
     wording is kept too, because the turn as a whole is already a correction. A sentence that suspends a rule or
     applies to this draft only ("this time", "you don't need to ...") states no rule."""
-    out: list[tuple[str, bool, bool]] = []
+    out: list[tuple[str, bool, bool, str]] = []  # (rule, sure, standing, the sentence it came from)
     covered: list[str] = []  # sentences that produced a rule
     in_ban = False
     context = any(
@@ -1085,8 +1086,7 @@ def _extract(sents: list[SentenceScore], prev: str = "") -> tuple[list[tuple[str
                 without_terms(s.text, found), soft=all(r.kind != "replace" for r in found)
             ):
                 found = kept
-                if not found:
-                    covered.append(s.text)
+                if not found:  # not covered: `topics` files the sentence in the history of the term it names
                     in_ban = False
                     continue
         if found:
@@ -1094,8 +1094,8 @@ def _extract(sents: list[SentenceScore], prev: str = "") -> tuple[list[tuple[str
             covered.append(s.text)
             for r in found:
                 text = _draft_case(r.text, prev)
-                if text not in [t for t, _, _ in out]:
-                    out.append((text, r.sure, is_standing(s.text) or lead))
+                if text not in [o[0] for o in out]:
+                    out.append((text, r.sure, is_standing(s.text) or lead, s.text))
             continue
         in_ban = False
         r = None
@@ -1110,10 +1110,10 @@ def _extract(sents: list[SentenceScore], prev: str = "") -> tuple[list[tuple[str
             covered.append(s.text)
         if r and _BARE_VERB.match(r):
             r = None  # "Dont use.": the object was in a clause that was cut off
-        if r and r not in [t for t, _, _ in out]:
-            out.append((r, False, is_standing(s.text) or lead))
+        if r and r not in [o[0] for o in out]:
+            out.append((r, False, is_standing(s.text) or lead, s.text))
     # "too many hashtags, max 3": the limit says it; "Avoid too many hashtags." would only repeat it as a tone rule
-    limits = {kind_of(t)[1].split(":", 1)[-1] for t, _, _ in out if kind_of(t)[0] == "limit"}
+    limits = {kind_of(o[0])[1].split(":", 1)[-1] for o in out if kind_of(o[0])[0] == "limit"}
     if limits:
         out = [
             o for o in out if not ((m := _TOO_MANY.match(o[0])) and _canon_noun(countable_in(m.group("n"))) in limits)
@@ -1126,7 +1126,7 @@ def _canon_noun(noun: str) -> str:
 
 
 def extract_turn_rules_ex(sents: list[SentenceScore], prev: str = "") -> list[tuple[str, bool]]:
-    return [(t, sure) for t, sure, _ in _extract(sents, prev)[0]]
+    return [(o[0], o[1]) for o in _extract(sents, prev)[0]]
 
 
 def extract_turn_rules(sents: list[SentenceScore], prev: str = "") -> list[str]:
@@ -1155,7 +1155,7 @@ def _inline_rules(text: str) -> list[str]:
     return [c.strip(" .") for c in _LIST_SPLIT.split(body) if c and c.strip(" .")]
 
 
-def _rules_list(turn: Turn) -> list[tuple[str, bool]]:
+def _rules_list(turn: Turn) -> list[tuple[str, bool, str]]:
     """Rules a user states up front: a message with a "my rules" head and bullet lines, or "the rules:" followed by
     a list on one line. Only unambiguous structured rules (bans, sign-offs, limits, spelling, person, formatting)
     are taken from the list."""
@@ -1168,11 +1168,11 @@ def _rules_list(turn: Turn) -> list[tuple[str, bool]]:
         bullets = _inline_rules(text)
     if len(bullets) < 2:
         return []
-    out: list[tuple[str, bool]] = []
+    out: list[tuple[str, bool, str]] = []
     for i, b in enumerate(bullets):
         for r in structured_rules(b, False, "", False, " ".join(bullets[:i])):
-            if r.text not in [t for t, _ in out]:
-                out.append((r.text, r.sure))
+            if r.text not in [t for t, _, _ in out]:
+                out.append((r.text, r.sure, b))
     return out
 
 
@@ -1196,11 +1196,12 @@ def analyse(conv: Conversation, threshold: int = 3) -> tuple[list[TurnCorrection
                 0,
                 6,
                 ["rules_list"],
-                [t for t, _ in listed],
+                [t for t, _, _ in listed],
                 [None] * len(listed),
-                [f for _, f in listed],
+                [f for _, f, _ in listed],
                 None,
                 [True] * len(listed),
+                [b for _, _, b in listed],
             )
         )
     if turns and turns[0].role == "human" and not listed:  # "From now on always ..." inside the opening request
@@ -1214,11 +1215,12 @@ def analyse(conv: Conversation, threshold: int = 3) -> tuple[list[TurnCorrection
                         0,
                         6,
                         ["standing"],
-                        [t for t, _, _ in ex0],
+                        [t for t, _, _, _ in ex0],
                         [None] * len(ex0),
-                        [f for _, f, _ in ex0],
+                        [f for _, f, _, _ in ex0],
                         None,
                         [True] * len(ex0),
+                        [x for _, _, _, x in ex0],
                     )
                 )
     for i, (total, sents) in scores.items():
@@ -1227,8 +1229,8 @@ def analyse(conv: Conversation, threshold: int = 3) -> tuple[list[TurnCorrection
         ex, covered = _extract(sents, turns[i - 1].text)
         accepted = turns[i + 1].text if i + 1 < len(turns) and turns[i + 1].role == "assistant" else ""
         if accepted:  # a dictated or lower-case sign-off or greeting takes the casing of the draft that used it
-            ex = [(_draft_case(t, accepted), a, b) for t, a, b in ex]
-        rules = [t for t, _, _ in ex]
+            ex = [(_draft_case(t, accepted), a, b, c) for t, a, b, c in ex]
+        rules = [t for t, _, _, _ in ex]
         cues = sorted({c for s in sents for c in s.cues})
         pairs: list[Pair | None] = [None] * len(rules)
         after_i = i + 1
@@ -1236,7 +1238,17 @@ def analyse(conv: Conversation, threshold: int = 3) -> tuple[list[TurnCorrection
         if rules and after_i < len(turns) and turns[after_i].role == "assistant" and not follow_up_correction:
             pairs = [build_pair(turns[i - 1].text, turns[after_i].text, r) for r in rules]
         found.append(
-            TurnCorrection(i, total, cues, rules, pairs, [f for _, f, _ in ex], covered, [st for _, _, st in ex])
+            TurnCorrection(
+                i,
+                total,
+                cues,
+                rules,
+                pairs,
+                [f for _, f, _, _ in ex],
+                covered,
+                [st for _, _, st, _ in ex],
+                [src for _, _, _, src in ex],
+            )
         )
     return found, skipped_long
 
@@ -1287,9 +1299,14 @@ def unsuspended(sents: list[str]) -> list[str]:
 
 
 def rule_sentences(conv: Conversation) -> list[str]:
+    return [x for _, x in rule_sentences_at(conv)]
+
+
+def rule_sentences_at(conv: Conversation) -> list[tuple[int, str]]:
     """Every sentence a human wrote in this chat that has the shape of a rule: an instruction (starts with
-    never, don't, no, always, use, keep, ...) of 2 to 25 words that is not a question or praise."""
-    out: list[str] = []
+    never, don't, no, always, use, keep, ...) of 2 to 25 words that is not a question or praise. Each comes with
+    the index of the turn it was written in."""
+    out: list[tuple[int, str]] = []
     for n, t in enumerate(conv.turns):
         if t.role != "human" or len(t.text) > MAX_TURN_CHARS:
             continue
@@ -1310,7 +1327,7 @@ def rule_sentences(conv: Conversation) -> list[str]:
                     or (n > 0 and len(core.split()) >= 3 and not _REPLY_TASK.match(core))
                 )
             ):
-                out.append(x)
+                out.append((n, x))
     return out
 
 

@@ -42,9 +42,8 @@ def test_e2e_harvest_build_flow(tmp_path):
     assert "Read 13 conversations (12 claude.ai, 1 Claude Code)." in r.stdout
     cand = tmp_path / "tonebank" / "candidates.md"
     text = cand.read_text(encoding="utf-8")
-    assert "- [x] Never use 'I hope this finds you well'." in text  # high confidence: pre-ticked
-    assert "#### Review these" in text and "- [ ] Avoid sounding like AI." in text
-    assert "## Scope: everywhere" in text and "promoted from: bakery, bike-shop" in text
+    assert "- [x] Never use 'I hope this finds you well'." in text  # a topic with one rule, said in 2+ chats
+    assert "- [ ] Avoid sounding like AI." in text and "### Topic: tone and wording" in text
     assert "## Scope: bakery" in text and "## Scope: bike-shop" in text
     assert not (tmp_path / "tonebank" / "skills").exists()  # nothing built until asked
     # every box unticked -> build refuses clearly
@@ -54,21 +53,21 @@ def test_e2e_harvest_build_flow(tmp_path):
     tick_all(cand)
     r = cli("build", "--config", str(EX / "tonebank.toml"), cwd=tmp_path)
     assert r.returncode == 0, r.stderr
-    skill = tmp_path / "tonebank" / "skills" / "everywhere-style" / "SKILL.md"
+    skill = tmp_path / "tonebank" / "skills" / "bakery-style" / "SKILL.md"
     assert skill.is_file() and "I hope this finds you well" in skill.read_text(encoding="utf-8")
     again = cli("build", "--config", str(EX / "tonebank.toml"), cwd=tmp_path)
     assert again.returncode == 0 and "No changes" in again.stdout
     r = cli("build", "--check", "--config", str(EX / "tonebank.toml"), cwd=tmp_path)
     assert r.returncode == 0
     s = cli("stats", cwd=tmp_path)
-    assert s.returncode == 0 and "Built skills: 4" in s.stdout
+    assert s.returncode == 0 and "Built skills: 3" in s.stdout
 
 
 def test_e2e_demo_output_and_files(tmp_path):
     r = cli("demo", cwd=tmp_path)
     assert r.returncode == 0, r.stderr
-    assert "== tonebank-demo/skills/everywhere-style/SKILL.md ==" in r.stdout
-    assert "name: everywhere-style" in r.stdout and "Never use 'I hope this finds you well'." in r.stdout
+    assert "== tonebank-demo/skills/bakery-style/SKILL.md ==" in r.stdout
+    assert "name: bakery-style" in r.stdout and "Never use 'I hope this finds you well'." in r.stdout
     assert "\x1b[" not in r.stdout  # no colour codes when piped
     assert (tmp_path / "tonebank-demo" / "STYLE.md").is_file()
     again = cli("demo", cwd=tmp_path)
@@ -78,7 +77,7 @@ def test_e2e_demo_output_and_files(tmp_path):
 def test_e2e_json_outputs(tmp_path):
     r = cli("harvest", str(EX / "claude-export.zip"), "--config", str(EX / "tonebank.toml"), "--json", cwd=tmp_path)
     data = json.loads(r.stdout)
-    assert data["stats"]["conversations"] == 12 and data["candidates"] and data["written"] is True
+    assert data["stats"]["conversations"] == 12 and data["statements"] and data["written"] is True
     tick_all(tmp_path / "tonebank" / "candidates.md")
     b = json.loads(cli("build", "--json", "--config", str(EX / "tonebank.toml"), cwd=tmp_path).stdout)
     assert "bakery-style" in b["skills"] and b["conflicts"] == []
@@ -170,7 +169,7 @@ def test_harvest_dry_run_writes_nothing(work, capsys):
 
 
 def test_harvest_filters_and_errors(work, capsys):
-    assert main(harvest_args("--scope", "bakery", "--min-seen", "2", "--out", "o1")) == 0
+    assert main(harvest_args("--scope", "bakery", "--out", "o1")) == 0
     text = (work / "o1" / "candidates.md").read_text()
     assert "bike-shop" not in text and "bakery" in text
     assert main(harvest_args("--scope", "nope", "--out", "o2")) == 2
@@ -178,7 +177,6 @@ def test_harvest_filters_and_errors(work, capsys):
     assert main(harvest_args("--since", "yesterday", "--out", "o2")) == 2
     assert main(harvest_args("--since", "2030-01-01", "--out", "o2")) == 2
     assert "no conversations" in capsys.readouterr().err
-    assert main(harvest_args("--min-seen", "0", "--out", "o2")) == 2
     assert main(["harvest", "--out", "o2"]) == 2
     assert "give a source" in capsys.readouterr().err
     assert main(["harvest", "missing.zip", "--out", "o2"]) == 2
@@ -282,7 +280,7 @@ def test_build_polish_with_mock(work, monkeypatch):
 
     monkeypatch.setattr(polish, "_post", fake)
     assert main(["build", "--polish", "--model", "test-model", "--config", str(EX / "tonebank.toml")]) == 0
-    assert len(sent) == 4  # one call per skill, free-text rules only
+    assert len(sent) == 3  # one call per skill, free-text rules only
     assert "POLISHED " in (work / "tonebank" / "skills" / "bakery-style" / "SKILL.md").read_text()
 
 
@@ -306,12 +304,12 @@ def test_stats_text_and_missing(work, capsys):
     capsys.readouterr()
     assert main(["stats"]) == 0
     out = capsys.readouterr().out
-    assert "Harvested 12 conversations" in out and "Most repeated:" in out and "Built skills: 0" in out
+    assert "Harvested 12 conversations" in out and "Most repeated rules:" in out and "Built skills: 0" in out
 
 
 def test_demo_in_process(work, capsys):
     assert main(["demo", "--out", "d"]) == 0
-    assert (work / "d" / "skills" / "everywhere-style" / "SKILL.md").is_file()
+    assert (work / "d" / "skills" / "bakery-style" / "SKILL.md").is_file()
     assert main(["demo", "--out", "d"]) == 2
     (work / "file").write_text("x")
     assert main(["demo", "--out", "file"]) == 2

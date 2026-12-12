@@ -13,23 +13,13 @@ from pathlib import Path
 
 from . import __version__
 from . import candidates as cand
-from .build import (
-    DRAFTS_FILE,
-    STATE_FILE,
-    build,
-    item_disputes,
-    load_drafts,
-    load_edges,
-    load_state,
-    save_drafts,
-)
+from .build import STATE_FILE, build, load_state
 from .config import DEFAULT_CONFIG, UNSCOPED, Config, load_config
 from .errors import UserError
 from .harvest import HarvestResult, harvest, parse_since, today
 from .models import Conversation
 from .parsers import default_claude_code_dir, load_claude_code, load_source
 from .polish import make_polisher
-from .recency import resolve as resolve_recency
 from .scopes import describe, suggest_scopes, toml_block, write_scopes
 from .stamp import atomic_write
 
@@ -37,8 +27,8 @@ DEFAULT_OUT = "tonebank"
 EXIT_HELP = """exit codes:
   0  success
   1  build refused (files would be overwritten; use --force), --check found drift, a ticked rule sits under no
-     `## Scope:` heading (so no skill can take it), nothing could be built, or --strict found a clash or ticked
-     rules that contradict each other (without --strict those are listed and the build exits 0)
+     `## Scope:` heading (so no skill can take it), nothing could be built, or --strict found ticked rules of one
+     topic that disagree (without --strict they are listed as warnings, all are built, and the build exits 0)
   2  usage or input error (bad path, bad config, nothing to do)
 """
 
@@ -66,9 +56,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     h = sub.add_parser(
         "harvest",
-        help="find corrections in your chats and write candidates.md",
+        help="find the rules you state in your chats and write candidates.md",
         description="Read a claude.ai export (zip or folder), Claude Code sessions, or text transcripts, "
-        "detect your corrections, and write a ranked candidates.md for you to review. "
+        "find the rule-like statements, and write candidates.md: for each scope and topic, every statement in time "
+        "order with its date, chat title and your own words. tonebank does not decide which one is current. "
         "Nothing is written into skills.",
         epilog=EXIT_HELP,
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -85,14 +76,6 @@ def build_parser() -> argparse.ArgumentParser:
     )
     h.add_argument("--since", metavar="DATE", help="only conversations created on or after DATE (YYYY-MM-DD)")
     h.add_argument("--scope", action="append", metavar="NAME", help="only this scope (repeatable)")
-    h.add_argument(
-        "--no-promote",
-        action="store_true",
-        help="keep rules seen in 2+ scopes under each scope instead of promoting them to the default scope",
-    )
-    h.add_argument(
-        "--min-seen", type=int, default=1, metavar="N", help="hide rules seen in fewer than N conversations (default 1)"
-    )
     h.add_argument(
         "--redact-name", action="append", default=[], metavar="NAME", help="extra name to redact (repeatable)"
     )
@@ -139,8 +122,7 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument(
         "--strict",
         action="store_true",
-        help="exit 1 when a word is banned in one skill and asked for in another that loads with it, when a banned "
-        "word is in accepted drafts, or when two ticked rules contradict each other",
+        help="exit 1 when two ticked rules of one topic disagree (they are built either way and listed as warnings)",
     )
     b.add_argument("--force", action="store_true", help="overwrite files even if you edited them")
     b.add_argument(
@@ -189,6 +171,16 @@ def build_parser() -> argparse.ArgumentParser:
         "--out", default="tonebank-demo", metavar="DIR", help="directory to write into (default: tonebank-demo)"
     )
     d.set_defaults(func=cmd_demo)
+
+    g = sub.add_parser(
+        "guide",
+        help="print the guide that tells a coding agent how to read a topic history and which boxes to tick",
+        description="Print the agent guide (the same text as AGENTS.md in the repository).",
+        epilog=EXIT_HELP,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    g.add_argument("--version", action="version", version=f"tonebank {__version__}")
+    g.set_defaults(func=cmd_guide)
     return ap
 
 
@@ -248,35 +240,23 @@ def _summary(res: HarvestResult, items: list[cand.Item]) -> str:
         )
         if n
     )
+    n_st = len(res.statements)
     lines = [
         f"Read {res.conversations} conversation{'s' if res.conversations != 1 else ''}"
         + (f" ({src})." if src else "."),
-        f"Found {res.corrections} correcting turn{'s' if res.corrections != 1 else ''}, "
-        f"{res.rules} rule sentence{'s' if res.rules != 1 else ''}, "
-        f"grouped into {len(res.candidates)} candidate rule{'s' if len(res.candidates) != 1 else ''}.",
+        f"Found {n_st} rule-like statement{'s' if n_st != 1 else ''}, filed under {res.topics} "
+        f"topic{'s' if res.topics != 1 else ''}. Each topic lists them oldest first; nothing is merged or dropped.",
     ]
-    held = sum(1 for i in items if i.held)
-    old = sum(1 for i in items if i.superseded)
-    high = sum(1 for i in items if i.checked)
-    loose = sum(1 for c in res.candidates if c.confidence == "high" and c.scope == UNSCOPED)
-    if res.candidates:
+    ticked = sum(1 for i in items if i.checked)
+    if n_st:
         lines.append(
-            f"{high} high-confidence rule{'s' if high != 1 else ''} pre-ticked; {len(res.candidates) - high} to review."
+            f"{ticked} statement{'s' if ticked != 1 else ''} ticked already (topics whose whole history is one rule "
+            "said in two or more chats); read the other topics and tick the ones that apply now."
         )
-    if old:
-        lines.append(
-            f"{old} older rule{'s were' if old != 1 else ' was'} replaced by a newer, contradicting rule of the same "
-            "skill: the newer one is ticked, the older one is marked superseded (see 'Superseded by newer rules')."
-        )
-    if held:
-        lines.append(
-            f"{held} high-confidence rule{'s' if held != 1 else ''} contradict{'' if held != 1 else 's'} another "
-            "rule of the same skill, with no clear newer one: left unticked and listed under 'Conflicts to resolve' "
-            "in candidates.md."
-        )
+    loose = sum(1 for s in res.statements if s.scope == UNSCOPED)
     if loose:
         lines.append(
-            f"{loose} repeated rule{'s are' if loose != 1 else ' is'} in the unscoped section, unticked: "
+            f"{loose} statement{'s are' if loose != 1 else ' is'} in the unscoped section, unticked: "
             "add the missing business's keyword to tonebank.toml and harvest again."
         )
     if res.skipped_long:
@@ -286,22 +266,8 @@ def _summary(res: HarvestResult, items: list[cand.Item]) -> str:
     return "\n".join(lines)
 
 
-def _resolved_items(res: HarvestResult) -> tuple[list[cand.Item], list[str], list[str]]:
-    """The candidates as items, with every contradiction inside one scope resolved: a clearly newer rule is ticked
-    and the older one marked superseded; with no clear order both are left unticked (see `recency`)."""
-    items = [
-        cand.item_from_candidate(c, checked=c.confidence == "high" and c.scope != UNSCOPED) for c in res.candidates
-    ]
-    conflicts, superseded = resolve_recency(items)
-    for it, c in zip(items, res.candidates, strict=True):
-        if c.contested:  # a rule a later sentence may have taken back is never ticked, whatever else resolved
-            it.checked = False
-            it.confidence = "low"
-    return items, res.retractions + conflicts, superseded
-
-
 def _items_from(res: HarvestResult) -> list[cand.Item]:
-    return _resolved_items(res)[0]
+    return [cand.item_from_statement(s) for s in res.statements]
 
 
 # ------------------------------------------------------------------ commands
@@ -311,18 +277,16 @@ def cmd_harvest(args: argparse.Namespace) -> int:
     cfg = load_config(args.config)
     cfg.redact_names += args.redact_name
     since = parse_since(args.since) if args.since else None
-    if args.min_seen < 1:
-        raise UserError("--min-seen must be 1 or more")
     out = _out_dir(args.out)
     path = out / "candidates.md"
     convs, warnings = _load_sources(args)
-    res = harvest(convs, cfg, since, args.scope, args.min_seen, promote=not args.no_promote)
+    res = harvest(convs, cfg, since, args.scope)
     if not res.conversations:
         _print_warnings(warnings)
         if since or args.scope:
             raise UserError("no conversations left after applying --since/--scope (check those options and the source)")
         raise UserError("the source has no conversations to read (check the path points at the right export)")
-    items, conflicts, superseded = _resolved_items(res)
+    items = _items_from(res)
     note = ""
     exists = path.is_file()
     if exists and not (args.merge or args.force or args.dry_run):
@@ -332,18 +296,11 @@ def cmd_harvest(args: argparse.Namespace) -> int:
         )
     if exists and args.merge:
         old, _ = cand.parse(path.read_text(encoding="utf-8"))
-        items, matched, kept = cand.merge(old, items, cfg.similarity)
+        items, matched, kept = cand.merge(old, items)
         note = f"Merged with the existing file: {matched} rule(s) kept your ticks/wording, {kept} older ticked or hand-written rule(s) retained."
-    text = cand.render(
-        items,
-        res.stats(),
-        cfg.scope_order(),
-        list(dict.fromkeys(conflicts + item_disputes(items, existing=conflicts))),
-        superseded,
-    )
+    text = cand.render(items, res.stats(), cfg.scope_order())
     if not args.dry_run:
         atomic_write(path, text)
-        save_drafts(out / DRAFTS_FILE, res.drafts, res.edges)
     if args.json:
         print(
             json.dumps(
@@ -351,16 +308,19 @@ def cmd_harvest(args: argparse.Namespace) -> int:
                     "path": str(path),
                     "written": not args.dry_run,
                     "stats": res.stats(),
-                    "candidates": [
+                    "statements": [
                         {
                             "id": c.id,
                             "scope": c.scope,
-                            "task": c.task,
-                            "text": c.text,
-                            "seen": c.seen,
-                            "occurrences": c.occurrences,
+                            "topic": c.topic,
+                            "date": c.date,
+                            "chat": c.title,
+                            "rule": c.rule,
+                            "quote": c.quote,
+                            "recurrence": c.recurrence,
+                            "ticked": c.checked,
                         }
-                        for c in res.candidates
+                        for c in res.statements
                     ],
                 },
                 indent=2,
@@ -398,13 +358,14 @@ def cmd_harvest(args: argparse.Namespace) -> int:
     if args.dry_run:
         print(f"Dry run: would {'update' if exists else 'write'} {path} ({len(items)} rules). Nothing written.")
         for it in items[:10]:
-            print(f"  [{it.scope}/{it.task}] {it.text} (seen in {it.seen})")
+            print(f"  [{it.scope}/{it.topic}] {it.date or 'undated'} {it.text}")
         if len(items) > 10:
             print(f"  ... and {len(items) - 10} more")
     else:
         print(f"Wrote {path}")
         print(
-            'Next: open it, check the pre-ticked rules and tick any you want from "Review these", then run `tonebank build`.'
+            "Next: read each topic from top to bottom, tick the statements that apply now (an agent can do it: run "
+            "`tonebank guide`), then run `tonebank build`."
         )
     _print_warnings(warnings + res.warnings)
     return 0
@@ -493,8 +454,6 @@ def cmd_build(args: argparse.Namespace) -> int:
         raise UserError(f"{path} not found; run `tonebank harvest` first")
     items, _, ignored = cand.parse_all(path.read_text(encoding="utf-8"))
     unplaced = [f"not under any `## Scope:` heading, so in no skill: {t}" for t in ignored]
-    drafts = load_drafts(path.parent / DRAFTS_FILE)
-    edges = load_edges(path.parent / DRAFTS_FILE)
     skills_dir = Path(args.skills_dir).expanduser() if args.skills_dir else out / "skills"
     polish = None
     if args.polish:
@@ -514,8 +473,6 @@ def cmd_build(args: argparse.Namespace) -> int:
         zips=not args.no_zip,
         split_by_task=args.split_by_task,
         unplaced=unplaced,
-        drafts=drafts,
-        edges=edges,
     )
     code = 0
     if (
@@ -525,7 +482,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         or args.check
         and rep.would_change
         or args.strict
-        and (rep.clashes or rep.disputes or any(n.startswith("dropped from") for n in rep.notes))
+        and rep.warnings
     ):
         code = 1
     if args.json:
@@ -540,10 +497,7 @@ def cmd_build(args: argparse.Namespace) -> int:
                     "conflicts": rep.conflicts,
                     "changes": rep.changes,
                     "notes": rep.notes,
-                    "clashes": rep.clashes,
-                    "disputes": rep.disputes,
-                    "left_out": list(dict.fromkeys(rep.left_out)),
-                    "skipped": rep.skipped,
+                    "warnings": rep.warnings,
                     "unplaced": rep.unplaced,
                     "dry_run": dry,
                 },
@@ -559,13 +513,9 @@ def cmd_build(args: argparse.Namespace) -> int:
         return 1
     for n in rep.notes:
         _err(f"note: {n}")
-    for c in rep.clashes:
-        _err(f"warning: {c}")
-    for sk in rep.skipped:
-        _err(f"note: {sk}")
-    if rep.disputes:
-        _err("Conflicts to resolve (neither rule is in the built skill; untick one of each pair):")
-        for d in rep.disputes:
+    if rep.warnings:
+        _err("warning: ticked rules of one topic that disagree (all of them are built; tonebank does not choose):")
+        for d in rep.warnings:
             _err(f"  {d}")
     if rep.unplaced:
         _err(f"{len(rep.unplaced)} ticked rule(s) were not applied:")
@@ -578,7 +528,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         print(f"{'Would remove' if dry else 'Removed'} {r}")
     for r in rep.retired:
         print(f"Kept {r}: no ticked rules any more. It is still active; run with --prune to delete it.")
-    left_out = len(dict.fromkeys(rep.left_out)) + len(rep.unplaced)
+    left_out = len(rep.unplaced)
     if not rep.written and not rep.removed:
         if left_out:
             print(f"No changes to the skills, but {left_out} ticked rule(s) are not in them (listed above).")
@@ -592,16 +542,8 @@ def cmd_build(args: argparse.Namespace) -> int:
         print("Dry run: nothing written.")
     if args.check and rep.would_change:
         _err("check failed: skills are out of date with candidates.md (run `tonebank build`)")
-    if args.strict and rep.clashes:
-        _err(f"--strict: {len(rep.clashes)} word(s) are banned in one skill and asked for in another it loads with")
-    if args.strict and rep.disputes:
-        _err(
-            f"--strict: {len(dict.fromkeys(rep.left_out))} ticked rule(s) were left out because they contradict another"
-        )
-    if args.strict and (drops := [n for n in rep.notes if n.startswith("dropped from")]):
-        _err(f"--strict: {len(drops)} ticked rule(s) were dropped by the build, and nothing in candidates.md says so:")
-        for n in drops:
-            _err(f"  {n}")
+    if args.strict and rep.warnings:
+        _err(f"--strict: {len(rep.warnings)} topic(s) have ticked rules that disagree")
     if rep.unplaced:
         _err("Exit 1: a ticked rule was not applied. Move it under a `## Scope:` heading in candidates.md.")
     return code
@@ -615,7 +557,7 @@ def cmd_stats(args: argparse.Namespace) -> int:
     accepted = [i for i in items if i.checked]
     by_group: dict[str, dict[str, int]] = {}
     for i in items:
-        g = by_group.setdefault(f"{i.scope}/{i.task}", {"rules": 0, "accepted": 0})
+        g = by_group.setdefault(f"{i.scope}/{i.topic}", {"rules": 0, "accepted": 0})
         g["rules"] += 1
         g["accepted"] += int(i.checked)
     top = sorted((i for i in items if i.seen), key=lambda i: -(i.seen or 0))[:5]
@@ -624,7 +566,7 @@ def cmd_stats(args: argparse.Namespace) -> int:
         "rules": len(items),
         "accepted": len(accepted),
         "groups": by_group,
-        "top": [{"text": i.text, "seen": i.seen, "scope": i.scope, "task": i.task} for i in top],
+        "top": [{"text": i.text, "seen": i.seen, "scope": i.scope, "topic": i.topic} for i in top],
         "built_skills": sorted(state["skills"]),
         "builds": state["build"],
     }
@@ -638,16 +580,23 @@ def cmd_stats(args: argparse.Namespace) -> int:
             f"(claude.ai {hs.get('claude_ai', 0)}, Claude Code {hs.get('claude_code', 0)}, "
             f"transcripts {hs.get('transcripts', 0)}); {n_corr} correcting turn{'s' if n_corr != 1 else ''}."
         )
-    print(f"Candidate rule{'s' if len(items) != 1 else ''}: {len(items)} ({len(accepted)} accepted)")
+    print(f"Statement{'s' if len(items) != 1 else ''}: {len(items)} ({len(accepted)} ticked)")
     for g, v in sorted(by_group.items()):
-        print(f"  {g}: {v['rules']} rule{'s' if v['rules'] != 1 else ''}, {v['accepted']} accepted")
+        print(f"  {g}: {v['rules']} statement{'s' if v['rules'] != 1 else ''}, {v['accepted']} ticked")
     if top:
-        print("Most repeated:")
+        print("Most repeated rules:")
         for i in top:
-            print(f"  seen in {i.seen} [{i.scope}/{i.task}]: {i.text}")
+            print(f"  stated in {i.seen} chat{'s' if i.seen != 1 else ''} [{i.scope}/{i.topic}]: {i.text}")
     print(f"Built skills: {len(state['skills'])} (build #{state['build']})")
     for n in sorted(state["skills"]):
         print(f"  {n}")
+    return 0
+
+
+def cmd_guide(args: argparse.Namespace) -> int:
+    from importlib.resources import files
+
+    sys.stdout.write(files("tonebank").joinpath("guide.md").read_text(encoding="utf-8"))
     return 0
 
 
@@ -657,6 +606,14 @@ def _examples_dir() -> Path:
         if (p / "claude-export.zip").is_file():
             return p
     raise UserError("bundled examples not found (broken install?)")
+
+
+def _demo_topics(lines: list[str]) -> list[str]:
+    """The excerpt of candidates.md the demo prints: the longest topic history, from its heading on."""
+    heads = [i for i, ln in enumerate(lines) if ln.startswith("### Topic:")] + [len(lines)]
+    spans = [(heads[n], heads[n + 1]) for n in range(len(heads) - 1)]
+    a, b = max(spans, key=lambda ab: ab[1] - ab[0], default=(0, 0))
+    return lines[a : min(b, a + 24)]
 
 
 def cmd_demo(args: argparse.Namespace) -> int:
@@ -669,30 +626,19 @@ def cmd_demo(args: argparse.Namespace) -> int:
     c2, w2 = load_claude_code(ex / "claude-code")
     convs += c2
     res = harvest(convs, cfg)
-    items, conflicts, superseded = _resolved_items(res)
+    items = _items_from(res)
     out.mkdir(parents=True, exist_ok=True)
     cpath = out / "candidates.md"
-    text = cand.render(
-        items,
-        res.stats(),
-        cfg.scope_order(),
-        list(dict.fromkeys(conflicts + item_disputes(items, existing=conflicts))),
-        superseded,
-    )
+    text = cand.render(items, res.stats(), cfg.scope_order())
     atomic_write(cpath, text)
     print(_summary(res, items))
-    print("Demo only: no edits made, so only the pre-ticked (high-confidence) rules are built.")
+    print("Demo only: no edits made, so only the pre-ticked rules are built.")
     print()
     print(f"== {cpath} (excerpt) ==")
     lines = text.splitlines()
-    start = next((i for i, ln in enumerate(lines) if ln.startswith("## Scope: everywhere")), 0)
-    print("\n".join(lines[:12]))
+    print("\n".join(lines[:14]))
     print("...")
-    review = next((i for i, ln in enumerate(lines) if ln == "#### Review these"), None)
-    if review is not None:
-        print("\n".join(lines[review : review + 7]))
-        print("...")
-    print("\n".join(lines[start : start + 17]))
+    print("\n".join(_demo_topics(lines)))
     print("...")
     print()
     rep = build(items, cfg, out, out / "skills", today=today())
@@ -700,11 +646,11 @@ def cmd_demo(args: argparse.Namespace) -> int:
     for w in rep.written:
         print(f"  {w}")
     print()
-    first = out / "skills" / "everywhere-style" / "SKILL.md"
+    first = out / "skills" / rep.skills[0] / "SKILL.md"
     print(f"== {first} ==")
     print(first.read_text(encoding="utf-8").rstrip())
     print()
-    zpath = out / "zips" / "everywhere-style.zip"
+    zpath = out / "zips" / f"{rep.skills[0]}.zip"
     with zipfile.ZipFile(zpath) as zf:
         print(f"== {zpath} (upload it at claude.ai: Customize > Skills) ==")
         for n in zf.namelist():

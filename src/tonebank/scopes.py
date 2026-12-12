@@ -630,7 +630,7 @@ def _same_rules(covers: list[set[int]], keep: list[int], convs: list[Conversatio
     businesses is in both), so only chats that name exactly one are read. Two names whose repeated rules disagree on a
     sign-off, a spelling or a formality are never clients of one business."""
     from .detect import analyse
-    from .recency import dispute_key
+    from .topics import axis_value
 
     owner: dict[int, int] = {}
     shared_chats: set[int] = set()
@@ -652,7 +652,7 @@ def _same_rules(covers: list[set[int]], keep: list[int], convs: list[Conversatio
     repeated = [r for r, n in seen.items() if n >= 2]
     values: dict[str, dict[int, set[str]]] = {}  # axis -> name -> the values it repeats
     for r in repeated:
-        if (ck := dispute_key(r)) is not None and ck[0] in ("signoff", "spelling", "formality", "greeting"):
+        if (ck := axis_value(r)) is not None and ck[0] in ("signoff", "spelling", "formality", "greeting"):
             for k in scopes_of.get(r, ()):
                 values.setdefault(ck[0], {}).setdefault(k, set()).add(ck[1])
     for per_name in values.values():

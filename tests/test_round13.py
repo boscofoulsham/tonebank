@@ -10,10 +10,8 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from test_round1 import item
-from test_round12 import DRAFT, _chat, _items, _ticked
+from test_round12 import DRAFT
 
-from tonebank import build as B
 from tonebank.config import Config
 from tonebank.models import Conversation, Turn
 from tonebank.scopes import suggest_scopes
@@ -38,90 +36,12 @@ def _rules(draft, fix):
 # ------------------------------------------------------------------ H1: "open with X" against "never open with X"
 
 
-def test_a_standing_ban_on_an_opener_replaces_the_greeting_it_bans():
-    chats = [
-        _chat(1, "2026-01-05", "Open with Hey there."),
-        _chat(2, "2026-01-06", "Open with Hey there."),
-        _chat(3, "2026-04-01", "Never open with Hey there from now on."),
-    ]
-    items, conflicts, superseded = _items(chats)
-    assert not any(i.checked and i.text.startswith("Open with") for i in items)
-    assert any(i.checked and i.text.startswith("Never open with") for i in items)
-    assert len(superseded) == 1 and not conflicts
-
-
-def test_a_single_newer_ban_on_a_sign_off_is_held_against_it_and_never_ticked():
-    chats = [
-        _chat(1, "2026-01-05", "Sign off with Cheers."),
-        _chat(2, "2026-01-06", "Sign off with Cheers."),
-        _chat(3, "2026-04-01", "Never sign off with Cheers."),
-    ]
-    items, conflicts, superseded = _items(chats)
-    assert _ticked(items) == [] and not superseded
-    assert len(conflicts) == 1 and "NEWER" in conflicts[0]
-
-
-def test_an_older_ban_is_replaced_by_a_standing_greeting_and_the_build_never_ships_both(tmp_path):
-    chats = [
-        _chat(1, "2026-01-05", "Never open with Hi."),
-        _chat(2, "2026-01-06", "Never open with Hi."),
-        _chat(3, "2026-03-01", "Always open with Hi from now on."),
-    ]
-    items, _, superseded = _items(chats)
-    assert _ticked(items) == ["Open with 'Hi'."] and len(superseded) == 1
-
-
-def test_the_build_leaves_out_both_when_a_greeting_and_a_ban_inside_it_are_held(tmp_path):
-    items = [
-        item("everywhere", "email", "Open with 'Hey there'.", seen=2),
-        item("everywhere", "email", "Never use 'Hey'.", seen=1),
-    ]
-    B.build(items, Config(), tmp_path / "o", tmp_path / "o" / "skills", today="2026-12-04")
-    path = tmp_path / "o" / "skills" / "everywhere-style" / "SKILL.md"
-    body = path.read_text() if path.exists() else ""
-    assert not ("Open with 'Hey there'" in body and "Never use 'Hey'" in body)
-
-
 # ------------------------------------------------------------------ H2, M2, M3: one policy for newer rules
-
-
-def test_one_newer_mention_without_standing_wording_never_replaces_and_is_never_ticked():
-    chats = [
-        _chat(1, "2026-01-05", "Use American spelling."),
-        _chat(2, "2026-01-12", "Use American spelling."),
-        _chat(3, "2026-09-09", "Use British spelling."),
-    ]
-    items, conflicts, superseded = _items(chats)
-    assert _ticked(items) == [] and not superseded
-    assert len(conflicts) == 1 and "NEWER" in conflicts[0]
-
-
-def test_two_newer_chats_replace_the_older_rule_without_standing_wording():
-    chats = [
-        _chat(1, "2026-01-05", "Use American spelling."),
-        _chat(2, "2026-01-12", "Use American spelling."),
-        _chat(3, "2026-09-09", "Use British spelling."),
-        _chat(4, "2026-09-20", "Use British spelling."),
-    ]
-    items, conflicts, superseded = _items(chats)
-    assert _ticked(items) == ["Use British spelling."] and len(superseded) == 1
 
 
 def test_a_rule_given_for_one_reason_only_is_not_a_rule():
     for fix in ("Keep it under 50 words, this one's for the newsletter.", "Use British spelling for this client."):
         assert _rules(DRAFT, fix) == []
-
-
-def test_each_conflict_is_listed_once():
-    chats = [
-        _chat(1, "2026-01-05", "Use at most 4 hashtags."),
-        _chat(2, "2026-01-06", "Use at most 4 hashtags."),
-        _chat(3, "2026-02-05", "Use at most 2 hashtags."),
-        _chat(4, "2026-02-06", "Use at most 2 hashtags."),
-        _chat(5, "2026-03-06", "Use at most 4 hashtags."),
-    ]
-    items, conflicts, superseded = _items(chats)
-    assert len(conflicts) == 1
 
 
 # ------------------------------------------------------------------ H3, L2, L3: phrasings
@@ -173,19 +93,6 @@ def test_a_ban_on_the_phrase_going_forward_is_a_ban_and_not_a_change_cue():
 # ------------------------------------------------------------------ M1: limits of different tasks
 
 
-def test_word_limits_of_different_kinds_of_writing_are_not_a_contradiction():
-    chats = [
-        _chat(1, "2026-01-05", "Keep emails under 100 words."),
-        _chat(2, "2026-01-06", "Keep emails under 100 words."),
-        _chat(3, "2026-02-01", "Keep Snapboard captions under 30 words."),
-        _chat(4, "2026-02-02", "Keep Snapboard captions under 30 words."),
-    ]
-    items, conflicts, superseded = _items(chats)
-    assert sorted(i.text for i in items if i.checked) == ["Keep it under 100 words.", "Keep it under 30 words."]
-    assert not conflicts and not superseded
-    assert {i.task for i in items} == {"email", "social"}
-
-
 # ------------------------------------------------------------------ M4, M5: scopes are simulated before they are suggested
 
 
@@ -234,26 +141,6 @@ def test_one_business_is_never_told_to_add_scopes():
 
 
 # ------------------------------------------------------------------ L5, L6: examples and labels
-
-
-def test_examples_that_show_a_retired_greeting_are_left_out(tmp_path):
-    ex = [
-        __import__("tonebank.candidates", fromlist=["Pair"]).Pair(
-            "Dear Sam, old text here.", "Dear Sam, new text here."
-        ),
-        __import__("tonebank.candidates", fromlist=["Pair"]).Pair("Hello, old text here.", "Hello, fresh text here."),
-    ]
-    items = [
-        item("everywhere", "email", "Open with 'Hi'.", seen=2),
-        item("everywhere", "email", "Keep it under 50 words.", seen=2),
-    ]
-    items[1].examples = ex
-    items.append(item("everywhere", "email", "Open with 'Dear'.", seen=2))
-    items[-1].checked = False
-    items[-1].superseded = "on 2026-09-09 by 'Open with 'Hi'.'"
-    B.build(items, Config(), tmp_path / "o", tmp_path / "o" / "skills", today="2026-12-04")
-    body = (tmp_path / "o" / "skills" / "everywhere-style" / "SKILL.md").read_text()
-    assert "Dear Sam" not in body and "fresh text here" in body
 
 
 # ------------------------------------------------------------------ fixture place names

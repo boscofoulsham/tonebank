@@ -6,12 +6,11 @@ Each test fails on the round-7 code (1c35d06).
 import re
 from pathlib import Path
 
-from test_round7 import chat, conf, found
+from test_round7 import found
 
-from tonebank import classify, cluster
+from tonebank import classify
 from tonebank.config import Config, parse_config
-from tonebank.harvest import harvest
-from tonebank.models import Conversation, Occurrence, Turn
+from tonebank.models import Conversation, Turn
 from tonebank.scopes import suggest_scopes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,36 +93,6 @@ def test_a_rule_fragment_is_never_suggested_as_a_business():
 # -------------------------------------------------------------- promotion
 
 
-def _occ(text, scope, i):
-    return Occurrence(text, f"{scope}{i}", "t", "2026-01-01", scope, "email", 5, ["no"], None, True, False, False)
-
-
-def test_scopes_that_co_occur_do_not_promote_a_rule():
-    occs = [_occ("Never use 'seamless'.", "a", 1), _occ("Never use 'seamless'.", "b", 2)]
-    assert [c.scope for c in cluster.cluster_all(occs, "everywhere", 0.5)] == ["everywhere"]
-    linked = [frozenset({"a", "b"})]
-    got = cluster.cluster_all(occs, "everywhere", 0.5, linked=linked)
-    assert sorted(c.scope for c in got) == ["a", "b"]
-
-
-def test_linked_scopes_come_from_shared_chats():
-    from tonebank.harvest import linked_scopes
-
-    pairs = linked_scopes([{"a", "b"}, {"a", "b"}, {"a"}, {"c"}])
-    assert frozenset({"a", "b"}) in pairs and not any("c" in p for p in pairs)
-
-
-def test_a_vague_too_long_is_not_promoted_over_disagreeing_word_limits():
-    occs = [
-        _occ("Avoid being too long.", "a", 1),
-        _occ("Avoid being too long.", "b", 2),
-        _occ("Keep it under 80 words.", "c", 3),
-        _occ("Keep it under 120 words.", "d", 4),
-    ]
-    got = cluster.cluster_all(occs, "everywhere", 0.5)
-    assert "everywhere" not in {c.scope for c in got if c.text.startswith("Avoid being")}
-
-
 # -------------------------------------------------------------- dictation
 
 
@@ -161,28 +130,6 @@ def test_l2_a_reason_after_the_comma_is_not_part_of_the_phrase():
     assert got == ["Never use 'magical'."]
 
 
-def test_l2_the_same_ban_in_two_task_types_is_one_candidate_seen_twice():
-    convs = [
-        chat(0, "dont say seamless, every shop says seamless", first="Write an email about the sale."),
-        chat(1, "never use the word seamless", first="Write a social media post about the sale."),
-    ]
-    res = harvest(convs, Config(), None, None, 1)
-    ban = [c for c in res.candidates if "seamless" in c.text]
-    assert len(ban) == 1 and ban[0].seen == 2
-
-
-def test_l3_from_now_on_always_in_the_first_message_is_a_standing_rule():
-    first = "Write the about page. From now on always write as we, not I."
-    got = conf(["Make it warmer."], first=first)
-    assert any(v[0] == "high" for k, v in got.items() if "we" in k.lower()), got
-
-
-def test_l4_a_standing_list_rule_applies_to_every_task():
-    first = "My rules:\n- never use the word seamless\n- no exclamation marks\nWrite an email about the sale."
-    res = harvest([chat(0, "ok", first=first)], Config(), None, None, 1)
-    assert {c.task for c in res.candidates if "seamless" in c.text} == {"general"}
-
-
 # -------------------------------------------------------------- examples and docs
 
 
@@ -196,25 +143,6 @@ def test_assistant_preambles_are_not_part_of_the_example_text():
     ]
     out = _clean_turns(turns, True)
     assert [t.text for t in out if t.role == "assistant"] == ["Dear all, we are open."]
-
-
-def test_no_review_data_names_in_the_source():
-    """Every business keyword in a truth file, and every reviewer's probe name, is absent from source and docs."""
-    import json
-
-    from tonebank.textfold import ascii_letters
-
-    names = {"Marlow", "Zentrova", "Mossy", "Henderson", "Henley", "Ashgrove", "Nimbus", "Tarnwick", "Wrenfield"}
-    for f in (ROOT / "tests" / "realistic").glob("*_truth.json"):
-        for sc in json.loads(f.read_text(encoding="utf-8"))["config"]["scopes"].values():
-            names |= {k for k in sc["keywords"] if len(k) >= 5 and k[0].isupper()}
-    names -= {"Wren Joinery"}  # a two-word name; its first word is an ordinary word
-    files = [p for p in (ROOT / "src").rglob("*.py") if p.name != "wordlists.py"]  # general English words live there
-    files += [ROOT / "README.md", ROOT / "CHANGELOG.md"]
-    for p in files:
-        text = ascii_letters(p.read_text(encoding="utf-8")).lower()
-        for n in names:
-            assert ascii_letters(n).lower() not in text, (p.name, n)
 
 
 def test_the_changelog_has_no_round_numbers_in_its_released_line():

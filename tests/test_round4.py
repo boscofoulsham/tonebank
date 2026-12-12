@@ -4,12 +4,10 @@ import json
 
 import pytest
 
-from tonebank import build as B
 from tonebank import candidates as cand
-from tonebank import cluster, detect, rulekinds
+from tonebank import detect, rulekinds
 from tonebank.classify import classify_task
-from tonebank.config import Config
-from tonebank.models import Conversation, Occurrence, Pair, Turn
+from tonebank.models import Conversation, Pair, Turn
 
 
 def make_conv(turns):
@@ -144,44 +142,7 @@ def test_q5_inflections_count_as_one_ban():
     assert rulekinds.ban_key("touch base") != rulekinds.ban_key("synergy")
 
 
-def test_q5_bans_are_counted_per_phrase_across_chats():
-    def occ(text, c):
-        return Occurrence(text, c, "t", "2026-01-01", "s", "email", 3, [], None)
-
-    occs = [
-        occ("Never use 'circle back'.", "c1"),
-        occ("Never use 'circling back'.", "c2"),
-        occ("Never use 'synergy'.", "c3"),
-    ]
-    seen = {c.text: c.seen for c in cluster.cluster_all(occs, "general", 0.5, 2, True)}
-    assert sorted(seen.values()) == [1, 2]
-
-
 # ------------------------------------------------------------------ Q6: no promotion over a conflicting rule
-
-
-def _occ(text, conv, scope):
-    return Occurrence(text, conv, "t", "2026-01-01", scope, "email", 3, [], None)
-
-
-def test_q6_spelling_is_not_promoted_when_another_scope_wants_the_other_variant():
-    occs = [
-        _occ("Use British spelling.", "c1", "a"),
-        _occ("Use British spelling.", "c2", "b"),
-        _occ("Use American spelling.", "c3", "c"),
-    ]
-    got = cluster.cluster_all(occs, "everywhere", 0.5, 2, True)
-    assert sorted((c.scope, c.text) for c in got) == [
-        ("a", "Use British spelling."),
-        ("b", "Use British spelling."),
-        ("c", "Use American spelling."),
-    ]
-
-
-def test_q6_without_a_conflict_the_rule_is_still_promoted():
-    occs = [_occ("Use British spelling.", "c1", "a"), _occ("Use British spelling.", "c2", "b")]
-    (c,) = cluster.cluster_all(occs, "everywhere", 0.5, 2, True)
-    assert c.scope == "everywhere" and c.promoted == ["a", "b"]
 
 
 @pytest.mark.parametrize(
@@ -197,27 +158,7 @@ def test_q6_conflict_keys_cover_formality_person_and_limits(a, b):
     assert ka and kb and ka[0] == kb[0] and ka[1] != kb[1]
 
 
-def test_warmer_and_casual_are_different_rules():
-    assert cluster.canon_tokens("Make it warmer.") != cluster.canon_tokens("Make it more casual.")
-    assert cluster.canon_tokens("Make it friendlier.") != cluster.canon_tokens("Make it more casual.")
-    assert cluster.canon_tokens("Make it friendlier.") == cluster.canon_tokens("Make it warmer.")
-
-
 # ------------------------------------------------------------------ Q7: listed names are redacted everywhere
-
-
-def test_q7_listed_names_are_redacted_in_signoffs_in_candidates_and_skills(tmp_path):
-    from tonebank.harvest import harvest
-
-    conv = make_conv(
-        [
-            ("human", "Write to Dana."),
-            ("assistant", "Hello.\n\nBest wishes,\nOkafor Lettings"),
-            ("human", "Sign off with 'Kind regards, Sam Okafor'."),
-        ]
-    )
-    res = harvest([conv], Config(redact_names=["Okafor"]))
-    assert [c.text for c in res.candidates] == ["Sign off with 'Kind regards, Sam [name]'."]
 
 
 # ------------------------------------------------------------------ L1: task headings and classification
@@ -225,26 +166,6 @@ def test_q7_listed_names_are_redacted_in_signoffs_in_candidates_and_skills(tmp_p
 
 def _item(scope, task, text):
     return cand.Item(scope, task, text, True, None, 2, 2, "", "", [])
-
-
-def test_l1_a_scope_with_only_email_rules_keeps_the_email_heading(tmp_path):
-    out = tmp_path / "out"
-    B.build(
-        [_item("lettings", "email", "Sign off with 'Kind regards, Sam'.")],
-        Config(),
-        out,
-        out / "skills",
-        today="2026-12-03",
-    )
-    text = (out / "skills" / "lettings-style" / "SKILL.md").read_text()
-    assert "## Email rules" in text and "## Rules" not in text
-    assert "or other text" not in text.split("---")[1]
-
-
-def test_l1_general_rules_still_go_under_rules(tmp_path):
-    out = tmp_path / "out"
-    B.build([_item("a", "general", "Make it shorter.")], Config(), out, out / "skills", today="2026-12-03")
-    assert "## Rules" in (out / "skills" / "a-style" / "SKILL.md").read_text()
 
 
 def test_l1_engagement_letters_and_contracts_are_docs():

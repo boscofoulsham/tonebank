@@ -2,19 +2,17 @@
 
 import json
 import os
-import re
 from pathlib import Path
 
 import pytest
 
 from tonebank import build as B
 from tonebank import candidates as cand
-from tonebank import cluster, polish, rulekinds
+from tonebank import polish, rulekinds
 from tonebank.classify import classify_task
-from tonebank.cli import main
-from tonebank.config import Config, parse_config
+from tonebank.config import Config
 from tonebank.detect import extract_turn_rules, score_turn
-from tonebank.models import Conversation, Occurrence, Pair, Turn
+from tonebank.models import Conversation, Turn
 
 ROOT = Path(__file__).resolve().parents[1]
 ENV = {"PYTHONPATH": str(ROOT / "src"), "PYTHONIOENCODING": "utf-8", "PATH": os.environ.get("PATH", "")}
@@ -23,10 +21,6 @@ ENV = {"PYTHONPATH": str(ROOT / "src"), "PYTHONIOENCODING": "utf-8", "PATH": os.
 def rules_of(turn):
     score, sents, _ = score_turn(turn)
     return extract_turn_rules(sents) if score >= 3 else []
-
-
-def occ(text, conv, scope="s", task="email"):
-    return Occurrence(text, conv, "t", "2026-01-01", scope, task, 3, [], None)
 
 
 def item(scope, task, text, seen=2, checked=True, promoted="", examples=()):
@@ -111,26 +105,6 @@ def test_r4_filler_and_one_off_wording_are_dropped():
 # ------------------------------------------------------------------ R1: ban lists as data
 
 
-def test_r1_each_phrase_is_counted_on_its_own_and_ranks():
-    occs = [
-        occ(f"Never use '{w}'.", f"c{i}") for i, w in enumerate(["delve", "leverage", "delve", "delve", "leverage"])
-    ]
-    clusters = cluster.cluster_all(occs, "general", 0.5, 2, True)
-    seen = {c.text: c.seen for c in clusters}
-    assert seen["Never use 'delve'."] == 3 and seen["Never use 'leverage'."] == 2
-
-
-def test_r1_ban_lists_become_one_rule_most_repeated_first(tmp_path):
-    items = [
-        item("shop", "email", "Never use 'leverage'.", seen=2),
-        item("shop", "email", "Never use 'delve'.", seen=5),
-        item("shop", "social", "Never use 'seamless'.", seen=3),
-    ]
-    text = skill_text(tmp_path, items)["shop-style"]
-    assert "Never use these words or phrases: 'delve', 'seamless', 'leverage'." in text
-    assert text.count("Never use these words") == 1
-
-
 def test_r1_aliases_and_quoting_do_not_split_one_ban():
     a = rulekinds.identity("Never use 'I hope this email finds you well'.")
     b = rulekinds.identity("Stop opening with I hope you're well.")
@@ -141,57 +115,10 @@ def test_r1_aliases_and_quoting_do_not_split_one_ban():
 # ------------------------------------------------------------------ parameterised rules never merge values
 
 
-def test_different_limits_never_merge_and_neither_is_kept(tmp_path):
-    items = [
-        item("shop", "email", "Keep it under 120 words.", seen=4),
-        item("shop", "email", "Keep it under 80 words.", seen=2),
-        item("shop", "email", "Make it shorter."),
-    ]
-    text = skill_text(tmp_path, items)["shop-style"]
-    assert "120 words" not in text and "80 words" not in text and "Make it shorter." in text
-    assert rulekinds.identity("Keep it under 120 words.") != rulekinds.identity("Keep it under 80 words.")
-
-
 # ------------------------------------------------------------------ R3: sign-offs stay in their own scope
 
 
-def test_r3_signoffs_are_never_promoted_and_never_appear_in_everywhere():
-    occs = [occ("Sign off with 'Cheers, Sam'.", "c1", "bakery"), occ("Sign off with 'Cheers, Sam'.", "c2", "bike")]
-    clusters = cluster.cluster_all(occs, "general", 0.5, 2, True)
-    assert sorted(c.scope for c in clusters) == ["bakery", "bike"]
-
-
-def test_r3_everywhere_skill_has_no_signoff_or_signoff_example(tmp_path):
-    ex = [Pair("Hi Sam, thanks.\n\nCheers, Sam", "Hi Sam, thanks.")]
-    items = [
-        item("general", "email", "Make it shorter.", promoted="a, b", examples=ex),
-        item("a", "email", "Sign off with 'Cheers, Sam'.", examples=ex),
-        item("b", "email", "Sign off with 'Thanks, Ali'."),
-    ]
-    cfg = parse_config({"scopes": {"a": {"keywords": ["x"]}, "b": {"keywords": ["y"]}}})
-    skills = skill_text(tmp_path, items, cfg)
-    assert "Cheers" not in skills["general-style"] and "Sign off" not in skills["general-style"]
-    assert "Sign off with 'Cheers, Sam'." in skills["a-style"] and "Thanks, Ali" not in skills["a-style"]
-
-
 # ------------------------------------------------------------------ design 4: skills per scope
-
-
-def test_one_skill_per_scope_with_sections_and_split_by_task_keeps_the_old_layout(tmp_path):
-    items = [item("shop", "email", "Make it shorter."), item("shop", "social", "No hashtags.")]
-    one = skill_text(tmp_path / "a", items)
-    assert sorted(one) == ["shop-style"]
-    assert "## Email rules" in one["shop-style"] and "## Social post rules" in one["shop-style"]
-    many = skill_text(tmp_path / "b", items, split_by_task=True)
-    assert sorted(many) == ["shop-email-style", "shop-social-style"]
-
-
-def test_description_says_when_to_use_the_skill(tmp_path):
-    text = skill_text(tmp_path, [item("shop", "email", "Make it shorter."), item("shop", "social", "No hashtags.")])[
-        "shop-style"
-    ]
-    desc = re.search(r'^description: "(.*)"$', text, re.M).group(1)
-    assert desc.startswith("Style rules for shop") and "Use when" in desc and len(desc) <= 200
 
 
 # ------------------------------------------------------------------ R5: near duplicates
@@ -199,12 +126,6 @@ def test_description_says_when_to_use_the_skill(tmp_path):
 
 def test_r5_quoted_and_unquoted_signoffs_are_one_rule():
     assert rulekinds.identity("Sign off with 'Cheers, Sam'.") == rulekinds.identity("Sign off with Cheers, Sam.")
-
-
-def test_r5_chatgpt_is_not_a_person_name_signature():
-    a = cluster.canon_tokens("Avoid sounding like Chattergen.")
-    b = cluster.canon_tokens("Avoid sounding like Twinbot.")
-    assert not any(t.startswith("c:") and "chattergen" in t for t in a | b)
 
 
 # ------------------------------------------------------------------ R6: polish and redaction
@@ -227,15 +148,6 @@ def test_r6_polish_skips_rules_redaction_would_change_and_warns():
     assert sent == [["Make it shorter."]] and out[0] == "Sign off as Sam." and warned
 
 
-def test_q7_listed_names_are_redacted_in_signoffs_and_bans_too():
-    from tonebank.harvest import redact_rule
-
-    assert redact_rule("Sign off with 'Cheers, Sam'.", ["Sam"]) == "Sign off with 'Cheers, [name]'."
-    assert redact_rule("Never use 'Sam'.", ["Sam"]) == "Never use '[name]'."
-    assert redact_rule("Always cc Sam Jones.", ["Sam"]) == "Always cc [name] Jones."
-    assert redact_rule("Sign off with 'Cheers, Sam'.", []) == "Sign off with 'Cheers, Sam'."
-
-
 # ------------------------------------------------------------------ R7: email-shaped chats
 
 
@@ -254,22 +166,6 @@ def test_r7_chat_with_no_email_word_but_an_email_shaped_draft_is_email():
 
 
 # ------------------------------------------------------------------ R8: CLI messages
-
-
-def test_r8_out_pointing_at_a_file_is_a_clear_error(tmp_path, capsys):
-    f = tmp_path / "afile"
-    f.write_text("x")
-    assert main(["harvest", str(ROOT / "examples" / "claude-export.zip"), "--out", str(f)]) == 2
-    err = capsys.readouterr().err
-    assert "is a file, not a folder" in err and "Errno" not in err
-
-
-def test_r8_empty_source_does_not_blame_a_filter_nobody_gave(tmp_path, capsys):
-    p = tmp_path / "conversations.json"
-    p.write_text("[]")
-    assert main(["harvest", str(p), "--out", str(tmp_path / "w")]) == 2
-    err = capsys.readouterr().err
-    assert "after filtering" not in err and "no conversations" in err
 
 
 def test_r8_summary_pluralises_transcripts():

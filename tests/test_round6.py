@@ -5,14 +5,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pytest
-
-from tonebank import build as B
-from tonebank import candidates as cand
-from tonebank import cluster, detect, rulekinds
-from tonebank.classify import assign_scope
-from tonebank.cli import _items_from
-from tonebank.config import UNSCOPED, Config, parse_config
+from tonebank import detect, rulekinds
+from tonebank.config import Config, parse_config
 from tonebank.harvest import harvest
 from tonebank.models import Conversation, Turn
 from tonebank.scopes import suggest_scopes
@@ -84,51 +78,6 @@ RECURRING = [
 ]
 
 
-def test_every_rule_shaped_sentence_said_in_two_chats_reaches_candidates():
-    missing = []
-    for s in RECURRING:
-        res = twice(s)
-        if not res.candidates or not any(c.seen >= 2 for c in res.candidates):
-            missing.append(s)
-    assert not missing, missing
-
-
-@pytest.mark.parametrize(
-    "said,expect",
-    [
-        ("Say backers not supporters.", "backers"),
-        ("Use guides not instructors.", "guides"),
-        ("Write 'clients' instead of 'customers'.", "clients"),
-        ("No game-changing anywhere.", "game-changing"),
-        ("No nestled in the heart of.", "nestled in the heart of"),
-        ("No adventure of a lifetime.", "adventure of a lifetime"),
-        ("Max 3 hashtags.", "3 hashtags"),
-        ("2 emojis max.", "2 emojis"),
-        ("5 sentences max.", "5 sentences"),
-        ("3 paragraphs max.", "3 paragraphs"),
-    ],
-)
-def test_shapes_that_round_five_missed_are_structured(said, expect):
-    texts = [c.text.lower() for c in twice(said).candidates]
-    assert any(expect in t for t in texts), texts
-
-
-def test_bare_no_needs_the_phrase_to_be_in_the_draft():
-    texts = [c.text for c in twice("No spaghetti in the copy.").candidates]
-    assert not any(t.startswith("Never use 'spaghetti") for t in texts)
-
-
-def test_phrase_counted_per_phrase_across_chats_with_normalisation():
-    convs = [
-        chat(0, "Note one", "Never use 'game-changing'."),
-        chat(1, "Note two", "No game changing, please."),
-        chat(2, "Note three", "Drop 'Game-Changing'."),
-    ]
-    res = harvest(convs, Config(), None, None, 1)
-    ban = [c for c in res.candidates if "game" in c.text.lower()]
-    assert ban and max(c.seen for c in ban) == 3 and ban[0].confidence == "high"
-
-
 # ------------------------------------------------------------------ S6: dictation
 
 
@@ -136,20 +85,6 @@ def test_dictated_punctuation_is_stripped_from_values():
     got = rulekinds.structured_rules("Sign off with 'Bright days comma the Vellichor crew period'.")
     assert [r.value for r in got] == ["Bright days, the Vellichor crew"]
     assert rulekinds.undictate("Warmly comma Imogen") == "Warmly, Imogen"
-
-
-def test_clean_value_wins_a_tie_over_the_dictated_one():
-    def it(text):
-        x = cand.Item("a", "email", text, True, None, 2, 2, "", "", [])
-        x.confidence = "high"
-        return x
-
-    groups = B.collect_rules(
-        [it("Sign off with 'Bright days comma the crew'."), it("Sign off with 'Bright days, the crew'.")], 0.5
-    )
-    texts = [r.text for plan in groups.values() for r in plan]
-    assert any("Bright days, the crew" in t for t in texts)
-    assert not any("comma" in t for t in texts)
 
 
 # ------------------------------------------------------------------ S3/S5: scopes, promotion, examples
@@ -161,27 +96,6 @@ def scoped_chat(i, who, fix):
     return chat(i, f"Write for {who} please", fix, title=f"{who} note {i}")
 
 
-def test_unmatched_chats_are_unscoped_and_never_ticked():
-    c = Conversation("x", "Tarnholt weekend", None, [Turn("human", "Plan a weekend")], "claude.ai")
-    assert assign_scope(c, SCOPED) == UNSCOPED
-    assert assign_scope(c, Config()) == "everywhere"
-    convs = [chat(i, "Plan a weekend in Tarnholt", "Never use 'seamless'.", title="Tarnholt") for i in range(3)]
-    res = harvest(convs, SCOPED, None, None, 1)
-    assert res.candidates and all(c.scope == UNSCOPED for c in res.candidates)
-    assert not any(it.checked for it in _items_from(res))
-    assert "unscoped" in SCOPED.scope_order()
-
-
-def test_unscoped_section_is_explained_and_has_no_review_heading():
-    convs = [chat(i, "Plan a weekend in Tarnholt", "Never use 'seamless'.", title="Tarnholt") for i in range(2)]
-    res = harvest(convs, SCOPED, None, None, 1)
-    text = cand.render(_items_from(res), res.stats(), SCOPED.scope_order())
-    sec = text.split("## Scope: unscoped", 1)[1]
-    assert "matched none of your scopes" in sec and "#### Review these" not in sec
-    items, _ = cand.parse(text)
-    assert [i.scope for i in items] == [UNSCOPED] * len(items)
-
-
 def promoted_scopes(fixes):
     convs = []
     n = 0
@@ -191,58 +105,6 @@ def promoted_scopes(fixes):
             n += 1
     res = harvest(convs, SCOPED, None, None, 1)
     return {(c.scope, c.text) for c in res.candidates}
-
-
-def test_a_rule_in_two_scopes_is_promoted_to_everywhere():
-    got = promoted_scopes([("Alpha", "Never use 'seamless'."), ("Beta", "Never use 'seamless'.")])
-    assert ("everywhere", "Never use 'seamless'.") in got
-
-
-@pytest.mark.parametrize(
-    "a,b",
-    [
-        ("No emojis.", "Use at most 2 emojis."),
-        ("No hashtags.", "Use at most 3 hashtags."),
-        ("Use British spelling.", "Use American spelling."),
-        ("Write in the first person singular ('I', not 'we').", "Write in the first person plural ('we', not 'I')."),
-        ("Make it more formal.", "Make it less formal."),
-    ],
-)
-def test_no_promotion_when_any_scope_has_a_conflicting_rule(a, b):
-    got = promoted_scopes([("Alpha", a), ("Beta", a), ("Beta", b)])
-    assert not [t for s, t in got if s == "everywhere"], got
-
-
-def test_one_scope_alone_never_promotes():
-    got = promoted_scopes([("Alpha", "Never use 'seamless'.")])
-    assert not [t for s, t in got if s == "everywhere"]
-
-
-@pytest.mark.parametrize("fix", ["Sign off with 'Warmly, Imogen'.", "Open with 'Hello'.", "Never open with 'Dear'."])
-def test_greetings_and_signoffs_never_go_to_everywhere(fix):
-    got = promoted_scopes([("Alpha", fix), ("Beta", fix)])
-    assert not [t for s, t in got if s == "everywhere"], got
-    assert all(p in cluster.NEVER_PROMOTED for p in ("signoff:", "greeting:", "opener:"))
-
-
-def test_everywhere_skill_examples_never_hold_greetings_or_signoffs(tmp_path):
-    def it(scope, text, ex):
-        x = cand.Item(scope, "email", text, True, None, 3, 3, "", "", [cand.Pair(*ex)])
-        x.confidence = "high"
-        return x
-
-    pair = (
-        "Dear guest, we are delighted to say seamless. With warmest regards, Spoke & Chain",
-        "Hi, no. Thanks, Sam",
-    )
-    items = [
-        it("everywhere", "Never use 'seamless'.", pair),
-        it("alpha", "Use at most 2 emojis.", ("a", "b")),
-    ]
-    cfg = SCOPED
-    B.build(items, cfg, tmp_path / "out", tmp_path / "skills", today="2026-12-04")
-    text = (tmp_path / "skills" / "everywhere-style" / "SKILL.md").read_text(encoding="utf-8")
-    assert "Dear guest" not in text and "regards" not in text
 
 
 # ------------------------------------------------------------------ S4: scopes
@@ -330,16 +192,6 @@ def test_a_short_unrelated_sentence_is_not_shown_as_the_after():
     )
 
 
-def test_examples_of_one_rule_do_not_repeat_the_same_draft():
-    pair = cand.Pair("Hello. This is seamless, truly seamless.", "Hello. This works.")
-    convs = [chat(i, "Write a note", "Never use 'seamless'.") for i in range(3)]
-    res = harvest(convs, Config(), None, None, 1)
-    for c in res.candidates:
-        befores = [e.before.removesuffix("...") for e in c.examples]
-        assert len(set(befores)) == len(befores)
-    assert pair
-
-
 # ------------------------------------------------------------------ L3: messages
 
 
@@ -383,42 +235,3 @@ def test_scopes_write_says_run_harvest_not_again_when_harvest_never_ran(tmp_path
     assert r.returncode == 0, r.stderr
     r = run(tmp_path, "scopes", str(src), "--write")
     assert "then re-run `tonebank harvest --merge`." in r.stdout
-
-
-def test_a_conflicting_rule_from_an_unscoped_chat_also_blocks_promotion():
-    convs = [scoped_chat(i, who, "Use American spelling.") for i, who in enumerate(["Alpha", "Alpha", "Beta", "Beta"])]
-    convs += [chat(10 + i, "Plan a weekend", "Use British spelling.", title="Tarnholt trip") for i in range(2)]
-    got = {(c.scope, c.text) for c in harvest(convs, SCOPED, None, None, 1).candidates}
-    assert ("alpha", "Use American spelling.") in got and ("unscoped", "Use British spelling.") in got
-    assert not [t for s, t in got if s == "everywhere"], got
-
-
-def test_ticked_unscoped_rule_builds_its_own_skill_and_never_the_everywhere_one(tmp_path):
-    def it(scope, text):
-        x = cand.Item(scope, "general", text, True, None, 2, 2, "", "", [])
-        x.confidence = "low"
-        return x
-
-    items = [it(UNSCOPED, "Never use 'seamless'."), it("alpha", "Use at most 2 emojis.")]
-    B.build(items, SCOPED, tmp_path / "out", tmp_path / "skills", today="2026-12-04")
-    names = sorted(p.parent.name for p in (tmp_path / "skills").glob("*/SKILL.md"))
-    assert names == ["alpha-style", "unscoped-style"], names
-
-
-def test_a_signoff_or_greeting_moved_to_everywhere_by_hand_is_left_out_with_a_note(tmp_path):
-    def it(text):
-        x = cand.Item("everywhere", "email", text, True, None, 3, 3, "", "", [])
-        x.confidence = "high"
-        return x
-
-    items = [
-        it("Sign off with 'Warmly, Imogen'."),
-        it("Open with 'Hello'."),
-        it("Never use 'seamless'."),
-        cand.Item("alpha", "email", "Use at most 2 emojis.", True, None, 2, 2, "", "", []),
-    ]
-    B.build(items, SCOPED, tmp_path / "out", tmp_path / "skills", today="2026-12-04")
-    text = (tmp_path / "skills" / "everywhere-style" / "SKILL.md").read_text(encoding="utf-8")
-    assert "seamless" in text and "Warmly" not in text and "Hello" not in text
-    changelog = (tmp_path / "out" / "BUILD-CHANGELOG.md").read_text(encoding="utf-8")
-    assert "left out of the everywhere skill" in changelog

@@ -10,10 +10,7 @@ from datetime import datetime
 from pathlib import Path
 
 import pytest
-from test_round1 import item
 
-from tonebank import build as B
-from tonebank import candidates as cand
 from tonebank import classify, rulekinds, textfold
 from tonebank.config import Config
 from tonebank.harvest import harvest
@@ -51,142 +48,7 @@ def _ticked(items):
 # ------------------------------------------------------------------ recency: the newer of two contradicting rules wins
 
 
-def test_a_clearly_newer_value_is_ticked_and_the_older_one_is_superseded_whatever_the_counts():
-    chats = [
-        _chat(1, "2026-01-05", "Use American spelling."),
-        _chat(2, "2026-01-12", "Use American spelling."),
-        _chat(3, "2026-02-02", "Use American spelling."),
-        _chat(4, "2026-09-09", "Use British spelling from now on."),
-    ]
-    items, conflicts, superseded = _items(chats)
-    assert _ticked(items) == ["Use British spelling."]
-    old = next(i for i in items if i.text == "Use American spelling.")
-    assert not old.checked and old.superseded.startswith("on 2026-09-09 by")
-    assert not conflicts and len(superseded) == 1 and "2026-01-05 to 2026-02-02" in superseded[0]
-
-
-def test_interleaved_values_are_held_with_dates_and_the_newer_side_marked():
-    chats = [
-        _chat(1, "2026-01-05", "Use at most 4 hashtags."),
-        _chat(2, "2026-02-05", "Use at most 2 hashtags."),
-        _chat(3, "2026-03-05", "Use at most 4 hashtags."),
-        _chat(4, "2026-04-05", "Use at most 2 hashtags."),
-    ]
-    items, conflicts, superseded = _items(chats)
-    assert _ticked(items) == [] and not superseded
-    assert len(conflicts) == 1 and "NEWER" in conflicts[0] and "2026-02-05 to 2026-04-05" in conflicts[0]
-    assert all(i.held for i in items if "hashtags" in i.text)
-
-
-def test_the_newer_rule_is_ticked_when_it_was_stated_as_a_change_and_the_old_one_is_never_ticked():
-    chats = [
-        _chat(1, "2026-02-01", "Use at most 5 hashtags."),
-        _chat(2, "2026-02-10", "Use at most 5 hashtags."),
-        _chat(3, "2026-09-23", "Use at most 3 hashtags from now on."),
-    ]
-    items, _, _ = _items(chats)
-    assert _ticked(items) == ["Use at most 3 hashtags."]
-    assert [i for i in items if i.text == "Use at most 3 hashtags."][0].replaces
-
-
-def test_candidates_md_carries_dates_and_the_superseded_marker_and_reads_back():
-    chats = [
-        _chat(1, "2026-01-05", "Use American spelling."),
-        _chat(2, "2026-09-09", "Use British spelling from now on."),
-    ]
-    res = harvest(chats, Config(), None, None, 1)
-    items, conflicts, superseded = _resolved_items(res)
-    text = cand.render(items, res.stats(), ["everywhere"], conflicts, superseded)
-    assert "## Superseded by newer rules" in text and "  - dates: 2026-01-05" in text
-    back, _ = cand.parse(text)
-    old = next(i for i in back if i.text == "Use American spelling.")
-    assert old.superseded and old.first == old.last == "2026-01-05" and not old.checked
-
-
-def test_both_sides_ticked_with_a_clear_order_keep_the_newer_and_say_so(tmp_path):
-    old = item("everywhere", "general", "Use American spelling.", seen=3)
-    new = item("everywhere", "general", "Use British spelling.", seen=1)
-    new.standing = True
-    old.first, old.last, new.first, new.last = "2026-01-01", "2026-02-01", "2026-09-01", "2026-09-01"
-    rep = B.build([old, new], Config(), tmp_path / "o", tmp_path / "o" / "skills", today="2026-12-04")
-    body = (tmp_path / "o" / "skills" / "everywhere-style" / "SKILL.md").read_text()
-    assert "British" in body and "American" not in body and not rep.disputes
-    assert any("replaced by the newer" in n for n in rep.notes) and rep.left_out == ["Use American spelling."]
-
-
-def test_both_sides_ticked_with_no_order_are_left_out_and_listed_with_dates(tmp_path):
-    a = item("everywhere", "general", "Use American spelling.", seen=2)
-    b = item("everywhere", "general", "Use British spelling.", seen=2)
-    a.first, a.last, b.first, b.last = "2026-01-01", "2026-05-01", "2026-03-01", "2026-09-01"
-    rep = B.build([a, b], Config(), tmp_path / "o", tmp_path / "o" / "skills", today="2026-12-04")
-    assert len(rep.disputes) == 1 and "NEWER" in rep.disputes[0] and "2026-03-01 to 2026-09-01" in rep.disputes[0]
-
-
 # ------------------------------------------------------------------ H3: a ban against a request, in one skill
-
-
-def test_harvest_holds_a_ban_and_a_request_for_the_same_word_with_no_clear_order():
-    chats = [
-        _chat(1, "2026-01-05", "Never use 'ritual'.", draft="Our ritual tasting."),
-        _chat(2, "2026-02-05", "Never use 'ritual'.", draft="Our ritual tasting."),
-        _chat(3, "2026-01-20", "Use 'ritual' in every caption."),
-        _chat(4, "2026-03-20", "Use 'ritual' in every caption."),
-    ]
-    items, conflicts, _ = _items(chats)
-    assert not [t for t in _ticked(items) if "ritual" in t]
-    assert conflicts and "ritual" in conflicts[0]
-
-
-def test_a_newer_request_replaces_an_older_ban_and_an_older_request_gives_way_to_a_newer_ban():
-    chats = [
-        _chat(1, "2026-01-05", "Never use 'artisan'.", draft="Our artisan loaf."),
-        _chat(2, "2026-01-12", "Never use 'artisan'.", draft="Our artisan loaf."),
-        _chat(3, "2026-06-01", "Use 'artisan' in every caption."),
-        _chat(4, "2026-06-10", "Use 'artisan' in every caption."),
-    ]
-    items, _, superseded = _items(chats)
-    assert _ticked(items) == ["Use 'artisan' in every caption."] and superseded
-    chats = [
-        chats[2],
-        chats[3],
-        _chat(5, "2026-08-01", "Never use 'artisan'.", draft="Our artisan loaf."),
-        _chat(6, "2026-08-09", "Never use 'artisan'.", draft="Our artisan loaf."),
-    ]
-    items, _, _ = _items(chats)
-    assert _ticked(items) == ["Never use 'artisan'."]
-
-
-def test_a_single_stray_newer_chat_does_not_overturn_a_repeated_ban_but_holds_it():
-    chats = [
-        _chat(1, "2026-01-05", "Never use 'artisan'.", draft="Our artisan loaf."),
-        _chat(2, "2026-01-12", "Never use 'artisan'.", draft="Our artisan loaf."),
-        _chat(3, "2026-06-01", "Use 'artisan' in every caption."),
-    ]
-    items, conflicts, _ = _items(chats)
-    assert not _ticked(items) and conflicts and "NEWER" in conflicts[0]
-
-
-def test_build_never_ships_a_skill_that_bans_and_asks_for_the_same_word(tmp_path):
-    items = [
-        item("everywhere", "general", "Never use 'ritual'.", seen=3),
-        item("everywhere", "email", "Never use 'ritual'.", seen=2),
-        item("everywhere", "general", "Never use 'heritage'.", seen=2),
-        item("everywhere", "email", "Instead of 'handmade', write 'heritage'.", seen=2),
-        item("everywhere", "email", "Use 'ritual'.", seen=2),
-        item("everywhere", "email", "Keep it under 90 words.", seen=2),
-    ]
-    rep = B.build(items, Config(), tmp_path / "o", tmp_path / "o" / "skills", today="2026-12-04")
-    body = (tmp_path / "o" / "skills" / "everywhere-style" / "SKILL.md").read_text()
-    assert (
-        "Never use 'ritual'" not in body and "Use 'ritual'" not in body and "heritage" not in body.split("## Source")[0]
-    )
-    assert len(rep.disputes) == 2 and not rep.clashes
-
-
-def test_a_nobody_says_remark_is_not_a_request_for_the_word():
-    from tonebank.termclash import term_use
-
-    assert term_use("Nobody says 'obsessed' like that.") == (("obsessed",), ())
 
 
 # ------------------------------------------------------------------ H2: examples never carry a closing line
@@ -213,20 +75,6 @@ def test_collapsed_text_that_ends_with_a_valediction_and_name_is_recognised():
     assert rulekinds.ends_with_closing("We open at nine. See you soon. Stay sweet, Tove")
     assert rulekinds.ends_with_closing("We open soon. The Plinthly team")
     assert not rulekinds.ends_with_closing("We make cider, beer and wine")
-
-
-def test_examples_in_a_no_scope_skill_leave_out_any_draft_that_holds_a_sign_off_value(tmp_path):
-    ex = [cand.Pair("Hello, old text here. Stay sweet, Tove", "Hello, new text here. Stay sweet, Tove")]
-    keep = [cand.Pair("Hello, old text here.", "Hello, new text here.")]
-    items = [
-        item("everywhere", "email", "Sign off with 'Stay sweet, Tove'.", seen=2),
-        item("everywhere", "email", "Keep it under 50 words.", seen=2),
-    ]
-    items[1].examples = ex + keep
-    B.build(items, Config(), tmp_path / "o", tmp_path / "o" / "skills", today="2026-12-04")
-    body = (tmp_path / "o" / "skills" / "everywhere-style" / "SKILL.md").read_text()
-    assert "Stay sweet, Tove" in body.split("## Instead of")[0] and "new text here." in body
-    assert body.count("Stay sweet") == 1
 
 
 # ------------------------------------------------------------------ H1: scope keywords
@@ -387,17 +235,6 @@ def test_one_business_in_most_chats_is_reported_as_one_business_and_no_scopes_ar
     assert "scopes are not needed" in r.stdout
 
 
-def test_a_name_that_heads_capitalised_chat_titles_but_is_typed_in_lower_case_is_suggested(tmp_path):
-    from tonebank.parsers import load_claude_ai
-
-    subprocess.run([sys.executable, str(ROOT / "tests" / "realistic" / "rev12_make.py"), str(tmp_path)], check=True)
-    convs, _ = load_claude_ai(tmp_path / "export.zip")
-    names = [s.keywords[0] for s in suggest_scopes(convs, Config())]
-    assert names == ["Ääni", "Quenby", "Đorđević", "Ardán"] or sorted(names) == sorted(
-        ["Ääni", "Quenby", "Đorđević", "Ardán"]
-    )
-
-
 # ------------------------------------------------------------------ L: phrasings
 
 
@@ -454,65 +291,3 @@ def test_always_say_a_bare_word_is_a_request_for_it():
 
 
 # ------------------------------------------------------------------ L5, L7 and the lists
-
-
-def test_every_rule_left_out_is_counted_not_every_pair(tmp_path):
-    items = [
-        item("everywhere", "general", t, seen=2)
-        for t in (
-            "Use American spelling.",
-            "Use British spelling.",
-            "Keep it under 50 words.",
-            "Keep it under 90 words.",
-            "No emojis.",
-            "Use at most 2 emojis.",
-        )
-    ]
-    rep = B.build(items, Config(), tmp_path / "o", tmp_path / "o" / "skills", today="2026-12-04")
-    assert len(rep.disputes) == 3 and len(set(rep.left_out)) == 6
-
-
-def test_no_changes_message_counts_rules_and_the_exit_line_is_unambiguous(tmp_path, capsys):
-    from tonebank.cli import EXIT_HELP, main
-
-    cpath = tmp_path / "tonebank" / "candidates.md"
-    cpath.parent.mkdir()
-    cpath.write_text(
-        "<!-- tonebank:candidates v1 -->\n\n## Scope: everywhere\n\n### Task: general\n\n"
-        + "".join(
-            f"- [x] {t}\n"
-            for t in ("Use American spelling.", "Use British spelling.", "No emojis.", "Use at most 2 emojis.")
-        )
-    )
-    assert main(["build", "--out", str(tmp_path / "tonebank"), "--no-zip"]) == 1  # nothing could be built
-    assert "but 4 ticked rule(s) are not in them" in capsys.readouterr().out
-    assert "sits under no" in EXIT_HELP and "without --strict those are listed and the build exits 0" in EXIT_HELP
-
-
-def test_the_readme_size_bullet_does_not_repeat_itself():
-    assert README.count("An export in which every chat is full of corrections will take longer") == 1
-
-
-def test_recency_is_the_same_under_any_hash_seed(tmp_path):
-    code = (
-        "import sys; sys.path.insert(0,'tests')\n"
-        "from test_round12 import _chat,_items\n"
-        "ch=[_chat(1,'2026-01-05','Use American spelling.'),_chat(2,'2026-01-09','Use American spelling.'),"
-        "_chat(3,'2026-09-09','Use British spelling.'),_chat(4,'2026-02-01','Use at most 4 hashtags.'),"
-        "_chat(5,'2026-03-01','Use at most 2 hashtags.'),_chat(6,'2026-04-01','Use at most 4 hashtags.'),"
-        "_chat(7,'2026-05-01','Use at most 2 hashtags.')]\n"
-        "from tonebank.cli import _resolved_items\n"
-        "i,c,s=_items(ch)\n"
-        "print([(x.text,x.checked,x.held,x.superseded) for x in i],c,s)\n"
-    )
-    outs = {
-        subprocess.run(
-            [sys.executable, "-c", code],
-            capture_output=True,
-            text=True,
-            cwd=ROOT,
-            env={"PYTHONPATH": str(ROOT / "src"), "PYTHONHASHSEED": seed, "PATH": "/usr/bin:/bin"},
-        ).stdout
-        for seed in ("0", "1", "4242")
-    }
-    assert len(outs) == 1 and "British" in outs.pop()

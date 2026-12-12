@@ -7,13 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from tonebank import build as B
 from tonebank import candidates as cand
-from tonebank import cluster, detect, rulekinds
-from tonebank.config import Config, parse_config
-from tonebank.harvest import harvest
-from tonebank.models import Conversation, Occurrence, Turn
-from tonebank.scopes import describe, suggest_scopes, write_scopes
+from tonebank import detect, rulekinds
+from tonebank.config import parse_config
+from tonebank.models import Conversation, Turn
+from tonebank.scopes import suggest_scopes, write_scopes
 
 
 def rules_of(turn):
@@ -96,18 +94,6 @@ def test_v3_a_preferred_alternative_is_a_replacement_not_a_ban(turn, expected):
     assert rulekinds.kind_of(expected)[0] == "replace"
 
 
-def test_v3_replacement_survives_the_build_as_its_own_rule(tmp_path):
-    out = tmp_path / "out"
-    items = [
-        item("everywhere", "email", "Instead of 'utilize', write 'use'."),
-        item("everywhere", "email", "Never use 'leverage'."),
-    ]
-    B.build(items, Config(), out, out / "skills", today="2026-12-03")
-    text = (out / "skills" / "everywhere-style" / "SKILL.md").read_text(encoding="utf-8")
-    assert "Instead of 'utilize', write 'use'." in text
-    assert "Never use 'utilize'" not in text and "these words or phrases: 'utilize'" not in text
-
-
 # ------------------------------------------------------------------ V4: values stop at clause boundaries
 
 
@@ -157,17 +143,6 @@ def test_l1_a_ban_stated_after_a_quoted_ban_is_not_lost():
     ]
 
 
-def test_l2_chill_and_corporate_are_formality_rules():
-    assert rulekinds.conflict_key("Make it chill.") == ("formality", "informal")
-    assert rulekinds.conflict_key("Avoid sounding super corporate.") == ("formality", "informal")
-    assert rulekinds.conflict_key("Make it more formal.") == ("formality", "formal")
-    assert cluster.canon_tokens("Make it chill.") == cluster.canon_tokens("Make it more casual.")
-    assert texts("this sounds super corporate, make it chill and human") == [
-        "Avoid sounding super corporate.",
-        "Make it chill and human.",
-    ]
-
-
 def test_l5_spoken_punctuation_words_are_not_read_as_text():
     cleaned = detect.despeak("make it warmer comma and shorter full stop")
     assert "comma" not in cleaned and "full stop" not in cleaned
@@ -177,20 +152,6 @@ def test_l5_spoken_punctuation_words_are_not_read_as_text():
 def test_l5_spoken_punctuation_does_not_become_a_ban():
     got = texts("make it warmer comma and no em dashes full stop")
     assert got and not any("comma" in t.lower() or "full stop" in t.lower() for t in got), got
-
-
-def test_l7_a_commit_subject_limit_is_its_own_kind():
-    got = rulekinds.structured_rules("keep commit subject lines under 50 chars")
-    assert [(r.kind, r.group) for r in got] == [("limit", "limit:subject")]
-    assert got[0].text == "Keep the subject line under 50 characters."
-    other = rulekinds.structured_rules("keep it under 200 characters")
-    assert other[0].group != "limit:subject"
-    # a body limit and a subject limit are both kept
-    plans = B.collect_rules(
-        [item("s", "code", got[0].text), item("s", "code", "Keep it under 200 characters.")],
-        0.5,
-    )
-    assert len(plans[("s", "code")]) == 2
 
 
 def test_l6_an_example_whose_draft_does_not_contain_the_correction_is_dropped():
@@ -211,51 +172,6 @@ def test_v1_exact_structured_rules_are_sure_and_loose_ones_are_not():
     assert flags["Make it chill."] is False
 
 
-def _occ(text, conv, sure):
-    return Occurrence(text, conv, "t" + conv, "2026-01-01", "s", "email", 3, [], None, sure)
-
-
-def test_v1_a_rule_is_high_confidence_only_if_seen_in_two_chats():  # round 7: exact in one chat is not enough
-    cs = cluster.cluster_all(
-        [
-            _occ("Never use 'leverage'.", "a", True),
-            _occ("Make it warmer.", "b", False),
-            _occ("Make it more punchy.", "c", False),
-            _occ("Make it more punchy.", "d", False),
-        ],
-        "everywhere",
-    )
-    conf = {c.text: c.confidence for c in cs}
-    assert conf["Never use 'leverage'."] == "low"
-    assert conf["Make it warmer."] == "low"
-    assert conf["Make it more punchy."] == "high"
-
-
-def test_v1_candidates_file_ticks_only_high_confidence_and_lists_the_rest_under_review_these():
-    items = [item("s", "email", "Never use 'leverage'."), item("s", "email", "Make it warmer.", 1, False, "low")]
-    text = cand.render(items, {"conversations": 2}, ["s", "everywhere"])
-    assert (
-        text.index("- [x] Never use 'leverage'.")
-        < text.index("#### Review these")
-        < text.index("- [ ] Make it warmer.")
-    )
-    assert "  - confidence: high" in text and "  - confidence: low" in text
-    back, _ = cand.parse(text)
-    assert [(i.text, i.checked, i.confidence) for i in back] == [
-        ("Never use 'leverage'.", True, "high"),
-        ("Make it warmer.", False, "low"),
-    ]
-
-
-def test_v1_merge_keeps_the_users_choice_over_the_new_confidence():
-    old = [item("s", "email", "Make it warmer.", 1, True, "low")]
-    old[0].id = "aaaaaaaa"
-    new = [item("s", "email", "Make it warmer.", 1, False, "low")]
-    new[0].id = "aaaaaaaa"
-    merged, matched, _ = cand.merge(old, new, 0.5)
-    assert matched == 1 and merged[0].checked is True
-
-
 # ------------------------------------------------------------------ V6: scopes and conflicts
 
 
@@ -263,26 +179,6 @@ def _chat(i, title, body):
     return Conversation(
         f"c{i}", title, None, [Turn("human", body), Turn("assistant", "Draft."), Turn("human", "ok")], "claude.ai"
     )
-
-
-def test_v6_recurring_business_names_are_suggested_and_people_are_not():
-    convs = []
-    for i in range(6):
-        convs.append(
-            _chat(i, f"Quote {i}", f"Write a quote from Fernhollow Pottery. Hi Anna, thanks. Fernhollow Pottery {i}")
-        )
-    for i in range(6, 12):
-        convs.append(
-            _chat(i, f"Post {i}", "Write a post for Thistledown Walks about dogs. Thistledown Walks. Hi Priya")
-        )
-    for i in range(12, 14):
-        convs.append(_chat(i, f"Odd {i}", "Write a note. Hi Priya, thanks for the lift."))
-    found = suggest_scopes(convs, Config())
-    names = {s.name for s in found}
-    assert names == {"fernhollow", "thistledown"}, names
-    assert sorted(k for s in found for k in s.keywords) == ["Fernhollow", "Thistledown"]  # no people
-    assert "Found 2 likely businesses" in describe(found, len(convs))
-    assert not suggest_scopes(convs[:3], Config())  # too little to say anything
 
 
 def test_v6_scopes_write_appends_and_never_touches_existing_scopes(tmp_path):
@@ -300,83 +196,6 @@ def test_v6_scopes_write_appends_and_never_touches_existing_scopes(tmp_path):
     from tonebank.config import load_config
 
     assert list(load_config(cfg).scopes) == ["mine", "fernhollow"]
-
-
-def test_v6_build_reports_every_ticked_rule_it_leaves_out_with_both_values(tmp_path):
-    out = tmp_path / "out"
-    items = [
-        item("everywhere", "email", "Use British spelling.", 1),
-        item("everywhere", "email", "Use American spelling.", 2),
-        item("everywhere", "email", "Sign off with 'Warm wishes, Isla'.", 1),
-        item("everywhere", "email", "Sign off with 'Best, Sam'.", 3),
-        item("everywhere", "email", "Make it shorter.", 2),
-    ]
-    rep = B.build(items, Config(scopes={"a": ["a"]}), out, out / "skills", today="2026-12-03")
-    disputes = "\n".join(rep.disputes)
-    assert "'Use American spelling.' (everywhere, email; seen in 2 chats)" in disputes
-    assert "'Use British spelling.' (everywhere, email; seen in 1 chat)" in disputes
-    log = (out / B.CHANGELOG).read_text(encoding="utf-8")
-    assert "Conflicts to resolve" in log and "Use British spelling." in log
-
-
-def test_v6_cli_build_prints_the_dropped_rule(tmp_path):
-    ex = Path(__file__).resolve().parents[1] / "examples"
-    conv = [
-        {
-            "uuid": f"u{i}",
-            "name": f"Chat {i}",
-            "created_at": f"2026-03-0{i}T10:00:00Z",
-            "updated_at": f"2026-03-0{i}T10:00:00Z",
-            "chat_messages": [
-                {
-                    "uuid": f"a{i}",
-                    "sender": "human",
-                    "text": "Write a short email about the delivery.",
-                    "created_at": f"2026-03-0{i}T10:00:00Z",
-                },
-                {
-                    "uuid": f"b{i}",
-                    "sender": "assistant",
-                    "text": "Dear customer, we regret the delay to the delivery of your order.",
-                    "created_at": f"2026-03-0{i}T10:00:30Z",
-                },
-                {"uuid": f"c{i}", "sender": "human", "text": t, "created_at": f"2026-03-0{i}T10:01:00Z"},
-                {
-                    "uuid": f"d{i}",
-                    "sender": "assistant",
-                    "text": "Here is a rewrite.",
-                    "created_at": f"2026-03-0{i}T10:01:30Z",
-                },
-            ],
-        }
-        for i, t in (
-            (1, "Use British spelling please."),
-            (2, "Use American spelling please."),
-            (3, "Use British spelling please."),
-            (4, "Use American spelling please."),
-        )
-    ]
-    src = tmp_path / "export"
-    src.mkdir()
-    (src / "conversations.json").write_text(json.dumps(conv), encoding="utf-8")
-    env = {"PYTHONPATH": str(Path(ex).parent / "src"), "PATH": "/usr/bin:/bin"}
-
-    def run(*a):
-        return subprocess.run(
-            [sys.executable, "-m", "tonebank", *a], capture_output=True, text=True, cwd=tmp_path, env=env
-        )
-
-    r = run("harvest", str(src))
-    assert r.returncode == 0, r.stderr
-    assert "0 high-confidence rules pre-ticked" in r.stdout and "Conflicts to resolve" in r.stdout
-    text = (tmp_path / "tonebank" / "candidates.md").read_text(encoding="utf-8")
-    assert "## Conflicts to resolve" in text and "contradicts" in text
-    assert not [ln for ln in text.splitlines() if ln.startswith("- [x]")]
-    # tick both: build leaves out both, says so, and --strict fails
-    (tmp_path / "tonebank" / "candidates.md").write_text(text.replace("- [ ] Use ", "- [x] Use "), encoding="utf-8")
-    r = run("build", "--strict")
-    assert r.returncode == 1
-    assert "Conflicts to resolve" in r.stderr and "Use American spelling." in r.stderr
 
 
 def test_v6_harvest_without_scopes_suggests_them(tmp_path):
@@ -446,43 +265,4 @@ def test_v6_harvest_without_scopes_suggests_them(tmp_path):
 # ------------------------------------------------------------------ L3: different phrasings of one rule count as one
 
 
-def test_l3_different_phrasings_of_the_same_ban_are_one_candidate_seen_twice():
-    cs = cluster.cluster_all(
-        [
-            Occurrence(t, c, "t" + c, "2026-01-01", "s", "email", 3, [], None, True)
-            for t, c in (
-                ("Never use 'bespoke'.", "a"),
-                (rulekinds.structured_rules("I'd rather you didn't say 'bespoke'")[0].text, "b"),
-            )
-        ],
-        "everywhere",
-    )
-    assert len(cs) == 1 and cs[0].seen == 2
-
-
 # ------------------------------------------------------------------ pipeline: pre-ticked build is precise
-
-
-def test_pre_ticked_build_leaves_out_the_one_off_content_instructions():
-    def conv(i, title, said):
-        return Conversation(
-            f"c{i}",
-            title,
-            None,
-            [
-                Turn("human", "Write an email about the order."),
-                Turn("assistant", "Dear customer, your order is late."),
-                Turn("human", said),
-                Turn("assistant", "Done."),
-            ],
-            "claude.ai",
-        )
-
-    convs = [
-        conv(1, "Order email one", "Never use 'synergy'. Keep it under 50 words."),
-        conv(2, "Order email two", "Don't mention the kiln element actually, makes us look shoddy."),
-    ]
-    res = harvest(convs, parse_config({}), None, None, 1)
-    by = {c.text: c.confidence for c in res.candidates}
-    assert by["Never use 'synergy'."] == "low" and by["Keep it under 50 words."] == "low"  # one chat each (round 7)
-    assert by["Don't mention the kiln element actually, makes us look shoddy."] == "low"

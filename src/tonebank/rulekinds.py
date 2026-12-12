@@ -856,12 +856,14 @@ def _named_earlier(s: str, turn: str) -> list[str]:
     return []
 
 
-_BARE_NOT_WORD = re.compile(r"^(?:(?:and|also|ok|okay)\s+)*not\s+(?P<w>[A-Za-z][A-Za-z'-]{3,24})\s*[.!]*$", re.I)
+_BARE_NOT_WORD = re.compile(
+    r"^(?:(?:and|also|ok|okay)\s+)*(?:not|never)\s+(?P<w>[A-Za-z][A-Za-z'-]{3,24})\s*[.!]*$", re.I
+)
 
 
 def _bare_not_word(s: str, prev: str) -> list[Structured]:
     """ "Not rustic.": one word of the draft that the user rejects."""
-    m = _BARE_NOT_WORD.match(s)
+    m = _BARE_NOT_WORD.match(_REASON_TAIL.sub("", s).strip())
     if m is None or m.group("w").lower() in _AGAIN_SKIP_WORDS or not _in_text(m.group("w"), prev):
         return []
     return [Structured("ban", "", ban_rule(m.group("w")), m.group("w"), False)]
@@ -1346,6 +1348,13 @@ def _format(s: str) -> list[Structured]:
 
 
 _STYLE: list[tuple[re.Pattern[str], str, str]] = [
+    (
+        re.compile(
+            r"^(?:(?:please|and|also)\s+)*(?:use|keep|add)\s+(?:the\s+)?(?:serial|oxford)\s+comma\s*[.!]*$", re.I
+        ),
+        "Use the serial comma.",
+        "serial comma",
+    ),
     (
         re.compile(
             r"^(?:(?:use\s+)?(?:the\s+)?|in\s+(?:the\s+)?)imperative(?:\s+(?:mood|form|voice))?(?:\s+(?:in|for)\s+[\w ]{3,30})?\s*[.!]*$",

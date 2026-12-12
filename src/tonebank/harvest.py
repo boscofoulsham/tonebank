@@ -1,25 +1,43 @@
-"""Harvest pipeline: conversations in, ranked candidate rules out."""
+"""Harvest pipeline: conversations in, a history per topic and scope out.
+
+tonebank finds every rule-like statement, files it under its scope and topic, and lists each topic in time order with
+the date, the chat title and the user's own words. It does not decide which statement is current: that is for the
+person ticking candidates.md, or the coding agent helping them (see AGENTS.md or `tonebank guide`).
+"""
 
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
 from . import candidates as cand
-from .classify import _TASK_WORDS, assign_scope, classify_task, matching_scopes
-from .cluster import cluster_all
+from .classify import _TASK_WORDS, assign_scope, classify_task
 from .config import UNSCOPED, Config
-from .detect import MAX_TURN_CHARS, analyse, clean_turn, fallback_rule, rule_sentences, sentence_key, split_sentences
+from .detect import (
+    MAX_TURN_CHARS,
+    analyse,
+    clean_turn,
+    fallback_rule,
+    rule_sentences_at,
+    sentence_key,
+    split_sentences,
+)
 from .errors import UserError
-from .models import Candidate, Conversation, Occurrence, Pair
+from .models import Conversation, Pair, Statement
 from .parsers import parse_ts
 from .redact import compile_names, redact
-from .retract import Release, contested_by, one_off, take_back_cue
-from .rulekinds import QUOTE_RE, kind_of, structured_rules
-from .termclash import edges_of, term_key
-
-MAX_DRAFT_CHARS = 20_000  # of one accepted draft that is kept for the clash check
+from .releases import affirms, one_off, release_language, take_back_cue
+from .rulekinds import kind_of, structured_rules
+from .topics import (
+    TONE,
+    UNSORTED,
+    phrase_key,
+    phrase_topic,
+    topic_of_rule,
+    topic_of_sentence,
+)
 
 
 @dataclass
@@ -27,17 +45,19 @@ class HarvestResult:
     conversations: int = 0
     by_source: dict[str, int] = field(default_factory=dict)
     corrections: int = 0
-    rules: int = 0
     skipped_long: int = 0
     skipped_undated: int = 0
     skipped_scope: int = 0
     warnings: list[str] = field(default_factory=list)
-    candidates: list[Candidate] = field(default_factory=list)
-    drafts: dict[str, list[str]] = field(default_factory=dict)  # scope -> each accepted draft as a `term_key`
-    edges: dict[str, list[tuple[str, str]]] = field(default_factory=dict)  # scope -> (opening, closing) of each draft
-    retractions: list[str] = field(
-        default_factory=list
-    )  # lines for "Conflicts to resolve": rules a later chat may have taken back
+    statements: list[Statement] = field(default_factory=list)
+
+    @property
+    def rules(self) -> int:
+        return len(self.statements)
+
+    @property
+    def topics(self) -> int:
+        return len({(s.scope, s.topic) for s in self.statements})
 
     def stats(self) -> dict[str, int]:
         return {
@@ -46,8 +66,8 @@ class HarvestResult:
             "claude_code": self.by_source.get("claude-code", 0),
             "transcripts": self.by_source.get("transcript", 0),
             "corrections": self.corrections,
-            "rules": self.rules,
-            "candidates": len(self.candidates),
+            "statements": len(self.statements),
+            "topics": self.topics,
         }
 
 
@@ -59,9 +79,8 @@ def parse_since(value: str) -> datetime:
 
 
 def redact_rule(text: str, names) -> str:  # noqa: ANN001
-    """Redact a rule exactly like every other harvested text: emails, URLs, phone numbers, money-like
-    numbers and the names you list. A listed name inside a sign-off or banned phrase becomes [name], so
-    type the literal value into candidates.md yourself if you want it in the skill."""
+    """Redact a rule exactly like every other harvested text: emails, URLs, phone numbers, money-like numbers and
+    the names you list. A listed name inside a sign-off or banned phrase becomes [name]."""
     return redact(text, names)
 
 
@@ -92,13 +111,86 @@ def _limit_task(rule: str, turn_text: str, task: str) -> tuple[str, bool]:
     return task, False
 
 
+_LEAD_CLAUSE = re.compile(r"^(?:for|on|in|at|when|with)\s+[\w' -]{2,40}\.$", re.I)
+
+
+def _stray_clause(rule: str, quotes: list[str], rules: list[str], n: int) -> bool:
+    """ "For Snapboard captions, keep it under 40 words." also reads as the rule "For Snapboard captions.": the leading
+    clause of a sentence that has a rule of its own is not a rule."""
+    if not _LEAD_CLAUSE.match(rule):
+        return False
+    return any(m != n and quotes[m] == quotes[n] and structured_rules(rules[m]) for m in range(len(rules)))
+
+
+_SPLIT_RAW = re.compile(r"(?<=[.!?])\s+|\n+")
+
+
+def verbatim(raw: str, sentence: str) -> str:
+    """The user's own words for a statement: the shortest piece of the raw message (cut at sentence ends and line
+    breaks, never edited) that holds the sentence the rule was read from. When no such piece is found, the whole
+    message. The result is always an exact slice of `raw`."""
+    key = sentence_key(sentence)
+    if not key:
+        return raw.strip()
+    pieces = _piece_spans(raw)
+    best: str | None = None
+    for a in range(len(pieces)):  # one piece, then two or three neighbours (a clause that is split across a full stop)
+        for width in (1, 2, 3):
+            if a + width > len(pieces):
+                continue
+            span = raw[pieces[a][0] : pieces[a + width - 1][1]]
+            if key in sentence_key(span) or key in {sentence_key(x) for x in split_sentences(clean_turn(span))}:
+                if best is None or len(span) < len(best):
+                    best = span
+                break
+    return (best or raw).strip()
+
+
+def _piece_spans(raw: str) -> list[tuple[int, int]]:
+    spans: list[tuple[int, int]] = []
+    pos = 0
+    for m in _SPLIT_RAW.finditer(raw):
+        if raw[pos : m.start()].strip():
+            spans.append((pos, m.start()))
+        pos = m.end()
+    if raw[pos:].strip():
+        spans.append((pos, len(raw)))
+    return spans
+
+
+def _stamp(conv: Conversation, turn_index: int) -> datetime | None:
+    t = conv.turns[turn_index].ts or conv.created
+    if t is None:
+        return None
+    return t.astimezone(timezone.utc).replace(tzinfo=None) if t.tzinfo else t
+
+
+def _position(raw: str, sentence: str) -> int:
+    key = sentence_key(sentence)
+    for n, x in enumerate(split_sentences(clean_turn(raw))):
+        if key and key in sentence_key(x):
+            return n
+    return 0
+
+
+def _when(stamp: datetime | None, conv_no: int, turn: int, pos: int, n: int) -> tuple:
+    if stamp is None:
+        return (1, "", conv_no, turn, pos, n)
+    return (0, stamp.isoformat(), conv_no, turn, pos, n)
+
+
+def _sid(scope: str, topic: str, conv_id: str, turn: int, pos: int, rule: str) -> str:
+    return hashlib.sha1(f"{scope}|{topic}|{conv_id}|{turn}|{pos}|{rule}".encode()).hexdigest()[:8]
+
+
+MAX_MENTION_WORDS = 40
+
+
 def harvest(
     convs: list[Conversation],
     cfg: Config,
     since: datetime | None = None,
     scopes: list[str] | None = None,
-    min_seen: int = 1,
-    promote: bool = True,
 ) -> HarvestResult:
     res = HarvestResult()
     names = compile_names(cfg.redact_names)
@@ -106,11 +198,11 @@ def harvest(
         unknown = [s for s in scopes if s not in cfg.scope_order()]
         if unknown:
             raise UserError(f"--scope: unknown scope {', '.join(unknown)} (available: {', '.join(cfg.scope_order())})")
-    occurrences: list[Occurrence] = []
     seen_ids: set[str] = set()
-    chat_scopes: list[set[str]] = []
-    metas: list[tuple[Conversation, str, str, str, str, set[str]]] = []  # chat, title, date, scope, task, covered keys
-    releases: list[Release] = []  # every sentence that carries release-type language (see retract)
+    found: list[Statement] = []
+    pending: list[tuple[Statement, str, str]] = []  # mentions: (statement, sentence, the draft it answered)
+    covered_by_chat: list[tuple[Conversation, str, str, str, str, set[str], int]] = []
+    conv_no = 0
     for conv in convs:
         if conv.id in seen_ids:
             continue
@@ -125,194 +217,232 @@ def harvest(
         if scopes and scope not in scopes:
             res.skipped_scope += 1
             continue
+        conv_no += 1
         task = classify_task(conv)
-        chat_scopes.append(matching_scopes(conv, cfg))
         res.conversations += 1
         res.by_source[conv.source] = res.by_source.get(conv.source, 0) + 1
-        found, long_n = analyse(conv, cfg.threshold)
+        tcs, long_n = analyse(conv, cfg.threshold)
         res.skipped_long += long_n
-        mine = accepted_drafts(conv, {tc.index for tc in found})
-        if mine:
-            res.drafts.setdefault(scope, []).extend(term_key(redact(d[:MAX_DRAFT_CHARS], names)) for d in mine)
-            res.edges.setdefault(scope, []).extend(edges_of(redact(d[:MAX_DRAFT_CHARS], names)) for d in mine)
         title = redact(conv.title, names)
         date = conv.created.strftime("%Y-%m-%d") if conv.created else ""
-        releases += _release_sentences(conv, scope, date, names)
-        metas.append((conv, title, date, scope, task, {sentence_key(x) for tc in found for x in (tc.covered or [])}))
-        for tc in found:
+        covered: dict[int, set[str]] = {}  # turn -> keys of the sentences a rule was read from
+        for tc in tcs:
             res.corrections += 1
+            raw = conv.turns[tc.index].text
             sures = tc.sure or [False] * len(tc.rules)
             standing = tc.standing or [False] * len(tc.rules)
-            for r, tpair, sure, stand in zip(tc.rules, tc.pairs, sures, standing, strict=False):
-                res.rules += 1
-                pair = None
-                if tpair:
-                    pair = Pair(redact(tpair.before, names), redact(tpair.after, names))
-                own_task, named = _limit_task(r, conv.turns[tc.index].text, task)
+            sources = tc.sources or tc.rules
+            quotes = [verbatim(raw, x) for x in sources]
+            covered.setdefault(tc.index, set()).update(sentence_key(x) for x in (tc.covered or []))
+            for n, (r, tpair, sure, stand, src) in enumerate(
+                zip(tc.rules, tc.pairs, sures, standing, sources, strict=False)
+            ):
+                covered[tc.index].add(sentence_key(src))
+                pair = Pair(redact(tpair.before, names), redact(tpair.after, names)) if tpair else None
+                if _stray_clause(r, quotes, tc.rules, n):
+                    continue
+                own_task, _named = _limit_task(r, raw, task)
                 listed = stand and tc.cues[:1] in (["rules_list"], ["standing"])
-                occurrences.append(
-                    Occurrence(
-                        redact_rule(r, names),
-                        conv.id,
-                        title,
-                        date,
+                rule = redact(r, names)
+                topic = topic_of_rule(r)
+                pos = _position(raw, src)
+                found.append(
+                    Statement(
+                        _sid(scope, topic, conv.id, tc.index, pos, rule),
                         scope,
+                        topic,
                         "general" if listed else own_task,
-                        tc.score,
-                        tc.cues,
+                        rule,
+                        redact(verbatim(raw, src), names),
+                        date,
+                        title,
+                        conv.id,
+                        _when(_stamp(conv, tc.index), conv_no, tc.index, pos, n),
+                        "rule",
+                        bool(sure),
+                        bool(listed),
                         pair,
-                        sure,
-                        False,
-                        stand,
-                        named and not listed,
                     )
                 )
-    occurrences += _recurring_sentences(metas, names)
-    found_c = cluster_all(
-        occurrences,
-        cfg.default_scope,
-        cfg.similarity,
-        promote=promote,
-        linked=linked_scopes(chat_scopes),
-        drafts=res.drafts,
-        edges=res.edges,
-    )
-    res.candidates += [c for c in found_c if c.seen >= min_seen]
-    res.retractions = hold_contested(res.candidates, releases, cfg.default_scope)
+        covered_by_chat.append((conv, title, date, scope, task, covered, conv_no))
+        # sentences that talk about a topic in release-type words ("hashtags are your call now"): not rules, but
+        # they belong in the history of what they talk about
+        for i, t in enumerate(conv.turns):
+            if t.role != "human" or len(t.text) > MAX_TURN_CHARS:
+                continue
+            prev = conv.turns[i - 1].text[:3000] if i and conv.turns[i - 1].role == "assistant" else ""
+            sents = [" ".join(x.split()) for x in split_sentences(clean_turn(t.text))]
+            for text, k in _mention_spans(sents, i, covered.get(i, set())):
+                st = Statement(
+                    "",
+                    scope,
+                    UNSORTED,
+                    task,
+                    redact(text, names),
+                    redact(verbatim(t.text, text), names),
+                    date,
+                    title,
+                    conv.id,
+                    _when(_stamp(conv, i), conv_no, i, k, 0),
+                    "mention",
+                )
+                pending.append((st, text, prev))
+    # the recurrence guarantee: a rule-shaped sentence written in two or more chats always gets a place
+    found += _recurring(covered_by_chat, names)
+    phrases: dict[str, dict[str, str]] = {}  # scope -> key -> as written
+    for s in found:
+        for r in structured_rules(s.rule):
+            if r.kind in ("ban", "replace", "use", "lift"):
+                v = r.value.split(">")[0]
+                phrases.setdefault(s.scope, {}).setdefault(phrase_key(v), v)
+    for st, sent, prev in pending:
+        topic = topic_of_sentence(sent, phrases.get(st.scope, {}), prev)
+        if topic is None:
+            if not release_language(sent) and not (take_back_cue(sent) and st.when[3] == 0):
+                continue  # "still" or "stays" in a sentence that names no topic is not a statement about a rule
+            topic = UNSORTED
+        st.topic = topic
+        st.id = _sid(st.scope, topic, st.conv_id, st.when[3], st.when[4], st.rule)
+        found.append(st)
+    for st in found:  # a statement filed by its words only (a recurring sentence) is placed like a mention
+        if st.kind == "rule" and st.topic == TONE and not structured_rules(st.rule):
+            st.topic = topic_of_sentence(st.rule, phrases.get(st.scope, {})) or topic_of_rule(st.rule)
+    _finish(found)
     order = cfg.scope_order()
-    res.candidates.sort(
-        key=lambda c: (
-            cand.scope_rank(c.scope, order),
-            c.scope,
-            cand.task_rank(c.task),
-            -c.seen,
-            -c.occurrences,
-            c.text.lower(),
-        )
-    )
+    found.sort(key=lambda s: (cand.scope_rank(s.scope, order), s.scope, cand.topic_rank(s.topic), s.when, s.id))
+    res.statements = found
     return res
 
 
-def _release_sentences(conv: Conversation, scope: str, date: str, names) -> list[Release]:  # noqa: ANN001
-    """Every instruction sentence the user wrote, and windows of a sentence and the next one or two in the same message
-    ("Remember the word I banned? Use it whenever you like now."): `retract` holds a rule on any later sentence that
-    names it without restating it. The first message of a chat is mostly the task, which names its topic, so only
-    its sentences that carry release-type language count."""
-    out: list[Release] = []
-    for i, t in enumerate(conv.turns):
-        if t.role != "human" or len(t.text) > MAX_TURN_CHARS:
+def _can_mention(text: str, turn: int, covered: set[str]) -> bool:
+    """A sentence that is not a rule but talks about one in release-type words (or says that it still holds), and is
+    not about this draft only."""
+    if sentence_key(text) in covered or len(text.split()) > MAX_MENTION_WORDS or one_off(text):
+        return False
+    if turn == 0:  # the first message is the task: only a take-back cue counts there
+        return take_back_cue(text)
+    return release_language(text) or affirms(text)
+
+
+def _mention_spans(sents: list[str], turn: int, covered: set[str]) -> list[tuple[str, int]]:
+    """(text, position) of each statement of a turn that talks about a rule without stating one. A sentence that names
+    a topic, followed by a sentence that only says "it" or "them" ("About the exclamation marks. Use them when they
+    fit."), is one statement."""
+    out: list[tuple[str, int]] = []
+    used: set[int] = set()
+    for k in range(len(sents) - 1):
+        a, b = sents[k], sents[k + 1]
+        if k in used or sentence_key(a) in covered or sentence_key(b) in covered:
             continue
-        prev = conv.turns[i - 1].text[:3000] if i and conv.turns[i - 1].role == "assistant" else ""
-        sents = [" ".join(s.split()) for s in split_sentences(clean_turn(t.text))]
-        for k, sent in enumerate(sents):
-            if len(sent.split()) <= 40 and not one_off(sent) and (i > 0 or take_back_cue(sent)):
-                out.append(Release(conv.id, date, scope, redact(sent, names), prev=prev, first_message=i == 0))
-            for width in (2, 3):
-                if k + width > len(sents):
-                    continue
-                window = " ".join(sents[k : k + width])
-                trail = sents[k + 1 : k + width]
-                if len(window.split()) > 60 or one_off(window):
-                    continue
-                if i == 0:  # the task is the first sentence; a take-back is read from the sentences after it
-                    if k >= 1 and take_back_cue(window):
-                        out.append(Release(conv.id, date, scope, redact(window, names), prev=prev, first_message=True))
-                elif any(Release("", "", "", x).pronoun for x in trail) and not any(QUOTE_RE.search(x) for x in trail):
-                    out.append(
-                        Release(conv.id, date, scope, redact(window, names), prev=prev, lead=redact(sents[k], names))
-                    )
-    return out
-
-
-def hold_contested(candidates: list[Candidate], releases: list[Release], default_scope: str) -> list[str]:
-    """Fail closed (see `retract`): a rule whose term a later sentence mentions with release-type language is never
-    pre-ticked. It is marked `contested` and a line for "Conflicts to resolve" says which sentence, and when."""
-    lines: list[str] = []
-    for c in candidates:
-        if c.scope == UNSCOPED or not releases:
+        if (
+            topic_of_sentence(a, {}) is not None
+            and topic_of_sentence(b, {}) is None
+            and _PRONOUN_ONLY.search(b)
+            and _can_mention(f"{a} {b}", turn, covered)
+            and not (turn == 0 and k == 0)
+        ):
+            out.append((f"{a} {b}", k))
+            used |= {k, k + 1}
+    for k, sent in enumerate(sents):
+        if k in used or (turn == 0 and k == 0) or not _can_mention(sent, turn, covered):
             continue
-        mine = [
-            r
-            for r in releases
-            if c.scope in (r.scope, default_scope) or r.scope in (default_scope, UNSCOPED) or bool(c.promoted)
-        ]
-        hits = contested_by(c.text, c.first, c.last, mine)
-        if not hits:
-            continue
-        hit = max(hits, key=lambda r: r.date)
-        more = f" (+{len(hits) - 1} more)" if len(hits) > 1 else ""
-        seen = f"seen in {c.seen} conversation{'s' if c.seen != 1 else ''}"
-        when = f", {c.first if c.first == c.last else c.first + ' to ' + c.last}" if c.last else ""
-        c.contested = f'"{hit.text}" ({hit.date or "undated"})'
-        c.confidence = "low"
-        lines.append(
-            f"'{c.text}' ({c.scope}, {c.task}; {seen}{when}) may have been taken back by {c.contested}{more}; "
-            "left unticked: tick it only if the rule still stands"
-        )
-    return lines
+        if (
+            k > 0
+            and topic_of_sentence(sent, {}) is None
+            and _PRONOUN_ONLY.search(sent)
+            and sentence_key(sents[k - 1]) not in covered
+            and (k - 1) not in used
+            and not _can_mention(sents[k - 1], turn, covered)
+        ):
+            sent = f"{sents[k - 1]} {sent}"  # "Remember the word I banned in February? It can come back now."
+        out.append((sent, k))
+    return sorted(out, key=lambda p: p[1])
 
 
-def accepted_drafts(conv: Conversation, corrected: set[int]) -> list[str]:
-    """The text of every assistant turn the user did not correct next: the drafts that were kept, in full."""
-    return [t.text for j, t in enumerate(conv.turns) if t.role == "assistant" and t.text and (j + 1) not in corrected]
+_PRONOUN_ONLY = re.compile(r"\b(?:it|them|that|those|these)\b", re.I)
 
 
-def _recurring_sentences(metas, names) -> list[Occurrence]:  # noqa: ANN001
-    """The recurrence guarantee: a rule-shaped sentence (see detect.rule_sentences) that the user wrote in two or
-    more chats always reaches `candidates.md`, even when no rule shape read it. These are marked low confidence
-    (never pre-ticked) and carry the sentence as written."""
-    sentences: list[dict[str, str]] = []  # per chat: key -> sentence
-    chats: dict[str, set[int]] = {}
+def _recurring(metas, names) -> list[Statement]:  # noqa: ANN001
+    """The recurrence guarantee: a rule-shaped sentence (see detect.rule_sentences_at) that the user wrote in two or
+    more chats always lands in a history, even when no rule shape read it."""
+    per_chat: list[dict[str, tuple[int, str]]] = []
+    where: dict[str, set[int]] = {}
     for n, (conv, *_rest) in enumerate(metas):
-        mine: dict[str, str] = {}
-        for x in rule_sentences(conv):
-            mine.setdefault(sentence_key(x), x)
-        sentences.append(mine)
+        mine: dict[str, tuple[int, str]] = {}
+        for turn, x in rule_sentences_at(conv):
+            mine.setdefault(sentence_key(x), (turn, x))
+        per_chat.append(mine)
         for k in mine:
-            chats.setdefault(k, set()).add(n)
-    out: list[Occurrence] = []
-    for k, where in chats.items():
-        if len(where) < 2 or not k:
+            where.setdefault(k, set()).add(n)
+    out: list[Statement] = []
+    for k, chats in where.items():
+        if len(chats) < 2 or not k:
             continue
-        for n in sorted(where):
-            conv, title, date, scope, task, covered = metas[n]
-            if k in covered:
+        for n in sorted(chats):
+            conv, title, date, scope, task, covered, conv_no = metas[n]
+            turn, x = per_chat[n][k]
+            if any(k in keys for keys in covered.values()):
                 continue
+            pos = _position(conv.turns[turn].text, x)
+            rule = redact(fallback_rule(x), names)
+            if _LEAD_CLAUSE.match(rule):
+                continue  # the leading clause of a longer sentence ("For Snapboard captions, ...")
             out.append(
-                Occurrence(
-                    redact_rule(fallback_rule(sentences[n][k]), names),
-                    conv.id,
-                    title,
-                    date,
+                Statement(
+                    _sid(scope, TONE, conv.id, turn, pos, rule),
                     scope,
+                    TONE,
                     task,
-                    0,
-                    [],
-                    None,
-                    False,
-                    True,
+                    rule,
+                    redact(verbatim(conv.turns[turn].text, x), names),
+                    date,
+                    title,
+                    conv.id,
+                    _when(_stamp(conv, turn), conv_no, turn, pos, 1),
                 )
             )
     return out
 
 
-LINK_SHARE = 0.25  # scopes whose chats overlap by this share of the smaller one's chats may be one business
+def _relabel_phrases(statements: list[Statement]) -> None:
+    """A phrase topic is headed by the phrase as the user first wrote it (`time-honoured`), whatever the other
+    statements of the topic spell (`time honoured`)."""
+    shown: dict[tuple[str, str], str] = {}
+    for s in sorted(statements, key=lambda s: s.when):
+        if s.topic.startswith("phrase '") and s.kind == "rule":
+            for r in structured_rules(s.rule):
+                if r.kind in ("ban", "replace", "use", "lift", "opener"):
+                    v = r.value.partition(":")[2] if r.kind == "opener" else r.value.split(">")[0]
+                    if phrase_topic(v) == s.topic:
+                        shown.setdefault((s.scope, s.topic), v.strip().lower())
+    for s in statements:
+        if (s.scope, s.topic) in shown:
+            s.topic = f"phrase '{shown[(s.scope, s.topic)]}'"
 
 
-def linked_scopes(chat_scopes: list[set[str]]) -> list[frozenset[str]]:
-    """Pairs of scopes that co-occur: at least two chats name both, and they are at least a quarter of the chats of
-    the scope with fewer. A product and its company split in two scopes look like this; a rule both of them state
-    says nothing about other businesses."""
-    counts: dict[str, int] = {}
-    both: dict[frozenset[str], int] = {}
-    for sc in chat_scopes:
-        for a in sc:
-            counts[a] = counts.get(a, 0) + 1
-        for a in sc:
-            for b in sc:
-                if a < b:
-                    both[frozenset((a, b))] = both.get(frozenset((a, b)), 0) + 1
-    return [pair for pair, n in both.items() if n >= 2 and n / min(counts[x] for x in pair) >= LINK_SHARE]
+def _finish(statements: list[Statement]) -> None:
+    """Recurrence counts, and the one case in which tonebank pre-ticks: a topic whose whole history is one rule."""
+    _relabel_phrases(statements)
+    chats: dict[tuple[str, str, str], set[str]] = {}
+    keys: dict[tuple[str, str], set[str]] = {}
+    for s in statements:
+        k = sentence_key(s.rule)
+        chats.setdefault((s.scope, s.topic, k), set()).add(s.conv_id)
+        keys.setdefault((s.scope, s.topic), set()).add(k)
+    for s in statements:
+        s.id = _sid(s.scope, s.topic, s.conv_id, s.when[3], s.when[4], s.rule)
+        s.recurrence = len(chats[(s.scope, s.topic, sentence_key(s.rule))])
+    for (scope, topic), ks in keys.items():
+        mine = [s for s in statements if s.scope == scope and s.topic == topic]
+        if (
+            scope != UNSCOPED
+            and len(ks) == 1
+            and all(s.kind == "rule" for s in mine)
+            and (mine[0].recurrence >= 2 or any(s.listed for s in mine))
+            and any(s.sure for s in mine)
+        ):
+            for s in mine:
+                s.checked = True
 
 
 def today() -> str:
