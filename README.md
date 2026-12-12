@@ -1,10 +1,10 @@
 # tonebank
 
-Turn the corrections you keep giving Claude ("shorter", "less formal", "never say 'I hope this finds you well'") into a reusable skill that every chat and agent can use. It reads your claude.ai data export and your Claude Code sessions, you review the candidates, and it writes `SKILL.md` files, plus a ready-to-upload zip of each one for claude.ai. It runs entirely on your machine.
+Collect the tone and style corrections you keep giving Claude ("shorter", "less formal", "never say 'I hope this finds you well'"), keep the whole history of each topic in order, and turn the statements that are still true into a skill that every chat and agent can use. It reads your claude.ai data export and your Claude Code sessions, writes `candidates.md`, you (or a coding agent) tick what applies today, and `build` writes `SKILL.md` files plus a ready-to-upload zip of each one for claude.ai. It runs entirely on your machine.
 
 ## Why
 
-I kept spending an hour in one chat getting email tone right, then opening a fresh chat and watching the same mistakes come back. The corrections were already sitting in my chat history, so this tool collects them, ranks the ones I repeat across chats, and lets me promote the good ones into a skill. Other people have asked for the same loop for coding agents:
+I kept spending an hour in one chat getting email tone right, then opening a fresh chat and watching the same mistakes come back. The corrections were already sitting in my chat history, so this tool collects them, files them by topic with the full history of what I said and when, and lets me (or an agent) pick the ones that are in force today and build a skill from them. Other people have asked for the same loop for coding agents:
 
 - [anthropics/claude-code#23075](https://github.com/anthropics/claude-code/issues/23075), "Self-Improving Instructions - Auto-suggest CLAUDE.md updates": asks for suggestions when the user corrects Claude or the same question recurs, with the user approving each change.
 - [anthropics/claude-code#44506](https://github.com/anthropics/claude-code/issues/44506), "Claude Code makes unauthorized layout changes and doesn't learn from corrections": a user repeating the same correction in one session.
@@ -14,91 +14,101 @@ Those are about code. tonebank is aimed at writing style, and at claude.ai web c
 
 ## Real output
 
-This is `tonebank demo`, copied from a real run against the invented data in `examples/` (two made-up businesses, a bakery and a bike-repair shop). The demo builds only the rules `harvest` pre-ticked, with no edits from me: on this small data that is the rules said in two or more chats. It trims its own long output and marks the cuts `...`.
+This is the whole of `tonebank demo`, copied from a real run against the invented data in `examples/` (two made-up businesses, a bakery and a bike-repair shop). The demo builds only what `harvest` pre-ticked, with no edits from me. It prints the first lines of `candidates.md` and one topic history (the longest, `length`), and trims its own long skill text with `...`.
 
 ```text
 Read 13 conversations (12 claude.ai, 1 Claude Code).
-Found 16 correcting turns, 30 rule sentences, grouped into 14 candidate rules.
-6 high-confidence rules pre-ticked; 8 to review.
-Demo only: no edits made, so only the pre-ticked (high-confidence) rules are built.
+Found 30 rule-like statements, filed under 14 topics. Each topic lists them oldest first; nothing is merged or dropped.
+9 statements ticked already (topics whose whole history is one rule said in two or more chats); read the other topics and tick the ones that apply now.
+1 statement is in the unscoped section, unticked: add the missing business's keyword to tonebank.toml and harvest again.
+Demo only: no edits made, so only the pre-ticked rules are built.
 
 == tonebank-demo/candidates.md (excerpt) ==
 # tonebank candidates
 
-<!-- tonebank:candidates v1 -->
-<!-- tonebank:harvest conversations=13 claude_ai=12 claude_code=1 transcripts=0 corrections=16 rules=30 candidates=14 -->
+<!-- tonebank:candidates v2 -->
+<!-- tonebank:harvest conversations=13 claude_ai=12 claude_code=1 transcripts=0 corrections=16 statements=30 topics=14 -->
 
-Rules marked high confidence are ticked already: the same value in two or more chats, or from a rules list
-you wrote ("my rules:", "always ... from now on"). A rule said once is under "Review these", unticked: tick
-the ones you want. Edit the wording freely.
-Delete rules you do not want. Add your own as `- [x] Your rule.` under a `### Task:` heading, or directly
-under a `## Scope:` heading for a rule that covers every kind of writing in that scope.
-Then run `tonebank build`. Nothing is written into skills until you do.
+Every rule-like statement you made, by scope and topic, oldest first. tonebank does not decide which one is
+current: you do (or the coding agent helping you: `tonebank guide`). Tick `- [x]` the statements that should be
+in your skill now. A later statement can change, narrow or take back an earlier one, so read each topic from
+top to bottom. Ticked already: a topic whose whole history is one rule said in two or more chats.
+`quote` is your own wording; `seen` is how many chats state the same rule. You can edit the rule text, delete
+lines, or add your own as `- [x] Your rule.` under a `### Topic:` heading. Then run `tonebank build`.
 
-...
-#### Review these
-
-- [ ] Avoid sounding like AI. <!-- id:7a833aac -->
-  - seen in 1 conversation (1 correction)
-  - dates: 2026-03-09
-  - confidence: low
-  - sources: "Christmas order email to regulars" (2026-03-09)
-...
-## Scope: everywhere
-
-### Task: email
-
-- [x] Avoid being too formal. <!-- id:52fa33db -->
-  - seen in 5 conversations (6 corrections)
-  - dates: 2026-02-03 to 2026-07-14
-  - confidence: high
-  - promoted from: bakery, bike-shop
-  - sources: "[name] Cafe bread order reply" (2026-02-03); "Quote email for [name]" (2026-02-24); "Christmas order email to regulars" (2026-03-09); "Late cake apology email" (2026-04-21); "Booking confirmation email" (2026-07-14)
-- [x] Never use 'I hope this finds you well'. <!-- id:3878eeab -->
-  - seen in 5 conversations (5 corrections)
-  - dates: 2026-02-03 to 2026-05-05
-  - confidence: high
-  - promoted from: bakery, bike-shop
-  - sources: "[name] Cafe bread order reply" (2026-02-03); "Flour supplier delay email" (2026-02-17); "Quote email for [name]" (2026-02-24); "Christmas order email to regulars" (2026-03-09); "Review response email" (2026-05-05)
+## Scope: bakery
 
 ...
+### Topic: length
 
-== tonebank build: wrote 8 files ==
+- [ ] Make it shorter. <!-- id:d9f91196 -->
+  - date: 2026-02-24
+  - chat: "Quote email for [name]"
+  - quote: "Shorter."
+  - seen: 2 chats state this rule
+  - writing: email
+  - instead of: Dear Mr [name], I hope this finds you well. Further to your enquiry, please find below our quotation for the full service of your bicycle. The total cost will be [amount]. Please do not hesitate to...
+  - write: Hi Mr [name], A full service for your bike is [amount]. Want me to book you in?
+- [ ] Make it shorter. <!-- id:55edaa4a -->
+  - date: 2026-03-30
+  - chat: "Parts delay email"
+  - quote: "Shorter please."
+  - seen: 2 chats state this rule
+  - writing: email
+  - instead of: Dear customer, We regret to inform you that the chainring for your bicycle has been delayed by approximately one week due to supplier issues. We apologise for any inconvenience this may cause!
+  - write: Hi, The chainring for your bike is a week late. I'll message you the day it arrives.
+- [ ] Avoid being too long. <!-- id:f689bf0e -->
+  - date: 2026-07-14
+  - chat: "Booking confirmation email"
+  - quote: "Too long."
+  - seen: 1 chat states this rule
+  - writing: email
+...
+
+== tonebank build: wrote 6 files ==
   tonebank-demo/skills/bakery-style/SKILL.md
   tonebank-demo/zips/bakery-style.zip
   tonebank-demo/skills/bike-shop-style/SKILL.md
   tonebank-demo/zips/bike-shop-style.zip
-  tonebank-demo/skills/everywhere-style/SKILL.md
-  tonebank-demo/zips/everywhere-style.zip
   tonebank-demo/STYLE.md
   tonebank-demo/BUILD-CHANGELOG.md
 
-== tonebank-demo/skills/everywhere-style/SKILL.md ==
+== tonebank-demo/skills/bakery-style/SKILL.md ==
 ---
-name: everywhere-style
-description: "Style rules learned from the user's own corrections. Use when writing emails or other text, for any business or topic."
+name: bakery-style
+description: "Style rules for bakery, learned from the user's own corrections. Use when writing social posts or other text for bakery (mentions: Crumb & Co, bakery, sourdough)."
 ---
-<!-- generated by tonebank 0.1.0; sha256=716f57fae54eb8deead94ffb6b82c467f507de254342755e5717b317648d7d4a; edit candidates.md and run `tonebank build` rather than editing this file -->
+<!-- generated by tonebank 0.1.0; sha256=92ea916519cd8c20bf926251d4b3f56d660b6d2b5e08f3bf1dfbb3d067136670; edit candidates.md and run `tonebank build` rather than editing this file -->
 
-# Style: everywhere
+# Style: bakery
 
 These rules come from corrections the user made again and again. Apply every rule in every draft, without announcing that you are doing so. A section named after a kind of writing applies only to that kind of writing.
 
 ## Rules
 
-1. Make it shorter.
-2. Never use 'I hope this finds you well'.
+1. Never use 'I hope this finds you well'.
 
-## Email rules
+## Social post rules
 
-1. Avoid being too formal.
+1. No hashtags.
+
+## Instead of / Write
+
+- Instead of: Dear Ms [name], I hope this finds you well. Thank you for your enquiry regarding a weekly standing order. We would be delighted to supply forty sourdough loaves each week and would welcome the...
+  Write: Hi [name], Thanks for getting in touch. Forty sourdough loaves a week works for us. Shall we say Tuesday and Friday deliveries?
+- Instead of: Dear [name] Mills team, I hope this finds you well. I am writing to bring to your attention that our scheduled flour delivery has not yet arrived. This is now three days overdue, and it is...
+  Write: Hello, Our flour delivery is three days late. Can you give me a firm delivery date today?
+- Instead of: Introducing our NEW seeded sourdough!!! 🍞✨ Baked fresh every morning, it's the loaf you've been waiting for. Don't miss out, order now! #sourdough #bakery #freshbread
+  Write: New this week: a seeded sourdough with a crisp crust and a soft, nutty crumb. Baked each morning at Crumb & Co.
+- Instead of: Treat yourself this Saturday!!! Our irresistible pastries are baked fresh and going FAST. Grab yours before they're gone! #pastries #crumbandco
+  Write: Saturday pastries are out of the oven at 8am. Cinnamon buns, almond croissants and a few cardamom knots.
 
 ## Source note
 
-Built by tonebank 0.1.0 from 3 accepted rules. This note is counts only: conversations in which each rule was corrected, in rule order: 5, 5, 5.
+Built by tonebank 0.1.0 from 2 accepted rules. This note is counts only: conversations in which each rule was corrected, in rule order: 3, 2. The examples above are redacted excerpts from your own chats. Redaction is pattern-based and misses names you did not list, so read them before you share this skill.
 
-== tonebank-demo/zips/everywhere-style.zip (upload it at claude.ai: Customize > Skills) ==
-  everywhere-style/SKILL.md
+== tonebank-demo/zips/bakery-style.zip (upload it at claude.ai: Customize > Skills) ==
+  bakery-style/SKILL.md
 
 Note: the bundled Claude Code session contains one deliberately malformed line; it is skipped.
 ```
@@ -114,38 +124,74 @@ uvx tonebank demo
 # 2. Export your chats from claude.ai (Settings > Privacy > Export data).
 #    Do you run more than one business, brand or client? Then tell tonebank which chats belong to which first:
 uvx tonebank scopes ~/Downloads/your-export.zip --write      # finds recurring business names, writes tonebank.toml
-#    (it prints "Wrote N scope(s) to tonebank.toml. Check the keywords, then run `tonebank harvest`."; read
-#    tonebank.toml first: it is a guess from capitalised names, and you can edit the keywords)
 
-# 3. Harvest. Add --claude-code to include ~/.claude/projects (if that folder does not exist you get a warning
-#    and the export is still read)
+# 3. Harvest. Add --claude-code to include ~/.claude/projects
 uvx tonebank harvest ~/Downloads/your-export.zip --claude-code
 
-# 4. Open tonebank/candidates.md. Rules you gave in two or more chats (or in a rules list) are already ticked; the
-#    rest are listed unticked under "Review these". Untick what is wrong, tick what you want, edit wording.
+# 4. Open tonebank/candidates.md and tick the statements that apply now (or ask your coding agent: it reads
+#    AGENTS.md, which `uvx tonebank guide` prints)
 # 5. Build the skills straight into Claude Code's personal skills folder
 uvx tonebank build --skills-dir ~/.claude/skills
 ```
 
-**What "pre-ticked" means.** Each candidate is marked high or low confidence, and only high is ticked for you. There are exactly two ways to be high: the same rule, with the same value after normalising case, quotes, spoken punctuation and filler, appears in **two or more chats**, or you stated it as a **standing rule**: in a rules list ("my rules:" with bullets, or "rules:" followed by a list on one line), or as a standing change ("from now on", "going forward", "no longer", "switched to", "always ..."; the same wording for a change of person, `it's we from now on, not I`). A rule that a chat gives for one reason only ("this one's for the newsletter", "just for this client") is a one-off and is never ticked. A rule said in one chat is listed under "Review these", unticked, however exact it is (`Never use 'leverage'.`, `Keep it under 50 words.`): one chat cannot tell a habit from a one-off. A one-off or negated limit ("this time", "for this one only") is never a rule and never counts as a second chat. Two chats that give different values (50 words, 80 words) do not support each other. Running `build` without editing therefore gives a short skill whose rules you repeated; the cost is recall, measured below: on the reviewer's review-7 export the most a no-edit build can contain is 35 of 52 rules (67.3%), because 17 were said once outside a rules list, and it contains all 35. The line `harvest` prints ("N high-confidence rules pre-ticked") is the number of ticked boxes in `candidates.md`: a repeated rule in the `unscoped` section is never ticked, so it is reported on its own line, with a reminder to add the missing business's keyword.
+## What `candidates.md` is
 
-**More than one business.** Without `[scopes.<name>]` in `tonebank.toml`, every chat lands in one `everywhere` skill, so two businesses that disagree (British against American spelling, two sign-offs, `No emojis.` against `Use at most 2 emojis.`, two word limits, more formal against less formal, two greetings, two limits on `!`, `I` against `we`) put contradicting rules in one skill. tonebank keeps neither: `harvest` ticks neither of two contradicting pre-ticked rules and lists both, with the chats they came from, under `## Conflicts to resolve` at the top of `candidates.md`; if both are ticked, `build` leaves both out of the skill, prints them under `Conflicts to resolve`, records them in `BUILD-CHANGELOG.md`, and `--strict` exits `1`. The check reads a whole skill: every task section of one scope together, because a general rule applies to every task (with `--split-by-task` a task rule is checked against general rules and its own task only). It covers the kinds of rule listed under Promotion below; two free-text tone rules that disagree in other words are not compared. When `harvest` sees recurring business names and no scopes, it prints a hint like this (names, counts and the source path cut with `...`):
+For each scope (one business or client) and each topic, `harvest` writes **every rule-like statement you made, oldest first**. Topics are things like greeting, sign-off, length, sentence length, subject lines, paragraphs, bullets, formality, person (I or we), spelling, emojis, hashtags, exclamation marks, formatting, one topic for each banned or requested phrase, tone and wording, and `unsorted`. Each statement is one line with its own checkbox, the date and title of the chat, your exact words (`quote`), and `seen`, the number of chats that state the same rule:
 
 ```text
-Found 4 likely businesses in 51 chats: ... Add them to tonebank.toml with `tonebank scopes ... --write`, then harvest again, so each business gets its own skill. If you are a freelancer and your rules are the same for every client, one skill is fine and you can skip this.
+### Topic: greeting
+
+- [ ] Open with 'Hello hive friends'. <!-- id:d4913d6f -->
+  - date: 2026-01-06
+  - chat: "Honey order email"
+  - quote: "Open with 'Hello hive friends'."
+  - seen: 2 chats state this rule
+- [ ] From now on open with 'Buzz buzz, friends'. <!-- id:2d062669 -->
+  - date: 2026-04-14
+  - chat: "Swarm notice email"
+  - quote: "From now on open with 'Buzz buzz, friends'."
+  - seen: 1 chat states this rule
 ```
 
-**Rules that change over time.** Contradictions are looked for among all the candidates of a scope (the no-scope skill counts as one), ticked or not, on every axis above and also a ban against a request for the same word. **One policy for a newer rule:** a rule is newer when its first chat is dated after the last chat of the other, and a newer rule replaces an older one only if it is stated as a standing change ("from now on", "going forward", "always", "switched to", "no longer", "instead of ... now") or is supported by two or more chats, all later than the last chat of the older rule. This holds for every axis, for a ban against a request for a word, and for an opener or closing against the greeting or sign-off it bans (`Never open with 'Hi'.` against `Open with 'Hi'.`, `Never sign off with 'Cheers'.` against `Sign off with 'Cheers'.`). `harvest` then ticks the newer rule (marked `replaces:`), lists the older one under `## Superseded by newer rules` as `superseded on <date> by ...`, and never ticks it. One later mention without standing wording could be a one-off, so it never replaces a rule and is never ticked: both go under `## Conflicts to resolve`, each with its dates and the side that was mentioned last marked `NEWER` (when the order is unclear, because the chats are interleaved, this is only the side with the latest mention, not a finding that it replaced the other), and each conflict is listed once. The same happens when the order is not clear (the two values are used in interleaved chats, or a chat has no date). A rule taken back is a change on the same axis: `I no longer mind 'raw'`, `we no longer avoid 'raw'`, `you can use 'raw' again`, `feel free to use 'raw'`, `stop avoiding 'raw'`, `drop the rule about 'raw'`, `'raw' is fine now`, `raw is allowed again`, `happy for you to use 'raw'`, `go ahead and use 'raw'` retire the ban on `raw` (a standing change, so one mention is enough), `no word limit any more`, `emojis are fine now`, `go ahead and use emojis` or `you can go over the word limit now` hold the limit or format rule under "Conflicts to resolve" for you to decide (see the next paragraph), and none of them ever counts as another chat for the rule it lifts. The taking-back itself is never built. A one-off reason (`on this one`, `for this piece`, `for this client`) is never counted as support for a rule or for a change. A ban on a word clashes with a sign-off or greeting only when the whole word is in it (`Buzz soon` does not clash with a ban on `buzzing`). Word, hashtag and emoji limits are compared only within one kind of writing: `Keep emails under 60 words.` and `Keep captions under 25 words.` are both built, one under `## Email rules` and one under `## Social post rules`. Examples that show a greeting or sign-off a newer rule retired are left out of the skill. `build` never ships both sides: if both are ticked it applies the same rule (newer wins, otherwise both are left out and listed), and it checks the whole skill for a word that is both banned and required, so a build with no edits cannot ban and require the same word. A pair is held only if both rules would otherwise be built, or if the unbuilt one is newer than the built one.
+tonebank never merges two statements, never drops one, and never judges one current or retracted. A later statement that contradicts, narrows or takes back an earlier one is in the same topic, after it. Sentences that talk about an earlier rule without being a rule ("that's fine again", "still no emojis") are kept too, marked `kind: mention`.
 
-**A rule that a later instruction names without restating it is held (it fails closed).** People take rules back in more ways than any list covers, so tonebank does not read the wordings; it reads what a later sentence is. After a rule is first stated, every later instruction sentence you wrote (not the first message of a chat, which is the task) is checked. If it names the rule's term (a banned phrase) or its axis (what a limit counts, `No emojis.`, `No exclamation marks.`, formality, spelling, person), the rule keeps its tick only if the sentence is one of these: a plain prohibition that starts with `never`, `don't`, `no`, `stop` or `avoid` (`Still no 'raw', that hasn't changed`), a short refusal about the phrase (`'raw' is still banned`, `backers not supporters`), a complaint about the limited thing (`too many emojis`), a rule on the same axis (a restatement, or a newer value that `recency` weighs), a sentence about another limit or a list of bans, or a one-off that names the draft (`this time`, `here`, `this one`). Any other sentence, whatever its wording, holds the rule: not ticked, not built, listed under `## Conflicts to resolve` in its own sub-section with the sentence and its date. A clear retirement of a banned word (`you can use 'raw' again`) still supersedes it as above; for a limit or a format it is held instead. The release-type word list (`no longer`, `any more`, `over`, `lifted`, `fine`, `allowed`, `go ahead`, ...) now only makes a sentence less likely to count as a reaffirmation; safety no longer depends on it. The cost is that correct rules are held when a later sentence names them without restating them: on the frozen sets between none and eight percent of the pre-ticked rules, and the pre-ticked recall figures in the tables are lower by that amount. A rule that two chats repeat in the sentences that the net reads as plain restatements stays ticked. The net is tested on 36 wordings of taking back a ban and 25 for the emoji, exclamation, hashtag and word-limit rules (`tests/test_round16.py`), and on 60 generic take-backs that name an axis ("Sentence length is up to you now", "I or we, either is fine now", "Formality is your call now") across ten axes (`tests/test_round17.py`); these counts are checked against the test files; it also reads a window of a sentence and the next one or two in the same message (`Never use 'raw'. Actually, that's fine now.`), a sentence with a pronoun that points at a word in the draft it answers (`Use it whenever you like now.`), and the sentences after the task in a later chat's first message that sound like a take-back (`You can say raw again, I've stopped caring.`), tested on 12 split wordings and 12 first-message wordings (`tests/test_round17.py`). It still cannot see a take-back that names neither the word nor what a limit counts, and a first message that gives no cue.
+**What `build` uses.** Only ticked statements. The one thing tonebank ticks for you: a scope-and-topic whose whole history is a single rule, said in two or more chats (or in a rules list) and never changed. Everything else starts unticked. If two ticked statements of one topic disagree (for example two sign-offs), `build` still builds both, prints `warning: ticked rules of one topic that disagree ...` and `--strict` exits `1`. It does not choose between them.
 
-**A limit is for everything unless you named a kind of writing.** A later, clearly newer and repeated limit on the same thing (emojis, hashtags, words, exclamation marks) replaces an older one even when the older one came from an email chat and the newer one from a social post chat, unless the newer sentence names its own kind of writing ("on social posts, at most 2 emojis"): then both stand, each in its own section. When the order is unclear, an email limit and a post limit both stand. A ban that you repeated, with one request for the same word dated between the repeats, is listed under "Conflicts to resolve" and neither is built.
+## Which boxes to tick
 
-**An opener ban bans opening with the word.** `Open with 'Ahoy there', not 'Hello'.` and `Never open with 'Hello'.` forbid starting a message with `Hello`, not the word anywhere. The clash check looks only at the first line of an example or accepted draft for an opener or greeting ban, and at the last lines for a closing, so a body that says "come and say hello" is not a clash, and a build with no edits passes `--strict`.
+`AGENTS.md` in this repository (and `tonebank guide`, which prints the same text) tells a coding agent how to read a topic history. In short:
 
-**With scopes configured, a chat that matches none of them is `unscoped`.** Its rules go to a separate `## Scope: unscoped` section of `candidates.md`. Nothing in that section is ticked, it has no "Review these" heading, and it never reaches the `everywhere` skill: if you tick a rule there, `build` writes it to its own `unscoped-style` skill. Add the missing business keyword to `tonebank.toml` and harvest again, or move the rule under the right business by hand. `build` never drops a ticked rule silently, and never says `No changes` while one is left out: a rule that contradicts another ticked rule of the same skill is left out with its partner and listed on stderr and in `BUILD-CHANGELOG.md`, for example `'Use American spelling.' (everywhere, email; seen in 2 chats: "Chat B1" (2026-03-01); ...) contradicts 'Use British spelling.' (...)`; a ticked rule that no skill could take (a `- [x]` line before the first `## Scope:` heading) is listed and `build` exits `1`; and a rule written directly under a `## Scope:` heading, before any `### Task:` heading, is that scope's `general` rule. With scopes, each business keeps its own value.
+1. **Latest explicit statement wins.** A later greeting, sign-off, limit or spelling replaces the earlier one; tick the later line only.
+2. **A later, narrower rule scopes the earlier one.** "On social posts, at most 2 emojis" after "no emojis" leaves the first rule in force for everything else; tick both.
+3. **A retraction removes the earlier ban.** "Actually 'bespoke' is fine again" cancels "never say bespoke"; tick neither. If the ban comes back later, tick the new ban.
+4. **When it is unclear, ask you.** Two chats on one day that disagree, or a line that could be a one-off, are left unticked with a question.
 
-A large export produces many one-off candidates (a rule seen in a single chat is often a one-off instruction, not a habit). Add `--min-seen 2` to `harvest` to list only rules you repeated in at least two chats; the numbers below show what that costs.
+Worked example, invented data. Greeting history for one scope:
+
+```text
+- [ ] Open with 'Dear customer'.   2026-01-06  "Start with Dear customer, please."
+- [ ] Open with 'Hello there'.     2026-02-10  "Let's open with Hello there instead."
+- [ ] Open with 'Hi friend'.       2026-04-02  "From now on it's Hi friend."
+```
+
+Tick only the third line. Length history:
+
+```text
+- [ ] Keep it under 120 words.   2026-01-15  "Keep emails under 120 words."   writing: email
+- [ ] Keep it under 40 words.    2026-03-03  "Posts: 40 words at most."       writing: social post
+```
+
+Tick both: the later rule names a different kind of writing, so it narrows the earlier one instead of replacing it. Banned phrases:
+
+```text
+- [ ] Never use 'bespoke'.        2026-01-20  "Never say bespoke."
+- [ ] Never use 'synergy'.        2026-02-11  "No synergy, ever."
+- [ ] Bespoke is fine again.      2026-05-09  "Actually bespoke is fine again."   kind: mention
+```
+
+Tick `synergy` only: `bespoke` was banned and then released. More examples, including the unclear case, are in `AGENTS.md`. Then run `tonebank build --dry-run`: if it warns about a topic, read that topic again.
+
+**Not measured.** I have not tested how reliably an agent that reads only the guide ticks the right boxes. The guide is written from the cases above and the fixtures below, so a good result on those would not be a blind one.
 
 **Using the skills in claude.ai (web).** `build` also writes `tonebank/zips/<skill-name>.zip`, one per skill. Each zip has `<skill-name>/SKILL.md` at its top level, which is the layout [Anthropic's skills guide](https://claude.com/docs/skills/how-to.md) describes. Upload it in claude.ai under Customize > Skills ([use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude.md)). Anthropic's help article says skills need code execution enabled in your claude.ai settings, so switch that on first. I could not upload to claude.ai from this workspace, so the upload step is unverified. Anthropic's pages disagree on the description limit (the specification says 1,024 characters, an older help article says 200), so tonebank keeps every description to 200 characters or fewer. Skip the zips with `--no-zip`.
 
@@ -162,9 +208,10 @@ Replace `tonebank` with `--from dist/tonebank-0.1.0-py3-none-any.whl tonebank` i
 
 | Command | What it does |
 | --- | --- |
-| `tonebank harvest [SOURCE ...]` | Reads chats, detects corrections, writes `tonebank/candidates.md`. Writes nothing into skills. |
+| `tonebank harvest [SOURCE ...]` | Reads chats, finds rule-like statements, writes `tonebank/candidates.md`. Writes nothing into skills. |
 | `tonebank scopes [SOURCE ...]` | Suggests one scope per business from names that recur in your chats; `--write` appends them to `tonebank.toml` (existing scopes are never changed). |
-| `tonebank build` | Writes one `skills/<scope>-style/SKILL.md` per scope (with a section per kind of writing), a `zips/<skill>.zip` for claude.ai, `STYLE.md` and `BUILD-CHANGELOG.md` from the rules you ticked. |
+| `tonebank build` | Writes one `skills/<scope>-style/SKILL.md` per scope (with a section per kind of writing), a `zips/<skill>.zip` for claude.ai, `STYLE.md` and `BUILD-CHANGELOG.md` from the statements you ticked. |
+| `tonebank guide` | Prints the guide for coding agents (the same text as `AGENTS.md`). |
 | `tonebank stats` | Summarises the last harvest and build. |
 | `tonebank demo` | Runs the whole flow on the bundled invented data. |
 
@@ -172,23 +219,21 @@ Every command takes `--help` and `--version`.
 
 **harvest** options:
 
-- `SOURCE`: a claude.ai export `.zip`, the extracted folder, a `conversations.json`, a Claude Code `.jsonl` file or projects folder, or `.md`/`.txt` transcripts with `User:` / `Assistant:` markers. Several sources can be given. The claude.ai help page says large exports may arrive as several ZIP files; give them all and conversations are de-duplicated by id.
+- `SOURCE`: a claude.ai export `.zip`, the extracted folder, a `conversations.json`, a Claude Code `.jsonl` file or projects folder, or `.md`/`.txt` transcripts with `User:` / `Assistant:` markers. Several sources can be given; conversations are de-duplicated by id.
 - `--claude-code` and `--claude-code-dir DIR`: include Claude Code sessions (default `~/.claude/projects`, or `$CLAUDE_CONFIG_DIR/projects`).
 - `--since YYYY-MM-DD`: only conversations created on or after that date. Undated conversations are skipped when this is set.
 - `--scope NAME` (repeatable): only conversations assigned to that scope.
-- `--min-seen N`: hide rules seen in fewer than N conversations (default 1; `2` is a good start for a large export).
-- `--no-promote`: keep a rule seen in two or more scopes under each scope instead of promoting it to `everywhere` (see How it works).
 - `--redact-name NAME` (repeatable): extra names to redact.
 - `--merge` / `--force` / `--dry-run`: what to do when `candidates.md` already exists (see Safety).
-- `--json`: machine-readable summary on stdout.
+- `--json`: machine-readable summary on stdout, one entry per statement.
 
-**build** options: `--candidates FILE`, `--skills-dir DIR` (default `tonebank/skills`), `--dry-run`, `--check`, `--strict`, `--force`, `--prune`, `--polish`, `--model ID`, `--split-by-task` (one skill per scope and task type, `<scope>-<task>-style`, instead of one per scope), `--no-zip` (skip the claude.ai zips), `--no-examples` (rules only; leave the redacted before/after excerpts out of the skills), `--json`.
+**build** options: `--candidates FILE`, `--skills-dir DIR` (default `tonebank/skills`), `--dry-run`, `--check`, `--strict`, `--force`, `--prune`, `--polish`, `--model ID`, `--split-by-task` (one skill per scope and task type instead of one per scope), `--no-zip`, `--no-examples` (rules only; leave the redacted before/after excerpts out of the skills), `--json`.
 
 Shared: `--config FILE` (default `./tonebank.toml`), `--out DIR` (default `tonebank`).
 
-**Clashes.** After building, `build` reads the rules of each skill together with the `everywhere` skill (Claude reads both) and warns when a word is banned in one and asked for in the other: a ban against a replacement's target, a sign-off or greeting that contains it, a quoted `Use '...'`, or a worked example that writes it. The warning is `warning: 'rustic' is banned in everywhere-style but asked for in bakery-style (...)`; `--strict` makes it exit `1`, and `--json` lists them under `clashes`. A word banned in one business and required in another is not a clash: they are different skills. `harvest` also writes `drafts.json` beside `candidates.md`: the redacted, lower-cased, accent-folded and lightly stemmed words of the whole text of every accepted draft (every assistant reply you did not correct next, whatever scope it is in, `unscoped` included, up to 20,000 characters of a reply and 4,000,000 per scope). `build` reads it and warns when a ban in the `everywhere` skill appears in any scope's accepted drafts: `warning: 'curated' is banned in everywhere-style but accepted drafts in c use it`. If `drafts.json` is not beside the candidates file (you copied `candidates.md` alone), the check is skipped and `build` says so; it holds words from your own chats, so keep it as private as `candidates.md`.
+Version 0.1.0 had `harvest --min-seen` and `--no-promote`, and it merged and promoted rules; those are gone (see the changelog).
 
-**Exit codes.** `0`: success, including a build that leaves out a ticked rule because it contradicts another (the rule is listed on stderr and in `BUILD-CHANGELOG.md`; `No changes to the skills, but N ticked rule(s) are not in them` counts rules, not pairs). `1`: the build refused because it would overwrite files it did not write; or `--check` found the skills out of date; or a ticked rule could not be placed in any skill; or nothing could be built; or `--strict` was given and a rule was left out because of a contradiction, or a word is banned in one skill and asked for in another. `2`: usage or input error (bad path, bad config, nothing to do). `--json` reports the left-out rules as `left_out`. Errors are one-line messages, not stack traces. Output has no colour codes, so `NO_COLOR` and pipes need no special handling.
+**Exit codes.** `0`: success, including a build with a topic warning. `1`: the build refused because it would overwrite files it did not write; or `--check` found the skills out of date; or a ticked rule sits under no `## Scope:` heading; or nothing could be built; or `--strict` was given and ticked rules of one topic disagree. `2`: usage or input error. Errors are one-line messages, not stack traces. Output has no colour codes.
 
 ### Safety
 
@@ -206,8 +251,7 @@ An optional `tonebank.toml` in the working directory (or `--config`):
 ```toml
 redact_names = ["Rosa", "Tomasz"]   # replaced with [name] in everything tonebank harvests from your chats
 threshold = 3                       # correction score needed to count a turn (default 3)
-similarity = 0.5                    # token-Jaccard threshold for merging rules (default 0.5)
-default_scope = "everywhere"        # the one skill when no scopes are set; where promoted rules go
+default_scope = "everywhere"        # the one skill when no scopes are set
 polish_model = "claude-sonnet-5-5"  # only used with build --polish
 
 [scopes.bakery]
@@ -221,247 +265,61 @@ keywords = ["Hazel"]
 proper_noun = true                  # "Hazel" is also an ordinary word: match it only when it is used as a name
 ```
 
-A conversation goes to the scope whose keywords appear most often in its title (counted three times) and text, whole words, case-insensitive. With no `[scopes.*]` at all, every chat is in `default_scope`. Once any scope is configured, a chat that matches none of them is `unscoped` (a section of `candidates.md` that is never built), not `default_scope`; `default_scope` is then only where a rule goes when it is promoted from two scopes. A scope may not be named `unscoped` or the same as `default_scope`. With `proper_noun = true`, a keyword counts only where it is used as a name: in the chat title in the case you wrote it, capitalised as written in the middle of a sentence, or followed by a business word (team, crew, studio, shop and similar). "I need a new hazel hedge" then does not put a chat in the Hazel scope; "Write a post for Hazel" does. Matching ignores accents and treats the letters that carry no separable accent (ø, ł, æ, đ, ð, ß, œ, þ, ı, ħ) as their plain forms, so a keyword `Brøndum` also matches `Brondum`, `Łabuda Bikes` matches `Labuda Bikes` and `Železný` matches `Zelezny`; skill names are transliterated the same way (`brondum-style`, not `brndum-style`). `tonebank scopes --write` sets `proper_noun` for you only when a name it found is an ordinary English word from its general word list; an invented name, however you type it, matches without it. Each scope becomes part of a skill name, so two scope names that slug to the same text are rejected. `tonebank scopes SOURCE --write` writes a first draft of these blocks for you (see Quickstart).
+A conversation goes to the scope whose keywords appear most often in its title (counted three times) and text, whole words, case-insensitive. With no `[scopes.*]` at all, every chat is in `default_scope`. Once any scope is configured, a chat that matches none of them is `unscoped` (a section of `candidates.md` that is never built), not `default_scope`. A scope may not be named `unscoped` or the same as `default_scope`. With `proper_noun = true`, a keyword counts only where it is used as a name: in the chat title in the case you wrote it, capitalised as written in the middle of a sentence, or followed by a business word (team, crew, studio, shop and similar). "I need a new hazel hedge" then does not put a chat in the Hazel scope; "Write a post for Hazel" does. Matching ignores accents and treats the letters that carry no separable accent (ø, ł, æ, đ, ð, ß, œ, þ, ı, ħ) as their plain forms, so a keyword `Brøndum` also matches `Brondum`, `Łabuda Bikes` matches `Labuda Bikes` and `Železný` matches `Zelezny`; skill names are transliterated the same way (`brondum-style`, not `brndum-style`). `tonebank scopes --write` sets `proper_noun` for you only when a name it found is an ordinary English word from its general word list; an invented name, however you type it, matches without it. Each scope becomes part of a skill name, so two scope names that slug to the same text are rejected. `tonebank scopes SOURCE --write` writes a first draft of these blocks for you (see Quickstart).
 
 ## How it works
 
 1. **Parse.** claude.ai exports are read in memory (a zip is never extracted). Claude Code lines that are tool results, meta, sidechain, compaction summaries, slash-command wrappers or malformed are dropped.
-2. **Detect.** A human turn that directly follows an assistant turn (and a "my rules" list with bullets in the first message of a chat) is split into sentences and scored against a fixed list of lexical cues (`CUES` in `src/tonebank/detect.py`): "no,", "don't", "never", "stop", "too formal/long/salesy", "shorter", "less formal", "I said", "instead", "sign off with 'x'", "no emojis", length limits and so on. Pure questions, thanks and praise, code blocks, quoted blocks and turns over 1500 characters are ignored. A score of 3 or more is a correction.
-3. **Extract.** Corrective sentences that state something reusable become short imperative rules ("It's too formal." becomes "Avoid being too formal."). If the next assistant draft plausibly complies (a banned phrase is gone, it is shorter, a required phrase is present, a word limit is met) and you did not correct it again, the before and after are kept as an example. Everything harvested is redacted: emails, phone numbers, URLs, money-like numbers, and names you list. That includes sign-offs and banned phrases, so with `redact_names = ["Sam"]` the rule reads `Sign off with 'Cheers, [name]'`; type the literal sign-off into `candidates.md` yourself if you want it in the skill (text you type is kept as you wrote it).
-4. **Cluster.** Rules are mapped to concept tokens ("too long" and "shorter" both become one token), then merged by token Jaccard similarity at 0.5. A rule's rank is the number of distinct conversations it appeared in.
-5. **Review.** You tick `candidates.md`.
-6. **Build.** One `SKILL.md` per scope (plus one `everywhere` skill, and an `unscoped-style` skill only if you tick something in the unscoped section), with a section per task type (email, social, code, docs) when rules differ by task; `--split-by-task` gives one skill per scope and task instead. Ticked rules, a zip of each for claude.ai, `STYLE.md` to paste into Project instructions, and a changelog of what changed against the previous build.
+2. **Detect.** A human turn that directly follows an assistant turn (and a "my rules" list with bullets in the first message of a chat) is split into sentences and scored against a fixed list of lexical cues (`CUES` in `src/tonebank/detect.py`): "no,", "don't", "never", "stop", "too formal/long/salesy", "shorter", "I said", "instead", "sign off with 'x'", "no emojis", length limits and so on. A score of 3 or more is a correction.
+3. **Extract.** Corrective sentences that state something reusable become short imperative rules ("It's too formal." becomes "Avoid being too formal."), and parameterised ones keep their value exactly: banned phrases, sign-offs and greetings, length limits, British or American spelling, first person singular or plural, a few formatting rules. Everything harvested is redacted: emails, phone numbers, URLs, money-like numbers and the names you list. The quote is your own sentence (or the shortest neighbouring sentences that contain it), redacted the same way.
+4. **File.** Each statement goes under its scope (from `tonebank.toml`) and its topic. Sentences that talk about a topic in release or confirmation wording ("you can use emojis now", "that's still fine") are found too, and filed by the topic noun in the sentence or, for a pronoun ("use it whenever you like"), by the single phrase in the draft it answered. Statements are sorted by chat date, then by position in the chat; undated chats come last. Ids are a hash of scope, topic, chat, turn, position and rule, so they stay the same between harvests and `--merge` can carry ticks over.
+5. **Review.** You, or an agent following `AGENTS.md`, tick `candidates.md`.
+6. **Build.** One `SKILL.md` per scope (an `unscoped-style` skill only if you tick something in the unscoped section), with a section per task type (email, social, code, docs) when rules differ by task; `--split-by-task` gives one skill per scope and task. Ticked rules, a zip of each for claude.ai, `STYLE.md` to paste into Project instructions, and a changelog of what changed since the previous build. Banned phrases in one scope are pooled into one `Never use these words or phrases: ...` rule.
 
-**Rule kinds.** Besides tone rules ("Avoid being too formal."), tonebank recognises parameterised rules and keeps their value exactly: banned phrases (`Never use 'leverage'.`), sign-offs and greetings (`Sign off with 'Cheers, Sam'.`, `Open with 'Hiya', not 'Dear'.`), length limits (`Keep it under 120 words.`, `Keep each sentence under 20 words.`, `Use at most 2 hashtags.`), British or American spelling, first person singular or plural, and a few formatting and style rules (`No emojis.`, `No exclamation marks.`, `Use the active voice.`). Several of these shapes are read even without corrective wording (`Two hashtags max`, `Hashtags two max`, `3 emojis max`, `5 sentences max`, `UK English pls`, `we not I`, `guides not instructors`, `Say 'backers', not 'supporters'`, `employees -> teammates`, `Say 'use' rather than 'leverage'`, `Lose the exclamation marks`, `No more emojis`), numbers may be spelled out (`Keep it to three sentences`, `Keep it under twenty words`), and a turn that states several rules keeps each of them, including comma-separated clauses. A bare `X not Y` is read as a replacement only when Y is in the draft you are correcting or a word like say, call, write or use comes first. Dictation is undone before values are read: spoken punctuation ("Bright days comma the crew period"), `quote ... end quote` and `open quote ... close quote` become marks, and a clean spelling of the same value wins a tie. Trailing filler (`always`, `please`, `thanks`, `ok`, `yeah`) is not part of a value: `Start with Hello lovelies always` gives `Hello lovelies`. A limit counts the thing named in the clause or the turn, never `please`: `too many hashtags, maximum 2 please` is a limit of two hashtags. A ban written as a list keeps every item, quoted or not (`Never use beautiful, curated or heritage.` is three bans). A turn that corrects itself keeps the corrected value: `sign off cheers, tove. no wait: stay sweet, tove` gives `Stay sweet, Tove`, and `actually make that 60 words` replaces the 90 before it; the marker only counts after a sign-off, greeting or number, so `actually` in ordinary prose is left alone. `Use 'journey' ...` (however it is worded) and `Never start a sentence with 'So'` are fixed shapes, so the same wish said two ways is one rule. When the shape is not unambiguous the sentence stays as you wrote it, lightly cleaned (filler such as "please", "like always" or a trailing reason is dropped), rather than becoming a wrong structured rule.
-
-- **Banned phrases are counted per phrase** and built into one rule per skill, most repeated first: `Never use these words or phrases: 'delve', 'seamless', 'leverage'.` The phrase can come before or after the verb: `don't say circle back`, `stop using touch base and synergy`, `'elevate' and 'stunning' are banned`, `no unforgettable` or `No adventure of a lifetime.`, which are read as bans only when that phrase is in the draft you are correcting, or (for `no X`) when the same turn already states a rule. `No synergy.` after a draft that did not use the word is not read as a ban. Lists are split into phrases, and light normalisation (case, quotes, `circle back` and `circling back`) makes them one ban. A phrase said in five chats outranks one said once, and `--min-seen 2` keeps the first and drops the second. A typo in an unquoted ban is matched to the draft's own spelling when the draft has a word one edit away (five- and six-letter words) or two edits away (longer words): `Never use obssessed` becomes `Never use 'obsessed'` when the draft says "obsessed". A shorter word, or one with no close match in the draft, is kept as typed. A ban that names no word (`ban both of those words`) is dropped.
-- **Values are never blended.** `Keep it under 120 words` and `Keep it under 80 words` stay separate in `candidates.md`; two ticked rules with different values contradict each other, and neither is built (see "More than one business"). A sentence-length limit is a different rule from a whole-email limit.
-- **Sign-offs, greetings and openers stay in their own scope.** Rules about them (`Sign off with 'Cheers, Sam'.`, `Open with 'Hiya', not 'Dear'.`, `Never open with 'Hey'.`) are never promoted to `everywhere`, because what is right for one business is wrong for another. Every example has its closing lines taken out of both the before and the after text: a last short paragraph that is a valediction and/or a name or team line, recognised by its shape (a capitalised phrase with a comma, a name, "the ... team"; it works in any script that has capital letters) and not by a list of sign-off words. With scopes configured, the `everywhere` skill carries no examples at all (one business's drafts would teach its greeting, spelling and wording to the others); without scopes, its examples are your own and leave out any draft that still ends with a closing. If you move one of those rules into the `everywhere` section by hand, `build` leaves it out and prints a note.
-- **A rule said in two chats always reaches `candidates.md`.** A sentence of 2 to 25 words that you wrote in two or more chats, in the same words (case, punctuation and filler ignored), is listed even when none of the shapes above read it, if it starts like an instruction (`never`, `don't`, `no`, `always`, `use`, `keep`, `sign off`, `drop`, ...) or is a short remark in a later turn that is not a question or a follow-up task. If nothing read it, it keeps your wording and is marked low confidence, so it is never pre-ticked. Different wording of the same idea in different chats is not counted together unless a shape reads it.
-- **One-off and negated limits.** A sentence that suspends a rule or applies to this draft only states no rule, and never counts as support for one: `this time`, `this once`, `for this one only`, `on this one`, `for this piece`, `just here`, `you don't need to`, `no need to`, `you don't have to`, `don't stop using`. So `Keep it under 100 words this time` and `You don't need to keep it under 100 words` give nothing, and a short clause such as `For this one only,` or `just here` covers the clause beside it. The sentence is skipped wherever it appears, including in the recurring-sentence check above, so it cannot become the second chat that pre-ticks a rule.
-- **One-off edits are not rules.** `Change 'Mum' to 'Mam'`, `Remove the bit about X`, `Don't mention the price yet`, and sentences that name a date, a price or a file to rename are treated as edits to that draft and skipped. This is a heuristic: a one-off phrased differently (`Leave out Mrs Patel's discount`) can still become a candidate, so review them.
-
-**Promotion.** A rule moves to the default scope (`everywhere`, unless you change `default_scope`) only when both of these hold: it was corrected in two or more of your configured scopes (the `unscoped` section never counts), and no scope at all, `unscoped` included, has a conflicting rule of the same kind among the candidates `harvest` found, whether or not you tick it. The kinds that can conflict are spelling, person (`we` against `I`), a length or count limit (words, sentences, characters, hashtags, emojis, exclamation marks, bullets and so on, where `No emojis.` counts as a limit of zero; limits are checked for conflicts inside a scope but never promoted), and formality (more formal against more casual). A ban is also never promoted over a word another scope needs: before a rule about a word or phrase moves, every scope's rules (`unscoped` included) are read for it, and it stays where it is when any scope's replacement writes the word (`Instead of 'homely', write 'rustic'.` blocks a promoted `Never use 'rustic'.`), asks for it in a sign-off, a greeting or a quoted `Use '...'`, or when the full text of any scope's accepted drafts (every assistant reply you did not correct next, not an excerpt, `unscoped` chats included, and the scopes that said the ban themselves included, because `build` checks every scope's drafts and a promotion `build` would flag is not made) contains it (a ban on `curated` stays where it is when another business's kept drafts say "curated" anywhere in them); the same holds the other way round for a replacement or a requirement against a ban elsewhere. Sign-offs, greetings, openers and limits are never promoted. A limit (words, sentence length, characters, hashtags, emojis, exclamation marks, bullets, `No emojis.`) belongs to one business and one kind of writing, so it stays in the scopes that said it even when every scope says the same thing; this is one policy, not a default that an uncontested limit escapes. A promoted rule has its conversations counted together and a `promoted from:` line lists the scopes; a chat that is `unscoped` is not counted among them and is not listed as a source. Two rules are never merged when their quoted phrases, numbers or capitalised names differ, so `Never use the word 'delve'` and `Never use the word 'synergy'` stay two rules. Rules seen in one scope stay in that scope. `--no-promote` turns promotion off. Each of these statements has a test in `tests/test_round6.py`. Rules from a single kind of writing stay under that heading in the skill (`## Email rules`); only rules that came from general chats go under `## Rules`.
+A statement of the same rule in two chats stays two lines, with the same `seen` count on both. Two chats in different scopes never share a history. With scopes configured, a chat that matches none of them is `unscoped`: its statements go to a separate `## Scope: unscoped` section, are never pre-ticked, and `build` writes anything you tick there to its own `unscoped-style` skill.
 
 The generated `SKILL.md` frontmatter follows the [Agent Skills specification](https://agentskills.io/specification) (`name`: 1-64 characters, lowercase letters, digits and single hyphens, equal to the directory name; `description`: 1-1024 characters, though tonebank writes 200 or fewer) and Claude Code's [skills documentation](https://code.claude.com/docs/en/skills). The tests check every generated file against those rules.
 
 ### `--polish`
 
-Optional, off by default. `tonebank build --polish` makes one `POST https://api.anthropic.com/v1/messages` request per skill, using `ANTHROPIC_API_KEY`. **What is sent:** a short fixed instruction and the JSON list of that skill's tone rules. A rule that redaction would change (it holds a name you listed, an email address, a URL, a number that looks like money) is not sent and is not rewritten, and `build` warns; banned-phrase, sign-off, limit and other parameterised rules are never rewritten, so your literal values survive. Polishing replaces the wording in the skill, so keep your own copy of any rule you care about. Not sent: conversation titles, examples, sources, file paths, your config. If the reply is not a JSON array of the right length, your wording is kept.
+Optional, off by default. `tonebank build --polish` makes one `POST https://api.anthropic.com/v1/messages` request per skill, using `ANTHROPIC_API_KEY`. **What is sent:** a short fixed instruction and the JSON list of that skill's tone rules. A rule that redaction would change is not sent and is not rewritten, and `build` warns; banned-phrase, sign-off, limit and other parameterised rules are never rewritten. Not sent: conversation titles, examples, sources, file paths, your config. If the reply is not a JSON array of the right length, your wording is kept.
 
 ## How well it works
 
-I measured it on invented claude.ai exports (plus Claude Code sessions for some of them), planting known rules and checking what lands in the generated skills. Three numbers matter, and they answer different questions:
+What is measured is the part tonebank is responsible for: that every rule-like statement ends up in the history of the right scope and topic, in order, with your exact words. Whether a statement is current is not tonebank's call, so it is not scored.
 
-- **Pre-ticked precision:** of the rules in the skills you get from running `build` on the file `harvest` wrote, with no edits, the share that are correct. Target 95% or more.
-- **Pre-ticked recall:** of the planted (business, rule) pairs, the share that appear in that no-edit build. Target 50% or more; the policy below caps it.
-- **All-candidates recall:** the share that appear in `candidates.md` at all, so a user who ticks the right boxes can reach them. Target 85% or more.
-
-A rule is correct if it was planted for that business, or is valid for every business (promoted from two or more scopes that never share a chat, and contradicted by none). Each ban in a list counts as one rule. Rules planted in no business (chats that name none) are scored apart and are never counted as recall. The sets are scored by regular expressions that do not know how tonebank words its rules (`tests/realistic/*_score.py`), and `python tests/realistic/evalset.py <set> [--literal]` reproduces every number below. `tests/test_readme_numbers.py` runs those sets and fails if a figure in these tables is not what the code now measures, so the numbers cannot go stale unnoticed. I wrote every set except the reviewers', so my blind spots are shared across them.
-
-"Corrected scopes" means the scopes in the set's truth file, as a careful user would write them. "Literal" means what `tonebank scopes --write` produced, unedited (see Quickstart).
-
-**The pre-ticked recall cap.** A rule is pre-ticked only if it was said in two or more chats or in a standing list. A planted rule said once outside a list can never be pre-ticked, so pre-ticked recall is capped by how many planted rules were repeated. On the review-8 export 34 of 50 rules (68.0%) can be pre-ticked and the code pre-ticks 33 of 50 (66.0%): one correct rule is held because a later sentence names it without restating it. On the review-7 export the cap is 35 of 52 rules (67.3%), and the code reaches it. On the review-9 export the cap is 35 of 44 (79.5%) and the code pre-ticks 27 of 44 (61.4%) on the literal path (32 of 44, 72.7%, with corrected scopes): the gap is a business that `tonebank scopes` did not find and rules the reviewer said once. On my ninth set, 29 of 52 planted rules were said in two or more chats (55.8%), plus one four-item "my rules" list, which adds at most four more: at most 33 of 52 (63.5%) could be pre-ticked. The price of the policy is that a no-edit build is short; the rest are in `candidates.md` under "Review these".
-
-**Reviewer-measured: counted by hand by the reviewer, on the code as it was before my fixes.** The reviewer wrote the generator and the truth file, ran the Quickstart literally and counted by hand. These are the reviewer's figures, not mine, and they are why the code changed. For the review-8 export the reviewer reported pre-ticked precision 90.9%, all-candidates recall 96.0% and pre-ticked recall 50.0% (no absolute counts given); for reviews 9, 10 and 11 the reviewer's hand counts are in the first three rows (the review-10 denominator of 42 and the review-11 denominator of 51 include rules that no business owns, which my scorer reports separately, so my tables show 40 and 49); the earlier exports follow:
-
-| Reviewer export | Chats read | Scopes | Pre-ticked precision | Pre-ticked recall | All-candidates recall | Tick-everything precision |
-| --- | --- | --- | --- | --- | --- | --- |
-| Review 13 (`rev13_make.py`), before my fixes | 44 | corrected and literal, as the reviewer reported them (percentages only) | 100.0% | 68.6% and 76.5% | 100.0% | not scored |
-| Review 12 (`rev12_make.py`), before my fixes | 44 | corrected | 39/39 (100.0%) | 42/50 (84.0%) | 50/50 (100.0%) | 48/50 (96.0%) |
-| Review 12 (`rev12_make.py`), before my fixes | 44 | literal | 36/36 (100.0%) | 39/50 (78.0%) | 50/50 (100.0%) | 48/53 (90.6%) |
-| Review 11 (`rev11_make.py`), before my fixes | 44 | literal | 35/35 (100.0%) | 39/49 (79.6%) | 49/49 (100.0%) | 45/50 (90.0%) |
-| Review 10 (`rev10_make.py`), before my fixes | 44 | literal | 30/30 (100.0%) | 34/40 (85.0%) | 39/40 (97.5%) | 36/41 (87.8%) |
-| Review 9 (`rev9_make.py`), before my fixes | 44 | literal | 23/23 (100.0%) | 27/44 (61.4%) | 44/44 (100.0%) | 35/49 (71.4%) |
-| Review 7 (`rev7_make.py`), before my fixes | 54 | literal | 31/32 (96.9%) | 35/52 (67.3%) | 52/52 (100.0%) | 55/60 (91.7%) |
-| Review 7 (`rev7_make.py`), before my fixes | 54 | corrected | 31/32 (96.9%) | 35/52 (67.3%) | 52/52 (100.0%) | 55/60 (91.7%) |
-| Review 6 (`rev6_make.py`), before my fixes | 51 | corrected | 32/32 (100.0%) | 34/65 (52.3%) | 63/65 (96.9%) | 65/79 (82.3%) |
-| Review 6 (`rev6_make.py`), before my fixes | 51 | literal | 32/32 (100.0%) | 34/65 (52.3%) | 63/65 (96.9%) | 65/79 (82.3%) |
-| Review 5 (`rev5_make.py`), before my fixes | 52 | corrected | 22/22 (100.0%) | 25/41 (61.0%) | 41/41 (100.0%) | 45/53 (84.9%) |
-
-**Newest frozen sets: the nineteenth, scoped and single-user.** `nineteen_make.py` (10 conversations read; three businesses of one owner, with unquoted idioms last in a comma list: `never use fluffy, spiffy, nuts and bolts`) and `nineteens_make.py` (29 conversations from one potter whose rules are taken back by sentences that name only the axis (`Sentence length is up to you now`, `I or we, either is fine now`, `Formality is your call now`), four bans whose own phrase holds a release word (`over the moon`, `back to basics`, `off-the-shelf`, `game over`), four bans reaffirmed in new wordings, and email and post limits set separately, one with the kind of writing in a leading clause) and their hidden truth files were committed with their SHA-256 hashes (`tests/realistic/nineteen_frozen.sha256`, checked by a test) before any code change for review 17. I measured them once on the code before the change (`7add2ee`); one scorer slip (a formality line matching two items) was corrected before that measurement. Blind numbers (precision, pre-ticked recall, all-candidates recall): scoped, corrected and literal 11/15, 12/21, 15/21 (the idioms were split into `nuts`, `bolts`, `odds`, `ends`); single user 3/5, 3/14, 14/14 (the sentence-length and person take-backs were not seen, and the four release-word bans were held by their own restatements). The figures for the code as committed are in the table below. The sets are no longer blind.
-
-**Previous frozen sets: the eighteenth, scoped, single-user and freelancer.** `eighteen_make.py` (15 conversations read; three businesses of one owner, one with a name that reads as a person, two idioms banned unquoted in two businesses each: `dont say hustle and bustle`, `never say tried and tested`), `eighteens_make.py` (31 conversations from one maker of glass lamps who takes back six bans, an emoji ban, a no-exclamation rule, a hashtag cap and a word limit in everyday wordings, and reaffirms three rules in sentences that use release-like words) and `eighteenc_make.py` (19 conversations from a freelancer whose own business heads most chat titles, with two clients named as recipients) and their hidden truth files were committed with their SHA-256 hashes (`tests/realistic/eighteen_frozen.sha256`, checked by a test) before any code change for review 16. I measured them once on the code before the change (`4b08b15`), and these are the blind numbers (precision, pre-ticked recall, all-candidates recall): scoped, corrected and literal 10/16, 10/14, 10/14 (the idioms were split into `hustle` and `bustle`, `tried` and `tested`); single user 5/16, 5/7, 6/7 (eleven rules the user had taken back were built); freelancer 9/9, 9/9, 9/9 on the scorer, with `tonebank scopes` suggesting her two clients and not her own business. The figures for the code as committed are in the table below. The set is no longer blind. Three lines the frozen scorer marks wrong in the scoped set are correct by hand (14/14): the trap pattern I wrote for the split idiom also matches the whole idiom, and two formality lines share a pattern. I have not edited the frozen files.
-
-**Previous frozen sets: the seventeenth, scoped, single-user, freelancer and two businesses that share clients.** `seventeenth_make.py` (39 conversations read; a business named like a person in "Reply from ... Printworks", a business with its own sign-off and a dictated lower-case one), `seventeenths_make.py` (42 conversations from one potter whose rules are taken back in twelve wordings that no earlier set used, beside standing changes), `seventeenthc_make.py` (20 conversations from a freelancer with two clients) and `seventeenthd_make.py` (14 conversations from two separate businesses that share two clients), and their hidden truth files, were committed with their SHA-256 hashes (`tests/realistic/seventeenth_frozen.sha256`, checked by a test) before any code change for review 15. I measured them once on the code before the change (`caeb3e5`), and these are the blind numbers (precision, pre-ticked recall, all-candidates recall): scoped, corrected 30/31, 34/40, 38/40 and literal 17/18, 18/40, 23/40 (two of the three businesses were not suggested); single user 6/18, 6/10, 6/10 (the twelve wrong rules were rules the old code kept after they were taken back or replaced); freelancer, corrected and literal 9/9, 9/9, 9/9; two businesses, corrected 12/12, 14/14, 14/14 and literal 2/8, 10/14, 10/14 (the shared clients were reported as one business, and only two of the eight built rules were valid for both). The figures for the code as committed are in the table below. The set is no longer blind: I changed the code against what it showed, so these are tuned figures. One business that is named only in dictated lower case is still not suggested as a scope (it is the documented weak case), which is why the scoped literal row is lower than the corrected one.
-
-**Previous frozen sets: the sixteenth, scoped, single-user and freelancer.** `sixteenth_make.py` (24 conversations read; three invented businesses, one with a product and a lower-case name, one dictated in lower case, a ban that one business's own accepted drafts use), `sixteenths_make.py` (31 conversations from one luthier whose rules change and are sometimes taken back: `I no longer mind 'heirloom'`, `You can use artisan again from now on`, `No word limit any more`, `Feel free to use emojis now`, a standing sign-off `Strings soon` beside a ban on `stringing`, two one-offs given with a reason) and `sixteenthc_make.py` (20 conversations from a freelance copywriter with two clients named inside her chats) and their hidden truth files were committed with their SHA-256 hashes (`tests/realistic/sixteenth_frozen.sha256`, checked by a test) before any code change for review 14. I measured them once on the code before the change (`887342c`), and these are the blind numbers (precision, pre-ticked recall, all-candidates recall): scoped, corrected and literal 13/13, 15/17, 17/17; single user, corrected and literal 10/14, 10/11, 10/11 (the four wrong rules are the taken-back bans, limit and emoji rule, which the old code read as new rules and kept); freelancer, corrected 7/7, 7/7, 7/7 and literal 8/8, 7/7, 7/7 (the literal path suggested her clients as businesses). The figures for the code as committed are in the tables: the scoped set is unchanged and the single user and the freelancer are 11/11, 11/11, 11/11 and 7/7, 7/7, 7/7 on both paths. Review 14's own export is not in the repository: its generator is the reviewer's and was used only to check the fixes by hand.
-
-**Previous frozen sets: the fifteenth, scoped and single-user.** `fifteenth_make.py` (22 conversations read; a scoped export with a freelancer who has a client named only inside her own chats) and `fifteenths_make.py` (31 conversations from one evolving person, who says some changes with "from now on" and some once without it) and their hidden truth files were committed with their SHA-256 hashes (`tests/realistic/fifteenth_frozen.sha256`, checked by a test) before any code change for review 13. I measured them once on the code before the change (`e770947`), and these are the blind numbers (precision, pre-ticked recall, all-candidates recall): scoped, corrected and literal 12/13, 15/23, 21/23; single user, corrected 11/14, 11/15, 12/15; single user, literal 3/3, 3/15, 13/15 (the literal path suggested scopes for the client, which is what review 13 reported as M4). The figures for the code as committed are in the tables above and below: the scoped set is unchanged at 12/13, 15/23, 21/23 and the single user is 15/16, 15/15, 15/15. Two flaws in my frozen files, disclosed and not edited: the scoped truth marks `ban:cutting` as a conflict although it is a correct shared ban (a correct promoted rule is scored wrong), and the single-user scorer counts `Never open with 'Dear'.` as wrong although it is the other half of `Stop opening with 'Dear', from now on just 'Hi'.`. The reviewer's own single-user scorer (`rev13s_score.py`, not frozen) accepts those two bans.
-
-**Scopes are simulated before they are suggested.** `tonebank scopes` (and the hint `harvest` prints) tries the scopes on your chats first. A name whose chats are 70% or more inside another business's chats (or the one business that is in most of your chats) is reported as "X looks like a client of Y, not a separate business" and is not suggested. If the suggested set would leave more than 75% of the chats `unscoped`, none is suggested. A single suggestion means you have one business, so nothing is written and you are told scopes are not needed. When the chats name only one business, `harvest` and `scopes` say either `Found one business in N chats (X), so scopes are not needed` or, when the 75% limit fires first, `No scopes suggested: these names would leave 29 of your 32 chats without a scope (X). Scopes are not needed ...`; both mean the same. A name that is followed by a capitalised word or ends in a business word (`Glassworks`, `Printworks`, `Co`, `Studio`) is not read as a person because of "from <Name>", and a capitalised name that is in at least a fifth of your chats with a sign-off of its own is suggested even when it looks like a first name. Two businesses that share clients are told apart from a freelancer's clients: a name whose chats overlap with each of two larger names is a client of both and is left out, and the "same rules" test reads only the chats that name exactly one business, and does not apply when the names disagree on a sign-off, a spelling, a formality or a greeting. Several names whose chats repeat the same rules (60% or more of the rules you repeat turn up in the chats of two or more of the names) are a freelancer's clients, not businesses with rules of their own: they are reported as `look like clients of one business` and not suggested, because splitting them would cost the rules she says for every client, her sign-off included. I chose 75%, not the 30% review 13 asked for: older sets with several small businesses legitimately leave 31 to 38% of chats unscoped at the literal path, and a 30% limit would have stopped suggesting their businesses; 75% only stops sets that would gut the build. This is a deviation from the review and I am stating it.
-
-**Previous frozen sets: the fourteenth, scoped and single-user.** `fourteenth_make.py` (35 conversations read; several businesses, one with an Đ name also typed `Dj`, a distinctive name followed by a generic descriptor, rules that change between chats, a word banned in one place and requested in another, one-off traps) and `fourteenths_make.py` (27 conversations from one person whose rules change over time, with no business names) and their hidden truth files were committed with their SHA-256 hashes (`tests/realistic/fourteenth_frozen.sha256`, checked by a test) in commit `d58718b`, before any code change for review 12. I measured them once on the code before the change (`46acce2`), and these are the blind numbers:
-
-| Fourteenth sets, blind, on `46acce2` | Pre-ticked precision | Pre-ticked recall | All-candidates recall |
+| Fixture set (invented) | True statements | Recall | Precision |
 | --- | --- | --- | --- |
-| Scoped, corrected scopes | 27/28 (96.4%) | 32/46 (69.6%) | 41/46 (89.1%) |
-| Scoped, literal scopes | 24/25 (96.0%) | 29/46 (63.0%) | 37/46 (80.4%) |
-| Single user (rules that change), corrected | 2/4 (50.0%) | 2/13 (15.4%) | 3/13 (23.1%) |
-| Single user (rules that change), literal | 3/4 (75.0%) | 3/13 (23.1%) | 7/13 (53.8%) |
+| Evolving user (one user, 36 chats, 69 statements; the round 18 reviewer's set) | 69 | 69/69 = 100% | 69/70 = 98.6% |
+| Scoped businesses (four businesses; the round 18 reviewer's set) | 74 | 74/74 = 100% | 75/75 = 100% |
+| 18 invented evolving cases (one invented business each) | 54 | 54/54 = 100% | 54/55 = 98.2% |
+| **All** | **197** | **197/197 = 100%** | **198/200 = 99.0%** |
 
-The single-user figures are the finding: before this release a person whose spelling, limits and greetings changed over the year got a build that kept the old value, or nothing. The scoped rows are in the main table above for this release. The frozen scorer for the twelfth set marks two pre-ticked lines wrong (25/27 pre-ticked precision): `No emojis.`, once in each of two businesses. Both are correct by hand. They are the shared-pattern flaw described for the eleventh set below: two businesses plant `No emojis.` and the scorer's patterns for them overlap. Neither `!` rule is built for that set: the newer one (`No exclamation marks.`, said once) is held under "Conflicts to resolve", so the planted `one !` rule is reported as missed rather than wrong. I have not changed the scorer. The single-user sets are scored on every built skill read as one `everywhere` skill, counting a superseded rule as wrong:
+Recall: the share of true statements that appear under the right scope and topic. Precision: the share of produced statements that match a true statement under the right topic. The three spurious statements are a sentence that confirms a draft ("Perfect, you can send it as it is." filed under `unsorted`), and a "Too formal." complaint, filed under formality, that the truth table does not list. `python tests/measure_topics.py` prints these numbers; the tests fail if recall drops below 100% or precision below 97 to 98% on a set.
 
-| Single-user export (all invented) | Chats read | Scopes | Pre-ticked precision | Pre-ticked recall | All-candidates recall |
-| --- | --- | --- | --- | --- | --- |
-| Mine, frozen first (`fourteenths_make.py`) | 27 | corrected | 10/10 (100.0%) | 10/13 (76.9%) | 13/13 (100.0%) |
-| Mine, frozen first (`fourteenths_make.py`) | 27 | literal | 10/10 (100.0%) | 10/13 (76.9%) | 13/13 (100.0%) |
-| Reviewer review 12, fixed against (`rev12s_make.py`) | 40 | corrected | 10/10 (100.0%) | 10/13 (76.9%) | 12/13 (92.3%) |
-| Reviewer review 12, fixed against (`rev12s_make.py`) | 40 | literal | 10/10 (100.0%) | 10/13 (76.9%) | 12/13 (92.3%) |
-| Mine, frozen first (`fifteenths_make.py`) | 31 | corrected | 15/16 (93.8%) | 15/15 (100.0%) | 15/15 (100.0%) |
-| Mine, frozen first (`fifteenths_make.py`) | 31 | literal | 15/16 (93.8%) | 15/15 (100.0%) | 15/15 (100.0%) |
-| Reviewer review 13, fixed against (`rev13s_make.py`) | 32 | corrected | 12/12 (100.0%) | 12/14 (85.7%) | 14/14 (100.0%) |
-| Reviewer review 13, fixed against (`rev13s_make.py`) | 32 | literal | 12/12 (100.0%) | 12/14 (85.7%) | 14/14 (100.0%) |
-| Mine, frozen first (`sixteenths_make.py`) | 31 | corrected | 11/11 (100.0%) | 11/11 (100.0%) | 11/11 (100.0%) |
-| Mine, frozen first (`sixteenths_make.py`) | 31 | literal | 11/11 (100.0%) | 11/11 (100.0%) | 11/11 (100.0%) |
+**These numbers are optimistic.** I tuned the topic assignment on all three sets while building it (the first two are the reviewer's fixtures from the previous round, the third I wrote), so none of them is a blind test. Real exports will be worse in ways I cannot quantify; the fixtures are English, short, and written by me or a reviewer in similar wording.
 
-On the reviewer's single-user export before my fixes the reviewer counted pre-ticked precision 3/5 (60.0%) and recall 3/13 (23.1%), with the superseded `I, not we` and `at most 5 hashtags` built. All people, businesses, phone numbers and e-mail addresses in the fixtures are invented; place names are used only as ordinary background and none is tied to a real person.
-
-**Newest frozen set: the thirteenth.** `thirteenth_make.py` (37 conversations read: 36 claude.ai chats and one Claude Code session; four businesses: a boatyard with an o-slash name that is also typed without it, a reporting tool named beside its company (a name with a cedilla), a tea supplier, and a pottery whose corrections are dictated in lower case; one word banned by three businesses and used in the kept drafts of a fourth; comma-list bans; a sign-off that corrects itself; a chat that says "class" without being about code; one-off traps) and its hidden truth were committed with their SHA-256 hashes (`tests/realistic/thirteenth_frozen.sha256`, checked by a test) in commit `83c65f4`, before any code change for review 11. One slip: I looped over every set to compare numbers and the thirteenth was in the loop, so I saw its numbers once at an interim state (after the whole-draft, conflict and unplaced-rule changes, before the phrasing fixes): literal 14/14 precision, 20/41 pre-ticked recall, 29/41 all-candidates recall; corrected 18/18, 25/41, 35/41. I did not read its list of misses and changed nothing because of it; the code changes after that look are the review's own items and one near-duplicate sign-off bug found on the tenth set. The figures below are for the code as committed, with the code before this review (`6c7a61c`) for comparison, both measured after the code was final:
-
-| Thirteenth set | Pre-ticked precision | Pre-ticked recall | All-candidates recall |
-| --- | --- | --- | --- |
-| Before review 11 (`6c7a61c`), corrected scopes | 17/18 (94.4%) | 27/41 (65.9%) | 36/41 (87.8%) |
-| Before review 11 (`6c7a61c`), literal scopes | 14/14 (100.0%) | 20/41 (48.8%) | 29/41 (70.7%) |
-| This release, corrected scopes | 21/21 (100.0%) | 28/41 (68.3%) | 38/41 (92.7%) |
-| This release, literal scopes | 21/21 (100.0%) | 28/41 (68.3%) | 38/41 (92.7%) |
-
-On the code before this review the one wrong rule was `Never use 'cosy'.` in `everywhere`: three businesses banned it and a fourth's kept drafts say "cosy" in the middle of a draft, which only the full-text check sees. The literal path then missed the pottery business entirely (`tonebank scopes` did not suggest it), which is why its pre-ticked recall was 48.8%, under the 50% target, and its all-candidates recall 70.7%, under 85%; that is fixed here because the review's own L1 (a name that is typed in lower case and capitalised only by the drafts) is the same case, and `tonebank scopes` now suggests all four (the pottery, with the keyword `Gwyn`). The numbers in the table above are the ones in the main tables below.
-
-**Newest frozen set: the twelfth.** `twelfth_make.py` (40 conversations read: 39 claude.ai chats and one Claude Code session; four businesses, one with an a-umlaut name that is also typed without it, one with an n-acute name, one product named beside its company, and one whose corrections are dictated in lower case with "comma" and "full stop" and which `tonebank scopes` is not expected to find; a word banned by two businesses and required by a third; reasons given for corrections; one-off traps) and its hidden truth were committed with their SHA-256 hashes (`tests/realistic/twelfth_frozen.sha256`, checked by a test) before any code change for this review. Before it was measured I renamed a few names in it that earlier sets had used; the commit says so. Two slips make it nearly blind rather than fully blind: I ran `tonebank scopes` on it once, and while checking the review's phrasing fixes I ran about a dozen of its correction lines through the detector. I changed code only for what the review reported and fixed nothing because of the twelfth set's own gaps. Its first measurement, on commit `95b3f36`:
-
-| Twelfth set, first measurement (commit `95b3f36`) | Pre-ticked precision (scorer) | Pre-ticked precision (by hand) | Pre-ticked recall | All-candidates recall |
-| --- | --- | --- | --- | --- |
-| Corrected scopes | 26/28 (92.9%) | 28/28 (100%) | 33/40 (82.5%) | 37/40 (92.5%) |
-| Literal scopes | 21/23 (91.3%) | 23/23 (100%) | 28/40 (70.0%) | 32/40 (80.0%) |
-
-The scorer's two precision misses are the same flaw in my frozen scorer as before, not in the output: `No emojis.` is a planted rule for two businesses and the scorer's patterns for them overlap, so it marks the rule wrong in each (I checked both by hand). The literal all-candidates recall of 80.0% is below the 85% target, and the cause is the documented weak case: the business that dictates in lower case was not suggested by `tonebank scopes`, so five of its planted rules are in the `unscoped` section, found but not credited to it. The misses that are not that: a one-off I planted for a word that was not in the draft it corrects, a sentence that says both a spelling and a word limit ("use british spelling and under 90 words", of which only the limit is read), and a bare "60 words" said to a draft that is not longer than that. I left all three. The table below carries the current numbers.
-
-**Frozen first, then measured: sets I wrote and hashed before changing code.** `eleventh_make.py` (36 conversations read: 35 claude.ai chats and one Claude Code session; four businesses, one with an o-slash name that is also typed without it, one with an l-stroke name, one product named beside its company, one that dictates in lower case and is named in only 5 chats; chats that name none; one-off traps) and its hidden truth were written and committed with their SHA-256 hashes (`tests/realistic/eleventh_frozen.sha256`, checked by a test) before any code change for this review. Its first measurement, on commit `3399755` (the code as it stood when I finished the review-9 items, before I looked at the result), is the blind figure:
-
-| Eleventh set, first measurement (commit `3399755`) | Pre-ticked precision (scorer) | Pre-ticked precision (by hand) | Pre-ticked recall | All-candidates recall |
-| --- | --- | --- | --- | --- |
-| Corrected scopes | 16/19 (84.2%) | 19/19 (100%) | 24/33 (72.7%) | 31/33 (93.9%) |
-| Literal scopes | 15/17 (88.2%) | 17/17 (100%) | 22/33 (66.7%) | 28/33 (84.8%) |
-
-The scorer's four precision misses (17/21) are flaws in my frozen scorer, not in the output, and I checked each by hand: `Make it more formal.` (two businesses) is a planted rule for two businesses and the scorer's patterns for them overlap, so it marks the rule wrong in each; and `No emojis.` (the two businesses that said it) was said by two businesses that nothing contradicts, but I had flagged the rule as conflicting in the truth file. The literal all-candidates recall of 84.8% is one rule short of the 85% target. The cause is the usual one: the business that dictates in lower case is not suggested by `tonebank scopes`, so its rules are `unscoped`. After that measurement I found three generic bugs in the output (a sign-off written as `X as the signoff please` kept `please` as its value, `Evening all` was not read as a greeting, and `Do not use rhetorical questions.` was pooled into the list of banned words when built) and fixed them; I changed nothing else because of that set. The eleventh set is therefore no longer blind, and the table below carries its current numbers.
-
-| Export (all invented) | Chats read | Scopes | Pre-ticked precision | Pre-ticked recall | All-candidates recall | Precision if you tick everything |
-| --- | --- | --- | --- | --- | --- | --- |
-| Mine, frozen first (`fourteenth_make.py`) | 35 | corrected | 28/29 (96.6%) | 33/46 (71.7%) | 46/46 (100.0%) | 45/50 (90.0%) |
-| Mine, frozen first (`fourteenth_make.py`) | 35 | literal | 28/29 (96.6%) | 33/46 (71.7%) | 46/46 (100.0%) | 45/50 (90.0%) |
-| Mine, frozen first (`fifteenth_make.py`) | 22 | corrected | 12/13 (92.3%) | 15/23 (65.2%) | 21/23 (91.3%) | 18/21 (85.7%) |
-| Mine, frozen first (`fifteenth_make.py`) | 22 | literal | 12/13 (92.3%) | 15/23 (65.2%) | 21/23 (91.3%) | 18/21 (85.7%) |
-| Mine, frozen first (`sixteenth_make.py`) | 24 | corrected | 13/13 (100.0%) | 15/17 (88.2%) | 17/17 (100.0%) | 15/16 (93.8%) |
-| Mine, frozen first (`sixteenth_make.py`) | 24 | literal | 13/13 (100.0%) | 15/17 (88.2%) | 17/17 (100.0%) | 15/16 (93.8%) |
-| Mine, frozen first (`sixteenthc_make.py`) | 20 | corrected | 7/7 (100.0%) | 7/7 (100.0%) | 7/7 (100.0%) | 7/7 (100.0%) |
-| Mine, frozen first (`sixteenthc_make.py`) | 20 | literal | 7/7 (100.0%) | 7/7 (100.0%) | 7/7 (100.0%) | 7/7 (100.0%) |
-| Mine, frozen first (`seventeenth_make.py`) | 39 | corrected | 31/31 (100.0%) | 35/40 (87.5%) | 40/40 (100.0%) | 38/38 (100.0%) |
-| Mine, frozen first (`seventeenth_make.py`) | 39 | literal | 27/27 (100.0%) | 30/40 (75.0%) | 34/40 (85.0%) | 33/39 (84.6%) |
-| Mine, frozen first (`seventeenths_make.py`) | 42 | corrected | 8/8 (100.0%) | 8/10 (80.0%) | 9/10 (90.0%) | 9/21 (42.9%) |
-| Mine, frozen first (`seventeenths_make.py`) | 42 | literal | 8/8 (100.0%) | 8/10 (80.0%) | 9/10 (90.0%) | 9/21 (42.9%) |
-| Mine, frozen first (`seventeenthc_make.py`) | 20 | corrected | 9/9 (100.0%) | 9/9 (100.0%) | 9/9 (100.0%) | 9/9 (100.0%) |
-| Mine, frozen first (`seventeenthc_make.py`) | 20 | literal | 9/9 (100.0%) | 9/9 (100.0%) | 9/9 (100.0%) | 9/9 (100.0%) |
-| Mine, frozen first (`seventeenthd_make.py`) | 14 | corrected | 12/12 (100.0%) | 14/14 (100.0%) | 14/14 (100.0%) | 12/12 (100.0%) |
-| Mine, frozen first (`seventeenthd_make.py`) | 14 | literal | 12/12 (100.0%) | 14/14 (100.0%) | 14/14 (100.0%) | 12/12 (100.0%) |
-| Mine, frozen first (`nineteen_make.py`) | 10 | corrected | 13/13 (100.0%) | 17/21 (81.0%) | 21/21 (100.0%) | 17/17 (100.0%) |
-| Mine, frozen first (`nineteen_make.py`) | 10 | literal | 13/13 (100.0%) | 17/21 (81.0%) | 21/21 (100.0%) | 17/17 (100.0%) |
-| Mine, frozen first (`nineteens_make.py`) | 29 | corrected | 13/13 (100.0%) | 13/14 (92.9%) | 14/14 (100.0%) | 14/19 (73.7%) |
-| Mine, frozen first (`nineteens_make.py`) | 29 | literal | 13/13 (100.0%) | 13/14 (92.9%) | 14/14 (100.0%) | 14/19 (73.7%) |
-| Mine, frozen first (`eighteen_make.py`) | 15 | corrected | 11/14 (78.6%) | 14/14 (100.0%) | 14/14 (100.0%) | 11/14 (78.6%) |
-| Mine, frozen first (`eighteen_make.py`) | 15 | literal | 11/14 (78.6%) | 14/14 (100.0%) | 14/14 (100.0%) | 11/14 (78.6%) |
-| Mine, frozen first (`eighteens_make.py`) | 31 | corrected | 6/6 (100.0%) | 6/7 (85.7%) | 7/7 (100.0%) | 7/17 (41.2%) |
-| Mine, frozen first (`eighteens_make.py`) | 31 | literal | 6/6 (100.0%) | 6/7 (85.7%) | 7/7 (100.0%) | 7/17 (41.2%) |
-| Mine, frozen first (`eighteenc_make.py`) | 19 | corrected | 9/9 (100.0%) | 9/9 (100.0%) | 9/9 (100.0%) | 9/9 (100.0%) |
-| Mine, frozen first (`eighteenc_make.py`) | 19 | literal | 9/9 (100.0%) | 9/9 (100.0%) | 9/9 (100.0%) | 9/9 (100.0%) |
-| Mine, frozen first (`thirteenth_make.py`) | 37 | corrected | 22/22 (100.0%) | 29/41 (70.7%) | 39/41 (95.1%) | 36/40 (90.0%) |
-| Mine, frozen first (`thirteenth_make.py`) | 37 | literal | 22/22 (100.0%) | 29/41 (70.7%) | 39/41 (95.1%) | 36/40 (90.0%) |
-| Mine, frozen first (`twelfth_make.py`) | 40 | corrected | 25/27 (92.6%) | 32/40 (80.0%) | 36/40 (90.0%) | 33/36 (91.7%) |
-| Mine, frozen first (`twelfth_make.py`) | 40 | literal | 25/27 (92.6%) | 32/40 (80.0%) | 36/40 (90.0%) | 33/36 (91.7%) |
-| Mine, frozen first (`eleventh_make.py`) | 36 | corrected | 17/21 (81.0%) | 25/33 (75.8%) | 32/33 (97.0%) | 29/34 (85.3%) |
-| Mine, frozen first (`eleventh_make.py`) | 36 | literal | 17/21 (81.0%) | 25/33 (75.8%) | 32/33 (97.0%) | 29/34 (85.3%) |
-| Mine, frozen first, peeked at once (`tenth_make.py`) | 39 | corrected | 24/25 (96.0%) | 29/43 (67.4%) | 42/43 (97.7%) | 43/50 (86.0%) |
-| Mine, frozen first, peeked at once (`tenth_make.py`) | 39 | literal | 18/19 (94.7%) | 24/43 (55.8%) | 35/43 (81.4%) | 36/49 (73.5%) |
-
-The tenth set was described in the previous release: before changing code for that review I ran `tonebank scopes` on it once to see what it would suggest, which is a peek at one stage, and I ran its scorer more than once. It is not blind. Its scorer also marks `Use British spelling.` wrong in a business skill where it is right (two overlapping patterns), so its pre-ticked precision is 24/24 by hand (corrected) and 18/18 (literal). With the literal scopes its all-candidates recall is 81.4%, below the 85% target, because `tonebank scopes` did not suggest a roofing firm that is named in only 6 mostly dictated, lower-case chats.
-
-**Effect of never promoting limits (review 14).** Limits were promoted to `everywhere` when no scope disagreed; they are not any more, so a limit said once in each of two scopes is no longer pre-ticked as a shared rule. Three older sets move: the frozen eleventh and ninth scorers now show 17/21 and 23/25 pre-ticked precision (81.0% and 92.0%), and the fifth's pre-ticked recall falls to 9/28 (32.1%) corrected and 7/28 (25.0%) literal. The two precision figures are flaws in those frozen scorers, not in the output: each business's own `No emojis.` (eleventh) and `No exclamation marks.` (ninth) is planted for that business, but two truth items share one pattern and the scorer marks the line wrong in each; before this change the same rule was promoted to `everywhere` while the truth file marks it as conflicting, which was the wrong output, counted once. By hand all 21 and 25 are correct. The fifth's recall was already below the 50% target and is disclosed with it below.
-
-**Tuned: sets I fixed bugs against, so these are not blind.** The review-8 export is here because I fixed what the reviewer found, with their phrasing in front of me; the same holds for the other reviewer sets and for every set I wrote earlier. The ninth set was frozen blind when I wrote it and scored once then (pre-ticked precision 22/23, pre-ticked recall 28/52, all-candidates recall 47/52, tick-everything precision 48/51); several of the phrasings the reviewer reported this time are the ones it missed, so it is not blind any more. I transcribed the reviewers' truth tables for my scorer, so these numbers differ slightly from the reviewers' hand counts. Do not read these as how it will do on your chats.
-
-| Export (all invented) | Chats read | Scopes | Pre-ticked precision | Pre-ticked recall | All-candidates recall | Precision if you tick everything |
-| --- | --- | --- | --- | --- | --- | --- |
-| Reviewer review 12, fixed against (`rev12_make.py`) | 44 | corrected | 39/39 (100.0%) | 42/50 (84.0%) | 50/50 (100.0%) | 48/50 (96.0%) |
-| Reviewer review 12, fixed against (`rev12_make.py`) | 44 | literal | 36/36 (100.0%) | 39/50 (78.0%) | 50/50 (100.0%) | 48/53 (90.6%) |
-| Reviewer review 13, fixed against (`rev13_make.py`) | 44 | corrected | 39/39 (100.0%) | 43/51 (84.3%) | 51/51 (100.0%) | 48/50 (96.0%) |
-| Reviewer review 13, fixed against (`rev13_make.py`) | 44 | literal | 39/39 (100.0%) | 43/51 (84.3%) | 51/51 (100.0%) | 48/50 (96.0%) |
-| Reviewer review 11, fixed against (`rev11_make.py`) | 44 | corrected | 35/35 (100.0%) | 39/49 (79.6%) | 49/49 (100.0%) | 45/50 (90.0%) |
-| Reviewer review 11, fixed against (`rev11_make.py`) | 44 | literal | 35/35 (100.0%) | 39/49 (79.6%) | 49/49 (100.0%) | 45/50 (90.0%) |
-| Reviewer review 10, fixed against (`rev10_make.py`) | 44 | corrected | 30/30 (100.0%) | 34/40 (85.0%) | 39/40 (97.5%) | 36/41 (87.8%) |
-| Reviewer review 10, fixed against (`rev10_make.py`) | 44 | literal | 30/30 (100.0%) | 34/40 (85.0%) | 39/40 (97.5%) | 36/41 (87.8%) |
-| Reviewer review 9, fixed against (`rev9_make.py`) | 44 | corrected | 28/28 (100.0%) | 32/44 (72.7%) | 44/44 (100.0%) | 42/48 (87.5%) |
-| Reviewer review 9, fixed against (`rev9_make.py`) | 44 | literal | 23/23 (100.0%) | 27/44 (61.4%) | 44/44 (100.0%) | 35/49 (71.4%) |
-| Reviewer review 8, fixed against (`rev8_make.py`) | 57 | corrected | 29/29 (100.0%) | 33/50 (66.0%) | 49/50 (98.0%) | 45/55 (81.8%) |
-| Reviewer review 8, fixed against (`rev8_make.py`) | 57 | literal | 29/29 (100.0%) | 33/50 (66.0%) | 49/50 (98.0%) | 45/55 (81.8%) |
-| Mine, frozen first, since fixed against (`ninth_make.py`) | 53 | corrected | 23/25 (92.0%) | 29/52 (55.8%) | 49/52 (94.2%) | 49/55 (89.1%) |
-| Mine, frozen first, since fixed against (`ninth_make.py`) | 53 | literal | 23/25 (92.0%) | 29/52 (55.8%) | 49/52 (94.2%) | 49/55 (89.1%) |
-| Reviewer review 7, fixed against (`rev7_make.py`) | 54 | corrected | 31/32 (96.9%) | 35/52 (67.3%) | 52/52 (100.0%) | 55/60 (91.7%) |
-| Reviewer review 7, fixed against (`rev7_make.py`) | 54 | literal | 31/32 (96.9%) | 35/52 (67.3%) | 52/52 (100.0%) | 55/60 (91.7%) |
-| Mine, blind earlier, since fixed against (`eighth_make.py`) | 57 | corrected | 23/23 (100.0%) | 24/52 (46.2%) | 50/52 (96.2%) | 55/61 (90.2%) |
-| Mine, blind earlier, since fixed against (`eighth_make.py`) | 57 | literal | 23/23 (100.0%) | 24/52 (46.2%) | 50/52 (96.2%) | 55/61 (90.2%) |
-| Reviewer review 6, fixed against (`rev6_make.py`) | 51 | corrected | 32/32 (100.0%) | 34/65 (52.3%) | 63/65 (96.9%) | 65/79 (82.3%) |
-| Reviewer review 6, fixed against (`rev6_make.py`) | 51 | literal | 32/32 (100.0%) | 34/65 (52.3%) | 63/65 (96.9%) | 65/79 (82.3%) |
-| Reviewer review 5, fixed against (`rev5_make.py`) | 52 | corrected | 22/22 (100.0%) | 25/41 (61.0%) | 41/41 (100.0%) | 45/53 (84.9%) |
-| Reviewer review 5, fixed against (`rev5_make.py`) | 52 | literal | 17/17 (100.0%) | 18/41 (43.9%) | 37/41 (90.2%) | 43/57 (75.4%) |
-| Mine, written blind earlier, then fixed against (`sixth_make.py`) | 43 | corrected | 19/20 (95.0%) | 20/32 (62.5%) | 32/32 (100.0%) | 31/33 (93.9%) |
-| Mine, written blind earlier, then fixed against (`sixth_make.py`) | 43 | literal | 16/17 (94.1%) | 17/32 (53.1%) | 29/32 (90.6%) | 28/36 (77.8%) |
-| Mine, scored once, then fixed against (`seventh_make.py`) | 36 | corrected | 14/14 (100.0%) | 14/27 (51.9%) | 27/27 (100.0%) | 27/28 (96.4%) |
-| Mine, written later, then fixed against (`fifth_make.py`) | 24 | corrected | 8/8 (100.0%) | 9/28 (32.1%) | 28/28 (100.0%) | 27/27 (100.0%) |
-| Mine, early (`fourth_make.py`) | 43 | corrected | 27/27 (100.0%) | 29/35 (82.9%) | 35/35 (100.0%) | 36/36 (100.0%) |
-| Reviewer review 4 (`rev4_make.py`) | 41 | corrected | 26/26 (100.0%) | 27/33 (81.8%) | 33/33 (100.0%) | 33/35 (94.3%) |
-
-What reaches the shared `everywhere` skill with no edits, on the reviewers' exports (literal path). Each row is regenerated from the code's real output by `tests/test_readme_numbers.py`, so it cannot describe an older build:
-
-| Export | Rules in `everywhere` |
-| --- | --- |
-| Review 7 (`rev7_make.py`) | `No em dashes.`<br>`Never use 'I hope this email finds you well'.` |
-| Review 8 (`rev8_make.py`) | `No em dashes.`<br>`Never use 'I hope this email finds you'.` |
-| Review 9 (`rev9_make.py`) | `Never use 'just checking in'.`<br>`Do not use rhetorical questions.` |
-| Review 10 (`rev10_make.py`) | `Never use these words or phrases: 'jaw-dropping', 'as per my previous email'.` |
-| Review 11 (`rev11_make.py`) | `Never use these words or phrases: 'without further ado', 'best-in-class'.` |
-
-Each of these is a rule that two or more businesses said and none contradicts. No sign-off, greeting, word limit, spelling or person rule reached `everywhere` on any of them (a test checks that), and none of the contradicting pairs in the truth files was merged.
-
-What these numbers do and do not say:
-
-- **The sixth set's literal 16/17 is one scorer line, not the output.** The line is `Avoid being too casual.` in one business: it matches the patterns planted for another business's `casual` rule, and by hand it is correct (17/17).
-- **On the review-7 export one pre-ticked rule is scored wrong.** Of 32 pre-ticked rules (literal path), 31 are planted rules with the right value in the right business. The 32nd, `Make it shorter.` in one business's skill, is not in the truth file: that business said it in two chats. My scorer counts it as wrong; it is the kind of plausible, repeated, unplanted rule described below.
-- **The pre-ticked recall figures are lower than a single-mention policy would give, on purpose.** Before the policy a single exact mention was ticked: the review-7 reviewer measured 82.7% pre-ticked recall at 87.8% precision (literal path). A no-edit build now holds only what you repeated. `tests/test_realistic.py` has a floor per set for the measured values.
-- **Under the literal scopes, a business that is named only in dictated or lower-case text may not be suggested at all.** The rules are still found, in the unticked `unscoped` section, but are not credited to the business (see the tenth set above). Invented names typed in lower case do match once the business is a scope.
-- **Ticking everything is not the same as the pre-ticked build.** Of the rules in `candidates.md`, between 0% and a third are wrong when you tick the lot (the last column), mostly one-off content instructions (`Never mention the Quillhaven stockist.`, `Don't tag the sponsor.`) and loose tone remarks. Those are unticked unless you said them in two chats.
-- **My own sets are friendlier than real chats.** I wrote the sentences, I know the shapes the detector reads, and a real export has rules I would not think to plant. Expect real precision with the pre-ticked build to be nearer the 90-96% range than 100% (the reviewers' pre-fix figures and my mostly blind set), and recall of what you repeat to be lower than my sets show. Both are untested on a real claude.ai export: I have none.
-- **`--min-seen 2` hides rules you said once, by design, and some you said twice.** The share of rules planted in two or more chats that survive it, on the sets I can score: 81.8% (fifth), 83.3% (review 5), 84.0% (eleventh), 84.0% (thirteenth), 86.1% (review 6), 86.2% (ninth), 86.7% (seventh), 86.7% (tenth), 88.5% (eighth), 90.3% (fourteenth), 90.5% (review 11), 90.6% (fourth), 92.9% (review 9), 93.3% (twelfth), 96.8% (review 10), 100.0% (review 12), 100.0% (review 4), 100.0% (review 7), 100.0% (review 8), 100.0% (sixth). The observed range is 81.8% to 100.0%. The reviewers counted lower on their sets before the phrasing fixes (61% for review 5, 53% for review 6, 69.7% for review 7). So expect somewhere between about 55% and 85% on your own chats, not 100%.
-- **The remaining wrong rules are content instructions that read like style rules** (`Don't use PHPMailer.`, `Don't mention the Acme account.`) and rules the user did not plant that are plausibly true (`Make it shorter.`, `Make it warmer.` seen in two chats). A rule like these is ticked only when it was seen twice. Read `candidates.md` before you build.
+The tests also fail if any of these stops being true on the fixtures: no statement is lost between `harvest`, `candidates.md` and a re-read of it; every topic history is in date order (also when the input order is shuffled); every quote is a slice of your own message, character for character; no statement lands in another scope; two scopes never share a history.
 
 ## Limits
 
 - **The claude.ai export format is not officially documented.** Anthropic's [export help article](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data) says how to export but gives no file schema. The parser follows the shape other open-source importers use (`conversations.json`: `uuid`, `name`, `created_at`, `chat_messages[]` with `sender` `human`/`assistant`, `text` and/or `content[]` text blocks), based on the export format as of 2026, and is deliberately tolerant. I could not test it against a real export, only against invented fixtures of that shape. If your export differs, `harvest` will tell you "no conversations.json found" or skip what it cannot read; please open an issue with the (redacted) field names.
 - **Claude Code's session JSONL is not officially documented either.** Field names (`type`, `message.content`, `isMeta`, `isSidechain` and so on) come from community write-ups and were not checked against an official source. Not run against a real `~/.claude/projects` here.
-- **Detection is lexical, English only.** A rule phrased with none of the shapes above and no corrective cue is missed. It will count "Write a shorter follow-up email" as a correction, and miss a correction phrased without any cue ("Hmm, I'd have gone with something like..."). Questions are ignored even when they are really complaints ("Why is it so long?"). One-off content instructions are a larger source of false positives than I first claimed: "Avoid the M4 please, it's always jammed on Fridays", "Stop at route 5" or "Don't include prices" become candidate rules when phrased with don't, avoid or stop (a plain "change the date to Friday" does not, and neither does `Change 'Mum' to 'Mam'`, `Remove the bit about ...` or anything naming a date, price or file to rename, because those are read as edits to that draft; a one-off phrased some other way still gets through). Rules written as a list in the first message of a chat ("my rules:" and bullets) are read, but only the structured kinds (bans, sign-offs, limits, spelling, person, formatting); a first message that merely asks for something is not. They rank below rules you repeat, and `--min-seen 2` removes most of them. Ban lists, limits and sign-offs are now counted per value, so repeated ones rank properly. A content instruction phrased like an exact rule (`Never mention 'Acme'`) is unticked when you said it in one chat, but it is pre-ticked if you said it in two. Expect to untick or reword some candidates; that is the point of the review step.
-- **A no-edit build holds only what you repeated.** A rule said in one chat is never pre-ticked, however exact, so on an export where most rules are said once the no-edit skill is short (53.8% pre-ticked recall on the blind ninth set). The policy cannot tell a one-off from a habit; two chats can. If you know a rule is for good, say "from now on ...", put it in a "my rules:" list, or tick it yourself.
+- **Detection is lexical, English only.** A rule phrased with none of the shapes above and no corrective cue is missed. It will count "Write a shorter follow-up email" as a correction, and miss a correction phrased without any cue ("Hmm, I'd have gone with something like..."). Questions are ignored even when they are really complaints ("Why is it so long?"). One-off content instructions are a larger source of false positives than I first claimed: "Avoid the M4 please, it's always jammed on Fridays", "Stop at route 5" or "Don't include prices" become candidate rules when phrased with don't, avoid or stop (a plain "change the date to Friday" does not, and neither does `Change 'Mum' to 'Mam'`, `Remove the bit about ...` or anything naming a date, price or file to rename, because those are read as edits to that draft; a one-off phrased some other way still gets through). Rules written as a list in the first message of a chat ("my rules:" and bullets) are read, but only the structured kinds (bans, sign-offs, limits, spelling, person, formatting); a first message that merely asks for something is not. Expect to untick or reword some statements; that is the point of the review step.
 - **claude.ai artifacts are ignored.** Only plain text blocks are read. If Claude drafted an email inside an artifact, tonebank sees the surrounding chat text, not the draft, so before/after examples for that chat are missing or meaningless (the corrections themselves are still found). I have not confirmed how artifacts appear in a real export.
-- **Rules are not checked against a model.** The compliance check for before/after examples is a heuristic.
 - **Redaction is pattern-based.** Names are only redacted if you list them (and then also inside sign-offs and banned phrases, which become `[name]`), and a draft quoted as an example can still contain details no pattern recognises, such as a street name. Read `candidates.md` before you share any skill. Bare domains (no `https://` or `www.`) are only redacted for common top-level domains (about 50, including `.ie`, `.de`, `.dev`, `.ai`); an unusual one is kept. Money-like patterns also catch some non-money decimals (a price-shaped `4.50`).
 - **Scope suggestions are a guess from capitalised names.** `tonebank scopes` looks for capitalised names that recur in several chats or in chat titles, and for organisation clues ("the X team", "X crew", "Sam at X", a last word such as Studio or Bakery). It skips common first names, well-known places, the first word of a closing line ("Bright days, ...") and words that are mostly written in lower case elsewhere (those lists are general, in `src/tonebank/wordlists.py`, not drawn from any test data), keeps the shortest form that covers a longer one ("Acme" for "Acme Kayak Tours"; a distinctive name followed by a generic descriptor ("Acme Signs", "Acme Kitchens") is always shortened to the name alone, whatever share of the chats the longer form covers, so a lower-case `acme` matches too), leaves out a keyword made only of ordinary words ("Supper Club") when a distinctive name stands beside it, and merges names that appear together in the same chats or messages (a product and its company, "Tallyfox by Acme Labs", "Acme's Tallyfox") into one scope with both names as keywords, reads accented names as one name ("Železný" and "Zelezny", "Brøndum" and "Brondum", including ø and ł; `Đ` and `đ` also match `dj`, so a surname written with them and its `dj` spelling are one name, and the usual alternative transliterations of German, Nordic and Slavic letters match), and never offers a rule fragment such as "Use British" or a word from its general English list as a business. It misses a business that is named in only a few chats, mostly in dictated or lower-case text (a roofing firm named in 6 chats was missed on my tenth set; a yoga studio that the user types in lower case and that only the drafts capitalise, at the start of a sign-off line, is found since review 11 because its lower-case form counts as the same name), and a business that is never named in a chat, and it can still offer a person with an unusual name, a product on its own, a place that is not on the list, or a capitalised word. When the chats name only one business, `harvest` and `scopes` say "Found one business in N chats (...), so scopes are not needed" and do not advise adding scopes. A capitalised chat title counts as evidence for a name, and weekdays and months are never offered as businesses. Read `tonebank.toml` before you rely on it.
-- **Promotion to `everywhere` needs two scopes that never share a chat.** If two scopes appear together in some chats (a product and its company kept as two scopes by hand, for example), tonebank treats them as one business and does not promote a rule they both state; sign-offs, greetings, openers and word, hashtag, emoji or other limits are never promoted, and a vague "too long" or "make it shorter" is not promoted over word limits that differ between scopes. A rule you say once in a "my rules:" list or as "From now on always ..." in your first message is a standing rule, is pre-ticked, and applies to every task type; it still stays in its own business unless two independent scopes state it.
 - **Task type is a keyword guess.** A chat counts as code only on code-shaped evidence: `class` alone no longer does (a yoga class is not code), `class Account(Base):` does. Other ambiguous words (`script`, `function`, `bug`) still count, so check the `### Task:` headings.
-- **The take-back net has blind spots and a deliberate choice.** It cannot see a take-back that names neither the word nor what a limit counts (`Write as much as you need now`), nor a first message that carries no take-back cue. When an email limit and a post limit have no clear order, tonebank keeps both, each in its own section, instead of holding both: they are usually both meant.
-- **Only some contradictions are found.** Spelling, person, formality, limits (words, emojis, exclamation marks, bullets, hashtags; `No emojis.` is a limit of zero), greetings, sign-offs and styles such as sentence case are compared across a skill. Two free-text tone rules that disagree (`Be playful.`, `Be serious.`) are not, and both are built.
-- **Scope and task type are keyword guesses.** A rule that passes the promotion test above can still be specific to one business that happened to say it in two scopes, so check the `promoted from:` lines. A chat whose text names none of your keywords is `unscoped`, so a business you forgot to give a keyword gets its rules in the unticked unscoped section instead of the wrong skill. Your scope keywords are written into the skill description ("mentions of ..."), so do not put anything private there. A keyword that redaction would change (a name in `redact_names`, an email address) is left out of the description.
-- **Size.** `conversations.json` is loaded whole with the standard-library JSON parser, so memory grows with file size. One measurement, on a shared 2-CPU Linux box whose timings vary by a third from run to run (best of two): a synthetic 41 MB export (1,400 chats, about one in ten with corrections) took 8.3 seconds for `harvest` with no scopes configured, 7.1 seconds with a scope configured and 12.7 seconds for `tonebank scopes`, and peaked at about 274 MB of memory. The same file took 6.8, 6.9 and 11.7 seconds on the code before review 11: reading every accepted draft in full for the clash check costs `harvest` about a fifth more time. An export in which every chat is full of corrections will take longer; I have not tried anything near the limit, and files over 1 GiB are refused. Names are looked for in the first 40,000 characters of each chat. Task type and scope are judged from the first 10,000 characters of each chat.
 - **Skills are validated, not run.** I validated generated skills against the specification rules and Claude Code's documented frontmatter; I could not load them into Claude Code or claude.ai from this Linux workspace. For claude.ai (web), I built the zip to the documented layout but did not upload it; `STYLE.md` is the paste-into-Project-instructions route.
 - **`--polish` has only been tested against a mocked HTTP layer,** never the live API, and I have not confirmed that the default model ID `claude-sonnet-5-5` is available to your key; set `--model` or `polish_model` if not.
 - **Platforms.** Developed and tested on Linux with Python 3.10 and 3.13. The code uses only portable standard-library calls, but I have not run it on macOS or Windows.
+- **Scope keywords are published.** Your scope keywords are written into the skill description ("mentions of ..."), so do not put anything private there. A keyword that redaction would change (a name in `redact_names`, an email address) is left out of the description.
+- **tonebank does not decide which statement is current.** That is the design: it files and orders, you (or an agent following `AGENTS.md`) choose. The one exception is the pre-tick described above, which is deliberately narrow. If you run `build` without opening `candidates.md`, you get only the topics where you never changed your mind.
+- **Topic assignment is a keyword guess, measured only on invented data.** It is checked on the fixture sets listed under "How well it works", which I also used to develop it, so those numbers are optimistic. A statement with no topic noun and no banned phrase (`Perfect, you can send it as it is.`) goes to `unsorted` or is dropped; a pronoun-only take-back (`Use it whenever you like now.`) is attached to a topic only when exactly one phrase in the draft it answers fits. Check `unsorted`.
+- **One-off sentences are not statements.** "This time", "for this piece" and similar are skipped on purpose, so they never appear in a history. A one-off phrased some other way can appear as one.
+- **Conflict warnings are partial.** `build` compares only ticked statements of one scope and topic that it can read as a value (a sign-off, a greeting, a banned or requested word, a count limit, spelling, person, formality, a few formatting rules). Two free-text tone rules that disagree are both built without a warning.
+- **The agent guide has not been measured.** I have not run a blind test of how often an agent that has only `AGENTS.md` and a topic history ticks the right boxes, so this README makes no claim about that.
+- **Size.** `conversations.json` is loaded whole with the standard-library JSON parser, so memory grows with file size, and files over 1 GiB are refused. I have not re-timed a large export since the round 19 rewrite. Names are looked for in the first 40,000 characters of each chat; task type and scope are judged from the first 10,000.
 
 ## Contributing
 
@@ -470,10 +328,11 @@ git clone https://github.com/boscofoulsham/tonebank && cd tonebank
 uv venv && uv pip install -e ".[dev]"
 .venv/bin/pytest --cov=tonebank          # tests and coverage
 .venv/bin/ruff check . && .venv/bin/ruff format --check .
+python tests/measure_topics.py           # recall and precision of topic assignment
 python examples/make_example.py          # regenerate the invented example data
 ```
 
-Tests cover the parsers (export variants, malformed lines, Claude Code events), the detector (true positives and non-corrections), extraction, clustering stability, scope assignment, redaction, `SKILL.md` validity, build idempotence and changelog, and the real CLI end to end. One test fails if the "Real output" block above stops matching what `tonebank demo` prints.
+Tests cover the parsers, the detector, extraction, scope assignment, redaction, the history guarantees above, `candidates.md` round trips, conflict warnings, `SKILL.md` validity, build idempotence and the real CLI end to end. One test fails if the "Real output" block above stops matching what `tonebank demo` prints. `AGENTS.md` and `src/tonebank/guide.md` must stay identical (a test checks).
 
 ## License
 

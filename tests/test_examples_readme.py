@@ -137,3 +137,35 @@ def test_versions_agree():
     assert f'version = "{__version__}"' in pyproject
     assert f"## {__version__}" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert "Copyright (c) 2026 Bosco Foulsham" in (ROOT / "LICENSE").read_text(encoding="utf-8")
+
+
+def test_agent_guide_is_one_text_everywhere():
+    guide = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    assert (ROOT / "src" / "tonebank" / "guide.md").read_text(encoding="utf-8") == guide
+    r = subprocess.run(
+        [sys.executable, "-m", "tonebank", "guide"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        env={"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin"},
+    )
+    assert r.returncode == 0 and r.stdout == guide
+    low = guide.lower()
+    for rule in ("latest explicit statement on a point wins", "narrower rule scopes", "retraction removes", "ask"):
+        assert rule in low
+
+
+def test_readme_numbers_are_the_measured_ones():
+    sys.path.insert(0, str(ROOT / "tests"))
+    from measure_topics import measure_all
+
+    m = measure_all()
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    found = sum(x["found"] for x in m.values())
+    truth = sum(x["truth"] for x in m.values())
+    good = sum(x["good"] for x in m.values())
+    produced = sum(x["produced"] for x in m.values())
+    assert f"{found}/{truth} = 100%" in readme and f"{good}/{produced} = {100 * good / produced:.1f}%" in readme
+    for x in m.values():
+        assert f"{x['found']}/{x['truth']} = 100%" in readme
+        assert f"{x['good']}/{x['produced']} = " in readme
