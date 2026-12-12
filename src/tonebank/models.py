@@ -20,6 +20,9 @@ class Conversation:
     turns: list[Turn]
     source: str  # "claude.ai", "claude-code" or "transcript"
     origin: str = ""
+    title_full: str = ""  # the title before it was cut: redact this, then cut it to `title_limit`
+    title_limit: int = 0
+    title_suffix: str = ""  # added after the cut (the Claude Code project folder)
 
 
 @dataclass
@@ -39,3 +42,14 @@ class Line:
     chats: list[str]  # the chat title of each of those times (redacted)
     when: tuple  # sort key of the last time it was written
     topic: str = ""  # a guess from topic words in the sentence, or ""
+
+
+def longest_copies(convs: list[Conversation]) -> list[Conversation]:
+    """One conversation per id: of several copies of a chat (snapshots of it taken at different times) the one with the
+    most text, the first when equal. Used where chats are counted or given a scope; nothing is dropped from the list."""
+    best: dict[str, Conversation] = {}
+    for c in convs:
+        size = sum(len(t.text) for t in c.turns)
+        if c.id not in best or size > sum(len(t.text) for t in best[c.id].turns):
+            best[c.id] = c
+    return list(best.values())

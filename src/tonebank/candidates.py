@@ -21,7 +21,7 @@ _DATES = re.compile(r"^\s+- said (\d+) times:\s*(.*?)\s*$")
 _CHAT = re.compile(r"^\s+- chat:\s*(.*)$")
 _CHATS = re.compile(r"^\s+- chats:\s*(.*)$")
 _TOPIC = re.compile(r"^\s+- topic guess:\s*(.*?)\s*$")
-_WRITING = re.compile(r"^\s+- writing:\s*(\S+)\s*$")
+_WRITING = re.compile(r"^\s+- writing:\s*(\S.*?)\s*$")
 _SCOPE_H = re.compile(r"^##\s+Scope:\s*(.+?)\s*$")
 _STATS = re.compile(r"^<!-- tonebank:harvest (.*?) -->$")
 UNDATED = "undated"
@@ -71,16 +71,17 @@ def render(items: list[Item], stats: dict[str, int], scope_order: list[str]) -> 
         MARKER,
         "<!-- tonebank:harvest " + " ".join(f"{k}={v}" for k, v in stats.items()) + " -->",
         "",
-        "Every sentence you wrote, by scope, oldest first, exactly as you wrote it, except that emails, phone numbers,",
-        "web addresses, the names you listed, UK postcodes in capitals, street lines such as 12 Mill Lane and amounts",
-        "with a currency sign or word are replaced by [placeholders] (other forms of address are not). tonebank has not",
-        "read it for rules and has ticked nothing: you do (or the coding agent helping you:",
-        "`tonebank guide`). Pick out the lines that state a rule that holds now and tick them `- [x]`. A later line can",
-        "change, narrow or take back an earlier one, so read from top to bottom. You can reword a ticked line (the",
-        "skill then says what you wrote), add `  - writing: email` (or social, code, docs) under a line that applies to one",
-        "kind of writing, or add your own `- [x] Your rule.` under a scope. A line said more than once appears once, at",
-        "the place of its last time, with every date (`(estimated)` means the message had no time of its own). `topic guess`",
-        "is only a hint. Then run `tonebank build`.",
+        "Every sentence you wrote, by scope, oldest first, exactly as you wrote it, except that these are replaced by",
+        "[placeholders]: emails, phone numbers, web addresses (with a scheme or www., or a lower-case name ending .com and",
+        "the like), the names you listed, UK postcodes in capitals, street lines (a house number, capitalised name words",
+        "and a capitalised street word, such as 12 Mill Lane) and amounts with a currency sign or word. Other forms of",
+        "address are not replaced. tonebank has not read the list for rules and has ticked nothing: you do (or the coding",
+        "agent helping you: `tonebank guide`). Pick out the lines that state a rule that holds now and tick them `- [x]`.",
+        "A later line can change, narrow or take back an earlier one, so read from top to bottom. You can reword a ticked",
+        "line (the skill then says what you wrote), add `  - writing: email` (or social, code, docs, or a word or two",
+        "of your own such as newsletter) under a line that applies to one kind of writing, or add your own `- [x] Your",
+        "rule.` under a scope. A line said more than once appears once, at the place of its last time, with every date",
+        "(`(estimated)` means the message had no time of its own). `topic guess` is only a hint. Then run `tonebank build`.",
         "",
     ]
     scopes = sorted({i.scope for i in items}, key=lambda s: (scope_rank(s, scope_order), s))
@@ -172,7 +173,7 @@ def parse_all(text: str) -> tuple[list[Item], dict[str, int], list[str]]:
         elif (m := _TOPIC.match(raw)) is not None:
             cur.topic = m.group(1)
         elif (m := _WRITING.match(raw)) is not None:
-            cur.writing = m.group(1)
+            cur.writing = " ".join(m.group(1).lower().split())  # any short name: email, newsletter, subject line
         elif raw.strip():
             cur.extra.append(raw)
     return items, stats, ignored

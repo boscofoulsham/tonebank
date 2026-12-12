@@ -22,9 +22,9 @@ from .classify import assign_scope
 from .config import Config
 from .errors import UserError
 from .guess import topic_guess
-from .models import Conversation, Line
+from .models import Conversation, Line, longest_copies
 from .parsers import parse_ts
-from .redact import compile_names, redact
+from .redact import compile_names, redact, redact_cut
 
 _SPLIT = re.compile(r"(?<=[.!?])\s+|\n+")
 _LIST_MARK = re.compile(r"^(?:\d{1,3}[.)]|[a-z][.)]|[-*•])$")
@@ -93,7 +93,8 @@ def sentence_spans(raw: str) -> list[tuple[int, int]]:
 
 
 def _redact(text: str, names) -> str:  # noqa: ANN001
-    """Redact a sentence of any length: long ones in chunks, re-checking the joins."""
+    """Redact a sentence of any length: white space collapsed first, long ones in chunks, re-checking the joins."""
+    text = " ".join(text.split())
     if len(text) <= CHUNK:
         return redact(text, names)
     parts: list[str] = []
@@ -111,6 +112,15 @@ def _redact(text: str, names) -> str:  # noqa: ANN001
         fixed = redact(window, names)
         out = out[:-200] + fixed + p[200:] if len(out) > 200 else fixed + p[200:]
     return out
+
+
+def _title_of(conv: Conversation, names) -> str:  # noqa: ANN001
+    """The chat title as listed: the whole title redacted first, then cut, so no half of a secret survives the cut."""
+    if conv.title_full:
+        return redact_cut(conv.title_full, conv.title_limit, names) + (
+            " " + _redact(conv.title_suffix, names) if conv.title_suffix else ""
+        )
+    return _redact(conv.title, names)
 
 
 def _utc(t: datetime) -> datetime:
@@ -179,7 +189,7 @@ def line_id(scope: str, key: str, taken: set[str] | None = None) -> str:
 
 def _when(stamp: datetime | None, conv_id: str, conv_no: int, turn: int, pos: int) -> tuple:
     if stamp is None:
-        return (1, "", "", conv_no, turn, pos)
+        return (1, "", conv_id, conv_no, turn, pos)  # undated: by chat id (path), not by the order sources were given
     return (0, stamp.isoformat(), conv_id, conv_no, turn, pos)
 
 
@@ -201,14 +211,16 @@ def harvest(
     counted: set[str] = set()
     # scope -> key -> ident -> (when, date, title)
     found: dict[str, dict[str, dict[tuple, tuple[tuple, str, str]]]] = {}
+    # copies of one chat (snapshots in one or several exports) all go to the scope of the fullest copy
+    scope_of = {c.id: assign_scope(c, cfg) for c in longest_copies(convs)}
     for conv_no, conv in enumerate(convs):
-        scope = assign_scope(conv, cfg)
+        scope = scope_of[conv.id]
         if scopes and scope not in scopes:
             if conv.id not in seen_convs:
                 res.skipped_scope += 1
             seen_convs.add(conv.id)
             continue
-        title = _redact(conv.title, names)
+        title = _title_of(conv, names)
         kept = False
         for i, turn in enumerate(conv.turns):
             if turn.role != "human":

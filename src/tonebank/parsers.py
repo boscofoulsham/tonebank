@@ -78,15 +78,24 @@ def _clean_turns(turns: list[Turn], last_reply: bool = False) -> list[Turn]:
     return out
 
 
-def _title(title: Any, turns: list[Turn], fallback: str) -> str:
+FALLBACK_TITLE = 60
+
+
+def _title_parts(title: Any, turns: list[Turn], fallback: str) -> tuple[str, int]:
+    """The whole title and the length it may be cut to once redacted: a name the chat has (200), else the start of the
+    first thing the user wrote (60), else `fallback`. Redaction comes before the cut, never after."""
     if isinstance(title, str) and title.strip():
-        t = " ".join(title.split())
-        return t if len(t) <= MAX_TITLE else t[:MAX_TITLE].rstrip() + "..."
+        return " ".join(title.split()), MAX_TITLE
     for t in turns:
         if t.role == "human":
-            first = " ".join(t.text.split())
-            return first[:60] + ("..." if len(first) > 60 else "")
-    return fallback
+            return " ".join(t.text.split()), FALLBACK_TITLE
+    return fallback, 0
+
+
+def _title(title: Any, turns: list[Turn], fallback: str) -> str:
+    """The title cut the plain way, used to match scope keywords (display titles are cut after redaction)."""
+    full, limit = _title_parts(title, turns, fallback)
+    return full if not limit or len(full) <= limit else full[:limit].rstrip() + "..."
 
 
 # ---------------------------------------------------------------- claude.ai export
@@ -160,6 +169,8 @@ def parse_claude_ai_data(data: Any, origin: str = "") -> tuple[list[Conversation
                 turns=turns,
                 source="claude.ai",
                 origin=origin,
+                title_full=_title_parts(c.get("name"), turns, f"conversation {i + 1}")[0],
+                title_limit=_title_parts(c.get("name"), turns, f"conversation {i + 1}")[1],
             )
         )
     return convs, warnings
@@ -199,14 +210,23 @@ def load_claude_ai(path: Path) -> tuple[list[Conversation], list[str]]:
         raise UserError(f"{path}: no conversations.json found (expected a claude.ai export zip or folder)")
     convs: list[Conversation] = []
     warnings: list[str] = []
-    seen: set[str] = set()
     for origin, raw in raws:
+        # every copy of a chat is passed on: `harvest` merges copies by message id, so a later snapshot of a chat adds
+        # its new messages instead of being dropped
         cs, ws = parse_claude_ai_data(_loads(raw, origin), origin)
         warnings += ws
-        for c in cs:
-            if c.id not in seen:
-                seen.add(c.id)
-                convs.append(c)
+        convs += cs
+    if zipfile.is_zipfile(path) and path.is_file():
+        with zipfile.ZipFile(path) as zf:
+            other = sorted(
+                i.filename
+                for i in zf.infolist()
+                if not i.is_dir() and i.filename.lower().endswith((".jsonl", ".md", ".txt"))
+            )
+        if other:
+            warnings.append(
+                f"{path}: {len(other)} transcript or session file(s) inside the zip were not read ({other[0]})"
+            )
     return convs, warnings
 
 
@@ -309,9 +329,12 @@ def parse_claude_code_lines(lines: list[str], origin: str) -> tuple[Conversation
         return None, bad
     stem = Path(origin).stem
     title = _title(summary, turns, stem)
+    full, limit = _title_parts(summary, turns, stem)
+    suffix = ""
     folder = Path(cwd.replace("\\", "/")).name if cwd else ""
     if len(folder) >= 4 and folder.lower() not in title.lower():
-        title = f"{title} [{folder[:1].upper() + folder[1:]}]"  # the project folder names the work, like a title would
+        suffix = f" [{folder[:1].upper() + folder[1:]}]"  # the project folder names the work, like a title would
+        title += suffix
     return (
         Conversation(
             id=str(Path(origin).resolve()),  # one file, one conversation, whatever sessionId its events carry
@@ -320,6 +343,9 @@ def parse_claude_code_lines(lines: list[str], origin: str) -> tuple[Conversation
             turns=turns,
             source="claude-code",
             origin=origin,
+            title_full=full,
+            title_limit=limit,
+            title_suffix=suffix,
         ),
         bad,
     )
@@ -394,13 +420,17 @@ def parse_transcript_text(text: str, origin: str) -> Conversation | None:
     if not turns:
         return None
     stem = Path(origin).stem
-    return Conversation(str(Path(origin).resolve()), _title(None, turns, stem), None, turns, "transcript", origin)
+    full, limit = _title_parts(None, turns, stem)
+    return Conversation(
+        str(Path(origin).resolve()), _title(None, turns, stem), None, turns, "transcript", origin, full, limit
+    )
 
 
-def load_transcripts(path: Path) -> tuple[list[Conversation], list[str]]:
-    files = [path] if path.is_file() else sorted([*path.rglob("*.md"), *path.rglob("*.txt")])
+def _load_transcripts(path: Path) -> tuple[list[Conversation], list[str], list[str]]:
+    files = [path] if path.is_file() else sorted([*path.rglob("*.md"), *path.rglob("*.txt")], key=str)
     convs: list[Conversation] = []
     warnings: list[str] = []
+    unread: list[str] = []
     for f in files:
         try:
             conv = parse_transcript_text(f.read_text(encoding="utf-8", errors="replace"), str(f))
@@ -409,6 +439,13 @@ def load_transcripts(path: Path) -> tuple[list[Conversation], list[str]]:
             continue
         if conv:
             convs.append(conv)
+        else:
+            unread.append(str(f))
+    return convs, warnings, unread
+
+
+def load_transcripts(path: Path) -> tuple[list[Conversation], list[str]]:
+    convs, warnings, _ = _load_transcripts(path)
     return convs, warnings
 
 
@@ -416,15 +453,29 @@ def load_transcripts(path: Path) -> tuple[list[Conversation], list[str]]:
 
 
 def load_source(path: Path) -> tuple[list[Conversation], list[str]]:
-    """Work out what `path` is and load it."""
+    """Work out what `path` is and load it. A folder is read for everything it holds: claude.ai export files, Claude Code
+    sessions and transcripts, side by side."""
     if not path.exists():
         raise UserError(f"not found: {path}")
     if path.is_dir():
+        convs: list[Conversation] = []
+        warnings: list[str] = []
         if any(_CONV_NAME.match(p.name) for p in path.rglob("*.json")):
-            return load_claude_ai(path)
+            c, w = load_claude_ai(path)
+            convs += c
+            warnings += w
         if any(path.rglob("*.jsonl")):
-            return load_claude_code(path)
-        convs, warnings = load_transcripts(path)
+            c, w = load_claude_code(path)
+            convs += c
+            warnings += w
+        c, w, unread = _load_transcripts(path)
+        convs += c
+        warnings += w
+        if unread and convs:
+            warnings.append(
+                f"{path}: {len(unread)} .md/.txt file(s) have no 'User:'/'Assistant:' turns and were not read "
+                f"(first: {unread[0]})"
+            )
         if not convs:
             raise UserError(
                 f"{path}: nothing recognisable (looked for conversations.json, *.jsonl, and "

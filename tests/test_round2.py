@@ -70,8 +70,8 @@ def test_n5_look_alikes_are_not_redacted(text):
 
 
 def test_n5_readme_states_the_remaining_limit():
-    limits = (ROOT / "README.md").read_text(encoding="utf-8").split("## Limits", 1)[1]
-    assert "Bare domains" in limits
+    assert "bare lower-case name" in (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "`Example.com`" in (ROOT / "README.md").read_text(encoding="utf-8")
 
 
 # ------------------------------------------------------------------ N7

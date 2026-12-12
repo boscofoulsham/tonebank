@@ -87,7 +87,10 @@ def test_the_readme_claim_about_accents_is_true_for_o_slash_and_l_stroke():
 # -------------------------------------------------------------- scopes: places and cafe names
 
 
-def test_counties_and_planets_are_not_offered_as_businesses():
+def test_counties_and_planets_are_not_offered_as_businesses(monkeypatch):
+    from tonebank import scopes
+
+    monkeypatch.setattr(scopes, "PLACES", scopes.PLACES | {"marrowshire"})  # an invented county in the place list
     rows = [(f"Hive {i}", "Our hives are in Marrowshire, the best honey on Earth.") for i in range(6)] + [
         (f"Misc {i}", "Explain compound interest simply.") for i in range(8)
     ]

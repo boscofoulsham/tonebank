@@ -11,7 +11,7 @@ from tonebank.scopes import suggest_scopes
 
 DRAFT = (
     "Dear guest, it was a game-changing epic adventure of a lifetime, our supporters and instructors loved the "
-    "handmade customers journey! Nestled in the heart of Wexmoor, we elevate every stay. Seamless. #travel #bath 🙂 "
+    "handmade customers journey! Nestled in the heart of Wexmoor, we elevate every stay. Seamless. #travel #wexmoor 🙂 "
     "Per my last email, I hope this finds you well."
 )
 

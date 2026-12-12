@@ -115,7 +115,7 @@ def test_load_zip_dir_and_file_agree(tmp_path, write_export):
         assert [c.id for c in convs] == ["a"]
 
 
-def test_load_multi_part_export_dedupes(tmp_path):
+def test_load_multi_part_export_keeps_every_copy(tmp_path):
     a = make_conv("a", "n", [("human", "x"), ("assistant", "y")])
     b = make_conv("b", "n", [("human", "x"), ("assistant", "y")])
     d = tmp_path / "e"
@@ -123,7 +123,7 @@ def test_load_multi_part_export_dedupes(tmp_path):
     (d / "conversations-000.json").write_text(json.dumps([a, b]))
     (d / "conversations-001.json").write_text(json.dumps([b]))
     convs, _ = parsers.load_claude_ai(d)
-    assert sorted(c.id for c in convs) == ["a", "b"]
+    assert sorted(c.id for c in convs) == ["a", "b", "b"]  # harvest merges copies by message id
 
 
 def test_load_errors(tmp_path):

@@ -239,7 +239,7 @@ def _skipped_note(about: dict[str, str]) -> str:
     return f" ({about['skipped']})" if about.get("skipped") else ""
 
 
-def _summary(res: HarvestResult, items: list[cand.Item], names=None) -> str:  # noqa: ANN001
+def _summary(res: HarvestResult, items: list[cand.Item], names=None, warnings: int = 0) -> str:  # noqa: ANN001
     src = ", ".join(
         f"{n} {label}{'s' if plural and n != 1 else ''}"
         for label, plural, n in (
@@ -271,6 +271,10 @@ def _summary(res: HarvestResult, items: list[cand.Item], names=None) -> str:  # 
         )
     if res.skipped_undated:
         lines.append(f"Skipped {res.skipped_undated} message(s) with no date because --since was given.")
+    if warnings:
+        lines.append(
+            f"{warnings} warning{'s' if warnings != 1 else ''} about files or lines that were not read: see above."
+        )
     return "\n".join(lines)
 
 
@@ -335,7 +339,7 @@ def cmd_harvest(args: argparse.Namespace) -> int:
         )
         _print_warnings(warnings + res.warnings)
         return 0
-    say(_summary(res, items))
+    say(_summary(res, items, warnings=len(warnings)))
     if not cfg.scopes:
         about: dict[str, str] = {}
         found = suggest_scopes(convs, info=about)

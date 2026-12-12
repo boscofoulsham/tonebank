@@ -28,7 +28,7 @@ from pathlib import Path
 from .classify import keyword_hits
 from .config import Config, slug
 from .errors import UserError
-from .models import Conversation
+from .models import Conversation, longest_copies
 from .stamp import atomic_write
 from .textfold import ascii_letters
 from .wordlists import BUSINESS_NOUNS, CLOSINGS, COMMON_CAPS, FIRST_NAMES, PLACES, PRODUCTS, is_dictionary_word
@@ -287,10 +287,11 @@ def _owned_by(product: str, company: str, texts: list[str]) -> bool:
 
 
 def suggest_scopes(
-    convs: list[Conversation], cfg: Config | None = None, limit: int = 8, info: dict[str, str] | None = None
+    convs: list[Conversation], cfg: Config | None = None, info: dict[str, str] | None = None
 ) -> list[ScopeSuggestion]:
     """Names that recur in several chats, grouped when they turn up in the same chats. A distinctive name that is in
     most chats is the user's one business, not a scope: nothing is suggested for it, and `info["single"]` says so."""
+    convs = longest_copies(convs)  # snapshots of one chat are one chat
     n = len(convs)
     if n < 4:
         return []
@@ -515,8 +516,6 @@ def suggest_scopes(
         }
         covers.append(hit)
         out.append(ScopeSuggestion(name, kws, max(len(hit), 1), proper))
-        if len(out) >= limit:
-            break
     found = _simulated(out, covers, n, dominant_cover, info, convs)
     if found:  # a business named in most chats is still a business: it never goes missing from the suggestions
         have = {fold(k) for sg in found for k in sg.keywords}
@@ -530,7 +529,6 @@ def suggest_scopes(
     return found
 
 
-MAX_UNSCOPED = 0.75  # scopes that would leave more than this share of the chats unscoped are not suggested
 CLIENT_SHARE = 0.7  # a name that is mostly mentioned inside another's chats is that business's client
 SHARED_CLIENT = 0.25  # a name with this share of its chats inside each of two larger names' chats is a client of both
 
@@ -544,8 +542,9 @@ def _simulated(
     convs: list[Conversation] | None = None,
 ) -> list[ScopeSuggestion]:
     """Try the scopes before offering them. A name whose chats sit mostly inside another business's chats (a client of
-    the business, named in its mail) is not a business of its own; and a set of scopes that would send more than three quarters of the
-    chats to `unscoped` would gut the build, so it is not suggested at all."""
+    the business, named in its mail) is not a business of its own, and `info["skipped"]` says which. Nothing else is
+    dropped: not by a cap on the number of suggestions, and not because the chats of the businesses are few beside the
+    personal ones."""
     keep = list(range(len(found)))
     notes: list[str] = []
     for i in list(keep):
@@ -557,14 +556,6 @@ def _simulated(
                 keep.remove(i)
                 notes.append(f"{found[i].keywords[0]} looks like a client of {owner}, not a separate business")
                 break
-    if keep:
-        covered: set[int] = set().union(*(covers[i] for i in keep), *dominant.values())
-        if n - len(covered) > n * MAX_UNSCOPED:
-            notes.append(
-                f"these names would leave {n - len(covered)} of your {n} chats without a scope "
-                f"({', '.join(found[i].keywords[0] for i in keep)})"
-            )
-            keep = []
     if info is not None and notes:
         info["skipped"] = "; ".join(notes)
     return [found[i] for i in keep]

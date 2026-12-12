@@ -180,6 +180,14 @@ def test_readme_numbers_are_the_measured_ones():
     c, s_, ln = rows["review21"]
     assert f"| Review 21 data (sets a, b, k) | {c} | {s_} | {ln} | 0 | 284 (every sentence) | 0 |" in readme
     assert s_ == 284 and "all 284 are lines now" in readme
+    import test_review22 as R22
+
+    c = s_ = ln = 0
+    for name in "abk":
+        convs, cfg = R22._load(name)
+        res = harvest(convs, cfg)
+        c, s_, ln = c + res.conversations, s_ + res.sentences, ln + len(res.lines)
+    assert f"| Review 22 data (sets a, b, k) | {c} | {s_} | {ln} | 0 | 256 (every occurrence) | 0 |" in readme
 
 
 def test_readme_and_guide_describe_the_present_contract_and_no_removed_features():
