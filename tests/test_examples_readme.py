@@ -157,23 +157,34 @@ def test_agent_guide_is_one_text_everywhere():
 
 def test_readme_numbers_are_the_measured_ones():
     sys.path.insert(0, str(ROOT / "tests"))
-    from measure_topics import measure_all
+    import test_lossless as T
 
-    m = measure_all()
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    found = sum(x["found"] for x in m.values())
-    truth = sum(x["truth"] for x in m.values())
-    good = sum(x["good"] for x in m.values())
-    produced = sum(x["produced"] for x in m.values())
-    assert f"{found}/{truth} = 100%" in readme and f"{good}/{produced} = {100 * good / produced:.1f}%" in readme
-    for x in m.values():
-        assert f"{x['found']}/{x['truth']} = 100%" in readme
-        assert f"{x['good']}/{x['produced']} = " in readme
+    rows = {}
+    for fix in ("review19", "review20"):
+        chats = sentences = lines = noise = 0
+        for name in "abc":
+            convs, cfg = T.load(fix, name)
+            _, res = T.render(convs, cfg)
+            chats += res.conversations
+            sentences += res.sentences
+            lines += len(res.lines)
+            noise += res.noise
+        rows[fix] = (chats, sentences, lines, noise)
+    c, s_, ln, n = rows["review19"]
+    assert f"| Review 19 data (sets a, b, c) | {c} | {s_} | {ln} | {n} | 126 | 0 |" in readme
+    c, s_, ln, n = rows["review20"]
+    assert f"| Review 20 data (sets a, b, c) | {c} | {s_} | {ln} | {n} | 133 | 0 |" in readme
+    assert "117 sentences that are not rules" in readme and "111 are lines, and 6 were left out" in readme
 
 
-def test_readme_and_guide_explain_the_kind_labels_and_standing_statements():
+def test_readme_and_guide_describe_the_present_contract_and_no_removed_features():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     guide = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
-    for text in (readme, guide):
-        for word in ("kind: ban", "kind: release", "kind: mention", "From now on"):
-            assert word in text, word
+    for word in ("every sentence you wrote", "Nothing is lost", "No conflict check", "--keep-all", "--since"):
+        assert word in readme, word
+    for word in ("kind: ban", "kind: release", "kind: mention", "pre-tick", "--strict", "--no-examples"):
+        assert word not in readme and word not in guide, word
+    for word in ("anywhere", "same kind of writing", "names no kind", "said 3 times", "(chat date)", "Ask when"):
+        assert word in guide, word
+    assert "recall" not in readme.lower() and "precision" not in readme.lower()

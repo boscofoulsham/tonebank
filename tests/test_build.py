@@ -9,25 +9,14 @@ from tonebank import build as B
 from tonebank import candidates as cand
 from tonebank.config import Config, parse_config
 from tonebank.errors import UserError
-from tonebank.models import Pair
 from tonebank.skillcheck import parse_frontmatter, validate_skill
-from tonebank.topics import topic_of_rule
 
 
 def items(*specs):
     out = []
     for scope, task, text, checked, seen in specs:
         out.append(
-            cand.Item(
-                scope,
-                topic_of_rule(text),
-                text,
-                checked,
-                None,
-                seen=seen,
-                writing=task,
-                examples=[Pair("old way", "new way")],
-            )
+            cand.Item(scope, text, checked, None, ["2026-01-05"] * (seen or 1), ["a chat"] * (seen or 1), writing=task)
         )
     return out
 
@@ -58,7 +47,7 @@ def test_skill_name_rules():
 
 def test_collect_rules_dedupe_rank_and_unticked_excluded():
     rules = B.collect_rules(make_base())
-    assert [r.text for r in rules[("bakery", "email")]] == ["Make it shorter.", "No emojis.", "Keep it brief."]
+    assert [r.text for r in rules[("bakery", "email")]] == ["Make it shorter.", "Keep it brief.", "No emojis."]
     assert ("bakery", "social") in rules
 
 
@@ -77,9 +66,9 @@ def test_build_writes_valid_skills(tmp_path):
     text = (tmp_path / "out" / "skills" / "bakery-email-style" / "SKILL.md").read_text()
     assert "1. Make it shorter." in text and "No emojis." in text
     assert "circle back" not in text and "Keep it brief" in text  # near-duplicates are not merged
-    assert "Instead of: old way" in text and "Write: new way" in text
+    assert "Instead of" not in text
     assert "Crumb & Co" in text
-    assert "counts only" in text
+    assert "ticked lines of candidates.md" in text
     style = (tmp_path / "out" / "STYLE.md").read_text()
     assert "## bakery" in style and "### Email" in style and "### Social post" in style
 
@@ -165,7 +154,7 @@ def test_dry_run_writes_nothing(tmp_path):
 def test_retired_skill_kept_unless_pruned_and_never_if_edited(tmp_path):
     run(tmp_path)
     social = tmp_path / "out" / "skills" / "bakery-social-style" / "SKILL.md"
-    fewer = [i for i in make_base() if i.task != "social"]
+    fewer = [i for i in make_base() if i.writing != "social"]
     rep = run(tmp_path, fewer)
     zsocial = tmp_path / "out" / "zips" / "bakery-social-style.zip"
     assert rep.retired == [str(social)] and social.exists() and zsocial.exists()
@@ -184,7 +173,7 @@ def test_edited_retired_skill_survives_prune(tmp_path):
     run(tmp_path)
     social = tmp_path / "out" / "skills" / "bakery-social-style" / "SKILL.md"
     social.write_text(social.read_text() + "\nedited\n")
-    rep = run(tmp_path, [i for i in make_base() if i.task != "social"], prune=True)
+    rep = run(tmp_path, [i for i in make_base() if i.writing != "social"], prune=True)
     assert rep.removed == [] and rep.retired == [str(social)] and social.exists()
 
 
@@ -196,11 +185,11 @@ def test_deleted_output_is_regenerated(tmp_path):
     assert rep.written == [str(p)] and p.exists()
 
 
-def test_hand_written_rules_and_source_note(tmp_path):
+def test_hand_written_rules_are_built(tmp_path):
     its = items(("a", "email", "my rule without a count", True, None))
     run(tmp_path, its)
     text = (tmp_path / "out" / "skills" / "a-email-style" / "SKILL.md").read_text()
-    assert "hand-written" in text and "My rule without a count." in text
+    assert "My rule without a count." in text
 
 
 def test_name_collision_is_an_error(tmp_path):
@@ -217,7 +206,7 @@ def test_polish_callback_is_applied(tmp_path):
         return [r.replace("Make it shorter", "Be brief") for r in rules]
 
     run(tmp_path, polish=polish)
-    assert ("bakery-email-style", ["Make it shorter.", "Keep it brief."]) in calls  # only free-text rules are polished
+    assert ("bakery-email-style", ["Make it shorter.", "Keep it brief.", "No emojis."]) in calls
     assert "1. Be brief." in (tmp_path / "out" / "skills" / "bakery-email-style" / "SKILL.md").read_text()
 
 
@@ -254,85 +243,21 @@ def test_validate_skill_catches_problems(tmp_path):
     assert parse_frontmatter('---\nname: "unterminated\n---\nb\n') is None
 
 
-# ---------------------------------------------------------------- conflicts are warned about, never resolved
-
-
-def _it(scope, text, writing="email", checked=True, topic=None, quote=""):
-    return cand.Item(scope, topic or topic_of_rule(text), text, checked, None, seen=1, writing=writing, quote=quote)
-
-
-def test_two_ticked_rules_of_one_topic_that_disagree_are_both_built_and_warned_about(tmp_path):
-    its = [
-        _it("a", "Sign off with 'Kind regards, Mo'."),
-        _it("a", "Sign off with 'Best, Mo'."),
-        _it("a", "Keep it under 100 words."),
-    ]
-    rep = run(tmp_path, its, split_by_task=False)
-    assert len(rep.warnings) == 1 and "sign-off" in rep.warnings[0]
-    text = (tmp_path / "out" / "skills" / "a-style" / "SKILL.md").read_text()
-    assert "Kind regards, Mo" in text and "Best, Mo" in text  # tonebank does not choose
-
-
-@pytest.mark.parametrize(
-    "a,b,conflict",
-    [
-        (("Sign off with 'X, Mo'.", "email", ""), ("Sign off with 'Y, Mo'.", "email", ""), True),
-        (
-            ("Sign off with 'X, Mo'.", "email", ""),
-            ("Sign off with 'X, Mo'.", "email", ""),
-            False,
-        ),  # the same rule twice
-        # `writing` is only a guess: two values that disagree are warned about whatever it says
-        (
-            ("Sign off with 'X, Mo'.", "email", ""),
-            ("Sign off with 'Y, Mo'.", "social", "From now on sign off Y."),
-            True,
-        ),
-        (("Use the first person singular.", "email", ""), (" Use the first person plural.", "social", ""), True),
-        (("Keep it under 100 words.", "email", ""), ("Keep it under 40 words.", "social", ""), True),
-        # unless the user's own words limit one of them to a kind of writing or an occasion
-        (
-            ("Keep it under 100 words.", "email", ""),
-            ("Keep it under 40 words.", "social", "Posts: 40 words at most."),
-            False,
-        ),
-        (
-            ("Keep it under 350 words.", "general", "Keep it under 350 words from now on."),
-            ("Keep it under 50 words.", "social", "On Snapboard, 50 words."),
-            False,
-        ),
-        (("Never use 'raw'.", "email", ""), ("You may use 'raw' again.", "email", ""), True),
-        (
-            ("Never use 'raw'.", "email", ""),
-            ("You may use 'raw' again.", "email", "'Raw' is fine when it's the product name."),
-            False,
-        ),
-        (("Never use 'raw'.", "email", ""), ("Never use 'cooked'.", "email", ""), False),  # another phrase, other topic
-        (("No emojis.", "general", ""), ("Use at most 2 emojis.", "social", ""), True),
-        (("Make it less formal.", "email", ""), ("Make it more formal.", "email", ""), True),
-        (("Make it less formal.", "email", ""), ("Make it more casual.", "email", ""), False),
-        (("Use British spelling.", "email", ""), ("Use American spelling.", "email", ""), True),
-        (("Never use 'raw'.", "email", ""), ("Hashtags are your call now.", "email", ""), False),  # unrelated topics
-        # a free-text rule that moves the same way as a limit is compatible with it
-        (("Keep it under 120 words.", "email", ""), ("Make it shorter.", "email", ""), False),
-        (("Keep it under 120 words.", "email", ""), ("Make it longer.", "email", ""), True),
-    ],
-)
-def test_topic_conflicts(a, b, conflict):
-    items = [_it("s", a[0].strip(), a[1], quote=a[2]), _it("s", b[0].strip(), b[1], quote=b[2])]
-    for it in items:
-        if "shorter" in it.text or "longer" in it.text:
-            it.topic = "length"
-    assert bool(B.topic_conflicts(items)) is conflict
-
-
-def test_unticked_and_unscoped_rules_never_conflict():
-    assert (
-        B.topic_conflicts([_it("s", "Sign off with 'X, Mo'."), _it("s", "Sign off with 'Y, Mo'.", checked=False)]) == []
+def test_ticked_lines_are_built_in_file_order_in_the_users_words_and_never_compared(tmp_path):
+    its = items(
+        ("a", "general", "Sign off with 'Best, Ines'.", True, 1),
+        ("a", "general", "Sign off with 'Warm regards, Ines'.", True, 1),
+        ("a", "general", "keep it under 90 words", True, 1),
+        ("a", "general", "Not ticked.", False, 1),
     )
-    assert B.topic_conflicts([_it("s", "Sign off with 'X, Mo'."), _it("t", "Sign off with 'Y, Mo'.")]) == []
+    rep = run(tmp_path, its, split_by_task=False)
+    text = (tmp_path / "out" / "skills" / "a-style" / "SKILL.md").read_text()
+    assert "1. Sign off with 'Best, Ines'.\n2. Sign off with 'Warm regards, Ines'.\n3. Keep it under 90 words." in text
+    assert "Not ticked" not in text and not hasattr(rep, "warnings")
+    assert "disagree" not in (tmp_path / "out" / B.CHANGELOG).read_text()
 
 
-def test_a_ticked_statement_that_cannot_be_read_as_a_value_is_warned_about_beside_a_rule():
-    items = [_it("s", "Use at most 3 hashtags."), _it("s", "Hashtags are your call now.", topic="hashtags")]
-    assert len(B.topic_conflicts(items)) == 1
+def test_the_same_ticked_rule_in_two_lines_is_one_rule():
+    its = items(("a", "general", "No emojis.", True, 2), ("a", "general", "no emojis", True, 1))
+    rules = B.collect_rules(its)[("a", "general")]
+    assert [r.text for r in rules] == ["No emojis."] and rules[0].times == 3

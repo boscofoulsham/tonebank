@@ -42,8 +42,8 @@ def test_e2e_harvest_build_flow(tmp_path):
     assert "Read 13 conversations (12 claude.ai, 1 Claude Code)." in r.stdout
     cand = tmp_path / "tonebank" / "candidates.md"
     text = cand.read_text(encoding="utf-8")
-    assert "- [x] Never use 'I hope this finds you well'." in text  # a topic with one rule, said in 2+ chats
-    assert "- [ ] Avoid sounding like AI." in text and "### Topic: tone and wording" in text
+    assert "- [ ] Stop opening with 'I hope this finds you well'. <!-- id:" in text  # every sentence, none ticked
+    assert not [ln for ln in text.splitlines() if ln.startswith("- [x]")] and "### Topic" not in text
     assert "## Scope: bakery" in text and "## Scope: bike-shop" in text
     assert not (tmp_path / "tonebank" / "skills").exists()  # nothing built until asked
     # every box unticked -> build refuses clearly
@@ -67,7 +67,7 @@ def test_e2e_demo_output_and_files(tmp_path):
     r = cli("demo", cwd=tmp_path)
     assert r.returncode == 0, r.stderr
     assert "== tonebank-demo/skills/bakery-style/SKILL.md ==" in r.stdout
-    assert "name: bakery-style" in r.stdout and "Never use 'I hope this finds you well'." in r.stdout
+    assert "name: bakery-style" in r.stdout and "Stop opening with 'I hope this finds you well'." in r.stdout
     assert "\x1b[" not in r.stdout  # no colour codes when piped
     assert (tmp_path / "tonebank-demo" / "STYLE.md").is_file()
     again = cli("demo", cwd=tmp_path)
@@ -77,12 +77,12 @@ def test_e2e_demo_output_and_files(tmp_path):
 def test_e2e_json_outputs(tmp_path):
     r = cli("harvest", str(EX / "claude-export.zip"), "--config", str(EX / "tonebank.toml"), "--json", cwd=tmp_path)
     data = json.loads(r.stdout)
-    assert data["stats"]["conversations"] == 12 and data["statements"] and data["written"] is True
+    assert data["stats"]["conversations"] == 12 and data["lines"] and data["written"] is True
     tick_all(tmp_path / "tonebank" / "candidates.md")
     b = json.loads(cli("build", "--json", "--config", str(EX / "tonebank.toml"), cwd=tmp_path).stdout)
     assert "bakery-style" in b["skills"] and b["conflicts"] == []
     st = json.loads(cli("stats", "--json", cwd=tmp_path).stdout)
-    assert st["accepted"] == st["rules"] > 0
+    assert st["ticked"] == st["lines"] > 0
 
 
 def test_e2e_no_colour_even_with_colour_env(tmp_path):
@@ -241,9 +241,7 @@ def test_build_prune_flow(work, capsys):
     base = ["build", "--config", str(EX / "tonebank.toml")]
     main(base)
     text = cand.read_text()
-    cand.write_text(
-        text.replace("- [x]", "- [ ]").replace("- [ ] Avoid being too salesy.", "- [x] Avoid being too salesy.", 1)
-    )
+    cand.write_text(text.replace("- [x]", "- [ ]").replace("- [ ] Too salesy.", "- [x] Too salesy.", 1))
     capsys.readouterr()
     assert main(base) == 0
     assert "still active; run with --prune" in capsys.readouterr().out
@@ -304,7 +302,7 @@ def test_stats_text_and_missing(work, capsys):
     capsys.readouterr()
     assert main(["stats"]) == 0
     out = capsys.readouterr().out
-    assert "Harvested 12 conversations" in out and "Most repeated rules:" in out and "Built skills: 0" in out
+    assert "Harvested 12 conversations" in out and "Said most often:" in out and "Built skills: 0" in out
 
 
 def test_demo_in_process(work, capsys):
@@ -349,3 +347,61 @@ def test_unusable_source_still_shows_warnings(work, capsys):
     assert main(["harvest", "w.json", "--out", "o"]) == 2
     err = capsys.readouterr().err
     assert "no chat_messages" in err and "no conversations to read" in err
+
+
+# ---------------------------------------------------------------- the list, not a reading
+
+
+R20 = Path(__file__).parent / "fixtures" / "review20"
+
+
+def test_a_listed_name_is_never_printed_by_harvest_or_scopes(tmp_path, capsys):
+    src = [str(R20 / "b" / "export.zip"), str(R20 / "c" / "transcripts")]
+    cfg = str(R20 / "b" / "tonebank.toml")
+    assert main(["scopes", *src, "--config", cfg]) == 0
+    assert main(["harvest", *src, "--config", cfg, "--out", str(tmp_path / "o")]) == 0
+    assert main(["scopes", *src, "--config", cfg, "--json"]) == 0
+    assert main(["harvest", *src, "--config", cfg, "--out", str(tmp_path / "o2"), "--json"]) == 0
+    seen = capsys.readouterr()
+    for name in ("Corvin", "Isaura", "Delphine"):
+        assert name not in seen.out and name not in seen.err
+    assert "[name] looks like a client of Lanternmoth" in seen.out  # the message is still there, redacted
+
+
+def test_harvest_ticks_nothing_and_says_so(tmp_path, capsys):
+    out = tmp_path / "o"
+    assert (
+        main(
+            ["harvest", str(R20 / "b" / "export.zip"), "--config", str(R20 / "b" / "tonebank.toml"), "--out", str(out)]
+        )
+        == 0
+    )
+    text = (out / "candidates.md").read_text(encoding="utf-8")
+    assert not [ln for ln in text.splitlines() if ln.startswith("- [x]")]
+    said = capsys.readouterr().out
+    assert "Nothing is ticked" in said and "Listed 94 lines from 127 sentences" in said
+    assert main(["build", "--out", str(out), "--config", str(R20 / "b" / "tonebank.toml")]) == 2
+
+
+def test_keep_all_and_since_on_the_command_line(tmp_path):
+    c = str(R20 / "c" / "transcripts")
+    cfg = str(R20 / "c" / "tonebank.toml")
+    assert main(["harvest", c, "--config", cfg, "--out", str(tmp_path / "a")]) == 0
+    assert main(["harvest", c, "--config", cfg, "--out", str(tmp_path / "b"), "--keep-all"]) == 0
+    a = (tmp_path / "a" / "candidates.md").read_text(encoding="utf-8")
+    b = (tmp_path / "b" / "candidates.md").read_text(encoding="utf-8")
+    assert a.count("\n- [ ] ") == 20 and b.count("\n- [ ] ") == 21  # six "thanks" sentences share one line
+    assert main(["harvest", c, "--config", cfg, "--out", str(tmp_path / "c"), "--since", "2026-01-01"]) == 2  # undated
+
+
+def test_the_ticked_line_is_what_the_skill_says(tmp_path):
+    out = tmp_path / "o"
+    cfg = str(R20 / "b" / "tonebank.toml")
+    assert main(["harvest", str(R20 / "b" / "export.zip"), "--config", cfg, "--out", str(out)]) == 0
+    cand = out / "candidates.md"
+    text = cand.read_text(encoding="utf-8")
+    first = next(ln for ln in text.splitlines() if ln.startswith("- [ ] "))
+    cand.write_text(text.replace(first, "- [x] Keep every note under 90 words.", 1), encoding="utf-8")
+    assert main(["build", "--out", str(out), "--config", cfg]) == 0
+    skill = next((out / "skills").glob("*/SKILL.md")).read_text(encoding="utf-8")
+    assert "1. Keep every note under 90 words." in skill and "Instead of" not in skill

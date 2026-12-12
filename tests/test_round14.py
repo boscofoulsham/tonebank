@@ -48,7 +48,7 @@ def test_fixture_phone_numbers_and_addresses_are_in_reserved_ranges():
         p = ROOT / f
         if not p.is_file() or p.suffix not in (".py", ".json", ".md", ".txt", ".toml"):
             continue
-        text = p.read_text(encoding="utf-8", errors="ignore")
+        text = re.sub(r"sha256=[0-9a-f]+", "sha256=", p.read_text(encoding="utf-8", errors="ignore"))
         for m in re.finditer(r"(?<![\d.])(?!0{6})(?:0\d{3,4}[ ]?\d{3}[ ]?\d{3,4}|07\d{3}[ ]?\d{6})(?![\d.])", text):
             n = m.group(0).replace(" ", "")
             if not (n.startswith("01632960") or n.startswith("07700900")):

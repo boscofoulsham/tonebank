@@ -1,7 +1,7 @@
-"""tonebank build: ticked statements in candidates.md -> SKILL.md files, STYLE.md and a changelog.
+"""tonebank build: ticked lines in candidates.md -> SKILL.md files, STYLE.md and a changelog.
 
-Only ticked lines are built. tonebank does not decide between them: two ticked rules of one topic that disagree are
-both built and listed as a warning, so that you can untick the one that no longer applies.
+Only ticked lines are built, in the words of the line (yours, or the reworded text the reader wrote in it). tonebank
+does not decide between lines and does not compare them: that is the reader's job (`tonebank guide`).
 """
 
 from __future__ import annotations
@@ -16,23 +16,18 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import __version__
-from .candidates import Item, topic_rank
+from .candidates import Item
 from .classify import TASKS
 from .config import UNSCOPED, Config, slug
-from .detect import sentence_key
 from .errors import UserError
 from .redact import redact
-from .releases import limited_to_a_kind
-from .rulekinds import conflict_key, structured_rules
 from .skillcheck import validate_skill
 from .stamp import PLACEHOLDER, after_stamp, atomic_write, is_unedited, stamp
-from .topics import FORMATTING, TONE, UNSORTED, phrase_key
 
 STATE_FILE = ".tonebank-state.json"
 CHANGELOG = "BUILD-CHANGELOG.md"
 CHANGELOG_HEAD = "# tonebank build changelog\n\n" + PLACEHOLDER + "\n"
 ZIP_DIR = "zips"
-MAX_EXAMPLES = 4
 MAX_DESCRIPTION = 200  # the Agent Skills limit is 1024; one claude.ai help article says 200, so stay under both
 
 TASK_LABEL = {
@@ -54,11 +49,7 @@ TASK_USE = {
 @dataclass
 class Rule:
     text: str
-    seen: int | None
-    examples: list[tuple[str, str]] = field(default_factory=list)
-    kind: str = "free"  # ban | structured | free
-    phrases: list[tuple[str, int]] = field(default_factory=list)  # banned phrases with their counts
-    order: tuple = ()
+    times: int = 1  # how many times the line says it was written
 
 
 @dataclass
@@ -84,7 +75,6 @@ class BuildReport:
     changes: list[str] = field(default_factory=list)  # changelog lines
     skills: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
-    warnings: list[str] = field(default_factory=list)  # ticked rules of one topic that disagree: all are built
     unplaced: list[str] = field(default_factory=list)  # ticked lines of candidates.md that no skill could take
     dry_run: bool = False
 
@@ -106,133 +96,34 @@ def _sentence(text: str) -> str:
     return t if t[-1] in ".!?\"'\u201d\u2019)" else t + "."
 
 
-def _ban_rule(phrases: dict[str, list]) -> Rule:
-    """One rule listing every ticked banned phrase, most repeated first."""
-    ranked = sorted(phrases.values(), key=lambda v: (-v[1], v[0].lower()))
-    shown = ", ".join(f"'{p}'" for p, *_ in ranked)
-    text = f"Never use '{ranked[0][0]}'." if len(ranked) == 1 else f"Never use these words or phrases: {shown}."
-    return Rule(text, max(n for _, n, *_ in ranked), [], "ban", [(p, n) for p, n, *_ in ranked])
-
-
-# ---------------------------------------------------------------- conflicts (warned about, never resolved
-
-
-def _value(text: str) -> tuple[str, str] | None:
-    """What a rule sets, for the topics where two different values cannot both hold: (what, value), or None."""
-    got = structured_rules(text)
-    if len(got) == 1:
-        r = got[0]
-        if r.kind == "signoff":
-            return ("signoff", " ".join(r.value.lower().split()))
-        if r.kind in ("ban", "replace", "opener"):
-            return ("phrase", "avoid")
-        if r.kind in ("lift", "use"):
-            return ("phrase", "use")
-        if r.kind == "limit" and r.value == "none":
-            return (r.group, "none")
-    ck = conflict_key(text)
-    if ck and ck[1] != "tone":
-        return ck
-    return None
-
-
-_SHORTER = re.compile(r"\b(?:shorter|briefer|more\s+concise|tighter|brief|concise|less\s+wordy)\b", re.I)
-
-
-def _compatible(a: Item, b: Item, va, vb) -> bool:  # noqa: ANN001
-    """A free-text rule that moves the same way as a limit ("Make it shorter." beside "Keep it under 120 words.")."""
-    for x, vy in ((a, vb), (b, va)):
-        if (
-            _SHORTER.search(x.text)
-            and vy
-            and vy[0] in ("limit:words", "limit:sentences", "limit:characters")
-            and vy[1] != "none"
-        ):
-            return True
-    return False
-
-
-def topic_conflicts(items: list[Item]) -> list[str]:
-    """Ticked rules of one scope and topic that set different values (or one that sets a value and one that cannot be
-    read as a value, such as "Hashtags are your call now."). `writing` is only a guess, so it is not used to excuse a
-    pair; a pair is left alone only when the quote of one of them limits it to a kind of writing or an occasion.
-    Reported, not resolved."""
-    out: list[str] = []
-    ticked = [i for i in items if i.checked and i.text.strip() and i.scope != UNSCOPED]
-    groups: dict[tuple[str, str], list[Item]] = {}
-    for i in ticked:
-        if i.topic not in (TONE, UNSORTED, FORMATTING):
-            groups.setdefault((i.scope, i.topic), []).append(i)
-    for (scope, topic), members in groups.items():
-        for n, a in enumerate(members):
-            for b in members[n + 1 :]:
-                if sentence_key(a.text) == sentence_key(b.text):
-                    continue
-                if limited_to_a_kind(a.quote) or limited_to_a_kind(b.quote):
-                    continue
-                va, vb = _value(a.text), _value(b.text)
-                if _compatible(a, b, va, vb):
-                    continue
-                if (va is None) != (vb is None) or (va and vb and va[0] == vb[0] and va[1] != vb[1]):
-                    line = (
-                        f"{scope} / {topic}: '{a.text}'{_when(a)} and '{b.text}'{_when(b)} are both ticked and "
-                        "disagree. Both are built: untick the one that no longer applies, or put the kind of writing "
-                        "it is limited to in its own words."
-                    )
-                    if line not in out:
-                        out.append(line)
-    return out
-
-
-def _when(i: Item) -> str:
-    return f" ({i.date})" if i.date else ""
+def _key(text: str) -> str:
+    """Two rules are the same rule when they differ only in case, punctuation and spacing."""
+    return " ".join(re.sub(r"[^\w\s]", " ", text.casefold()).split())
 
 
 def collect_rules(items: list[Item], notes: list[str] | None = None) -> dict[tuple[str, str], list[Rule]]:
-    """Ticked items per (scope, task). The same rule ticked more than once is one rule. Banned phrases are pooled
-    into one rule per scope and task."""
-    groups: dict[tuple[str, str], list[tuple[int, Item]]] = {}
-    for n, it in enumerate(items):
-        if it.checked and it.text.strip():
-            groups.setdefault((it.scope, it.writing), []).append((n, it))
+    """Ticked items per (scope, writing), in the order of the file. The same rule ticked more than once is one rule."""
     out: dict[tuple[str, str], list[Rule]] = {}
-    for key, members in groups.items():
-        rules: list[Rule] = []
-        seen_keys: dict[str, Rule] = {}
-        bans: dict[str, list] = {}
-        ban_examples: list[tuple[str, str]] = []
-        for _, it in sorted(members, key=lambda p: (topic_rank(p[1].topic), p[0])):
-            ex = [(p.before, p.after) for p in it.examples]
-            found = structured_rules(it.text)
-            if found and all(r.kind == "ban" for r in found):
-                for r in found:
-                    cur = bans.setdefault(phrase_key(r.value), [r.value, 0])
-                    cur[1] = max(cur[1], it.seen or 1)
-                ban_examples += ex
-                continue
-            k = sentence_key(it.text)
-            if k in seen_keys:
-                seen_keys[k].examples += ex
-                continue
-            rule = Rule(_sentence(it.text), it.seen, ex, "structured" if found else "free", [], topic_rank(it.topic))
-            seen_keys[k] = rule
-            rules.append(rule)
-        if bans:
-            br = _ban_rule(bans)
-            br.examples = ban_examples
-            br.order = (-1, "")
-            rules.insert(0, br)
-        out[key] = rules
+    seen: dict[tuple[str, str], dict[str, Rule]] = {}
+    for it in items:
+        if not (it.checked and it.text.strip()):
+            continue
+        key = (it.scope, it.writing)
+        k = _key(it.text)
+        if not k:
+            continue
+        if k in seen.setdefault(key, {}):
+            seen[key][k].times += it.times
+            continue
+        rule = Rule(_sentence(it.text), it.times)
+        seen[key][k] = rule
+        out.setdefault(key, []).append(rule)
     # an identical rule ticked for general writing and for one kind of writing is built once, in the widest section
     for (scope, task), rules in out.items():
         if task == "general":
             continue
-        wide = {sentence_key(r.text): r for r in out.get((scope, "general"), [])}
-        for r in list(rules):
-            hit = wide.get(sentence_key(r.text))
-            if hit is not None and r is not hit:
-                hit.examples += [e for e in r.examples if e not in hit.examples]
-                rules.remove(r)
+        wide = {_key(r.text) for r in out.get((scope, "general"), [])}
+        rules[:] = [r for r in rules if _key(r.text) not in wide]
     return {k: v for k, v in out.items() if v}
 
 
@@ -300,7 +191,7 @@ def _section_title(task: str, first: bool, single: bool) -> str:
     return f"{TASK_LABEL.get(task, task.capitalize())} rules"
 
 
-def render_skill(plan: SkillPlan, cfg: Config, examples: bool = True) -> str:
+def render_skill(plan: SkillPlan, cfg: Config) -> str:
     per_scope = plan.task == ""
     desc = (
         description_for(plan.scope, "", cfg, [t for t, _ in plan.sections])
@@ -317,7 +208,7 @@ def render_skill(plan: SkillPlan, cfg: Config, examples: bool = True) -> str:
         "",
         f"# {title}",
         "",
-        "These rules come from corrections the user made again and again. Apply every rule in every draft, "
+        "These rules are the user's own instructions, picked out of what they wrote in their chats. Apply every rule in every draft, "
         "without announcing that you are doing so."
         + (
             " A section named after a kind of writing applies only to that kind of writing."
@@ -328,22 +219,11 @@ def render_skill(plan: SkillPlan, cfg: Config, examples: bool = True) -> str:
     for n, (task, rules) in enumerate(plan.sections):
         lines += ["", f"## {_section_title(task, n == 0, len(plan.sections) == 1)}", ""]
         lines += [f"{i}. {r.text}" for i, r in enumerate(rules, 1)]
-    shown = list(dict.fromkeys(e for r in plan.rules for e in r.examples))
-    shown = shown[:MAX_EXAMPLES] if examples else []
-    if shown:
-        lines += ["", "## Instead of / Write", ""]
-        for before, after in shown:
-            lines += [f"- Instead of: {before}", f"  Write: {after}"]
-    seen = [str(r.seen) if r.seen is not None else "hand-written" for r in plan.rules]
     note = (
-        f"Built by tonebank {__version__} from {len(plan.rules)} accepted rule{'s' if len(plan.rules) != 1 else ''}. "
-        f"This note is counts only: conversations in which each rule was corrected, in rule order: {', '.join(seen)}."
+        f"Built by tonebank {__version__} from {len(plan.rules)} ticked line{'s' if len(plan.rules) != 1 else ''} of "
+        "candidates.md. Each rule is the user's own wording of a sentence they wrote in a chat, or a rewording the "
+        "reader of the list put in the ticked line."
     )
-    if shown:
-        note += (
-            " The examples above are redacted excerpts from your own chats. Redaction is pattern-based and "
-            "misses names you did not list, so read them before you share this skill."
-        )
     lines += ["", "## Source note", "", note]
     return stamp("\n".join(lines) + "\n")
 
@@ -419,7 +299,7 @@ def plan_build(
         names[name] = (scope, task)
         plan = SkillPlan(name, scope, task, sections, skills_dir / name / "SKILL.md")
         if polish:
-            free = [r for r in plan.rules if r.kind == "free"]
+            free = list(plan.rules)
             new = polish(name, [r.text for r in free])
             for r, t in zip(free, new, strict=False):
                 r.text = _sentence(t)
@@ -434,19 +314,7 @@ def plan_build(
         by_scope.setdefault(scope, {})[task] = rules
     for scope in sorted(by_scope, key=scope_key):
         tasks = by_scope[scope]
-        bans: dict[str, list] = {}
-        for rules in tasks.values():  # banned phrases are not tied to a kind of writing: pool them
-            for r in rules:
-                for ph, n in r.phrases:
-                    cur = bans.setdefault(phrase_key(ph), [ph, 0])
-                    cur[1] = max(cur[1], n)
-        examples = [e for rules in tasks.values() for r in rules if r.kind == "ban" for e in r.examples]
-        sections: dict[str, list[Rule]] = {t: [r for r in rules if r.kind != "ban"] for t, rules in tasks.items()}
-        if bans:
-            br = _ban_rule(bans)
-            br.examples = examples
-            br.order = (-1, "")
-            sections.setdefault("general", []).insert(0, br)
+        sections: dict[str, list[Rule]] = dict(tasks)
         ordered = [(t, sections[t]) for t in dict.fromkeys(["general", *TASKS]) if sections.get(t)]
         ordered += [(t, rs) for t, rs in sections.items() if t not in {x for x, _ in ordered} and rs]
         add(scope_skill_name(scope), scope, "", ordered)
@@ -515,7 +383,6 @@ def build(
     dry_run: bool = False,
     today: str = "",
     polish: Callable[[str, list[str]], list[str]] | None = None,
-    examples: bool = True,
     zips: bool = True,
     split_by_task: bool = False,
     unplaced: list[str] | None = None,
@@ -524,8 +391,6 @@ def build(
     plans = plan_build(items, cfg, skills_dir, polish, split_by_task, notes)
     report = BuildReport(dry_run=dry_run, skills=[p.name for p in plans], notes=notes)
     report.unplaced = list(unplaced or [])
-    report.warnings = topic_conflicts(items)
-    disputes = report.warnings
     if not plans:
         if report.unplaced:
             return report  # nothing to write, and the caller says why and exits 1
@@ -535,7 +400,7 @@ def build(
 
     desired: dict[Path, str | bytes] = {}
     for p in plans:
-        text = render_skill(p, cfg, examples)
+        text = render_skill(p, cfg)
         desired[p.path] = text
         if zips:
             desired[out_dir / ZIP_DIR / f"{p.name}.zip"] = render_zip(p.name, text)
@@ -548,9 +413,6 @@ def build(
     if changes:
         cl_path = out_dir / CHANGELOG
         entry = f"## Build {int(state['build']) + 1} - {today}\n\n" + "\n".join(changes) + "\n"
-        if disputes:
-            entry += "\nTicked rules of one topic that disagree (all are in the skill):\n\n"
-            entry += "\n".join(f"- {d}" for d in disputes) + "\n"
         if notes:
             entry += "\nTicked rules left out:\n\n" + "\n".join(f"- {n}" for n in notes) + "\n"
         prev = ""

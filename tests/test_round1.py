@@ -114,18 +114,6 @@ def test_f2_explicit_claude_code_dir_that_is_missing_is_an_error(tmp_path):
     assert r.returncode == 2 and "not found" in r.stderr
 
 
-# ------------------------------------------------------------------ F3
-
-
-def test_f3_no_examples_flag_on_the_cli(tmp_path):
-    cli("harvest", str(EX / "claude-export.zip"), "--config", str(EX / "tonebank.toml"), cwd=tmp_path)
-    tick_all(tmp_path / "tonebank" / "candidates.md")
-    r = cli("build", "--no-examples", "--config", str(EX / "tonebank.toml"), cwd=tmp_path)
-    assert r.returncode == 0, r.stderr
-    for p in (tmp_path / "tonebank" / "skills").glob("*/SKILL.md"):
-        assert "Instead of" not in p.read_text(encoding="utf-8")
-
-
 # ------------------------------------------------------------------ F4 and stamp.py
 
 
@@ -155,12 +143,6 @@ def test_stamp_placeholder_roundtrip():
 
 
 # ------------------------------------------------------------------ F5
-
-
-def test_f5_readme_limits_admit_content_instructions_are_false_positives():
-    limits = (ROOT / "README.md").read_text(encoding="utf-8").split("## Limits", 1)[1]
-    assert "Avoid the M4" in limits
-    assert "produce no rule" not in limits
 
 
 @pytest.mark.parametrize(
