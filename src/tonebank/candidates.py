@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from .classify import TASKS
 from .config import UNSCOPED
 from .models import Pair, Statement
+from .rulekinds import is_lift
 from .topics import order_of
 
 MARKER = "<!-- tonebank:candidates v2 -->"
@@ -62,7 +63,8 @@ def _j(s: str) -> str:
 
 def item_from_statement(s: Statement) -> Item:
     ex = [s.pair] if s.pair else []
-    return Item(s.scope, s.topic, s.rule, s.checked, s.id, s.date, s.title, s.quote, s.recurrence, s.task, s.kind, ex)
+    kind = "release" if s.kind == "rule" and is_lift(s.rule) else s.kind
+    return Item(s.scope, s.topic, s.rule, s.checked, s.id, s.date, s.title, s.quote, s.recurrence, s.task, kind, ex)
 
 
 def scope_rank(scope: str, order: list[str]) -> int:

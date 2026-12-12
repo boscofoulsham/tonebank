@@ -169,3 +169,11 @@ def test_readme_numbers_are_the_measured_ones():
     for x in m.values():
         assert f"{x['found']}/{x['truth']} = 100%" in readme
         assert f"{x['good']}/{x['produced']} = " in readme
+
+
+def test_readme_and_guide_explain_the_kind_labels_and_standing_statements():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    guide = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    for text in (readme, guide):
+        for word in ("kind: ban", "kind: release", "kind: mention", "From now on"):
+            assert word in text, word

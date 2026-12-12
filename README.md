@@ -153,7 +153,7 @@ For each scope (one business or client) and each topic, `harvest` writes **every
   - seen: 1 chat states this rule
 ```
 
-tonebank never merges two statements, never drops one, and never judges one current or retracted. A later statement that contradicts, narrows or takes back an earlier one is in the same topic, after it. Sentences that talk about an earlier rule without being a rule ("that's fine again", "still no emojis") are kept too, marked `kind: mention`.
+tonebank never merges two statements, never drops one, and never judges one current or retracted. A later statement that contradicts, narrows or takes back an earlier one is in the same topic, after it. Sentences that talk about an earlier rule without being a rule ("that's fine again", "still no emojis") are kept too, marked `kind: ban`, `kind: release` or `kind: mention` according to their wording (a release also covers lines such as "No word limit.").
 
 **What `build` uses.** Only ticked statements. The one thing tonebank ticks for you: a scope-and-topic whose whole history is a single rule, said in two or more chats (or in a rules list) and never changed. Everything else starts unticked. If two ticked statements of one topic disagree (for example two sign-offs), `build` still builds both, prints `warning: ticked rules of one topic that disagree ...` and `--strict` exits `1`. It does not choose between them.
 
@@ -162,9 +162,11 @@ tonebank never merges two statements, never drops one, and never judges one curr
 `AGENTS.md` in this repository (and `tonebank guide`, which prints the same text) tells a coding agent how to read a topic history. In short:
 
 1. **Latest explicit statement wins.** A later greeting, sign-off, limit or spelling replaces the earlier one; tick the later line only.
-2. **A later, narrower rule scopes the earlier one.** "On social posts, at most 2 emojis" after "no emojis" leaves the first rule in force for everything else; tick both.
+2. **A standing statement replaces; only an explicit limit narrows.** "From now on ...", "instead", "no longer", or just a different value on the same point replaces the earlier rule, even if the earlier one came from a different kind of writing. A later line narrows the earlier one only when its own words limit it to a kind of writing or an occasion ("on social posts, at most 2 emojis"); then tick both. The `writing` line is a guess from the chat, so read the quote.
 3. **A retraction removes the earlier ban.** "Actually 'bespoke' is fine again" cancels "never say bespoke"; tick neither. If the ban comes back later, tick the new ban.
 4. **When it is unclear, ask you.** Two chats on one day that disagree, or a line that could be a one-off, are left unticked with a question.
+
+`kind:` lines describe wording only, so read the quote: `kind: ban` is a statement like any other, `kind: release` gives something back ("use it if it fits", "your call now") and is a retraction, `kind: mention` only says that something still holds and may still carry a rule.
 
 Worked example, invented data. Greeting history for one scope:
 
@@ -181,17 +183,17 @@ Tick only the third line. Length history:
 - [ ] Keep it under 40 words.    2026-03-03  "Posts: 40 words at most."       writing: social post
 ```
 
-Tick both: the later rule names a different kind of writing, so it narrows the earlier one instead of replacing it. Banned phrases:
+Tick both: the later rule limits itself to posts in its own words, so it narrows the earlier one instead of replacing it. (If it read "From now on keep emails under 40 words", it would replace the first and only it would be ticked.) Banned phrases:
 
 ```text
 - [ ] Never use 'bespoke'.        2026-01-20  "Never say bespoke."
 - [ ] Never use 'synergy'.        2026-02-11  "No synergy, ever."
-- [ ] Bespoke is fine again.      2026-05-09  "Actually bespoke is fine again."   kind: mention
+- [ ] Bespoke is fine again.      2026-05-09  "Actually bespoke is fine again."   kind: release
 ```
 
 Tick `synergy` only: `bespoke` was banned and then released. More examples, including the unclear case, are in `AGENTS.md`. Then run `tonebank build --dry-run`: if it warns about a topic, read that topic again.
 
-**Not measured.** I have not tested how reliably an agent that reads only the guide ticks the right boxes. The guide is written from the cases above and the fixtures below, so a good result on those would not be a blind one.
+**Measured once, on the previous version of the guide.** On 2026-12-12 a fresh Sonnet 5.5 agent was given only that guide and one topic history at a time, for 37 histories (19 from the round 18 evolving-user set, 18 invented), and asked which boxes to tick. 36 of 37 were exactly the correct current rules (every current rule ticked, nothing else ticked); the miss kept a "less formal" line for social posts that a later "From now on make it more formal" replaced. The evaluator also reported that some `kind: mention` labels hid rules and retractions, and the guide has been revised since to fix both. The revised guide has not been measured; I will re-run the evaluation on it. The guide's author (me) had seen all 37 histories before writing it, so this is blind to the code, not to the guide's author, and it is 37 cases of invented data from one model.
 
 **Using the skills in claude.ai (web).** `build` also writes `tonebank/zips/<skill-name>.zip`, one per skill. Each zip has `<skill-name>/SKILL.md` at its top level, which is the layout [Anthropic's skills guide](https://claude.com/docs/skills/how-to.md) describes. Upload it in claude.ai under Customize > Skills ([use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude.md)). Anthropic's help article says skills need code execution enabled in your claude.ai settings, so switch that on first. I could not upload to claude.ai from this workspace, so the upload step is unverified. Anthropic's pages disagree on the description limit (the specification says 1,024 characters, an older help article says 200), so tonebank keeps every description to 200 characters or fewer. Skip the zips with `--no-zip`.
 
@@ -318,7 +320,7 @@ The tests also fail if any of these stops being true on the fixtures: no stateme
 - **Topic assignment is a keyword guess, measured only on invented data.** It is checked on the fixture sets listed under "How well it works", which I also used to develop it, so those numbers are optimistic. A statement with no topic noun and no banned phrase (`Perfect, you can send it as it is.`) goes to `unsorted` or is dropped; a pronoun-only take-back (`Use it whenever you like now.`) is attached to a topic only when exactly one phrase in the draft it answers fits. Check `unsorted`.
 - **One-off sentences are not statements.** "This time", "for this piece" and similar are skipped on purpose, so they never appear in a history. A one-off phrased some other way can appear as one.
 - **Conflict warnings are partial.** `build` compares only ticked statements of one scope and topic that it can read as a value (a sign-off, a greeting, a banned or requested word, a count limit, spelling, person, formality, a few formatting rules). Two free-text tone rules that disagree are both built without a warning.
-- **The agent guide has not been measured.** I have not run a blind test of how often an agent that has only `AGENTS.md` and a topic history ticks the right boxes, so this README makes no claim about that.
+- **The agent guide was measured only on its previous version.** 36 of 37 histories ticked exactly right (see "Which boxes to tick"), by one model, on invented data I had already seen. The revised guide has no measurement yet.
 - **Size.** `conversations.json` is loaded whole with the standard-library JSON parser, so memory grows with file size, and files over 1 GiB are refused. I have not re-timed a large export since the round 19 rewrite. Names are looked for in the first 40,000 characters of each chat; task type and scope are judged from the first 10,000.
 
 ## Contributing

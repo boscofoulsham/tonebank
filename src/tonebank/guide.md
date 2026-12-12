@@ -19,7 +19,11 @@ You are helping someone turn the corrections they gave an AI writing assistant i
 - `date` and `chat` say when and where. The list is in time order; the order is the evidence.
 - `seen` counts the chats that state the same rule. It is not a vote: a rule said ten times and then withdrawn once is withdrawn.
 - `writing` is the kind of writing the statement applies to (email, social post, or `general` for all of it).
-- A line with `kind: mention` has no rule shape of its own. It is the person talking about an earlier rule ("you can say that again", "that is still fine"). It is evidence about the rules around it. Do not tick it.
+- A `kind:` line appears when the rule line is not an ordinary rule. It describes the wording only, so always read the `quote`:
+  - `kind: ban` starts with a prohibition ("Never use 'x' again, I was wrong to relax."). It is a statement like any other: if it is the latest word on its point, tick it.
+  - `kind: release` gives something back ("use it if it fits", "hashtags are your call now", "You may use 'x' again", "No word limit."). It is a retraction: it cancels the ban or limit it names. Do not tick it.
+  - `kind: mention` only says that something still holds ("that's still fine"). It is evidence about the rules around it and may still carry a rule; if it confirms a rule, tick that rule's latest line, not the mention.
+  A retraction can also appear without any `kind:` line, because its text reads as a rule (for example "No word limit."). Read every line's quote, not only the labels.
 - The box may already be ticked. tonebank ticks a topic only when its whole history is one rule said in two or more chats. Check it anyway, and untick it if a later line in the topic changes it.
 
 ## How to choose what to tick
@@ -28,8 +32,8 @@ Work one scope and one topic at a time. Never carry a decision from one scope to
 
 1. **List the separate points.** A topic can hold several independent rules (banned phrases 'leverage' and 'synergy' are two points; a greeting and the sign-off are two topics). Decide each point on its own.
 2. **The latest explicit statement on a point wins.** If a later line gives a different greeting, sign-off, limit or spelling, tick the later line and leave the earlier ones unticked. Repetition never outranks recency.
-3. **A later, narrower rule scopes the earlier one; it does not replace it.** If the earlier rule covers all writing and the later one names a kind of writing, a place, a customer type or an occasion ("on social posts at most 2 emojis", "for wholesale emails, say 'Dear'"), tick both. The earlier rule still holds everywhere the later one does not reach. Only treat it as a replacement when the later line says so ("instead", "from now on, everywhere", "forget the other one").
-4. **A retraction removes the earlier rule.** "Actually, 'bespoke' is fine again", "no word limit any more", "you can use emojis now" cancel the ban or limit they name. Leave both the earlier rule and the retraction unticked. If a later line then bans the thing again, the ban is current: tick it.
+3. **A standing statement replaces; only an explicit limit narrows.** A later line that says "from now on", "always", "instead", "no longer", "switched to", or simply gives a different value on the same point, replaces the earlier rule, even when the earlier rule came from a different kind of writing. The `writing` line is a guess from the chat, so it is not enough on its own: look at the quote. A later line narrows the earlier one only when its own words limit it to a kind of writing or an occasion ("on social posts at most 2 emojis", "for wholesale emails say 'Dear'"). Then tick both: the earlier rule still holds everywhere the later one does not reach.
+4. **A retraction removes the earlier rule.** "Actually, 'bespoke' is fine again", "no word limit any more", "you can use emojis now", "hashtags are your call now" cancel the ban or limit they name, whatever label the line has. Leave both the earlier rule and the retraction unticked. If a later line then bans the thing again, the ban is current: tick it.
 5. **A one-off is not a rule.** "This time", "just for this piece", "for this client only" never change a standing rule.
 6. **Tick one line per current rule.** If the same rule is stated in several chats, tick its latest line. Ticking an earlier repeat as well is harmless, because `build` joins identical rules; ticking a line that states a different rule is not.
 7. **When it is unclear, ask.** If you cannot tell from the dates and the quotes whether a later line replaces, narrows or merely mentions an earlier one, or two lines on the same day disagree, do not guess. Leave the lines unticked and ask the person one short question that quotes both lines, with their dates.
@@ -60,14 +64,14 @@ Tick only the third line. The first two were replaced.
 
 Tick both. The second one names a different kind of writing, so the email limit stands.
 
-If the second line read "Keep it under 40 words" with `writing: email`, it would replace the first and only it would be ticked.
+If the second line were "From now on keep emails under 40 words", it would replace the first and only it would be ticked. If it were just "Shorter." with `writing: social post`, the quote does not limit it to posts, so it replaces the email limit too.
 
 **3. A retraction.** Banned phrases:
 
 ```text
 - [ ] Never use 'bespoke'.                        2026-01-20  "Never say bespoke."
 - [ ] Never use 'synergy'.                        2026-02-11  "No synergy, ever."
-- [ ] Bespoke is fine again.                      2026-05-09  "Actually bespoke is fine again."   kind: mention
+- [ ] Bespoke is fine again.                      2026-05-09  "Actually bespoke is fine again."   kind: release
 ```
 
 Tick 'synergy' only. 'bespoke' was banned and then released, so neither line is ticked. 'synergy' is a separate point and stays.
@@ -76,13 +80,23 @@ Tick 'synergy' only. 'bespoke' was banned and then released, so neither line is 
 
 ```text
 - [ ] Never use 'cosy'.                           2026-01-20
-- [ ] Cosy is fine again.                         2026-03-01  "You can say cosy again."   kind: mention
+- [ ] Cosy is fine again.                         2026-03-01  "You can say cosy again."   kind: release
 - [ ] Never use 'cosy'.                           2026-06-12  "Please stop saying cosy."
 ```
 
 Tick the last line. The ban came back.
 
-**5. Unclear, so ask.**
+**5. A standing statement replaces, whatever the earlier `writing`.**
+
+```text
+- [ ] Make it less formal.   2026-01-08  "Less formal."                   writing: email
+- [ ] Make it less formal.   2026-03-12  "Less formal."                   writing: social post
+- [ ] Make it more formal.   2026-09-24  "From now on make it more formal."   writing: email
+```
+
+Tick only the third line. The second line does not limit itself to posts in its own words, and the third is a standing change on the same point.
+
+**6. Unclear, so ask.**
 
 ```text
 - [ ] Sign off with 'Warm regards, Ines'.        2026-03-04
@@ -91,4 +105,4 @@ Tick the last line. The ban came back.
 
 Two chats on one day state different sign-offs. Tick neither and ask: "On 4 March you gave 'Warm regards, Ines' in one chat and 'Best, Ines' in another. Which do you want?"
 
-**6. Scopes stay apart.** If the scope `cobblewick` ends with 'Hi friend' and the scope `harrowgate` ends with 'Dear customer', each skill gets its own greeting. Do not reconcile them.
+**7. Scopes stay apart.** If the scope `cobblewick` ends with 'Hi friend' and the scope `harrowgate` ends with 'Dear customer', each skill gets its own greeting. Do not reconcile them.

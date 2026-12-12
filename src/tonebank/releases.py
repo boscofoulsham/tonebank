@@ -179,3 +179,25 @@ _AFFIRM = re.compile(r"\b(?:still|stays?|remains?|as\s+(?:ever|always|before|usu
 def affirms(sentence: str) -> bool:
     """A sentence that says a rule goes on holding. It is only filed when it names a topic (see `topics`)."""
     return bool(_AFFIRM.search(sentence))
+
+
+_PROHIBITION = re.compile(
+    r"^(?:(?:actually|sorry|please|and|but|so|well|ok|okay|no wait)[,:]?\s+)*(?:never|don'?t|do not|stop|no more)\b",
+    re.I,
+)
+
+
+_GIVES_BACK = re.compile(r"\b(?:again|now|any ?more|no longer|fits?|your call|up to you)\b", re.I)
+
+
+def mention_kind(sentence: str) -> str:
+    """How a sentence that has no rule shape reads: `ban` (starts with a prohibition), `release` (gives something
+    back: "use it if it fits", "your call now") or `mention` (only says that something still holds). The label
+    only describes the wording; the quote is what counts."""
+    if _PROHIBITION.search(sentence.strip()):
+        return "ban"
+    if affirms(sentence) and not _GIVES_BACK.search(sentence):
+        return "mention"
+    if release_language(sentence):
+        return "release"
+    return "mention"

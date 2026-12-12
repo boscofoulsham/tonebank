@@ -28,7 +28,7 @@ from .errors import UserError
 from .models import Conversation, Pair, Statement
 from .parsers import parse_ts
 from .redact import compile_names, redact
-from .releases import affirms, one_off, release_language, take_back_cue
+from .releases import affirms, mention_kind, one_off, release_language, take_back_cue
 from .rulekinds import kind_of, structured_rules
 from .topics import (
     TONE,
@@ -284,7 +284,7 @@ def harvest(
                     title,
                     conv.id,
                     _when(_stamp(conv, i), conv_no, i, k, 0),
-                    "mention",
+                    mention_kind(text),
                 )
                 pending.append((st, text, prev))
     # the recurrence guarantee: a rule-shaped sentence written in two or more chats always gets a place

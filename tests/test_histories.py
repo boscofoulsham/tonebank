@@ -265,3 +265,46 @@ def test_topics_are_listed_in_a_fixed_order_with_unsorted_last():
     assert ordered[0] == "greeting" and ordered[-1] == "unsorted"
     assert ordered.index("phrase 'abc'") < ordered.index("phrase 'zed'") < ordered.index("tone and wording")
     assert ordered.index("length") < ordered.index("phrase 'abc'")
+
+
+def test_kind_labels_describe_the_wording_of_a_sentence_without_a_rule_shape():
+    from tonebank.releases import mention_kind
+
+    assert mention_kind("Never use 'scrumptious' again, I was wrong to relax.") == "ban"
+    assert mention_kind("Stop saying it.") == "ban"
+    assert mention_kind("I've made my peace with 'scrumptious', use it if it fits.") == "release"
+    assert mention_kind("About the exclamation marks. Use them when they fit.") == "release"
+    assert mention_kind("Hashtags are your call now.") == "release"
+    assert mention_kind("Emojis are still fine.") == "mention"
+
+
+def _kinds(*fixes):
+    convs = [_chat(f"k{n}", f"2026-0{n + 1}-01T10:00:00Z", fix) for n, fix in enumerate(fixes)]
+    return {s.quote: s.kind for s in harvest(convs, Config()).statements}
+
+
+def test_a_ban_a_release_and_a_lifted_limit_are_labelled_in_candidates_md():
+    first = "Never use 'scrumptious'."
+    ks = _kinds(
+        first,
+        "I've made my peace with scrumptious, use it if it fits.",
+        "Never use 'scrumptious' again, I was wrong to relax.",
+    )
+    assert ks["I've made my peace with scrumptious, use it if it fits."] == "release"
+    assert ks["Never use 'scrumptious' again, I was wrong to relax."] == "ban"
+    items = [
+        cand.item_from_statement(s)
+        for s in harvest(
+            [
+                _chat("w", "2026-01-01T10:00:00Z", "Keep it under 90 words."),
+                _chat("v", "2026-02-01T10:00:00Z", "No word limit any more, write as much as you need."),
+            ],
+            Config(),
+        ).statements
+    ]
+    kinds = {i.text: i.kind for i in items}
+    assert kinds["Keep it under 90 words."] == "rule" and kinds["No word limit."] == "release"
+    text = cand.render(items, {}, ["everywhere"])
+    assert "  - kind: release" in text and text.count("kind:") == 1
+    back = {i.id: i.kind for i in cand.parse_all(text)[0]}
+    assert sorted(back.values()) == ["release", "rule"]
