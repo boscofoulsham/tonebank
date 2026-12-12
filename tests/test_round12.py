@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from tonebank import classify, rulekinds, textfold
+from tonebank import classify, textfold
 from tonebank.config import Config
 from tonebank.models import Conversation, Turn
 from tonebank.scopes import suggest_scopes
@@ -24,7 +24,6 @@ try:
     from tonebank.detect import fix_typos
 except ImportError:  # pragma: no cover
     fix_typos = None
-from tonebank.detect import self_correct
 
 ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -41,29 +40,6 @@ def _ticked(items):
 
 
 # ------------------------------------------------------------------ H2: examples never carry a closing line
-
-
-@pytest.mark.parametrize(
-    "draft, kept",
-    [
-        ("Hi,\n\nWe open at nine.\n\nStay sweet, Tove", "Hi,\n\nWe open at nine."),
-        ("Hi,\n\nWe open at nine.\n\nThe Plinthly team", "Hi,\n\nWe open at nine."),
-        ("Dear Mr Berg,\n\nWe open at nine.\n\nKind regards,\nDušan Đorđević", "Dear Mr Berg,\n\nWe open at nine."),
-        ("Hi,\n\nWe open at nine.\n\nNamaste, Zoé", "Hi,\n\nWe open at nine."),
-        ("Hi,\n\nWe open at nine.\n\nOnwards,\nRhoswen", "Hi,\n\nWe open at nine."),
-        ("Hi,\n\nWe open at nine.\n\nBest,\nthe Çelik team", "Hi,\n\nWe open at nine."),
-        ("Hi,\n\nThanks for asking.", "Hi,\n\nThanks for asking."),
-        ("Hi,\n\nBook on the site.", "Hi,\n\nBook on the site."),
-    ],
-)
-def test_closing_lines_are_stripped_by_shape_in_any_script(draft, kept):
-    assert rulekinds.strip_signoff(draft) == kept
-
-
-def test_collapsed_text_that_ends_with_a_valediction_and_name_is_recognised():
-    assert rulekinds.ends_with_closing("We open at nine. See you soon. Stay sweet, Tove")
-    assert rulekinds.ends_with_closing("We open soon. The Plinthly team")
-    assert not rulekinds.ends_with_closing("We make cider, beer and wine")
 
 
 # ------------------------------------------------------------------ H1: scope keywords
@@ -227,17 +203,6 @@ def test_one_business_in_most_chats_is_reported_as_one_business_and_no_scopes_ar
 # ------------------------------------------------------------------ L: phrasings
 
 
-def test_self_corrections_on_a_limit_keep_the_corrected_value():
-    assert self_correct("keep it under 120 words, actually no, 100") == "keep it under 100 words."
-    assert self_correct("keep it under 70 words no sorry 80 words") == "keep it under 80 words."
-
-
-def test_typos_of_rule_words_are_read_as_the_word():
-    assert fix_typos("no exclamtion marks at all") == "no exclamation marks at all"
-    assert fix_typos("use brittish spelling") == "use british spelling"
-    assert fix_typos("formally yours") == "formally yours"
-
-
 def _rules(fix, draft="Our wholesome hotel is the gold standard, serene and tranquil."):
     from tonebank.detect import analyse
 
@@ -249,31 +214,3 @@ def _rules(fix, draft="Our wholesome hotel is the gold standard, serene and tran
     ]
     found, _ = analyse(Conversation("x", "t", None, turns, "claude.ai"), 3)
     return [r for tc in found for r in tc.rules]
-
-
-@pytest.mark.parametrize(
-    "fix, expected",
-    [
-        ("dont say wholesome its twee", ["Never use 'wholesome'."]),
-        ("no exclamtion marks at all", ["No exclamation marks."]),
-        ("Never sign off with cheers anymore", ["Never end with 'Cheers'."]),
-        ("Don't end with a question.", ["Don't end with a question."]),
-        ("it's we now, not I", ["Write in the first person plural ('we', not 'I')."]),
-        ("I said no serene", ["Never use 'serene'."]),
-        ("Not gold standard.", ["Never use 'gold standard'."]),
-        ("less formal comma people are nervous enough", ["Make it less formal."]),
-        ("Less formal please, the regulars hate stiff emails.", ["Make it less formal."]),
-        (
-            "Avoid unrivalled, first-rate and top-tier.",
-            ["Never use 'unrivalled'.", "Never use 'first-rate'.", "Never use 'top-tier'."],
-        ),
-    ],
-)
-def test_missed_phrasings_from_review_12(fix, expected):
-    assert _rules(fix) == expected
-
-
-def test_always_say_a_bare_word_is_a_request_for_it():
-    assert [r.value for r in rulekinds.structured_rules("Always say artisan when you describe the bread.")] == [
-        "artisan"
-    ]

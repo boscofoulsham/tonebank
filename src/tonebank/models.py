@@ -9,6 +9,7 @@ class Turn:
     role: str  # "human" or "assistant"
     text: str
     ts: datetime | None = None
+    uid: str = ""  # the message's own id in the export, when it has one
 
 
 @dataclass
@@ -34,7 +35,7 @@ class Line:
     id: str
     scope: str
     text: str  # the sentence, exactly as written (redacted; runs of white space become one space)
-    dates: list[str]  # one per time it was written, oldest first: YYYY-MM-DD, "YYYY-MM-DD (chat date)" or ""
+    dates: list[str]  # one per time it was written, oldest first: YYYY-MM-DD, "YYYY-MM-DD (estimated)" or ""
     chats: list[str]  # the chat title of each of those times (redacted)
     when: tuple  # sort key of the last time it was written
     topic: str = ""  # a guess from topic words in the sentence, or ""

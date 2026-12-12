@@ -1,6 +1,6 @@
 # Reading a tonebank list
 
-You are helping someone turn the corrections they gave an AI writing assistant into a style skill. `tonebank harvest` has written `candidates.md`. It is a list, by scope (one business or client), of every sentence the person wrote in their chats, oldest first. tonebank has not read it for rules: it has dropped nothing but greetings and thanks, and it has ticked nothing. You read the list, pick out the sentences that are style rules that hold today, and tick them `- [x]`. `tonebank build` then writes a skill from the ticked lines only. Whatever you tick becomes the person's rule, so read carefully, and ask when you cannot tell.
+You are helping someone turn the corrections they gave an AI writing assistant into a style skill. `tonebank harvest` has written `candidates.md`. It is a list, by scope (one business or client), of every sentence the person wrote in their chats, oldest first. tonebank has not read it for rules: it has left nothing out (greetings, thanks, sign-offs and lines with no letters are all listed) and it has ticked nothing. You read the list, pick out the sentences that are style rules that hold today, and tick them `- [x]`. `tonebank build` then writes a skill from the ticked lines only. Whatever you tick becomes the person's rule, so read carefully, and ask when you cannot tell.
 
 ## What a line looks like
 
@@ -11,8 +11,8 @@ You are helping someone turn the corrections they gave an AI writing assistant i
   - topic guess: greeting
 ```
 
-- The line with the box is one sentence the person wrote, exactly as they wrote it (names, addresses and numbers redacted). Many lines are not rules: what to write about, questions, comments on one draft. Skip those.
-- `date` is the day (UTC) the person wrote that sentence, and `chat` is the chat it was in. A chat can run for months, so two lines of one chat can have different dates. A date marked `(chat date)` is only the day the chat began: the message had no time of its own. A line with no `date:` line is undated (for example a plain transcript): its place in time is unknown, so it is listed after all dated lines, in the order it was read. The order of the list is the evidence.
+- The line with the box is one sentence the person wrote, exactly as they wrote it (emails, phone numbers, web addresses, listed names, UK postcodes in capitals, street lines such as '12 Mill Lane' and amounts with a currency sign or word are replaced by `[email]`, `[phone]`, `[address]`, `[postcode]`, `[amount]` and so on; other forms of address are not redacted). Many lines are not rules: what to write about, questions, thanks, comments on one draft. Skip those. But a line that is only a greeting or a sign-off ("Hi all,", "Many thanks,") can itself be the rule: see rule 11 below.
+- `date` is the day (UTC) the person wrote that sentence, and `chat` is the chat it was in. A chat can run for months, so two lines of one chat can have different dates. A date marked `(estimated)` is a guess: the message had no time of its own, so it takes the time of the message before it in the same chat (or the chat's creation day when nothing else is known). A line with no `date:` line is undated (for example a plain transcript): its place in time is unknown, so it is listed after all dated lines, in the order it was read. The order of the list is the evidence. Inside one chat the order is the order the person wrote, also when some dates are estimated. Between two different chats on the same day, the order is not known when either date is estimated or only a day: treat those lines as written on the same day (rule 12).
 - A sentence the person wrote more than once appears once, with `said 3 times:` and every date, and the matching `chats:` list. It stands at the place of its last time, so reading top to bottom still gives the latest word last. Saying it again does not make it more important than a later, different line.
 - `topic guess` is a hint from words in the sentence (greeting, sign-off, length and so on). It is often absent and sometimes wrong. Group by what the sentence says.
 - Lines near each other in the file are not necessarily from the same chat. The `chat` and `date` tell you which lines belong together: a line such as "Use it again." or "Shorter." can only be understood from the other lines of the same chat and day. Read those, and reword the line when you tick it so it says what it means.
@@ -21,10 +21,10 @@ You are helping someone turn the corrections they gave an AI writing assistant i
 ## What to do
 
 1. **Read one scope at a time, top to bottom.** Never carry a decision from one scope to another: two businesses may disagree and both be right. A scope called `unscoped` holds chats that matched none of the person's businesses: tell them, and do not tick there unless they ask.
-2. **Pick out the style rules.** A style rule says how to write, for next time: a greeting or sign-off, a banned or preferred word or phrase, a length limit, formality, spelling, person (I or we), formatting (bullets, paragraphs, subject lines), emojis, hashtags, exclamation marks. A sentence said once is a rule when it is worded as one ("Never use 'bespoke'.", "Newsletter limit is 500 words now.", "Hashtags: five at most.", "Use 'we' from now on."). A short comment on one draft ("Too formal.", "Shorter.") is a rule only when it recurs in several chats or the person says it stands. When it occurs once and is not worded as a standing rule, leave it and mention it to the person.
+2. **Pick out the style rules.** A style rule says how to write, for next time: a greeting or sign-off, a banned or preferred word or phrase, a length limit, formality, spelling, person (I or we), formatting (bullets, paragraphs, subject lines), emojis, hashtags, exclamation marks. A sentence said once is a rule when it is worded as one ("Never use 'bespoke'.", "Newsletter limit is 500 words now.", "Hashtags: five at most.", "Use 'we' from now on."). A short comment on one draft ("Too formal.", "Shorter.") is a rule only when it recurs in at least two different chats (count the different titles in its `chats:` list; one chat saying it twice is one chat) or the person says it stands. When it occurs once and is not worded as a standing rule, leave it and mention it to the person.
 3. **Group the rules by point.** Each point is decided on its own: the greeting; the sign-off; the word limit for emails; the word limit for posts; the ban on 'leverage'; the ban on 'synergy' are six points. Put every line that speaks to a point side by side, oldest to newest, and decide the point.
 4. **Decide each point with the rules below, then tick the line or lines that hold now.** Tick one line per current rule: if the same rule appears in several lines, tick its latest.
-5. **Reword where needed.** You may edit the text of a line you tick: to remove a pointer ("Use it again" becomes "'Sparkly' is allowed again."), to join a clause the sentence splitter cut in two, to drop a leading "And". Keep the person's meaning and, where you can, their words. Do not touch the ids, dates, chat titles or the order. Add a line `  - writing: email` (or `social`, `code`, `docs`) under a ticked line when the rule applies only to that kind of writing; without it a ticked line is built as a rule for all writing. You can add a rule the person tells you under the right scope as `- [x] Your rule.`.
+5. **Reword where needed.** You may edit the text of a line you tick: to remove a pointer ("Use it again" becomes "'Sparkly' is allowed again."), to join a clause the sentence splitter cut in two, to drop a leading "And". Keep the person's meaning and, where you can, their words. Do not touch the ids, dates, chat titles or the order. Add a line `  - writing: email` (or `social`, `code`, `docs`) under a ticked line when its own words name one kind of writing ("emails", "captions", "posts", "the README") or the person tells you; without it a ticked line is built as a rule for all writing. Do not add it because the chat was about emails: "Keep it short." in an email chat is still general. When the words name two kinds, ask. You can add a rule the person tells you under the right scope as `- [x] Your rule.`.
 6. **Ask when unsure** (see below). Then run `tonebank build --dry-run`, and tell the person which lines you ticked, which points you left alone and why, and what you could not decide.
 
 ## How to decide a point
@@ -35,10 +35,22 @@ You are helping someone turn the corrections they gave an AI writing assistant i
 4. **A retraction removes the earlier rule, unless it is limited to an occasion.** "Actually, 'bespoke' is fine again", "no word limit any more", "you can use emojis now", "hashtags are your call now", "Not bad, keep it" about a banned word: each cancels the ban or limit it names. Leave both the earlier rule and the retraction unticked. If the same line sets a new limit ("Emojis are back, but at most 2 from now on"), it replaces the ban with that limit: tick it. If a later line bans the thing again, the ban is current: tick it.
 5. **A release that is limited to an occasion is an exception, not a retraction.** "'Featherlight' is fine when it's the product name", "'precision-crafted' is fine on the website, but not in letters", "emojis are fine in the changelog" keep the ban for everything else: tick the ban and the exception, so the skill carries both.
 6. **But a release limited to the same kind of writing as the limit it cancels is a retraction.** If the limit is "On Snapboard, at most 2 emojis" and the later line is "Emojis are your call on Snapboard now", the release covers all of the limit: it cancels it. Leave both unticked. Compare the release with the rule it follows: only a release that leaves part of that rule standing is an exception.
-7. **A general retraction cancels the general ban, and a kind-specific ban only if it says so.** "Hashtags are your call now" cancels a general ban on hashtags. It also cancels a kind-specific ban on hashtags (for example on social posts) when the line says "anywhere", "everywhere", "in all of it" or names that kind. When a general retraction follows both a general ban and a kind-specific one and does not say, cancel the general ban and ask about the other.
+7. **A general retraction cancels the general ban, and a kind-specific ban only if it says so.** "Hashtags are your call now" cancels a general ban on hashtags. It also cancels a kind-specific ban on hashtags (for example on social posts) when the line says "anywhere", "everywhere", "in all of it" or names that kind. When a general retraction follows both a general ban and a kind-specific one and does not say, cancel the general ban and ask about the other. When a general retraction follows only a kind-specific ban and does not say, it does not cancel that ban (compare rule 3): tick the ban with its `writing:` line.
 8. **A one-off is not a rule.** "This time", "just for this piece", "for this client only" never change a standing rule.
 9. **Lists of rules.** When a chat opens with a list of rules or "From now on ...", each item is a rule. An item that names no kind of writing applies to all writing, even when the chat is about letters: tick it with no `writing:` line. Add `writing:` only when the sentence itself names the kind (or the person says so).
 10. **Undated lines.** A line with no `date:` line sits after every dated line only because its date is unknown. It does not win by position. If it is the only line on its point, tick it. If it disagrees with a dated line on the same point, do not guess: ask which is current.
+11. **A rule whose words are on the next line.** The splitter cuts at every line break, so "From now on:" or "Sign off with:" can be one line and its value ("Many thanks,", "Hi all,", "Ines") the next lines, with the same date and chat. Join them: tick the first line, and reword it so it carries the value ("Sign off with 'Many thanks, Ines'."). Leave the value lines unticked, so the skill does not get them twice. A greeting or sign-off line that stands alone, with nothing announcing it as a rule, is not a rule: it is the person's own sample or a quote.
+12. **Same day.** Two lines on one point, written on the same day in one chat: the later in the list wins. Two lines on the same day from different chats: the order is not known when either date is only a day or is `(estimated)`; if they give different values, ask (see below). If they give the same value, tick the later in the list.
+
+## Reading a long list
+
+A list can have hundreds of lines. Do not skim it, and do not read every scope at once.
+
+- Work on one scope at a time. Finish it (ticks, questions) before you open the next.
+- Read in chunks of a few hundred lines (or one month of dates), oldest first, and do not stop at the first chunk. `tonebank harvest --since 2026-06-01` lists only messages from that day on (a message without a time of its own stays when a neighbour in its chat is inside the window); use it to look at the newest part first, or to keep a long scope small.
+- Keep a short note per point as you read: the point, the current value, the line and date it came from, and every line you ticked for it. When a later line replaces the value, change the note and unticked the earlier line. At the end of the scope the notes are your ticks.
+- Work in windows with `--merge`: `tonebank harvest --since DATE --merge` rewrites `candidates.md` with the lines of that window and keeps the ticks, rewordings and `writing:` lines you made before (a ticked line from an older window stays in the file; an unticked one from an older window is no longer listed). So tick one window, then harvest the next with `--merge`, and keep your notes: the notes, not the file, tell you what the unticked old lines said. Check at the end that no point has two current ticks.
+- Lines you only skimmed are not decided. If you could not finish a scope, say which part you did not read.
 
 ## When to ask
 
@@ -138,3 +150,35 @@ Tick neither. The release gives back everything the limit took away. Had it said
 **11. Pointers.** In one chat on 2026-04-10: "Sparkly is banned." and later the same day "Fine, use it again." The second line is meaningless alone. Read it with the first: it releases the ban on 'sparkly'. Leave both unticked, unless a later line bans it again.
 
 **12. Scopes stay apart.** If the scope `cobblewick` ends with 'Hi friend' and the scope `harrowgate` ends with 'Dear customer', each skill gets its own greeting. Do not reconcile them.
+
+**13. A rule whose value is on the next line.**
+
+```text
+- [ ] From now on sign off with:               2026-05-02
+- [ ] Many thanks,                             2026-05-02
+- [ ] Ines                                     2026-05-02
+```
+
+Tick the first line and reword it: "Sign off with 'Many thanks, Ines'." Leave the other two unticked. If an earlier line said "Sign off with 'Best, Ines'." (2026-03-04), it is replaced: leave it unticked.
+
+**14. A general release after a kind-specific ban.**
+
+```text
+- [ ] On Snapboard, no hashtags.               2026-02-09
+- [ ] Hashtags are fine now.                   2026-06-01
+```
+
+Tick the first line with `writing: social`: the release does not say it covers Snapboard, so the ban stands. If the second line were "Hashtags are fine now, on Snapboard too", both would be left unticked.
+
+**15. Estimated dates and the same day.**
+
+```text
+- [ ] Sign off with 'Best, Tom'.               2026-03-04 (estimated)   (chat A)
+- [ ] Sign off with 'Cheers, Tom'.             2026-03-04               (chat B)
+```
+
+The order of chats A and B on that day is not known. Tick neither and ask. In one chat, the line that stands later in the list wins.
+
+**16. When to add `writing:`.** "Captions: five hashtags at most." names captions: tick it with `writing: social`. "Keep it short." was said in an email chat but names nothing: tick it with no `writing:` line.
+
+**17. A greeting on its own.** "Hi all," with no line before it announcing a rule is a sample greeting the person pasted: do not tick it. "Greet with 'Hi all,'." is a rule.

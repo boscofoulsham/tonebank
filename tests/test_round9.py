@@ -6,7 +6,6 @@ Each test fails on the round-8 code (02991d6).
 from pathlib import Path
 
 import pytest
-from test_round7 import found
 
 from tonebank import classify
 from tonebank.config import Config, parse_config, slug
@@ -83,67 +82,6 @@ def test_the_readme_claim_about_accents_is_true_for_o_slash_and_l_stroke():
 
 
 # -------------------------------------------------------------- M1: phrasings
-
-
-def test_a_trailing_justification_is_not_part_of_the_value():
-    assert found("Open with Hi {{first_name}}, same as always.", D) == ["Open with 'Hi {{first_name}}'."]
-    assert found("open with Hello honey lovers like the newsletter", D) == ["Open with 'Hello honey lovers'."]
-    assert found("Sign off With thanks, Mads like I always do.", D) == ["Sign off with 'With thanks, Mads'."]
-
-
-def test_a_formality_correction_with_a_reason_is_the_plain_rule():
-    assert found("Less formal please its a thank you not a complaint.", D) == ["Make it less formal."]
-    assert found("Avoid being too formal, its a newsletter for honey people not a letter from the bank.", D) == [
-        "Avoid being too formal."
-    ]
-    assert found("this needs to be more formal comma it is a quote period", D) == ["Make it more formal."]
-
-
-@pytest.mark.parametrize(
-    "said,rule",
-    [
-        ("stop calling it liquid gold", "Never use 'liquid gold'."),
-        ("never say just checking in", "Never use 'just checking in'."),
-        ("dont say just checking in", "Never use 'just checking in'."),
-        ("dont use no job too big", "Never use 'no job too big'."),
-        ("only one ! please", "Use at most 1 exclamation mark."),
-        ("one ! max", "Use at most 1 exclamation mark."),
-        ("good morning as the greeting please", "Open with 'Good morning'."),
-        ("It's just me, so use I not we.", "Write in the first person singular ('I', not 'we')."),
-        ("please no long dash — em dash", "No em dashes."),
-        ("cheers, the Pellwick team as the signoff please", "Sign off with 'Cheers, the Pellwick team'."),
-        ("start with Evening all", "Open with 'Evening all'."),
-    ],
-)
-def test_more_phrasings(said, rule):
-    assert found(said, D) == [rule]
-
-
-def test_a_dictated_run_on_keeps_the_rule_after_an_unread_clause():
-    got = found("dont say just checking in period this needs to be more formal comma it is a quote period", D)
-    assert got == ["Never use 'just checking in'.", "Make it more formal."]
-
-
-def test_imperative_mood_in_a_comma_list():
-    draft = "Here is a commit message:\n\nRefactored the reminder scheduler"
-    got = found("commit subject under 50 chars, imperative mood, no emojis.", draft)
-    assert "Use the imperative mood in commit subjects." in got and "No emojis." in got
-
-
-def test_a_lower_case_signoff_takes_the_casing_of_the_draft():
-    draft = "Dear customer,\n\nYour move is booked.\n\nKind regards,\nAcme Removals"
-    got = found("sign off with kind regards comma acme removals period", draft)
-    assert got == ["Sign off with 'Kind regards, Acme Removals'."]
-
-
-def test_no_rhetorical_questions_is_a_style_rule_not_a_phrase_ban():
-    assert found("no rhetorical questions", "Isn't it great? Who wouldn't want that?") == [
-        "Do not use rhetorical questions."
-    ]
-    from tonebank.rulekinds import structured_rules
-
-    got = structured_rules("Do not use rhetorical questions.")
-    assert [r.kind for r in got] == ["format"]  # so build does not pool it into a list of banned words
 
 
 # -------------------------------------------------------------- scopes: places and cafe names

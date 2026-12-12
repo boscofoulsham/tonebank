@@ -10,7 +10,6 @@ import pytest
 
 from tonebank import build as B
 from tonebank import candidates as cand
-from tonebank import detect
 from tonebank.config import Config, slug
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -76,20 +75,6 @@ def test_n5_readme_states_the_remaining_limit():
 
 
 # ------------------------------------------------------------------ N7
-
-
-def test_n7_feature_ban_does_not_pair_with_an_unrelated_sentence():
-    before = "Dear customer, we regret the delay on your chainring. We apologise for any inconvenience this may cause!"
-    after = "Hi, your chainring is a week late. I'll message you the day it arrives."
-    p = detect.build_pair(before, after, "No exclamation marks.")
-    assert p is not None and p.before.startswith("Dear customer") and p.after.startswith("Hi, your chainring")
-
-
-def test_n7_feature_ban_still_pairs_a_rewritten_sentence():
-    before = "Hi Sam. Our sourdough is back in stock today!"
-    after = "Hi Sam. Our sourdough is back in stock today."
-    p = detect.build_pair(before, after, "No exclamation marks.")
-    assert p is not None and p.before == "Our sourdough is back in stock today!"
 
 
 # ------------------------------------------------------------------ N8 / N9

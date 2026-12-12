@@ -9,7 +9,6 @@ from pathlib import Path
 
 import pytest
 
-from tonebank import detect, rulekinds
 from tonebank.classify import keyword_hits
 from tonebank.config import Config, UserError, parse_config
 from tonebank.models import Conversation, Turn
@@ -34,12 +33,6 @@ def chat(i, fix, first="Write a note about the spring sale.", draft=DRAFT, title
     )
 
 
-def found(fix, draft=DRAFT):
-    """The rules the detector reads from one correcting turn."""
-    corrections, _ = detect.analyse(chat(0, fix, draft=draft))
-    return [r for tc in corrections for r in tc.rules]
-
-
 # ------------------------------------------------------------------ T1: the pre-tick policy
 
 
@@ -53,72 +46,10 @@ ONE_OFFS = [
 ]
 
 
-@pytest.mark.parametrize("sentence", ONE_OFFS)
-def test_a_one_off_or_negated_limit_is_never_a_rule(sentence):
-    assert found(sentence + " Too formal.") == ["Avoid being too formal."]
-
-
 # ------------------------------------------------------------------ T1 / T4: values
 
 
-def test_dictated_quote_words_become_quote_marks():
-    assert found("Never use quote leverage end quote. Too formal.") == [
-        "Never use 'leverage'.",
-        "Avoid being too formal.",
-    ]
-    assert found("Sign off with open quote Cheers, the crew close quote please.") == [
-        "Sign off with 'Cheers, the crew'."
-    ]
-
-
-@pytest.mark.parametrize("tail", ["always", "please", "thanks", "ok", "yeah"])
-def test_trailing_filler_is_not_part_of_a_value(tail):
-    assert found(f"Sign off with Cheers, the crew {tail}. Too formal.")[0] == "Sign off with 'Cheers, the crew'."
-    assert rulekinds.strip_filler_tail(f"Hiya {tail}") == "Hiya"
-
-
-def test_maximum_2_please_about_hashtags_is_a_hashtag_limit():
-    assert found("Too many hashtags, maximum 2 please.") == ["Use at most 2 hashtags."]
-    assert found("Hashtags: maximum 2 please.") == ["Use at most 2 hashtags."]
-
-
-def test_a_typo_in_a_ban_is_matched_to_the_spelling_in_the_draft():
-    assert found("Never use levrage. Too formal.")[0] == "Never use 'leverage'."
-    assert found("Ban sinergy and delited. Too formal.")[:2] == ["Never use 'synergy'.", "Never use 'delighted'."]
-    assert rulekinds.draft_spelling("zebra", DRAFT) == "zebra"  # nothing within edit distance 2: kept as typed
-    assert rulekinds.draft_spelling("obssessed", "she is obsessed with it") == "obsessed"  # one edit
-    assert rulekinds.draft_spelling("levrage", "we leverage it") == "leverage"  # two edits, a longer word
-    assert rulekinds.draft_spelling("bxxin", "we begin now") == "bxxin"  # a five-letter word gets one edit only
-
-
-def test_ban_both_of_those_words_is_dropped_not_kept_as_a_rule_about_nothing():
-    assert found("Ban both of those words. Too formal.") == ["Avoid being too formal."]
-
-
 # ------------------------------------------------------------------ L1: phrasings
-
-
-@pytest.mark.parametrize(
-    "sentence,rule",
-    [
-        ("Hashtags max two.", "Use at most 2 hashtags."),
-        ("Hashtags two max.", "Use at most 2 hashtags."),
-        ("employees -> teammates", "Instead of 'employees', write 'teammates'."),
-        ("Say 'use' rather than 'leverage'.", "Instead of 'leverage', write 'use'."),
-        ("Lose the exclamation marks.", "No exclamation marks."),
-        ("No more emojis.", "No emojis."),
-        ("No more exclamation marks.", "No exclamation marks."),
-        ("Keep it to three sentences.", "Keep it to 3 sentences."),
-        ("Keep it under twenty words.", "Keep it under 20 words."),
-        ("Maximum two hashtags.", "Use at most 2 hashtags."),
-    ],
-)
-def test_l1_phrasings_are_read(sentence, rule):
-    assert [r.text for r in rulekinds.structured_rules(sentence, False, DRAFT)] == [rule]
-
-
-def test_no_more_than_is_still_a_limit_not_a_ban():
-    assert [r.text for r in rulekinds.structured_rules("No more than 3 emojis.")] == ["Use at most 3 emojis."]
 
 
 # ------------------------------------------------------------------ L2 / L3: scopes
@@ -181,27 +112,6 @@ def test_l3_a_product_named_beside_its_company_is_one_scope_with_aliases():
 
 
 # ------------------------------------------------------------------ L4 / L5 / L6
-
-
-def test_l4_a_long_sentence_is_not_paired_with_an_unrelated_short_one():
-    before = "We will leverage the synergy across every team to deliver outsized results this quarter."
-    after = "Churn 2.1%."
-    assert detect.build_pair(before, after, "Never use 'leverage'.") is None
-
-
-def test_l4_a_phrase_that_is_a_whole_sentence_still_pairs_with_its_replacement():
-    p = detect.build_pair(
-        "I hope this finds you well. The flour is late.",
-        "Hello. The flour is late.",
-        "Never use 'I hope this finds you well'.",
-    )
-    assert p is not None and p.before == "I hope this finds you well." and p.after == "Hello."
-
-
-@pytest.mark.parametrize("sentence", ["No comma this is too casual.", "This is all a bit stiff, honestly."])
-def test_l5_these_remarks_are_not_unticked_junk_candidates(sentence):
-    got = found(sentence)
-    assert not any(r.lower().startswith(("no comma", "this is all")) for r in got), got
 
 
 # ------------------------------------------------------------------ the README says what the code does

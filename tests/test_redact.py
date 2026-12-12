@@ -13,7 +13,7 @@ def test_bare_domain():
 
 
 def test_money_forms():
-    for s in ["£120", "$1,200.50", "€5k", "120 pounds", "USD 40", "1,200,000", "4.50", "20 quid"]:
+    for s in ["£120", "$1,200.50", "€5k", "120 pounds", "USD 40", "20 quid", "£1,200,000"]:
         assert redact(f"cost {s} total") == "cost [amount] total", s
 
 
@@ -26,6 +26,13 @@ def test_not_money_or_phone():
         "12/05/2026",
         "top ten items",
         "v1.25",
+        "1,500 not 1500",
+        "line spacing 1.15",
+        "12.03.2026",
+        "03/12/2026",
+        "4.50",
+        "10 20 30 40",
+        "5k",
     ]:
         assert redact(s) == s, s
 

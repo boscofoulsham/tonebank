@@ -6,9 +6,6 @@ Each test fails on the round-9 code (80b1565).
 import re
 from pathlib import Path
 
-import pytest
-from test_round7 import found
-
 from tonebank.config import Config, parse_config
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -111,65 +108,6 @@ DRAFT = (
     "Hello valued customer,\n\nWe are thrilled to share our bespoke merchant service, a game-changer! "
     "Just checking in.\n\nBest regards,\nThe team"
 )
-
-
-@pytest.mark.parametrize(
-    "fix, want",
-    [
-        ("More formal please, given these are corporate bookings.", ["Make it more formal."]),
-        ("Make it more formal as this goes to their HR department.", ["Make it more formal."]),
-        ("Make it more formal since it is for a solicitor.", ["Make it more formal."]),
-        ("Less formal, he's a regular.", ["Make it less formal."]),
-        ("Less formal please, theyre friends.", ["Make it less formal."]),
-        ("Sign off Fair winds, Wiesław like on all our emails.", ["Sign off with 'Fair winds, Wiesław'."]),
-        ("Sign off with Cheers, Sam like on all of our emails", ["Sign off with 'Cheers, Sam'."]),
-        ("No exclamation marks at all please, theyre shouty.", ["No exclamation marks."]),
-        ("its colours and specialise, british speling please", ["Use British spelling."]),
-        ("We're a US company so optimized and favorite.", ["Use American spelling."]),
-        ("Use sentence case for headings, always.", ["Use sentence case for headings."]),
-        ("game-changer, never again.", ["Never use 'game-changer'."]),
-        ("Customers is wrong, it is clients", ["Instead of 'customers', write 'clients'."]),
-        ("Not bespoke.", ["Never use 'bespoke'."]),
-    ],
-)
-def test_phrasings_from_review_10(fix, want):
-    assert found(fix, DRAFT + " Our customers love it.") == want
-
-
-def test_a_bare_plural_replacement_matches_a_singular_in_the_draft():
-    assert found("stallholders not merchants.", DRAFT) == ["Instead of 'merchants', write 'stallholders'."]
-
-
-def test_a_dictated_comma_and_run_on_is_two_rules():
-    got = found("start with hi lovelies comma and you can use emojis but three at most full stop", DRAFT)
-    assert got == ["Open with 'hi lovelies'.", "Use at most 3 emojis."]
-
-
-def test_a_run_on_commit_turn_gives_the_limit_and_the_conventional_commits_rule():
-    got = found(
-        "no emojis in commits. and subject under 60 characters, we always use conventional commits, fix: or feat: prefix",
-        DRAFT,
-    )
-    assert got == [
-        "No emojis in commits.",
-        "Keep the subject line under 60 characters.",
-        "Use conventional commit prefixes (fix:, feat:).",
-    ]
-
-
-def test_a_lower_case_sign_off_takes_the_casing_of_the_draft_that_used_it():
-    from test_round7 import chat as mk_chat
-
-    from tonebank import detect
-
-    conv = mk_chat(
-        0,
-        "Sign off with 'à table, inès'.",
-        draft=DRAFT,
-    )
-    conv.turns[3].text = "Hello,\n\nDinner is at eight.\n\nÀ table,\nInès"
-    corrections, _ = detect.analyse(conv)
-    assert [r for tc in corrections for r in tc.rules] == ["Sign off with 'À table, Inès'."]
 
 
 # -------------------------------------------------------------- L6: scope keywords

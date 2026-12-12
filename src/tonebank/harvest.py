@@ -1,13 +1,14 @@
 """Harvest: conversations in, every sentence you wrote out, filed by scope and in time order.
 
-harvest does not read for rules. It lists. For each scope it writes every sentence the user wrote (every message
-that follows an assistant message, and the first message of each chat; in practice every message you wrote), so that
-nothing depends on a guess about what looks like a rule. A coding agent, or you, reads the list and picks out the
-rules (see AGENTS.md or `tonebank guide`).
+harvest does not read for rules and drops nothing. It lists. For each scope it writes every sentence the user wrote
+(the first message of each chat and every message that follows an assistant message; in practice every message you
+wrote), so that nothing depends on a guess about what looks like a rule. Greetings, thanks, sign-offs and replies
+such as "Yes." are listed like any other sentence, because a line like "Hi all," can itself be the rule. A coding
+agent, or you, reads the list and picks out the rules (see AGENTS.md or `tonebank guide`).
 
-The only things left out are listed in NOISE below, and the list fails open: a sentence is dropped only when every
-word of it is a greeting, thanks or praise, or when it holds no letter or digit at all. `--keep-all` turns that off.
-Exact duplicates are collapsed into one line that carries a count and every date.
+Two things are collapsed, and nothing else: the same message read twice (it is in two export files, or a resumed
+Claude Code session repeats it, and it has the same id) is one occurrence, and sentences that are exact duplicates
+(same characters, white space aside) in one scope share one line that carries a count and every date.
 """
 
 from __future__ import annotations
@@ -20,25 +21,14 @@ from datetime import datetime, timezone
 from .classify import assign_scope
 from .config import Config
 from .errors import UserError
+from .guess import topic_guess
 from .models import Conversation, Line
 from .parsers import parse_ts
 from .redact import compile_names, redact
-from .topics import topic_of_sentence
-
-# Sentences made only of these words are dropped (greetings, thanks, praise). Words that can answer a question the
-# assistant asked ("yes", "no", "sure", "ok", "fine", "good") are never in this list.
-_NOISE = (
-    "hi hello hey hiya thanks thank thx cheers ta you so very much many a lot again all appreciated "
-    "great perfect lovely brilliant cool awesome nice wonderful fantastic amazing excellent fab "
-    "morning afternoon evening there claude"
-)
-NOISE_WORDS = frozenset(_NOISE.split())
 
 _SPLIT = re.compile(r"(?<=[.!?])\s+|\n+")
 _LIST_MARK = re.compile(r"^(?:\d{1,3}[.)]|[a-z][.)]|[-*•])$")
 _ABBREV = re.compile(r"(?:\b(?:e\.g|i\.e|mr|mrs|ms|dr|vs|approx|st)\.)$", re.I)
-_WORD = re.compile(r"[^\W_]+(?:'[^\W_]+)?", re.U)
-_ALNUM = re.compile(r"[^\W_]", re.U)
 CHUNK = 8000
 
 
@@ -46,8 +36,7 @@ CHUNK = 8000
 class HarvestResult:
     conversations: int = 0
     by_source: dict[str, int] = field(default_factory=dict)
-    sentences: int = 0  # every sentence found, before duplicates are collapsed and noise is dropped
-    noise: int = 0
+    sentences: int = 0  # every sentence found, before duplicates are collapsed
     skipped_undated: int = 0
     skipped_scope: int = 0
     warnings: list[str] = field(default_factory=list)
@@ -64,7 +53,6 @@ class HarvestResult:
             "claude_code": self.by_source.get("claude-code", 0),
             "transcripts": self.by_source.get("transcript", 0),
             "sentences": self.sentences,
-            "noise": self.noise,
             "lines": len(self.lines),
         }
 
@@ -104,14 +92,6 @@ def sentence_spans(raw: str) -> list[tuple[int, int]]:
     return out
 
 
-def is_noise(sentence: str) -> bool:
-    """True for a sentence that holds no letter or digit, or only greeting, thanks and praise words (NOISE_WORDS)."""
-    if not _ALNUM.search(sentence):
-        return True
-    words = [w.casefold() for w in _WORD.findall(sentence)]
-    return bool(words) and all(w in NOISE_WORDS for w in words)
-
-
 def _redact(text: str, names) -> str:  # noqa: ANN001
     """Redact a sentence of any length: long ones in chunks, re-checking the joins."""
     if len(text) <= CHUNK:
@@ -137,21 +117,48 @@ def _utc(t: datetime) -> datetime:
     return t.astimezone(timezone.utc).replace(tzinfo=None) if t.tzinfo else t
 
 
-def message_stamp(conv: Conversation, turn_index: int) -> datetime | None:
-    """When the message was written (UTC): its own time stamp, else the chat's creation time, else None."""
-    t = conv.turns[turn_index].ts or conv.created
-    return _utc(t) if t is not None else None
+def _timed(conv: Conversation, i: int, step: int) -> datetime | None:
+    """The time of the nearest message with a time of its own, looking back (step -1) or forward (step 1) from i."""
+    j = i + step
+    while 0 <= j < len(conv.turns):
+        if conv.turns[j].ts is not None:
+            return _utc(conv.turns[j].ts)  # type: ignore[arg-type]
+        j += step
+    return None
 
 
-def message_date(conv: Conversation, turn_index: int) -> str:
-    """The day (UTC) the user wrote the message; the chat's creation day marked "(chat date)" when the message has no
-    time stamp of its own; "" when neither is known."""
-    t = conv.turns[turn_index].ts
-    if t is not None:
-        return _utc(t).strftime("%Y-%m-%d")
-    if conv.created is not None:
-        return _utc(conv.created).strftime("%Y-%m-%d") + " (chat date)"
-    return ""
+def message_stamp(conv: Conversation, i: int) -> tuple[datetime | None, bool]:
+    """When the message was written (UTC) and whether that is an estimate. A message with a time of its own has it.
+    One without takes the time of the message before it in the same chat (so it keeps its place in the chat's own
+    order), else the chat's creation time, else the time of the message after it; None when none is known."""
+    own = conv.turns[i].ts
+    if own is not None:
+        return _utc(own), False
+    est = _timed(conv, i, -1)
+    if est is None and conv.created is not None:
+        est = _utc(conv.created)
+    if est is None:
+        est = _timed(conv, i, 1)
+    return est, True
+
+
+def window_stamp(conv: Conversation, i: int) -> datetime | None:
+    """The time `--since` judges a message by: its own, or for a message without one the latest of the times around
+    it, so that it is not dropped while a neighbour inside the window is kept."""
+    own = conv.turns[i].ts
+    if own is not None:
+        return _utc(own)
+    around = [t for t in (_timed(conv, i, -1), _timed(conv, i, 1), _utc(conv.created) if conv.created else None) if t]
+    return max(around) if around else None
+
+
+def message_date(conv: Conversation, i: int) -> str:
+    """The day (UTC) the user wrote the message, with " (estimated)" after it when the message has no time of its own
+    and the day comes from the messages around it or the chat; "" when no time is known."""
+    stamp, estimated = message_stamp(conv, i)
+    if stamp is None:
+        return ""
+    return stamp.strftime("%Y-%m-%d") + (" (estimated)" if estimated else "")
 
 
 def line_key(text: str) -> str:
@@ -181,7 +188,7 @@ def harvest(
     cfg: Config,
     since: datetime | None = None,
     scopes: list[str] | None = None,
-    keep_all: bool = False,
+    keep_all: bool = False,  # noqa: ARG001 - kept so that `--keep-all` still works; harvest no longer drops anything
 ) -> HarvestResult:
     res = HarvestResult()
     names = compile_names(cfg.redact_names)
@@ -190,61 +197,61 @@ def harvest(
         if unknown:
             raise UserError(f"--scope: unknown scope {', '.join(unknown)} (available: {', '.join(cfg.scope_order())})")
     since_utc = _utc(since) if since is not None else None
-    seen_ids: set[str] = set()
-    # scope -> key -> [(when, date, title, text)]
-    found: dict[str, dict[str, list[tuple[tuple, str, str, str]]]] = {}
-    conv_no = 0
-    for conv in convs:
-        if conv.id in seen_ids:
-            continue
-        seen_ids.add(conv.id)
+    seen_convs: set[str] = set()
+    counted: set[str] = set()
+    # scope -> key -> ident -> (when, date, title)
+    found: dict[str, dict[str, dict[tuple, tuple[tuple, str, str]]]] = {}
+    for conv_no, conv in enumerate(convs):
         scope = assign_scope(conv, cfg)
         if scopes and scope not in scopes:
-            res.skipped_scope += 1
+            if conv.id not in seen_convs:
+                res.skipped_scope += 1
+            seen_convs.add(conv.id)
             continue
-        conv_no += 1
-        res.conversations += 1
-        res.by_source[conv.source] = res.by_source.get(conv.source, 0) + 1
         title = _redact(conv.title, names)
         kept = False
         for i, turn in enumerate(conv.turns):
             if turn.role != "human":
                 continue
-            stamp = message_stamp(conv, i)
             if since_utc is not None:
-                if stamp is None:
+                w = window_stamp(conv, i)
+                if w is None:
                     res.skipped_undated += 1
                     continue
-                if stamp < since_utc:
+                if w < since_utc:
                     continue
             kept = True
+            stamp, _ = message_stamp(conv, i)
             date = message_date(conv, i)
+            own = turn.ts.isoformat() if turn.ts is not None else f"#{i}"
             for pos, (a, b) in enumerate(sentence_spans(turn.text)):
-                raw = turn.text[a:b]
-                text = line_key(_redact(raw.strip(), names))
+                text = line_key(_redact(turn.text[a:b].strip(), names))
                 if not text:
                     continue
-                res.sentences += 1
-                if not keep_all and is_noise(text):
-                    res.noise += 1
-                    continue
-                found.setdefault(scope, {}).setdefault(text, []).append(
-                    (_when(stamp, conv.id, conv_no, i, pos), date, title, text)
-                )
-        if since_utc is not None and not kept:  # nothing of this chat is new enough
-            conv_no -= 1
-            res.conversations -= 1
-            res.by_source[conv.source] -= 1
+                # the same message read twice (two export files, a resumed session) is one occurrence
+                ident = (turn.uid, pos) if turn.uid else (conv.id, own, hash_text(turn.text), pos)
+                when = _when(stamp, conv.id, conv_no, i, pos)
+                slot = found.setdefault(scope, {}).setdefault(text, {})
+                if ident not in slot or when < slot[ident][0]:
+                    slot[ident] = (when, date, title)
+        if conv.id not in counted and (kept or since_utc is None):
+            counted.add(conv.id)
+            res.conversations += 1
+            res.by_source[conv.source] = res.by_source.get(conv.source, 0) + 1
+        seen_convs.add(conv.id)
     for scope, by_key in found.items():
         taken: set[str] = set()
         for key in sorted(by_key):
-            occ = sorted(by_key[key], key=lambda o: o[0])
+            occ = sorted(by_key[key].values(), key=lambda o: o[0])
+            res.sentences += len(occ)
             lid = line_id(scope, key, taken)
             taken.add(lid)
-            guess = topic_of_sentence(key, {}) or ""
-            if guess.startswith("phrase "):
-                guess = ""
+            guess = topic_guess(key)
             res.lines.append(Line(lid, scope, key, [o[1] for o in occ], [o[2] for o in occ], occ[-1][0], guess))
     order = cfg.scope_order()
     res.lines.sort(key=lambda ln: (order.index(ln.scope) if ln.scope in order else len(order), ln.scope, ln.when))
     return res
+
+
+def hash_text(text: str) -> str:
+    return hashlib.sha1(text.encode()).hexdigest()

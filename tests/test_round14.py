@@ -9,9 +9,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pytest
 from test_round12 import _chat
-from test_round13 import _rules
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).parent / "realistic"))
@@ -70,27 +68,7 @@ def test_fixture_phone_numbers_and_addresses_are_in_reserved_ranges():
 # ------------------------------------------------------------------ M3: a one-off reason is not support
 
 
-@pytest.mark.parametrize(
-    "fix",
-    [
-        "Use 'we' on this one, it's from the association.",
-        "For this piece use we.",
-        "No hashtags on this one, it's for the parish newsletter.",
-    ],
-)
-def test_a_correction_for_one_piece_states_no_rule(fix):
-    assert _rules("I am pleased to share the news. #news", fix) == []
-
-
 # ------------------------------------------------------------------ L1, L5
-
-
-def test_a_comma_list_of_bans_ending_in_a_hyphenated_phrase_keeps_every_item():
-    got = _rules(
-        "Our streamlined tool will empower you to grab the low-hanging fruit.",
-        "Don't use streamlined, empower, low-hanging fruit.",
-    )
-    assert got == ["Never use 'streamlined'.", "Never use 'empower'.", "Never use 'low-hanging fruit'."]
 
 
 def test_the_hint_for_several_names_mentions_the_freelancer_case():

@@ -60,20 +60,21 @@ def parse_ts(value: Any) -> datetime | None:
 
 
 def _clean_turns(turns: list[Turn], last_reply: bool = False) -> list[Turn]:
-    """Drop empty turns and merge consecutive turns from the same role. With `last_reply` consecutive assistant
-    turns are one reply and only the last is kept: in Claude Code the earlier ones are "Let me check ..." notes
-    written between tool calls, not the draft the user then corrects."""
+    """Drop empty turns and merge consecutive assistant turns into one reply. Consecutive user messages are never
+    merged: each keeps its own text, time and place. With `last_reply` only the last of consecutive assistant turns is
+    kept: in Claude Code the earlier ones are "Let me check ..." notes written between tool calls, not the draft the
+    user then corrects."""
     out: list[Turn] = []
     for t in turns:
         text = t.text.strip()
         if not text:
             continue
         if out and out[-1].role == t.role == "assistant" and last_reply:
-            out[-1] = Turn(t.role, text, t.ts)
-        elif out and out[-1].role == t.role:
+            out[-1] = Turn(t.role, text, t.ts, t.uid)
+        elif out and out[-1].role == t.role == "assistant":
             out[-1].text += "\n\n" + text
         else:
-            out.append(Turn(t.role, text, t.ts))
+            out.append(Turn(t.role, text, t.ts, t.uid))
     return out
 
 
@@ -143,7 +144,10 @@ def parse_claude_ai_data(data: Any, origin: str = "") -> tuple[list[Conversation
             else:
                 continue
             # attachments (pasted file contents) are deliberately ignored: they are not the user's wording
-            turns.append(Turn(role, _message_text(m), parse_ts(m.get("created_at"))))
+            uid = m.get("uuid")
+            turns.append(
+                Turn(role, _message_text(m), parse_ts(m.get("created_at")), uid if isinstance(uid, str) else "")
+            )
         turns = _clean_turns(turns)
         if not turns:
             continue
@@ -209,7 +213,9 @@ def load_claude_ai(path: Path) -> tuple[list[Conversation], list[str]]:
 # ---------------------------------------------------------------- Claude Code JSONL
 
 _SYSTEM_REMINDER = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
-_NOISE_PREFIXES = (
+# Wrapper blocks that Claude Code writes around a slash command, a local command or a hook. They are not the user's
+# words, so they are dropped; the arguments typed after a slash command are the user's words and are kept.
+_WRAPPERS = (
     "<command-name>",
     "<command-message>",
     "<command-args>",
@@ -218,9 +224,16 @@ _NOISE_PREFIXES = (
     "<bash-stdout>",
     "<bash-stderr>",
     "<user-prompt-submit-hook>",
-    "Caveat:",
-    "[Request interrupted",
 )
+_COMMAND_ARGS = re.compile(r"<command-args>(.*?)</command-args>", re.S)
+
+
+def _user_words(text: str) -> str:
+    """The user's words in a Claude Code user message: all of it, unless it is a wrapper block, in which case only the
+    arguments typed after a slash command (empty for the other wrappers)."""
+    if not text.startswith(_WRAPPERS):
+        return text
+    return " ".join(m.strip() for m in _COMMAND_ARGS.findall(text) if m.strip())
 
 
 def _blocks_text(content: Any) -> tuple[str, bool]:
@@ -245,7 +258,6 @@ def parse_claude_code_lines(lines: list[str], origin: str) -> tuple[Conversation
     """Parse the lines of one session file. Returns (conversation or None, malformed line count)."""
     turns: list[Turn] = []
     bad = 0
-    session_id = ""
     summary = ""
     cwd = ""
     for line in lines:
@@ -270,8 +282,6 @@ def parse_claude_code_lines(lines: list[str], origin: str) -> tuple[Conversation
             continue
         if ev.get("isVisibleInTranscriptOnly"):
             continue
-        if isinstance(ev.get("sessionId"), str):
-            session_id = session_id or ev["sessionId"]
         if isinstance(ev.get("cwd"), str):
             cwd = cwd or ev["cwd"]
         msg = ev.get("message")
@@ -284,14 +294,16 @@ def parse_claude_code_lines(lines: list[str], origin: str) -> tuple[Conversation
         if typ == "user":
             if has_tool_result and not text:
                 continue
-            if not text or text.startswith(_NOISE_PREFIXES):
+            text = _user_words(text)
+            if not text:
                 continue
             role = "human"
         else:
             if not text:
                 continue
             role = "assistant"
-        turns.append(Turn(role, text, parse_ts(ev.get("timestamp"))))
+        uid = ev.get("uuid")
+        turns.append(Turn(role, text, parse_ts(ev.get("timestamp")), uid if isinstance(uid, str) else ""))
     turns = _clean_turns(turns, last_reply=True)
     if not turns:
         return None, bad
@@ -302,7 +314,7 @@ def parse_claude_code_lines(lines: list[str], origin: str) -> tuple[Conversation
         title = f"{title} [{folder[:1].upper() + folder[1:]}]"  # the project folder names the work, like a title would
     return (
         Conversation(
-            id=session_id or stem,
+            id=str(Path(origin).resolve()),  # one file, one conversation, whatever sessionId its events carry
             title=title,
             created=next((t.ts for t in turns if t.ts), None),
             turns=turns,
@@ -382,7 +394,7 @@ def parse_transcript_text(text: str, origin: str) -> Conversation | None:
     if not turns:
         return None
     stem = Path(origin).stem
-    return Conversation(stem, _title(None, turns, stem), None, turns, "transcript", origin)
+    return Conversation(str(Path(origin).resolve()), _title(None, turns, stem), None, turns, "transcript", origin)
 
 
 def load_transcripts(path: Path) -> tuple[list[Conversation], list[str]]:

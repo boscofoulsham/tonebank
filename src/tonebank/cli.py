@@ -90,7 +90,7 @@ def build_parser() -> argparse.ArgumentParser:
     h.add_argument(
         "--keep-all",
         action="store_true",
-        help="also list greetings, thanks and praise (by default a sentence made only of those words is left out)",
+        help="deprecated and ignored: harvest lists every sentence, greetings and thanks included",
     )
     h.add_argument("--scope", action="append", metavar="NAME", help="only this scope (repeatable)")
     h.add_argument(
@@ -123,8 +123,8 @@ def build_parser() -> argparse.ArgumentParser:
     b = sub.add_parser(
         "build",
         help="turn ticked lines into skills/<scope>-style/SKILL.md and STYLE.md",
-        description="Read candidates.md and write one SKILL.md per scope and task that has ticked rules, "
-        "plus STYLE.md and BUILD-CHANGELOG.md. Never overwrites a file it did not write or that you edited, "
+        description="Read candidates.md and write one SKILL.md per scope that has ticked lines (one skill per scope and "
+        "kind of writing with --split-by-task), plus STYLE.md and BUILD-CHANGELOG.md. Never overwrites a file it did not write or that you edited, "
         "unless --force.",
         epilog=EXIT_HELP,
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -145,7 +145,7 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument(
         "--split-by-task",
         action="store_true",
-        help="one skill per scope and task type (default: one skill per scope with a section per task type)",
+        help="one skill per scope and kind of writing (default: one skill per scope with a section per kind of writing)",
     )
     b.add_argument("--no-zip", action="store_true", help="do not write claude.ai upload zips to <out>/zips")
     b.add_argument(
@@ -254,9 +254,8 @@ def _summary(res: HarvestResult, items: list[cand.Item], names=None) -> str:  # 
         f"Read {res.conversations} conversation{'s' if res.conversations != 1 else ''}"
         + (f" ({src})." if src else "."),
         f"Listed {n_l} line{'s' if n_l != 1 else ''} from {res.sentences} sentence{'s' if res.sentences != 1 else ''} "
-        f"you wrote, in {res.scopes} scope{'s' if res.scopes != 1 else ''}, oldest first. "
-        f"{res.noise} greeting or thanks sentence{'s were' if res.noise != 1 else ' was'} left out; identical "
-        "sentences share one line with every date.",
+        f"you wrote, in {res.scopes} scope{'s' if res.scopes != 1 else ''}, oldest first. Nothing is left out; "
+        "identical sentences share one line with every date.",
         "Nothing is ticked: you, or your coding agent (`tonebank guide`), tick the lines that are rules.",
     ]
     ticked = sum(1 for i in items if i.checked)

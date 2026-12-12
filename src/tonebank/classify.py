@@ -6,7 +6,6 @@ import re
 
 from .config import UNSCOPED, Config
 from .models import Conversation
-from .rulekinds import has_signoff
 from .textfold import ascii_letters, spellings
 
 TEXT_CAP = 10000  # classify on the first 10,000 characters: enough signal, and keeps huge chats fast
@@ -46,6 +45,25 @@ def _text(conv: Conversation) -> str:
 _GREETING_START = re.compile(
     r"^(?:hi|hello|hey|hiya|dear|good (?:morning|afternoon)|morning)\b[^\n]{0,40}[,!]?\s*$", re.I
 )
+
+
+_SIGNOFF_LINE = re.compile(
+    r"^\s*(?:thanks|thank you|many thanks|cheers|best|kind regards|warm regards|best regards|regards|"
+    r"best wishes|warm wishes|warmest wishes|warmest regards|yours (?:sincerely|faithfully)|all the best|"
+    r"sincerely|speak soon|talk soon|take care)\b[ ,!.]*(?:[\w&'\[\]-]+(?: [\w&'\[\]-]+){0,3})?[.!]?\s*$",
+    re.I,
+)
+_SIGNOFF_TAIL = re.compile(
+    r"(?:^|(?<=[.!?]))\s*(?i:thanks|thank you|many thanks|cheers|best|kind regards|warm regards|best regards|"
+    r"regards|best wishes|warm wishes|warmest wishes|yours (?:sincerely|faithfully)|all the best|sincerely),"
+    r"?\s+[A-Z][\w&'\[\]-]*(?:\s+[A-Z][\w&'\[\]-]*){0,2}[.!]?\s*(?:\.\.\.)?$"
+)
+
+
+def has_signoff(text: str) -> bool:
+    """True if the (possibly whitespace-collapsed or truncated) text ends with a sign-off."""
+    t = " ".join(text.split())
+    return bool(_SIGNOFF_TAIL.search(t)) or any(_SIGNOFF_LINE.match(x) for x in text.split("\n")[1:])
 
 
 def _email_shaped(conv: Conversation) -> int:

@@ -6,8 +6,6 @@ Each test fails on the round-7 code (1c35d06).
 import re
 from pathlib import Path
 
-from test_round7 import found
-
 from tonebank import classify
 from tonebank.config import Config, parse_config
 from tonebank.models import Conversation, Turn
@@ -93,38 +91,7 @@ def test_a_rule_fragment_is_never_suggested_as_a_business():
 # -------------------------------------------------------------- dictation
 
 
-def test_dictated_punctuation_is_undone_inside_values():
-    got = found("never say hassle free period sign off with talk soon comma the Corvo crew period", LONG)
-    assert "Never use 'hassle free'." in got
-    assert "Sign off with 'Talk soon, the Corvo crew'." in got
-
-
-def test_the_phrase_and_the_word_extract_the_whole_value():
-    assert "Never use 'top notch'." in found("do not use the phrase top notch", LONG) or (
-        "Never use 'top-notch'." in found("do not use the phrase top notch", LONG)
-    )
-    assert "Never use 'magical'." in found("please dont use the word magical", LONG)
-
-
 # -------------------------------------------------------------- phrasings
-
-
-def test_l1_phrasings():
-    assert "Open with 'Hey there'." in found("open w/ Hey there.", LONG)
-    assert "Open with 'Dear friends'." in found("start always Dear friends.", LONG)
-    assert "Use at most 4 hashtags." in found("not more than four hashtags please", LONG)
-    assert "Never use 'artisanal'." in found("artisanal is not good word, dont use.", LONG)
-    assert "Sign off with 'Warmly, Studio'." in found("signoff shoud be Warmly, Studio", LONG)
-    assert "Use British spelling." in found("english spelling please, not american", LONG)
-
-
-def test_a_bare_dont_use_is_not_a_rule():
-    assert not any(r.lower().startswith("dont use") for r in found("artisanal is not good word, dont use.", LONG))
-
-
-def test_l2_a_reason_after_the_comma_is_not_part_of_the_phrase():
-    got = found("dont say magical, every photographer on earth says magical", LONG)
-    assert got == ["Never use 'magical'."]
 
 
 # -------------------------------------------------------------- examples and docs

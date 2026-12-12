@@ -12,7 +12,7 @@ import re
 import zipfile
 from pathlib import Path
 
-TOKEN = re.compile(r"\[(?:name|email|phone|url|amount)\]")
+TOKEN = re.compile(r"\[(?:name|email|phone|url|amount|postcode|address)\]")
 PUNCT = re.compile(r"[\W_]+")
 
 
@@ -21,7 +21,7 @@ def norm(s: str) -> str:
 
 
 SENSITIVE = re.compile(
-    r"[\w.+-]+@[\w.-]+\.\w+|[\u00a3$\u20ac]\s?[\d,.]+\d|\b0(?:7700 900|1632 960)[ \d]*\d\b|\b0(?:7700|1632) ?9\d\d ?\d{3}\b",
+    r"\b\d{1,4}\s+(?:\w+\s+){1,3}(?:street|road|lane|avenue)\b|\b[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}\b|[\w.+-]+@[\w.-]+\.\w+|[\u00a3$\u20ac]\s?[\d,.]+\d|\b0(?:7700 900|1632 960)[ \d]*\d\b|\b0(?:7700|1632) ?9\d\d ?\d{3}\b",
     re.I,
 )
 NAMES: list[str] = []
@@ -132,7 +132,7 @@ def score(data: Path, sets: list[str], candidates: str, names: list[str] = ()) -
             if any(anchor_kept(t["anchor"], [ln]) for ln in lines if ln["scope"] != t["scope"]):
                 res["leaks"].append((t["code"], t["anchor"]))
             continue
-        right = [h for h in hits if any((d or "").startswith(t.get("date") or "?") for d in h.get("dates", []))]
+        right = [h for h in hits if any((d or "").startswith((t.get("date") or "?")[:10]) for d in h.get("dates", []))]
         if t.get("date") and not right:
             res["date_bad"].append((t["code"], t["anchor"], t["date"], [h.get("dates") for h in hits]))
         by_line.setdefault(id((right or hits)[0]), []).append(t)

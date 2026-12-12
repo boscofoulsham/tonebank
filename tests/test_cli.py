@@ -383,14 +383,14 @@ def test_harvest_ticks_nothing_and_says_so(tmp_path, capsys):
     assert main(["build", "--out", str(out), "--config", str(R20 / "b" / "tonebank.toml")]) == 2
 
 
-def test_keep_all_and_since_on_the_command_line(tmp_path):
+def test_nothing_is_left_out_and_the_old_flag_changes_nothing(tmp_path, capsys):
     c = str(R20 / "c" / "transcripts")
     cfg = str(R20 / "c" / "tonebank.toml")
     assert main(["harvest", c, "--config", cfg, "--out", str(tmp_path / "a")]) == 0
     assert main(["harvest", c, "--config", cfg, "--out", str(tmp_path / "b"), "--keep-all"]) == 0
     a = (tmp_path / "a" / "candidates.md").read_text(encoding="utf-8")
-    b = (tmp_path / "b" / "candidates.md").read_text(encoding="utf-8")
-    assert a.count("\n- [ ] ") == 20 and b.count("\n- [ ] ") == 21  # six "thanks" sentences share one line
+    assert a == (tmp_path / "b" / "candidates.md").read_text(encoding="utf-8")
+    assert a.count("\n- [ ] ") == 21 and "Nothing is left out" in capsys.readouterr().out
     assert main(["harvest", c, "--config", cfg, "--out", str(tmp_path / "c"), "--since", "2026-01-01"]) == 2  # undated
 
 

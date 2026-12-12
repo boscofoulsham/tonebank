@@ -9,9 +9,6 @@ import re
 import subprocess
 from pathlib import Path
 
-import pytest
-from test_round12 import DRAFT
-
 from tonebank.config import Config
 from tonebank.models import Conversation, Turn
 from tonebank.scopes import suggest_scopes
@@ -36,55 +33,7 @@ def _rules(draft, fix):
 # ------------------------------------------------------------------ H2, M2, M3: one policy for newer rules
 
 
-def test_a_rule_given_for_one_reason_only_is_not_a_rule():
-    for fix in ("Keep it under 50 words, this one's for the newsletter.", "Use British spelling for this client."):
-        assert _rules(DRAFT, fix) == []
-
-
 # ------------------------------------------------------------------ H3, L2, L3: phrasings
-
-
-@pytest.mark.parametrize(
-    "fix",
-    [
-        "I've got a team now so we",
-        "it's we from now on, not I",
-        "use we now",
-        "switch to we",
-        "Please say we from now on.",
-    ],
-)
-def test_person_changes_are_read_in_every_phrasing(fix):
-    assert [r for r in _rules("I will send the quote tomorrow.", fix)] == [
-        "Write in the first person plural ('we', not 'I')."
-    ]
-
-
-def test_stop_opening_with_x_from_now_on_just_y_gives_the_opener_y_and_bans_x():
-    got = _rules(
-        "Hope you are well. Here is the update.", "Stop opening with Hope you are well, from now on just Hi there."
-    )
-    assert got == ["Open with 'Hi there'.", "Never open with 'Hope you are well'."]
-    got = _rules("Dear Sam, here is the update.", "Stop opening with 'Dear', from now on just 'Hi'.")
-    assert "Open with 'Hi'." in got and "Never open with 'Hi'." not in got
-
-
-def test_a_dictated_greeting_with_a_comma_and_a_not_clause_is_a_greeting():
-    got = _rules("Dear members, here is news.", "start with howdy climbers comma not dear members full stop")
-    assert "Open with 'howdy climbers'." in got and "Never open with 'dear members'." in got
-
-
-def test_a_misspelt_british_request_and_one_exclamation_mark_are_read():
-    assert _rules(DRAFT, "brit spellign pls, colour not color") == ["Use British spelling."]
-    assert _rules(DRAFT, "You can use one exclamation mark.") == ["Use at most 1 exclamation mark."]
-
-
-def test_a_ban_on_the_phrase_going_forward_is_a_ban_and_not_a_change_cue():
-    for fix in ("never say going forward", "dont say going forward. 130 words max", "never use 'going forward'"):
-        assert "Never use 'going forward'." in _rules("We will reach out going forward to discuss.", fix)
-    from tonebank.detect import is_standing
-
-    assert not is_standing("never say going forward") and is_standing("Use British spelling going forward.")
 
 
 # ------------------------------------------------------------------ M4, M5: scopes are simulated before they are suggested

@@ -76,7 +76,7 @@ def test_export_tolerates_garbage():
     assert len(warns) == 2
 
 
-def test_export_merges_same_role_and_drops_empty():
+def test_export_merges_assistant_turns_never_user_messages_and_drops_empty():
     convs, _ = parsers.parse_claude_ai_data(
         [
             {
@@ -90,7 +90,7 @@ def test_export_merges_same_role_and_drops_empty():
             }
         ]
     )
-    assert [(t.role, t.text) for t in convs[0].turns] == [("human", "a\n\nb"), ("assistant", "c")]
+    assert [(t.role, t.text) for t in convs[0].turns] == [("human", "a"), ("human", "b"), ("assistant", "c")]
 
 
 def test_export_top_level_shapes():
@@ -194,8 +194,8 @@ def test_claude_code_filters_noise():
         ev("assistant", [{"type": "thinking", "thinking": "hmm"}]),
         ev("user", "<command-name>/clear</command-name>"),
         ev("user", "<local-command-stdout>x</local-command-stdout>"),
-        ev("user", "Caveat: the messages below were generated"),
-        ev("user", "[Request interrupted by user]"),
+        ev("user", "Caveat: customers read these, so no jargon."),
+        ev("user", "<command-name>/tidy</command-name>\n<command-args>Never use leverage</command-args>"),
         ev("user", "meta line", isMeta=True),
         ev("user", "side chain", isSidechain=True),
         ev("user", "compact", isCompactSummary=True),
@@ -220,10 +220,12 @@ def test_claude_code_filters_noise():
     conv, bad = parsers.parse_claude_code_lines(lines, "/x/s1.jsonl")
     assert bad == 2
     assert conv.title == "My session"
-    assert conv.id == "s1"
+    assert conv.id.endswith("s1.jsonl")
     assert [(t.role, t.text) for t in conv.turns] == [
         ("human", "Write a thing"),
         ("assistant", "Sure"),
+        ("human", "Caveat: customers read these, so no jargon."),  # a user's words are never dropped for their text
+        ("human", "Never use leverage"),  # the arguments typed after a slash command
         ("human", "No, shorter"),
     ]
 
@@ -244,7 +246,7 @@ def test_claude_code_dir_layout(tmp_path):
     convs, _ = parsers.load_claude_code(tmp_path)
     assert len(convs) == 1
     assert convs[0].source == "claude-code"
-    assert parsers.load_claude_code(proj / "s.jsonl")[0][0].id == "s1"
+    assert parsers.load_claude_code(proj / "s.jsonl")[0][0].id == str((proj / "s.jsonl").resolve())
     with pytest.raises(UserError, match="not found"):
         parsers.load_claude_code(tmp_path / "nope")
 

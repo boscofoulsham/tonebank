@@ -17,7 +17,6 @@ import pytest
 from conftest import make_conv
 
 from tonebank import candidates as cand
-from tonebank import detect
 from tonebank.config import Config
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,25 +59,6 @@ LONG = (
     "Hi Sam, thank you so much for your order, we really appreciate it and we will be in touch very soon "
     "with all the details you need about delivery."
 )
-
-
-@pytest.mark.parametrize(
-    "rule",
-    ["Avoid being too long.", "Too long.", "It's too wordy.", "Avoid being too verbose.", "Stop being long-winded."],
-)
-def test_f1_too_long_rule_rejects_a_longer_next_draft(rule):
-    assert detect.build_pair(SHORT, LONG, rule) is None
-
-
-@pytest.mark.parametrize("rule", ["Avoid being too long.", "Make it shorter."])
-def test_f1_too_long_rule_accepts_a_shorter_next_draft(rule):
-    pair = detect.build_pair(LONG, SHORT, rule)
-    assert pair is not None and pair.after == SHORT
-
-
-def test_f1_longer_rule_still_wants_a_longer_draft():
-    assert detect.build_pair(SHORT, LONG, "Make it longer.") is not None
-    assert detect.build_pair(LONG, SHORT, "Make it longer.") is None
 
 
 def test_f1_bundled_data_has_no_longer_example_for_too_long(tmp_path):
@@ -145,46 +125,7 @@ def test_stamp_placeholder_roundtrip():
 # ------------------------------------------------------------------ F5
 
 
-@pytest.mark.parametrize(
-    "text",
-    [
-        "Avoid the M4 please, it's always jammed on Fridays.",
-        "I don't like sci-fi. Something historical?",
-        "Stop at route 5, that's enough.",
-    ],
-)
-def test_f5_these_content_instructions_really_are_detected(text):
-    # documents the known false positive the README now admits; if it is ever fixed, update the README
-    assert detect.score_turn(text)[0] >= 3
-
-
 # ------------------------------------------------------------------ F6
-
-
-def test_f6_banned_emoji_must_be_present_before_and_gone_after():
-    assert detect.build_pair("Thanks for your order.", "Thanks for your order, see you soon.", "No emojis.") is None
-    assert detect.build_pair("Thanks for your order 🙂", "Thanks for your order 🙂 see you", "No emojis.") is None
-    p = detect.build_pair("Thanks for your order 🙂", "Thanks for your order.", "No emojis.")
-    assert p is not None and "🙂" in p.before and "🙂" not in p.after
-
-
-@pytest.mark.parametrize(
-    "rule,before,after",
-    [
-        ("No exclamation marks.", "See you soon!", "See you soon."),
-        ("No hashtags.", "New loaf today #sourdough", "New loaf today."),
-    ],
-)
-def test_f6_other_no_x_rules_work_the_same_way(rule, before, after):
-    assert detect.build_pair(before, after, rule) is not None
-    assert detect.build_pair(after, before, rule) is None  # not present before: no example
-
-
-def test_f6_phrase_ban_pairs_sentence_with_sentence_not_a_whole_email():
-    before = "I hope this finds you well. The flour is late. Please send a date."
-    after = "Hello. The flour is late, so please send a firm date today. Thanks."
-    p = detect.build_pair(before, after, "Stop using 'I hope this finds you well'.")
-    assert p is not None and p.before == "I hope this finds you well." and len(p.after) < 40
 
 
 # ------------------------------------------------------------------ F8

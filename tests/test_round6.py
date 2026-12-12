@@ -5,7 +5,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-from tonebank import detect, rulekinds
 from tonebank.config import Config, parse_config
 from tonebank.models import Conversation, Turn
 from tonebank.scopes import suggest_scopes
@@ -70,12 +69,6 @@ RECURRING = [
 
 
 # ------------------------------------------------------------------ S6: dictation
-
-
-def test_dictated_punctuation_is_stripped_from_values():
-    got = rulekinds.structured_rules("Sign off with 'Bright days comma the Vellichor crew period'.")
-    assert [r.value for r in got] == ["Bright days, the Vellichor crew"]
-    assert rulekinds.undictate("Warmly comma Imogen") == "Warmly, Imogen"
 
 
 # ------------------------------------------------------------------ S3/S5: scopes, promotion, examples
@@ -154,18 +147,6 @@ def test_scopes_module_has_no_hard_coded_test_data_names():
 
 
 # ------------------------------------------------------------------ L1: examples
-
-
-def test_a_short_unrelated_sentence_is_not_shown_as_the_after():
-    before = "Welcome aboard. We are delighted to offer a game-changing tour. Book now. Thanks, Sam."
-    after = "Welcome aboard. We run a tour. Book now. Thanks, Sam."
-    p = detect.build_pair(before, after, "Never use 'game-changing'.")
-    assert p is not None and "game-changing" in p.before
-    assert (
-        p.after != "Thanks, Sam."
-        and detect._jac(detect._words(p.before), detect._words(p.after)) >= 0.2
-        or p.before.startswith("Welcome")
-    )
 
 
 # ------------------------------------------------------------------ L3: messages

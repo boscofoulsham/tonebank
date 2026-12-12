@@ -13,7 +13,7 @@ import pytest
 from tonebank import candidates as cand
 from tonebank import parsers
 from tonebank.config import Config, load_config, parse_config
-from tonebank.harvest import harvest, is_noise, line_id, sentence_spans
+from tonebank.harvest import harvest, line_id, sentence_spans
 from tonebank.models import Conversation, Turn
 
 FIX = Path(__file__).parent / "fixtures"
@@ -63,7 +63,7 @@ def test_the_review_20_totals():
 
 
 @pytest.mark.parametrize("fix", ["review20"])
-def test_the_non_rule_sentences_are_listed_too_unless_they_are_greetings_or_thanks(fix):
+def test_the_non_rule_sentences_are_listed_too_greetings_and_thanks_included(fix):
     truth = [t for t in json.loads((FIX / fix / "truth.json").read_text()) if t.get("kind") == "N"]
     assert len(truth) == 117
     by_set = {}
@@ -72,18 +72,8 @@ def test_the_non_rule_sentences_are_listed_too_unless_they_are_greetings_or_than
         text, _ = render(convs, cfg)
         by_set[name] = L.parse_lines(text)
     L.NAMES[:] = NAMES[fix]
-    missing = [
-        t["anchor"] for t in truth if not L.anchor_kept(t["anchor"], by_set[t["set"]]) and not is_noise(t["anchor"])
-    ]
+    missing = [t["anchor"] for t in truth if not L.anchor_kept(t["anchor"], by_set[t["set"]])]
     assert missing == []
-
-
-def test_lost_counts_are_independent_of_the_noise_rule():
-    convs, cfg = load("review20", "b")
-    text, res = render(convs, cfg, keep_all=True)
-    assert res.noise == 0
-    s = L.score(FIX / "review20", ["b"], text, NAMES["review20"])
-    assert s["lost"] == []
 
 
 # ---------------------------------------------------------------- built chats
@@ -182,58 +172,43 @@ def test_very_long_sentences_are_kept_whole_and_still_redacted():
     assert split_name
 
 
-# ---------------------------------------------------------------- noise: the listed, fail-open rule
+# ---------------------------------------------------------------- nothing is dropped, not even greetings
 
 
 @pytest.mark.parametrize(
     "s",
-    [
-        "Hi!",
-        "Hello there.",
-        "Thanks!",
-        "Thank you so much!",
-        "Thanks a lot.",
-        "Great, thanks!",
-        "Perfect.",
-        "...",
-        "\U0001f642",
-        "Cheers",
-        "Hi Claude,",
-    ],
-)
-def test_greetings_thanks_and_praise_are_dropped(s):
-    assert is_noise(s)
+    ["Hi!", "Hello there.", "Thanks!", "Thank you so much!", "Again.", "A lot.", "Very.", "All.", "Evening.", "You there?",
+     "Very much so.", "So much.", "You.", "There.", "Morning.", "So?", "?", "...", "\U0001f44e", "\u274c", "Yes.", "No.", "Hi all,", "Many thanks,"],
+)  # fmt: skip
+def test_every_sentence_is_listed_whatever_it_says(s):
+    got = lines_of([chat("c", "t", [("human", s, D(1))])])
+    assert [x.text for x in got] == [s]
 
 
-@pytest.mark.parametrize(
-    "s",
-    [
-        "Yes.",
-        "No.",
-        "Sure.",
-        "OK.",
-        "Fine.",
-        "Good.",
-        "Thanks, keep it under 50 words.",
-        "Hi, no jargon please.",
-        "Shorter!",
-        "Great, but shorter.",
-        "Yep",
-        "1.",
-        "2026",
-    ],
-)
-def test_anything_uncertain_stays(s):
-    # "1." and "2026" are not noise: they hold a digit
-    assert not is_noise(s)
+def test_a_value_on_its_own_line_after_a_colon_is_kept():
+    msgs = [
+        ("human", "From now on open with:\nHi all,", D(1)),
+        ("assistant", "ok", D(1)),
+        ("human", "Sign off every email like this:\nMany thanks,\nEzra", D(2)),
+        ("assistant", "ok", D(2)),
+        ("human", "Sign off with:\nThanks a lot!", D(3)),
+    ]
+    assert [x.text for x in lines_of([chat("c", "t", msgs)])] == [
+        "From now on open with:",
+        "Hi all,",
+        "Sign off every email like this:",
+        "Many thanks,",
+        "Ezra",
+        "Sign off with:",
+        "Thanks a lot!",
+    ]
 
 
-def test_noise_is_counted_and_keep_all_turns_it_off():
+def test_the_summary_counts_every_sentence_and_the_old_flag_still_parses():
     msgs = [("human", "Hi! Write a note.", D(1)), ("assistant", "x", D(1)), ("human", "Thanks!", D(1))]
-    res = harvest([chat("c", "t", msgs)], Config())
-    assert [x.text for x in res.lines] == ["Write a note."] and res.noise == 2 and res.sentences == 3
     res = harvest([chat("c", "t", msgs)], Config(), keep_all=True)
-    assert [x.text for x in res.lines] == ["Hi!", "Write a note.", "Thanks!"] and res.noise == 0
+    assert [x.text for x in res.lines] == ["Hi!", "Write a note.", "Thanks!"] and res.sentences == 3
+    assert "noise" not in res.stats()
 
 
 # ---------------------------------------------------------------- dates and order
@@ -251,7 +226,7 @@ def test_dates_are_the_utc_day_of_each_message_even_in_a_long_chat():
     got = {x.text: x for x in lines_of([chat("c", "t", msgs, created=D(1, 9))])}
     assert got["First day."].dates == ["2026-03-02"]
     assert got["Weeks later."].dates == ["2026-03-19"]
-    assert got["Same day, no stamp."].dates == ["2026-03-01 (chat date)"]
+    assert got["Same day, no stamp."].dates == ["2026-03-20 (estimated)"]  # the message before it
 
 
 def test_order_is_by_message_time_not_by_input_order_or_chat_start():
