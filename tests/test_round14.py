@@ -54,7 +54,13 @@ def test_fixture_phone_numbers_and_addresses_are_in_reserved_ranges():
             if not (n.startswith("01632960") or n.startswith("07700900")):
                 bad.append((f, m.group(0)))
         for m in re.finditer(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)", text):
-            if m.group(1).lower() not in ("example.com", "example.org", "users.noreply.github.com", "anthropic.com"):
+            dom = m.group(1).lower()
+            if dom not in (
+                "example.com",
+                "example.org",
+                "users.noreply.github.com",
+                "anthropic.com",
+            ) and not dom.endswith((".example.com", ".example.org")):
                 bad.append((f, m.group(0)))
         if "example.co.uk" in text and not f.startswith("tests/test_round14"):
             bad.append((f, "example.co.uk"))
