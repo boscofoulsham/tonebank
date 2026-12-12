@@ -1,0 +1,7 @@
+redact_names = ["Wynfreda", "Tiberius Quaile", "Quaile", "Vashti Orlen", "Vashti"]
+
+[scopes.ombrisk]
+keywords = ["Ombrisk"]
+
+[scopes.halvenmoor]
+keywords = ["Halvenmoor"]
