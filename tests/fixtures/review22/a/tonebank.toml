@@ -1,0 +1,7 @@
+redact_names = ["Bérangère Tolliday", "Bérangère", "Léonie-Rae", "Quennock", "Oskar Ørvelund", "Ørvelund", "Fintan"]
+
+[scopes.corvantle]
+keywords = ["Corvantle"]
+
+[scopes.pellimore]
+keywords = ["Pellimore"]

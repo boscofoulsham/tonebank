@@ -1,0 +1,3 @@
+{"type": "user", "sessionId": "b0b0b0b0-1111-4222-8333-444444444444", "uuid": "b0b0b0b0-s1-000", "cwd": "/home/me/lunesk-site", "timestamp": "2026-05-05T10:00:00Z", "message": {"role": "user", "content": "Update the Lunesk archive page."}}
+{"type": "assistant", "sessionId": "b0b0b0b0-1111-4222-8333-444444444444", "uuid": "b0b0b0b0-s1-001", "cwd": "/home/me/lunesk-site", "timestamp": "2026-05-05T10:00:30Z", "message": {"role": "assistant", "model": "claude-x", "content": [{"type": "text", "text": "Done."}]}}
+{"type": "user", "sessionId": "b0b0b0b0-1111-4222-8333-444444444444", "uuid": "b0b0b0b0-s1-002", "cwd": "/home/me/lunesk-site", "timestamp": "2026-05-05T10:01:00Z", "message": {"role": "user", "content": "Archive titles in sentence case."}}

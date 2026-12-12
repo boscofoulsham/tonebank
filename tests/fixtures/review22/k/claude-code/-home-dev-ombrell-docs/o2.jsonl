@@ -1,0 +1,6 @@
+{"type": "summary", "summary": "Ombrell changelog", "leafUuid": "y"}
+{"type": "user", "sessionId": "0b0b0b0b-2222-4222-8333-444444444444", "uuid": "0b0b0b0b-o2-001", "cwd": "/home/dev/ombrell-docs", "timestamp": "2026-06-11T10:00:00Z", "message": {"role": "user", "content": "Write the Ombrell changelog."}}
+{"type": "assistant", "sessionId": "0b0b0b0b-2222-4222-8333-444444444444", "uuid": "0b0b0b0b-o2-002", "cwd": "/home/dev/ombrell-docs", "timestamp": "2026-06-11T10:00:30Z", "message": {"role": "assistant", "model": "claude-x", "content": [{"type": "text", "text": "Done."}]}}
+{"type": "user", "sessionId": "0b0b0b0b-2222-4222-8333-444444444444", "uuid": "0b0b0b0b-o2-003", "cwd": "/home/dev/ombrell-docs", "timestamp": "2026-06-11T10:01:00Z", "message": {"role": "user", "content": "Emojis are fine in the changelog."}}
+{"type": "assistant", "sessionId": "0b0b0b0b-2222-4222-8333-444444444444", "uuid": "0b0b0b0b-o2-004", "cwd": "/home/dev/ombrell-docs", "timestamp": "2026-06-11T10:01:30Z", "message": {"role": "assistant", "model": "claude-x", "content": [{"type": "text", "text": "Done."}]}}
+{"type": "user", "sessionId": "0b0b0b0b-2222-4222-8333-444444444444", "uuid": "0b0b0b0b-o2-005", "cwd": "/home/dev/ombrell-docs", "timestamp": "2026-06-11T10:02:00Z", "message": {"role": "user", "content": "Commit messages in the imperative."}}
