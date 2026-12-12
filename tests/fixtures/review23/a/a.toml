@@ -1,0 +1,7 @@
+redact_names = ["Ysmaray Marrastin", "Pellavine Vashby-Crane", "Sévranne Ďurkovel", "Þórvalda Quenbeck"]
+
+[scopes.varnholt]
+keywords = ["Varnholt"]
+
+[scopes.plimquist]
+keywords = ["Plimquist"]

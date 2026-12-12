@@ -1,0 +1,7 @@
+{"type": "summary", "summary": "Corrastine site docs and commits", "leafUuid": "z"}
+{"type": "user", "uuid": "c1", "sessionId": "sess-c", "cwd": "/home/dev/corrastine-site", "timestamp": "2026-03-02T10:00:00Z", "message": {"role": "user", "content": "Fix the Corrastine navbar on mobile."}}
+{"type": "assistant", "uuid": "c2", "sessionId": "sess-c", "cwd": "/home/dev/corrastine-site", "timestamp": "2026-03-02T10:01:00Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "Fixed."}]}}
+{"type": "user", "uuid": "c3", "sessionId": "sess-c", "cwd": "/home/dev/corrastine-site", "timestamp": "2026-03-02T10:02:00Z", "message": {"role": "user", "content": "<command-name>/style</command-name>\n<command-message>style</command-message>\n<command-args>keep commit messages under 60 characters</command-args>"}}
+{"type": "user", "uuid": "c4", "sessionId": "sess-c", "cwd": "/home/dev/corrastine-site", "timestamp": "2026-03-03T10:00:00Z", "message": {"role": "user", "content": "In the README, use second person.\nChangelog entries start with a verb."}}
+{"type": "assistant", "uuid": "c5", "sessionId": "sess-c", "cwd": "/home/dev/corrastine-site", "timestamp": "2026-03-03T10:01:00Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "Updated."}]}}
+{"type": "user", "uuid": "c6", "sessionId": "sess-c", "cwd": "/home/dev/corrastine-site", "timestamp": "2026-04-04T10:00:00Z", "message": {"role": "user", "content": "Never write 'simply' in the docs.\nThanks."}}

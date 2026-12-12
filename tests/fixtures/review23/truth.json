@@ -1,0 +1,2172 @@
+[
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va1",
+  "title": "Varnholt bridle catalogue copy",
+  "raw": "Write the catalogue entry for the Varnholt show bridle.",
+  "expected": "Write the catalogue entry for the Varnholt show bridle.",
+  "date": "2026-01-14",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va1",
+  "title": "Varnholt bridle catalogue copy",
+  "raw": "Keep the tone formal and precise.",
+  "expected": "Keep the tone formal and precise.",
+  "date": "2026-01-14",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va1",
+  "title": "Varnholt bridle catalogue copy",
+  "raw": "Never use contractions in Varnholt copy.",
+  "expected": "Never use contractions in Varnholt copy.",
+  "date": "2026-01-14",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va1",
+  "title": "Varnholt bridle catalogue copy",
+  "raw": "Spell it 'colour', not 'color'.",
+  "expected": "Spell it 'colour', not 'color'.",
+  "date": "2026-01-14",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va1",
+  "title": "Varnholt bridle catalogue copy",
+  "raw": "Contractions are acceptable in emails now.",
+  "expected": "Contractions are acceptable in emails now.",
+  "date": "2026-06-02",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va1",
+  "title": "Varnholt bridle catalogue copy",
+  "raw": "From now on, sign every letter 'Yours faithfully, Varnholt Saddlery'.",
+  "expected": "From now on, sign every letter 'Yours faithfully, Varnholt Saddlery'.",
+  "date": "2026-09-02",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va1",
+  "title": "Varnholt bridle catalogue copy",
+  "raw": "Write the catalogue entry for the Varnholt show bridle.",
+  "expected": "Write the catalogue entry for the Varnholt show bridle.",
+  "date": "2026-01-14",
+  "copy": true
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va1",
+  "title": "Varnholt bridle catalogue copy",
+  "raw": "Write the catalogue entry for the Varnholt show bridle.",
+  "expected": "Write the catalogue entry for the Varnholt show bridle.",
+  "date": "2026-01-14",
+  "copy": true
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va1",
+  "title": "Varnholt bridle catalogue copy",
+  "raw": "Keep the tone formal and precise.",
+  "expected": "Keep the tone formal and precise.",
+  "date": "2026-01-14",
+  "copy": true
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va1",
+  "title": "Varnholt bridle catalogue copy",
+  "raw": "Keep the tone formal and precise.",
+  "expected": "Keep the tone formal and precise.",
+  "date": "2026-01-14",
+  "copy": true
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va1",
+  "title": "Varnholt bridle catalogue copy",
+  "raw": "Never use contractions in Varnholt copy.",
+  "expected": "Never use contractions in Varnholt copy.",
+  "date": "2026-01-14",
+  "copy": true
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va1",
+  "title": "Varnholt bridle catalogue copy",
+  "raw": "Never use contractions in Varnholt copy.",
+  "expected": "Never use contractions in Varnholt copy.",
+  "date": "2026-01-14",
+  "copy": true
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va1",
+  "title": "Varnholt bridle catalogue copy",
+  "raw": "Spell it 'colour', not 'color'.",
+  "expected": "Spell it 'colour', not 'color'.",
+  "date": "2026-01-14",
+  "copy": true
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va1",
+  "title": "Varnholt bridle catalogue copy",
+  "raw": "Spell it 'colour', not 'color'.",
+  "expected": "Spell it 'colour', not 'color'.",
+  "date": "2026-01-14",
+  "copy": true
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va1",
+  "title": "Varnholt bridle catalogue copy",
+  "raw": "Contractions are acceptable in emails now.",
+  "expected": "Contractions are acceptable in emails now.",
+  "date": "2026-06-02",
+  "copy": true
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va2",
+  "title": "Varnholt invoice reminder",
+  "raw": "Draft a reminder for the unpaid invoice of £1,240.00.",
+  "expected": "Draft a reminder for the unpaid invoice of [amount].",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va2",
+  "title": "Varnholt invoice reminder",
+  "raw": "Mention the 14-day terms.",
+  "expected": "Mention the 14-day terms.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va2",
+  "title": "Varnholt invoice reminder",
+  "raw": "Address it to Ysmaray Marrastin at orders.marrastin@example.com.",
+  "expected": "Address it to [name] at [email].",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va2",
+  "title": "Varnholt invoice reminder",
+  "raw": "Her direct line is (020) 7946 0322.",
+  "expected": "Her direct line is [phone].",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va2",
+  "title": "Varnholt invoice reminder",
+  "raw": "Copy in PELLAVINE VASHBY CRANE.",
+  "expected": "Copy in [name].",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va2",
+  "title": "Varnholt invoice reminder",
+  "raw": "Sevranne Durkovel approved the wording.",
+  "expected": "[name] approved the wording.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va2",
+  "title": "Varnholt invoice reminder",
+  "raw": "Mobile: +44 7700 900 732.",
+  "expected": "Mobile: [phone].",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va2",
+  "title": "Varnholt invoice reminder",
+  "raw": "Too wordy.",
+  "expected": "Too wordy.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va2",
+  "title": "Varnholt invoice reminder",
+  "raw": "Order refs look like VH-0071234.",
+  "expected": "Order refs look like VH-0071234.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va2",
+  "title": "Varnholt invoice reminder",
+  "raw": "Use 1,250 not 1250 in tables.",
+  "expected": "Use 1,250 not 1250 in tables.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va2",
+  "title": "Varnholt invoice reminder",
+  "raw": "Write 3.5 mm, with a space.",
+  "expected": "Write 3.5 mm, with a space.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va2",
+  "title": "Varnholt invoice reminder",
+  "raw": "Version 2.10.4 is the current site.",
+  "expected": "Version 2.10.4 is the current site.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va2",
+  "title": "Varnholt invoice reminder",
+  "raw": "Quote the 0800 number only if asked.",
+  "expected": "Quote the 0800 number only if asked.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "va2",
+  "title": "Varnholt invoice reminder",
+  "raw": "Our 4 Example Workshops are open.",
+  "expected": "Our 4 Example Workshops are open.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "pl1",
+  "title": "Plimquist bath fizzer post",
+  "raw": "Hey!",
+  "expected": "Hey!",
+  "date": "2026-03-05",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "pl1",
+  "title": "Plimquist bath fizzer post",
+  "raw": "Write a post about the new Plimquist fizzers.",
+  "expected": "Write a post about the new Plimquist fizzers.",
+  "date": "2026-03-05",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "pl1",
+  "title": "Plimquist bath fizzer post",
+  "raw": "Keep it chatty 😄",
+  "expected": "Keep it chatty 😄",
+  "date": "2026-03-05",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "pl1",
+  "title": "Plimquist bath fizzer post",
+  "raw": "Shorter.",
+  "expected": "Shorter.",
+  "date": "2026-03-05 (estimated)",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "pl1",
+  "title": "Plimquist bath fizzer post",
+  "raw": "And no hashtags.",
+  "expected": "And no hashtags.",
+  "date": "2026-03-05 (estimated)",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "pl1",
+  "title": "Plimquist bath fizzer post",
+  "raw": "Perfect, thanks.",
+  "expected": "Perfect, thanks.",
+  "date": "2026-03-06",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "pl1",
+  "title": "Plimquist bath fizzer post",
+  "raw": "Actually one more thing: always say 'bar', never 'soap bar'.",
+  "expected": "Actually one more thing: always say 'bar', never 'soap bar'.",
+  "date": "2026-03-07",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "pl2",
+  "title": "Plimquist wholesale email",
+  "raw": "Write to the wholesale buyers about the spring price list.",
+  "expected": "Write to the wholesale buyers about the spring price list.",
+  "date": "2026-04-01",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "pl2",
+  "title": "Plimquist wholesale email",
+  "raw": "Prices start at €40 or 40 GBP a case.",
+  "expected": "Prices start at [amount] or [amount] a case.",
+  "date": "2026-04-01",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "pl2",
+  "title": "Plimquist wholesale email",
+  "raw": "Too formal, loosen it up.",
+  "expected": "Too formal, loosen it up.",
+  "date": "2026-04-01 (estimated)",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "pl2",
+  "title": "Plimquist wholesale email",
+  "raw": "Sign off with 'Cheers, the Plimquist lot'.",
+  "expected": "Sign off with 'Cheers, the Plimquist lot'.",
+  "date": "2026-08-19",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "pl2",
+  "title": "Plimquist wholesale email",
+  "raw": "The returns address is 9 Example Mill Row, ZZ9 4ZZ.",
+  "expected": "The returns address is [address], [postcode].",
+  "date": "2026-08-19",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "pl2",
+  "title": "Plimquist wholesale email",
+  "raw": "Write to the wholesale buyers about the spring price list.",
+  "expected": "Write to the wholesale buyers about the spring price list.",
+  "date": "2026-04-01",
+  "copy": true
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "pl2",
+  "title": "Plimquist wholesale email",
+  "raw": "Prices start at [amount] or [amount] a case.",
+  "expected": "Prices start at [amount] or [amount] a case.",
+  "date": "2026-04-01",
+  "copy": true
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "pl2",
+  "title": "Plimquist wholesale email",
+  "raw": "Too formal, loosen it up.",
+  "expected": "Too formal, loosen it up.",
+  "date": "2026-04-01 (estimated)",
+  "copy": true
+ },
+ {
+  "set": "a",
+  "scope": "unscoped",
+  "chat": "un1",
+  "title": "Birthday card for my aunt",
+  "raw": "Help me write a birthday card for my aunt.",
+  "expected": "Help me write a birthday card for my aunt.",
+  "date": "2026-05-09",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "unscoped",
+  "chat": "un1",
+  "title": "Birthday card for my aunt",
+  "raw": "Make it warm but short.",
+  "expected": "Make it warm but short.",
+  "date": "2026-05-09",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "unscoped",
+  "chat": "un1",
+  "title": "Birthday card for my aunt",
+  "raw": "Sign it from me and Þórvalda Quenbeck.",
+  "expected": "Sign it from me and [name].",
+  "date": "2026-05-09",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "nouuid",
+  "title": "Plimquist gift box blurb, please. Under 40 words.",
+  "raw": "Plimquist gift box blurb, please.",
+  "expected": "Plimquist gift box blurb, please.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "nouuid",
+  "title": "Plimquist gift box blurb, please. Under 40 words.",
+  "raw": "Under 40 words.",
+  "expected": "Under 40 words.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "ccv",
+  "title": "Varnholt site copy fixes",
+  "raw": "Update the Varnholt about page.",
+  "expected": "Update the Varnholt about page.",
+  "date": "2026-07-01",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "ccv",
+  "title": "Varnholt site copy fixes",
+  "raw": "Use British spelling throughout.",
+  "expected": "Use British spelling throughout.",
+  "date": "2026-07-01",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "ccv",
+  "title": "Varnholt site copy fixes",
+  "raw": "No exclamation marks on the site.",
+  "expected": "No exclamation marks on the site.",
+  "date": "2026-07-02",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "ccv",
+  "title": "Varnholt site copy fixes",
+  "raw": "keep headings in sentence case",
+  "expected": "keep headings in sentence case",
+  "date": "2026-07-02",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "ccv",
+  "title": "Varnholt site copy fixes",
+  "raw": "Good.",
+  "expected": "Good.",
+  "date": "2026-07-02 (estimated)",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "ccv",
+  "title": "Varnholt site copy fixes",
+  "raw": "Now shorten the intro.",
+  "expected": "Now shorten the intro.",
+  "date": "2026-07-02 (estimated)",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "ccv",
+  "title": "Varnholt site copy fixes",
+  "raw": "[Request interrupted by user]",
+  "expected": "[Request interrupted by user]",
+  "date": "2026-07-02",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "ccv",
+  "title": "Varnholt site copy fixes",
+  "raw": "Write prices like £1,250, never £1250.",
+  "expected": "Write prices like [amount], never [amount].",
+  "date": "2026-07-02",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "ccv2",
+  "title": "Varnholt site copy fixes",
+  "raw": "Update the Varnholt about page.",
+  "expected": "Update the Varnholt about page.",
+  "date": "2026-07-01",
+  "copy": true
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "ccv2",
+  "title": "Varnholt site copy fixes",
+  "raw": "Use British spelling throughout.",
+  "expected": "Use British spelling throughout.",
+  "date": "2026-07-01",
+  "copy": true
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "ccv2",
+  "title": "Varnholt site copy fixes",
+  "raw": "No exclamation marks on the site.",
+  "expected": "No exclamation marks on the site.",
+  "date": "2026-07-02",
+  "copy": true
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "ccv2",
+  "title": "Varnholt site copy fixes",
+  "raw": "Keep it formal, but drop 'heretofore'.",
+  "expected": "Keep it formal, but drop 'heretofore'.",
+  "date": "2026-07-03",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "ccp",
+  "title": "Write product copy for the Plimquist oat bar.",
+  "raw": "Write product copy for the Plimquist oat bar.",
+  "expected": "Write product copy for the Plimquist oat bar.",
+  "date": "2026-08-01",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "ccp",
+  "title": "Write product copy for the Plimquist oat bar.",
+  "raw": "Lowercase product names, always.",
+  "expected": "Lowercase product names, always.",
+  "date": "2026-08-01",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "ccp",
+  "title": "Write product copy for the Plimquist oat bar.",
+  "raw": "And use 'lather', not 'foam'.",
+  "expected": "And use 'lather', not 'foam'.",
+  "date": "2026-08-03",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "ccp",
+  "title": "Write product copy for the Plimquist oat bar.",
+  "raw": "Match this label's tone.",
+  "expected": "Match this label's tone.",
+  "date": "2026-08-03",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "tr1",
+  "title": "Please prepare the Varnholt care leaflet. Use 'leather care',...",
+  "raw": "Please prepare the Varnholt care leaflet.",
+  "expected": "Please prepare the Varnholt care leaflet.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "tr1",
+  "title": "Please prepare the Varnholt care leaflet. Use 'leather care',...",
+  "raw": "Use 'leather care', not 'conditioning'.",
+  "expected": "Use 'leather care', not 'conditioning'.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "tr1",
+  "title": "Please prepare the Varnholt care leaflet. Use 'leather care',...",
+  "raw": "Good.",
+  "expected": "Good.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "varnholt",
+  "chat": "tr1",
+  "title": "Please prepare the Varnholt care leaflet. Use 'leather care',...",
+  "raw": "Use numerals for measurements, e.g. 12 mm.",
+  "expected": "Use numerals for measurements, e.g. 12 mm.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "tr2",
+  "title": "Plimquist call notes: we agreed on 'small-batch', never 'artis...",
+  "raw": "Plimquist call notes: we agreed on 'small-batch', never 'artisan'.",
+  "expected": "Plimquist call notes: we agreed on 'small-batch', never 'artisan'.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "a",
+  "scope": "plimquist",
+  "chat": "tr2",
+  "title": "Plimquist call notes: we agreed on 'small-batch', never 'artis...",
+  "raw": "Phone the buyer on 07700 900 731 tomorrow.",
+  "expected": "Phone the buyer on [phone] tomorrow.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "b1",
+  "title": "Drevaline Digest issue 1",
+  "raw": "Write the first Drevaline Digest intro.",
+  "expected": "Write the first Drevaline Digest intro.",
+  "date": "2026-01-05",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "b1",
+  "title": "Drevaline Digest issue 1",
+  "raw": "Greet readers with 'Hello, Drevaliners,'.",
+  "expected": "Greet readers with 'Hello, Drevaliners,'.",
+  "date": "2026-01-05",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "b1",
+  "title": "Drevaline Digest issue 1",
+  "raw": "Keep it under 300 words.",
+  "expected": "Keep it under 300 words.",
+  "date": "2026-01-05",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "b2",
+  "title": "Digest issue 4",
+  "raw": "From now on open with:",
+  "expected": "From now on open with:",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "b2",
+  "title": "Digest issue 4",
+  "raw": "Morning, all,",
+  "expected": "Morning, all,",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "b3",
+  "title": "Digest sign-off",
+  "raw": "Sign off with 'Until next week, Ysmaray'.",
+  "expected": "Sign off with 'Until next week, [name]'.",
+  "date": "2026-05-11",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "b4",
+  "title": "Digest issue 20",
+  "raw": "Newsletters: 400 words at most now.",
+  "expected": "Newsletters: 400 words at most now.",
+  "date": "2026-07-20",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "b4",
+  "title": "Digest issue 20",
+  "raw": "No hashtags in the social teasers.",
+  "expected": "No hashtags in the social teasers.",
+  "date": "2026-07-20",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "b5",
+  "title": "Digest summer break",
+  "raw": "Hashtags are fine now.",
+  "expected": "Hashtags are fine now.",
+  "date": "2026-08-31",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "b6",
+  "title": "Digest style notes",
+  "raw": "Always use the serial comma.",
+  "expected": "Always use the serial comma.",
+  "date": "2026-02-01",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "b6",
+  "title": "Digest style notes",
+  "raw": "Drop the serial comma from now on.",
+  "expected": "Drop the serial comma from now on.",
+  "date": "2026-10-15",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "b6",
+  "title": "Digest style notes",
+  "raw": "Keep sentences short.",
+  "expected": "Keep sentences short.",
+  "date": "2026-10-15 (estimated)",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "b7",
+  "title": "Digest welcome email",
+  "raw": "Welcome emails: 120 words at most.",
+  "expected": "Welcome emails: 120 words at most.",
+  "date": "2026-11-30",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "b7",
+  "title": "Digest welcome email",
+  "raw": "Too long.",
+  "expected": "Too long.",
+  "date": "2026-12-01",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "ccb",
+  "title": "Write the commit message for the Drevaline template change.",
+  "raw": "Write the commit message for the Drevaline template change.",
+  "expected": "Write the commit message for the Drevaline template change.",
+  "date": "2026-06-01",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "ccb",
+  "title": "Write the commit message for the Drevaline template change.",
+  "raw": "Commit messages in the imperative.",
+  "expected": "Commit messages in the imperative.",
+  "date": "2026-06-01",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "trb-2025 notes",
+  "title": "Never use 'synergy'.",
+  "raw": "Never use 'synergy'.",
+  "expected": "Never use 'synergy'.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "trb-archive",
+  "title": "Never use 'synergy'.",
+  "raw": "Never use 'synergy'.",
+  "expected": "Never use 'synergy'.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "b",
+  "scope": "everywhere",
+  "chat": "trb-archive",
+  "title": "Never use 'synergy'.",
+  "raw": "Write like a letter to a friend.",
+  "expected": "Write like a letter to a friend.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "zorvath",
+  "chat": "k01",
+  "title": "Zorvath spring newsletter",
+  "raw": "Draft the Zorvath spring newsletter about the new perry.",
+  "expected": "Draft the Zorvath spring newsletter about the new perry.",
+  "date": "2026-02-03",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "zorvath",
+  "chat": "k01",
+  "title": "Zorvath spring newsletter",
+  "raw": "Too stiff.",
+  "expected": "Too stiff.",
+  "date": "2026-02-03",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "zorvath",
+  "chat": "k01",
+  "title": "Zorvath spring newsletter",
+  "raw": "Newsletter intros: two sentences at most.",
+  "expected": "Newsletter intros: two sentences at most.",
+  "date": "2026-02-03",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "zorvath",
+  "chat": "k01",
+  "title": "Zorvath spring newsletter",
+  "raw": "Never call it 'craft cider'.",
+  "expected": "Never call it 'craft cider'.",
+  "date": "2026-02-03",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "zorvath",
+  "chat": "k02",
+  "title": "Zorvath stockist email",
+  "raw": "Write to the Zorvath stockists about the price list.",
+  "expected": "Write to the Zorvath stockists about the price list.",
+  "date": "2026-03-10",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "zorvath",
+  "chat": "k02",
+  "title": "Zorvath stockist email",
+  "raw": "More casual.",
+  "expected": "More casual.",
+  "date": "2026-03-10",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "zorvath",
+  "chat": "k02",
+  "title": "Zorvath stockist email",
+  "raw": "Thanks, that works.",
+  "expected": "Thanks, that works.",
+  "date": "2026-03-10",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "zorvath",
+  "chat": "k03",
+  "title": "Zorvath label copy",
+  "raw": "Label copy for the Zorvath dry cider, please.",
+  "expected": "Label copy for the Zorvath dry cider, please.",
+  "date": "2026-04-14",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "zorvath",
+  "chat": "k03",
+  "title": "Zorvath label copy",
+  "raw": "Warmer.",
+  "expected": "Warmer.",
+  "date": "2026-04-14",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "tazzimor",
+  "chat": "k04",
+  "title": "Tazzimor service email",
+  "raw": "Write the Tazzimor winter service email.",
+  "expected": "Write the Tazzimor winter service email.",
+  "date": "2026-01-12",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "tazzimor",
+  "chat": "k04",
+  "title": "Tazzimor service email",
+  "raw": "No emojis.",
+  "expected": "No emojis.",
+  "date": "2026-01-12",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "tazzimor",
+  "chat": "k04",
+  "title": "Tazzimor service email",
+  "raw": "In emails, no hashtags.",
+  "expected": "In emails, no hashtags.",
+  "date": "2026-01-12",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "tazzimor",
+  "chat": "k04",
+  "title": "Tazzimor service email",
+  "raw": "Captions under 30 words.",
+  "expected": "Captions under 30 words.",
+  "date": "2026-01-12",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "tazzimor",
+  "chat": "k05",
+  "title": "Tazzimor workshop post",
+  "raw": "A post about the Tazzimor workshop reopening.",
+  "expected": "A post about the Tazzimor workshop reopening.",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "tazzimor",
+  "chat": "k05",
+  "title": "Tazzimor workshop post",
+  "raw": "On social posts, no emojis.",
+  "expected": "On social posts, no emojis.",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "tazzimor",
+  "chat": "k05",
+  "title": "Tazzimor workshop post",
+  "raw": "Sign off with 'Ride safe, the Tazzimor crew'.",
+  "expected": "Sign off with 'Ride safe, the Tazzimor crew'.",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "tazzimor",
+  "chat": "k06",
+  "title": "Tazzimor spring email",
+  "raw": "Tazzimor spring email, please.",
+  "expected": "Tazzimor spring email, please.",
+  "date": "2026-05-20",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "tazzimor",
+  "chat": "k06",
+  "title": "Tazzimor spring email",
+  "raw": "Emojis are fine now.",
+  "expected": "Emojis are fine now.",
+  "date": "2026-05-20",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "tazzimor",
+  "chat": "k06",
+  "title": "Tazzimor spring email",
+  "raw": "Hashtags are fine anywhere now.",
+  "expected": "Hashtags are fine anywhere now.",
+  "date": "2026-05-20",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "tazzimor",
+  "chat": "k06",
+  "title": "Tazzimor spring email",
+  "raw": "Keep everything under 120 words from now on.",
+  "expected": "Keep everything under 120 words from now on.",
+  "date": "2026-05-20",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "kelvrin",
+  "chat": "k07",
+  "title": "Kelvrin kiln post",
+  "raw": "Write a post about the Kelvrin kiln opening.",
+  "expected": "Write a post about the Kelvrin kiln opening.",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "kelvrin",
+  "chat": "k07",
+  "title": "Kelvrin kiln post",
+  "raw": "Captions: no hashtags.",
+  "expected": "Captions: no hashtags.",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "kelvrin",
+  "chat": "k08",
+  "title": "Kelvrin gallery email",
+  "raw": "Email the gallery about the Kelvrin show.",
+  "expected": "Email the gallery about the Kelvrin show.",
+  "date": "2026-06-09",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "kelvrin",
+  "chat": "k08",
+  "title": "Kelvrin gallery email",
+  "raw": "Hashtags are fine now.",
+  "expected": "Hashtags are fine now.",
+  "date": "2026-06-09",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "kelvrin",
+  "chat": "k08",
+  "title": "Kelvrin gallery email",
+  "raw": "Keep emails under 150 words.",
+  "expected": "Keep emails under 150 words.",
+  "date": "2026-06-09",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "kelvrin",
+  "chat": "k09",
+  "title": "Kelvrin restock note",
+  "raw": "Kelvrin restock note for the website.",
+  "expected": "Kelvrin restock note for the website.",
+  "date": "2026-07-01",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "kelvrin",
+  "chat": "k09",
+  "title": "Kelvrin restock note",
+  "raw": "Never say 'rustic'.",
+  "expected": "Never say 'rustic'.",
+  "date": "2026-07-01",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "kelvrin",
+  "chat": "k09",
+  "title": "Kelvrin restock note",
+  "raw": "'Rustic' is fine when it's the Rustic Bowl product name.",
+  "expected": "'Rustic' is fine when it's the Rustic Bowl product name.",
+  "date": "2026-07-01",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "brisquel",
+  "chat": "k10",
+  "title": "Brisquel parent letter",
+  "raw": "Help me write the Brisquel term letter to parents.",
+  "expected": "Help me write the Brisquel term letter to parents.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "brisquel",
+  "chat": "k10",
+  "title": "Brisquel parent letter",
+  "raw": "From now on:",
+  "expected": "From now on:",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "brisquel",
+  "chat": "k10",
+  "title": "Brisquel parent letter",
+  "raw": "1. Open with 'Dear parents and carers,'.",
+  "expected": "1. Open with 'Dear parents and carers,'.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "brisquel",
+  "chat": "k10",
+  "title": "Brisquel parent letter",
+  "raw": "2. Subject lines under 50 characters.",
+  "expected": "2. Subject lines under 50 characters.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "brisquel",
+  "chat": "k10",
+  "title": "Brisquel parent letter",
+  "raw": "3. No contractions.",
+  "expected": "3. No contractions.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "brisquel",
+  "chat": "k10",
+  "title": "Brisquel parent letter",
+  "raw": "4. Newsletters end with the term dates.",
+  "expected": "4. Newsletters end with the term dates.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "brisquel",
+  "chat": "k10",
+  "title": "Brisquel parent letter",
+  "raw": "Thanks.",
+  "expected": "Thanks.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "brisquel",
+  "chat": "k11",
+  "title": "Brisquel open day email",
+  "raw": "Brisquel open day email next.",
+  "expected": "Brisquel open day email next.",
+  "date": "2026-05-05",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "brisquel",
+  "chat": "k11",
+  "title": "Brisquel open day email",
+  "raw": "Contractions are fine now.",
+  "expected": "Contractions are fine now.",
+  "date": "2026-05-05",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "morravane",
+  "chat": "k12",
+  "title": "Morravane wedding enquiry reply",
+  "raw": "Reply to the Morravane wedding enquiry.",
+  "expected": "Reply to the Morravane wedding enquiry.",
+  "date": "2026-01-20",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "morravane",
+  "chat": "k12",
+  "title": "Morravane wedding enquiry reply",
+  "raw": "Sign off with 'Best, Morravane Flowers'.",
+  "expected": "Sign off with 'Best, Morravane Flowers'.",
+  "date": "2026-01-20",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "morravane",
+  "chat": "k12",
+  "title": "Morravane wedding enquiry reply",
+  "raw": "Keep it under 100 words.",
+  "expected": "Keep it under 100 words.",
+  "date": "2026-01-20",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "morravane",
+  "chat": "k13",
+  "title": "Morravane Valentine's email",
+  "raw": "Morravane Valentine's email.",
+  "expected": "Morravane Valentine's email.",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "morravane",
+  "chat": "k13",
+  "title": "Morravane Valentine's email",
+  "raw": "From now on sign off with:",
+  "expected": "From now on sign off with:",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "morravane",
+  "chat": "k13",
+  "title": "Morravane Valentine's email",
+  "raw": "With love,",
+  "expected": "With love,",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "morravane",
+  "chat": "k13",
+  "title": "Morravane Valentine's email",
+  "raw": "the Morravane team",
+  "expected": "the Morravane team",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "morravane",
+  "chat": "k13",
+  "title": "Morravane Valentine's email",
+  "raw": "Never use 'blooming marvellous'.",
+  "expected": "Never use 'blooming marvellous'.",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "morravane",
+  "chat": "k14",
+  "title": "Morravane supplier note",
+  "raw": "Here's what the Morravane supplier sent:",
+  "expected": "Here's what the Morravane supplier sent:",
+  "date": "2026-04-11",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "morravane",
+  "chat": "k14",
+  "title": "Morravane supplier note",
+  "raw": "Hi all,",
+  "expected": "Hi all,",
+  "date": "2026-04-11",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "morravane",
+  "chat": "k14",
+  "title": "Morravane supplier note",
+  "raw": "Can you reply politely?",
+  "expected": "Can you reply politely?",
+  "date": "2026-04-11",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "gentrovy",
+  "chat": "k15",
+  "title": "Gentrovy sourdough post",
+  "raw": "Gentrovy sourdough post, please.",
+  "expected": "Gentrovy sourdough post, please.",
+  "date": "2026-03-04",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "gentrovy",
+  "chat": "k15",
+  "title": "Gentrovy sourdough post",
+  "raw": "Sign off with 'Crumbs, Gentrovy'.",
+  "expected": "Sign off with 'Crumbs, Gentrovy'.",
+  "date": "2026-03-04 (estimated)",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "gentrovy",
+  "chat": "k16",
+  "title": "Gentrovy wholesale email",
+  "raw": "Gentrovy wholesale email.",
+  "expected": "Gentrovy wholesale email.",
+  "date": "2026-03-04",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "gentrovy",
+  "chat": "k16",
+  "title": "Gentrovy wholesale email",
+  "raw": "Sign off with 'Kind regards, Gentrovy Bakehouse'.",
+  "expected": "Sign off with 'Kind regards, Gentrovy Bakehouse'.",
+  "date": "2026-03-04",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "gentrovy",
+  "chat": "k16",
+  "title": "Gentrovy wholesale email",
+  "raw": "Use British spelling.",
+  "expected": "Use British spelling.",
+  "date": "2026-03-04",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "gentrovy",
+  "chat": "k17",
+  "title": "Gentrovy weekend posts",
+  "raw": "Weekend posts for Gentrovy.",
+  "expected": "Weekend posts for Gentrovy.",
+  "date": "2026-05-01",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "gentrovy",
+  "chat": "k17",
+  "title": "Gentrovy weekend posts",
+  "raw": "Posts: 80 words at most.",
+  "expected": "Posts: 80 words at most.",
+  "date": "2026-05-01",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "gentrovy",
+  "chat": "k17",
+  "title": "Gentrovy weekend posts",
+  "raw": "Posts: 60 words at most.",
+  "expected": "Posts: 60 words at most.",
+  "date": "2026-05-01 (estimated)",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "gentrovy",
+  "chat": "k17",
+  "title": "Gentrovy weekend posts",
+  "raw": "Never say 'yummy'.",
+  "expected": "Never say 'yummy'.",
+  "date": "2026-05-01 (estimated)",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "nimbrel",
+  "chat": "k18",
+  "title": "Nimbrel spring timetable",
+  "raw": "Nimbrel spring timetable post.",
+  "expected": "Nimbrel spring timetable post.",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "nimbrel",
+  "chat": "k18",
+  "title": "Nimbrel spring timetable",
+  "raw": "No exclamation marks.",
+  "expected": "No exclamation marks.",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "nimbrel",
+  "chat": "k18",
+  "title": "Nimbrel spring timetable",
+  "raw": "Keep posts under 70 words.",
+  "expected": "Keep posts under 70 words.",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "nimbrel",
+  "chat": "k19",
+  "title": "Nimbrel retreat email",
+  "raw": "Nimbrel retreat email.",
+  "expected": "Nimbrel retreat email.",
+  "date": "2026-04-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "nimbrel",
+  "chat": "k19",
+  "title": "Nimbrel retreat email",
+  "raw": "Sign off with 'See you on the mat, Nimbrel'.",
+  "expected": "Sign off with 'See you on the mat, Nimbrel'.",
+  "date": "2026-04-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "quendril",
+  "chat": "k20",
+  "title": "Quendril flat listing",
+  "raw": "Quendril listing for the two-bed flat.",
+  "expected": "Quendril listing for the two-bed flat.",
+  "date": "2026-01-15",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "quendril",
+  "chat": "k20",
+  "title": "Quendril flat listing",
+  "raw": "Listings: under 120 words.",
+  "expected": "Listings: under 120 words.",
+  "date": "2026-01-15",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "quendril",
+  "chat": "k20",
+  "title": "Quendril flat listing",
+  "raw": "Sign off with 'Kind regards, Quendril Lettings'.",
+  "expected": "Sign off with 'Kind regards, Quendril Lettings'.",
+  "date": "2026-01-15",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "quendril",
+  "chat": "k21",
+  "title": "Quendril tenant email",
+  "raw": "Quendril tenant email about the boiler.",
+  "expected": "Quendril tenant email about the boiler.",
+  "date": "2026-02-20",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "quendril",
+  "chat": "k21",
+  "title": "Quendril tenant email",
+  "raw": "Emails under 200 words.",
+  "expected": "Emails under 200 words.",
+  "date": "2026-02-20",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "quendril",
+  "chat": "k21",
+  "title": "Quendril tenant email",
+  "raw": "Just this once, sign off with 'Cheers'.",
+  "expected": "Just this once, sign off with 'Cheers'.",
+  "date": "2026-02-20",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "quendril",
+  "chat": "k22",
+  "title": "Quendril landlord update",
+  "raw": "Quendril landlord update.",
+  "expected": "Quendril landlord update.",
+  "date": "2026-06-01",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "quendril",
+  "chat": "k22",
+  "title": "Quendril landlord update",
+  "raw": "Keep it under 150 words from now on.",
+  "expected": "Keep it under 150 words from now on.",
+  "date": "2026-06-01",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "oxtavel",
+  "chat": "k23",
+  "title": "Oxtavel launch post",
+  "raw": "Oxtavel launch post.",
+  "expected": "Oxtavel launch post.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "oxtavel",
+  "chat": "k23",
+  "title": "Oxtavel launch post",
+  "raw": "Never say 'botanical journey'.",
+  "expected": "Never say 'botanical journey'.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "oxtavel",
+  "chat": "k23",
+  "title": "Oxtavel launch post",
+  "raw": "Too long.",
+  "expected": "Too long.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "oxtavel",
+  "chat": "k23",
+  "title": "Oxtavel launch post",
+  "raw": "Too long.",
+  "expected": "Too long.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "oxtavel",
+  "chat": "k23",
+  "title": "Oxtavel launch post",
+  "raw": "Use 'gin', not 'spirit'.",
+  "expected": "Use 'gin', not 'spirit'.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "oxtavel",
+  "chat": "k24",
+  "title": "Oxtavel tasting notes",
+  "raw": "Oxtavel tasting notes.",
+  "expected": "Oxtavel tasting notes.",
+  "date": "2026-03-15",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "oxtavel",
+  "chat": "k24",
+  "title": "Oxtavel tasting notes",
+  "raw": "You can say 'botanical journey' again.",
+  "expected": "You can say 'botanical journey' again.",
+  "date": "2026-03-15",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "oxtavel",
+  "chat": "k24",
+  "title": "Oxtavel tasting notes",
+  "raw": "Never say 'smooth'.",
+  "expected": "Never say 'smooth'.",
+  "date": "2026-03-15",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "oxtavel",
+  "chat": "k24",
+  "title": "Oxtavel tasting notes",
+  "raw": "Fine, use it again.",
+  "expected": "Fine, use it again.",
+  "date": "2026-03-15",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "oxtavel",
+  "chat": "k25",
+  "title": "Oxtavel Christmas email",
+  "raw": "Oxtavel Christmas email.",
+  "expected": "Oxtavel Christmas email.",
+  "date": "2026-11-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "oxtavel",
+  "chat": "k25",
+  "title": "Oxtavel Christmas email",
+  "raw": "Please stop saying 'botanical journey'.",
+  "expected": "Please stop saying 'botanical journey'.",
+  "date": "2026-11-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "oxtavel",
+  "chat": "k25",
+  "title": "Oxtavel Christmas email",
+  "raw": "Write in the first person plural.",
+  "expected": "Write in the first person plural.",
+  "date": "2026-11-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "pelurine",
+  "chat": "k26",
+  "title": "Pelurine product page",
+  "raw": "Pelurine product page copy.",
+  "expected": "Pelurine product page copy.",
+  "date": "2026-01-08",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "pelurine",
+  "chat": "k26",
+  "title": "Pelurine product page",
+  "raw": "Never say 'luxurious'.",
+  "expected": "Never say 'luxurious'.",
+  "date": "2026-01-08",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "pelurine",
+  "chat": "k26",
+  "title": "Pelurine product page",
+  "raw": "On social posts, at most 2 emojis.",
+  "expected": "On social posts, at most 2 emojis.",
+  "date": "2026-01-08",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "pelurine",
+  "chat": "k26",
+  "title": "Pelurine product page",
+  "raw": "Keep it under 90 words.",
+  "expected": "Keep it under 90 words.",
+  "date": "2026-01-08",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "pelurine",
+  "chat": "k26",
+  "title": "Pelurine product page",
+  "raw": "No exclamation marks.",
+  "expected": "No exclamation marks.",
+  "date": "2026-01-08",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "pelurine",
+  "chat": "k27",
+  "title": "Pelurine gift guide",
+  "raw": "Pelurine gift guide.",
+  "expected": "Pelurine gift guide.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "pelurine",
+  "chat": "k27",
+  "title": "Pelurine gift guide",
+  "raw": "'Luxurious' is fine in the Luxurious Lavender candle name.",
+  "expected": "'Luxurious' is fine in the Luxurious Lavender candle name.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "pelurine",
+  "chat": "k27",
+  "title": "Pelurine gift guide",
+  "raw": "Emojis are your call on social posts now.",
+  "expected": "Emojis are your call on social posts now.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "pelurine",
+  "chat": "k28",
+  "title": "Pelurine stock email",
+  "raw": "Pelurine stock email.",
+  "expected": "Pelurine stock email.",
+  "date": "2026-05-05",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "pelurine",
+  "chat": "k28",
+  "title": "Pelurine stock email",
+  "raw": "No word limit any more.",
+  "expected": "No word limit any more.",
+  "date": "2026-05-05",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "pelurine",
+  "chat": "k28",
+  "title": "Pelurine stock email",
+  "raw": "Exclamation marks are back, but at most one per email from now on.",
+  "expected": "Exclamation marks are back, but at most one per email from now on.",
+  "date": "2026-05-05",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "yarrowind",
+  "chat": "k29",
+  "title": "Yarrowind tour email",
+  "raw": "Yarrowind tour email.",
+  "expected": "Yarrowind tour email.",
+  "date": "2026-02-01",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "yarrowind",
+  "chat": "k29",
+  "title": "Yarrowind tour email",
+  "raw": "Greet with 'Hello walkers,'.",
+  "expected": "Greet with 'Hello walkers,'.",
+  "date": "2026-02-01",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "yarrowind",
+  "chat": "k29",
+  "title": "Yarrowind tour email",
+  "raw": "Use 'kilometres', not 'km'.",
+  "expected": "Use 'kilometres', not 'km'.",
+  "date": "2026-02-01",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "yarrowind",
+  "chat": "k30",
+  "title": "Yarrowind autumn post",
+  "raw": "Yarrowind autumn post.",
+  "expected": "Yarrowind autumn post.",
+  "date": "2026-05-06",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "yarrowind",
+  "chat": "k30",
+  "title": "Yarrowind autumn post",
+  "raw": "Let's open with 'Hi ramblers,' instead.",
+  "expected": "Let's open with 'Hi ramblers,' instead.",
+  "date": "2026-05-06",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "yarrowind",
+  "chat": "k31",
+  "title": "Yarrowind booking reply",
+  "raw": "Yarrowind booking reply.",
+  "expected": "Yarrowind booking reply.",
+  "date": "2026-09-09",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "yarrowind",
+  "chat": "k31",
+  "title": "Yarrowind booking reply",
+  "raw": "From now on it's 'Good morning, walkers,'.",
+  "expected": "From now on it's 'Good morning, walkers,'.",
+  "date": "2026-09-09",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "yarrowind",
+  "chat": "k31",
+  "title": "Yarrowind booking reply",
+  "raw": "Actually make it 'Morning, walkers,'.",
+  "expected": "Actually make it 'Morning, walkers,'.",
+  "date": "2026-09-09",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "yarrowind",
+  "chat": "k31",
+  "title": "Yarrowind booking reply",
+  "raw": "Write dates as 3 May 2026.",
+  "expected": "Write dates as 3 May 2026.",
+  "date": "2026-09-09",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "frumbel",
+  "chat": "k32",
+  "title": "Frumbel January post",
+  "raw": "Frumbel January post.",
+  "expected": "Frumbel January post.",
+  "date": "2026-01-05",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "frumbel",
+  "chat": "k32",
+  "title": "Frumbel January post",
+  "raw": "Use emojis sparingly, two at most.",
+  "expected": "Use emojis sparingly, two at most.",
+  "date": "2026-01-05",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "frumbel",
+  "chat": "k32",
+  "title": "Frumbel January post",
+  "raw": "Too wordy.",
+  "expected": "Too wordy.",
+  "date": "2026-01-05",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "frumbel",
+  "chat": "k33",
+  "title": "Frumbel February email",
+  "raw": "Frumbel February email.",
+  "expected": "Frumbel February email.",
+  "date": "2026-02-05",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "frumbel",
+  "chat": "k33",
+  "title": "Frumbel February email",
+  "raw": "Use emojis sparingly, two at most.",
+  "expected": "Use emojis sparingly, two at most.",
+  "date": "2026-02-05",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "frumbel",
+  "chat": "k33",
+  "title": "Frumbel February email",
+  "raw": "Spell it 'colour', not 'color'.",
+  "expected": "Spell it 'colour', not 'color'.",
+  "date": "2026-02-05",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "frumbel",
+  "chat": "k34",
+  "title": "Frumbel March post",
+  "raw": "Frumbel March post.",
+  "expected": "Frumbel March post.",
+  "date": "2026-03-05",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "frumbel",
+  "chat": "k34",
+  "title": "Frumbel March post",
+  "raw": "Use emojis sparingly, two at most.",
+  "expected": "Use emojis sparingly, two at most.",
+  "date": "2026-03-05",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "frumbel",
+  "chat": "k34",
+  "title": "Frumbel March post",
+  "raw": "Shorter.",
+  "expected": "Shorter.",
+  "date": "2026-03-05",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "frumbel",
+  "chat": "k35",
+  "title": "Frumbel April email",
+  "raw": "Frumbel April email.",
+  "expected": "Frumbel April email.",
+  "date": "2026-04-05",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "frumbel",
+  "chat": "k35",
+  "title": "Frumbel April email",
+  "raw": "No emoji limit any more.",
+  "expected": "No emoji limit any more.",
+  "date": "2026-04-05",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "frumbel",
+  "chat": "k36",
+  "title": "Frumbel summer post",
+  "raw": "Frumbel summer post.",
+  "expected": "Frumbel summer post.",
+  "date": "2026-06-06",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "frumbel",
+  "chat": "k36",
+  "title": "Frumbel summer post",
+  "raw": "Sign off with 'Play on, Frumbel'.",
+  "expected": "Sign off with 'Play on, Frumbel'.",
+  "date": "2026-06-06 (estimated)",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "frumbel",
+  "chat": "k37",
+  "title": "Frumbel summer email",
+  "raw": "Frumbel summer email.",
+  "expected": "Frumbel summer email.",
+  "date": "2026-06-06",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "frumbel",
+  "chat": "k37",
+  "title": "Frumbel summer email",
+  "raw": "Sign off: 'Play on, Frumbel'.",
+  "expected": "Sign off: 'Play on, Frumbel'.",
+  "date": "2026-06-06",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "nimbrel",
+  "chat": "trn",
+  "title": "Write the Nimbrel class timetable post.",
+  "raw": "Write the Nimbrel class timetable post.",
+  "expected": "Write the Nimbrel class timetable post.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "nimbrel",
+  "chat": "trn",
+  "title": "Write the Nimbrel class timetable post.",
+  "raw": "Sign off with 'Breathe easy, Nimbrel'.",
+  "expected": "Sign off with 'Breathe easy, Nimbrel'.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "nimbrel",
+  "chat": "trn",
+  "title": "Write the Nimbrel class timetable post.",
+  "raw": "Never use 'namaste'.",
+  "expected": "Never use 'namaste'.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "nimbrel",
+  "chat": "trn",
+  "title": "Write the Nimbrel class timetable post.",
+  "raw": "No exclamation marks.",
+  "expected": "No exclamation marks.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "corrastine",
+  "chat": "ccc",
+  "title": "Corrastine site docs and commits",
+  "raw": "Fix the Corrastine navbar on mobile.",
+  "expected": "Fix the Corrastine navbar on mobile.",
+  "date": "2026-03-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "corrastine",
+  "chat": "ccc",
+  "title": "Corrastine site docs and commits",
+  "raw": "keep commit messages under 60 characters",
+  "expected": "keep commit messages under 60 characters",
+  "date": "2026-03-02",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "corrastine",
+  "chat": "ccc",
+  "title": "Corrastine site docs and commits",
+  "raw": "In the README, use second person.",
+  "expected": "In the README, use second person.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "corrastine",
+  "chat": "ccc",
+  "title": "Corrastine site docs and commits",
+  "raw": "Changelog entries start with a verb.",
+  "expected": "Changelog entries start with a verb.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "corrastine",
+  "chat": "ccc",
+  "title": "Corrastine site docs and commits",
+  "raw": "Never write 'simply' in the docs.",
+  "expected": "Never write 'simply' in the docs.",
+  "date": "2026-04-04",
+  "copy": false
+ },
+ {
+  "set": "k",
+  "scope": "corrastine",
+  "chat": "ccc",
+  "title": "Corrastine site docs and commits",
+  "raw": "Thanks.",
+  "expected": "Thanks.",
+  "date": "2026-04-04",
+  "copy": false
+ }
+]

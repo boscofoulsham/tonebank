@@ -1,0 +1,148 @@
+[
+ {
+  "uuid": "va1",
+  "name": "Varnholt bridle catalogue copy",
+  "created_at": "2026-01-14T09:00:00Z",
+  "updated_at": "2026-01-14T09:00:00Z",
+  "chat_messages": [
+   {
+    "uuid": "va1-m1",
+    "sender": "human",
+    "text": "Write the catalogue entry for the Varnholt show bridle. Keep the tone formal and precise.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Write the catalogue entry for the Varnholt show bridle. Keep the tone formal and precise."
+     }
+    ],
+    "created_at": "2026-01-14T09:00:05Z"
+   },
+   {
+    "uuid": "va1-m2",
+    "sender": "assistant",
+    "text": "Here is a draft entry.",
+    "created_at": "2026-01-14T09:01:00Z",
+    "content": [
+     {
+      "type": "text",
+      "text": "Here is a draft entry."
+     }
+    ]
+   },
+   {
+    "uuid": "va1-m3",
+    "sender": "human",
+    "text": "Never use contractions in Varnholt copy.\nSpell it 'colour', not 'color'.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Never use contractions in Varnholt copy.\nSpell it 'colour', not 'color'."
+     }
+    ],
+    "created_at": "2026-01-14T09:20:00Z"
+   },
+   {
+    "uuid": "va1-m4",
+    "sender": "assistant",
+    "text": "Understood.",
+    "created_at": "2026-01-14T09:21:00Z",
+    "content": [
+     {
+      "type": "text",
+      "text": "Understood."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "uuid": "va2",
+  "name": "Varnholt invoice reminder",
+  "created_at": "2026-02-10T16:00:00Z",
+  "updated_at": "2026-02-10T16:00:00Z",
+  "chat_messages": [
+   {
+    "uuid": "va2-m1",
+    "sender": "human",
+    "content": "Draft a reminder for the unpaid invoice of £1,240.00. Mention the 14-day terms.",
+    "created_at": "2026-02-10T16:00:10Z"
+   },
+   {
+    "uuid": "va2-m2",
+    "sender": "assistant",
+    "text": "Draft ready.",
+    "created_at": "2026-02-10T16:01:00Z",
+    "content": [
+     {
+      "type": "text",
+      "text": "Draft ready."
+     }
+    ]
+   },
+   {
+    "uuid": "va2-m3",
+    "sender": "Human",
+    "text": "Address it to Ysmaray Marrastin at orders.marrastin@example.com. Her direct line is (020) 7946 0322. Copy in PELLAVINE VASHBY CRANE. Sevranne Durkovel approved the wording. Mobile: +44 7700 900 732.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Address it to Ysmaray Marrastin at orders.marrastin@example.com. Her direct line is (020) 7946 0322. Copy in PELLAVINE VASHBY CRANE. Sevranne Durkovel approved the wording. Mobile: +44 7700 900 732."
+     }
+    ],
+    "created_at": "2026-02-10T16:30:00.000z"
+   },
+   {
+    "uuid": "va2-m4",
+    "sender": "assistant",
+    "text": "Revised.",
+    "created_at": "2026-02-10T16:31:00Z",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "Never use the word 'kindly'."
+     },
+     {
+      "type": "text",
+      "text": "Revised."
+     }
+    ]
+   },
+   {
+    "uuid": "va2-m5",
+    "text": "Too wordy.",
+    "content": [
+     {
+      "type": "text",
+      "text": ""
+     }
+    ],
+    "created_at": 1770742800.0,
+    "role": "user"
+   },
+   {
+    "uuid": "va2-m6",
+    "sender": "assistant",
+    "text": "Shorter now.",
+    "created_at": "2026-02-10T17:01:00Z",
+    "content": [
+     {
+      "type": "text",
+      "text": "Shorter now."
+     }
+    ]
+   },
+   {
+    "uuid": "va2-m7",
+    "sender": "human",
+    "text": "Order refs look like VH-0071234. Use 1,250 not 1250 in tables. Write 3.5 mm, with a space. Version 2.10.4 is the current site. Quote the 0800 number only if asked. Our 4 Example Workshops are open.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Order refs look like VH-0071234. Use 1,250 not 1250 in tables. Write 3.5 mm, with a space. Version 2.10.4 is the current site. Quote the 0800 number only if asked. Our 4 Example Workshops are open."
+     }
+    ],
+    "created_at": "2026-02-10T17:05:00Z"
+   }
+  ]
+ }
+]

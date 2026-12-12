@@ -1,0 +1,4 @@
+> **User:** Plimquist call notes: we agreed on 'small-batch', never 'artisan'.
+> **Assistant:** Noted.
+> **User:** Phone the buyer on 07700 900 731 tomorrow.
+> **Assistant:** Will do.

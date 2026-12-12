@@ -1,0 +1,3 @@
+{"type": "user", "uuid": "d1", "sessionId": "s", "timestamp": "2026-06-01T12:00:00Z", "message": {"role": "user", "content": "Write the commit message for the Drevaline template change."}}
+{"type": "assistant", "uuid": "d2", "sessionId": "s", "timestamp": "2026-06-01T12:00:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "Committed."}]}}
+{"type": "user", "uuid": "d3", "sessionId": "s", "timestamp": "2026-06-01T12:01:00Z", "message": {"role": "user", "content": "Commit messages in the imperative."}}

@@ -1,0 +1,5 @@
+{"type": "user", "uuid": "p1", "sessionId": "sess-p1", "cwd": "/home/dev/plimquist-shop", "timestamp": "2026-08-01T10:00:00Z", "message": {"role": "user", "content": "Write product copy for the Plimquist oat bar."}}
+{"type": "assistant", "uuid": "p2", "sessionId": "sess-p1", "cwd": "/home/dev/plimquist-shop", "timestamp": "2026-08-01T10:01:00Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "Copy written."}]}}
+{"type": "user", "uuid": "p3", "sessionId": "sess-p1", "cwd": "/home/dev/plimquist-shop", "timestamp": "2026-08-01T10:02:00Z", "message": {"role": "user", "content": "Lowercase product names, always."}}
+{"type": "user", "uuid": "p4", "sessionId": "sess-p1", "cwd": "/home/dev/plimquist-shop", "timestamp": "2026-08-03T10:00:00Z", "message": {"role": "user", "content": "And use 'lather', not 'foam'."}}
+{"type": "user", "uuid": "p5", "sessionId": "sess-p1", "cwd": "/home/dev/plimquist-shop", "timestamp": "2026-08-03T10:05:00Z", "message": {"role": "user", "content": [{"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": "iVBORw0KGgo="}}, {"type": "text", "text": "Match this label's tone."}]}}

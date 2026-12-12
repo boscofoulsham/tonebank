@@ -1,0 +1,6 @@
+{"type": "summary", "summary": "Varnholt site copy fixes", "leafUuid": "x"}
+{"type": "user", "uuid": "cu1", "sessionId": "sess-v1", "cwd": "/home/dev/varnholt-site", "message": {"role": "user", "content": "Update the Varnholt about page.\nUse British spelling throughout."}, "timestamp": "2026-07-01T23:58:00Z"}
+{"type": "assistant", "uuid": "ca1", "sessionId": "sess-v1", "cwd": "/home/dev/varnholt-site", "message": {"role": "assistant", "content": [{"type": "text", "text": "Updated."}]}, "timestamp": "2026-07-01T23:58:30Z"}
+{"type": "user", "uuid": "cu2", "sessionId": "sess-v1", "cwd": "/home/dev/varnholt-site", "message": {"role": "user", "content": [{"type": "text", "text": "<system-reminder>Never use the word bespoke.</system-reminder>\nNo exclamation marks on the site."}]}, "timestamp": "2026-07-02T00:00:10Z"}
+{"type": "user", "uuid": "cu14", "sessionId": "sess-v1", "cwd": "/home/dev/varnholt-site", "message": {"role": "user", "content": "Keep it formal, but drop 'heretofore'."}, "timestamp": "2026-07-03T09:00:00Z"}
+{"type": "user", "uuid": "cu15", "sessionId": "sess-v1", "cwd": "/home/dev/varnholt-site", "message": {"role": "user", "content": "<bash-input>ls</bash-input>"}, "timestamp": "2026-07-03T09:01:00Z"}

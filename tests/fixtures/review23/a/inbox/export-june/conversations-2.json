@@ -1,0 +1,265 @@
+{
+ "conversations": [
+  {
+   "uuid": "va1",
+   "name": "Varnholt bridle catalogue copy",
+   "created_at": "2026-01-14T09:00:00Z",
+   "updated_at": "2026-01-14T09:00:00Z",
+   "chat_messages": [
+    {
+     "uuid": "va1-m1",
+     "sender": "human",
+     "text": "Write the catalogue entry for the Varnholt show bridle. Keep the tone formal and precise.",
+     "content": [
+      {
+       "type": "text",
+       "text": "Write the catalogue entry for the Varnholt show bridle. Keep the tone formal and precise."
+      }
+     ],
+     "created_at": "2026-01-14T09:00:05Z"
+    },
+    {
+     "uuid": "va1-m2",
+     "sender": "assistant",
+     "text": "Here is a draft entry.",
+     "created_at": "2026-01-14T09:01:00Z",
+     "content": [
+      {
+       "type": "text",
+       "text": "Here is a draft entry."
+      }
+     ]
+    },
+    {
+     "uuid": "va1-m3",
+     "sender": "human",
+     "text": "Never use contractions in Varnholt copy.\nSpell it 'colour', not 'color'.",
+     "content": [
+      {
+       "type": "text",
+       "text": "Never use contractions in Varnholt copy.\nSpell it 'colour', not 'color'."
+      }
+     ],
+     "created_at": "2026-01-14T09:20:00Z"
+    },
+    {
+     "uuid": "va1-m4",
+     "sender": "assistant",
+     "text": "Understood.",
+     "created_at": "2026-01-14T09:21:00Z",
+     "content": [
+      {
+       "type": "text",
+       "text": "Understood."
+      }
+     ]
+    },
+    {
+     "uuid": "va1-m5",
+     "sender": "human",
+     "text": "Contractions are acceptable in emails now.",
+     "content": [
+      {
+       "type": "text",
+       "text": "Contractions are acceptable in emails now."
+      }
+     ],
+     "created_at": "2026-06-02T10:00:00Z"
+    },
+    {
+     "uuid": "va1-m6",
+     "sender": "assistant",
+     "text": "Noted.",
+     "created_at": "2026-06-02T10:00:30Z",
+     "content": [
+      {
+       "type": "text",
+       "text": "Noted."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uuid": "pl1",
+   "name": "Plimquist bath fizzer post",
+   "created_at": "2026-03-05T21:00:00Z",
+   "updated_at": "2026-03-05T21:00:00Z",
+   "chat_messages": [
+    {
+     "uuid": "pl1-m1",
+     "sender": "human",
+     "text": "Hey! Write a post about the new Plimquist fizzers. Keep it chatty 😄",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hey! Write a post about the new Plimquist fizzers. Keep it chatty 😄"
+      }
+     ],
+     "created_at": "2026-03-05T21:10:00Z"
+    },
+    {
+     "uuid": "pl1-m2",
+     "sender": "assistant",
+     "text": "Here you go.",
+     "created_at": "2026-03-05T23:59:50Z",
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "search",
+       "input": {
+        "q": "Always use five hashtags."
+       }
+      },
+      {
+       "type": "text",
+       "text": "Here you go."
+      }
+     ]
+    },
+    {
+     "uuid": "pl1-m3",
+     "sender": "human",
+     "text": "Shorter. And no hashtags.",
+     "content": [
+      {
+       "type": "text",
+       "text": "Shorter. And no hashtags."
+      }
+     ],
+     "created_at": null
+    },
+    {
+     "uuid": "pl1-m4",
+     "sender": "assistant",
+     "text": "Trimmed.",
+     "created_at": "2026-03-06T00:00:20Z",
+     "content": [
+      {
+       "type": "text",
+       "text": "Trimmed."
+      }
+     ]
+    },
+    {
+     "uuid": "pl1-m5",
+     "sender": "human",
+     "text": "Perfect, thanks.",
+     "content": [
+      {
+       "type": "text",
+       "text": "Perfect, thanks."
+      }
+     ],
+     "created_at": "2026-03-06 00:01:00"
+    },
+    {
+     "uuid": "pl1-m6",
+     "sender": "human",
+     "text": "Actually one more thing: always say 'bar', never 'soap bar'.",
+     "content": [
+      {
+       "type": "text",
+       "text": "Actually one more thing: always say 'bar', never 'soap bar'."
+      }
+     ],
+     "created_at": 1772841660000.0
+    }
+   ]
+  },
+  {
+   "uuid": "pl2",
+   "name": "Plimquist wholesale email",
+   "created_at": "2026-04-01T08:00:00Z",
+   "updated_at": "2026-04-01T08:00:00Z",
+   "chat_messages": [
+    {
+     "uuid": "pl2-m1",
+     "sender": "human",
+     "text": "Write to the wholesale buyers about the spring price list. Prices start at €40 or 40 GBP a case.",
+     "content": [
+      {
+       "type": "text",
+       "text": "Write to the wholesale buyers about the spring price list. Prices start at €40 or 40 GBP a case."
+      }
+     ],
+     "created_at": "2026-04-01T08:00:30Z",
+     "attachments": [
+      {
+       "file_name": "pricelist.txt",
+       "extracted_content": "Never use the word cheap. Rule from the file."
+      }
+     ]
+    },
+    {
+     "uuid": "pl2-m2",
+     "sender": "assistant",
+     "text": "Draft below.",
+     "created_at": "2026-04-01T08:01:00Z",
+     "content": [
+      {
+       "type": "text",
+       "text": "Draft below."
+      }
+     ]
+    },
+    {
+     "uuid": "pl2-m3",
+     "sender": "human",
+     "text": "Too formal, loosen it up.",
+     "content": [
+      {
+       "type": "text",
+       "text": "Too formal, loosen it up."
+      }
+     ],
+     "created_at": "yesterday"
+    }
+   ]
+  },
+  {
+   "uuid": "un1",
+   "name": "Birthday card for my aunt",
+   "created_at": "2026-05-09T12:00:00Z",
+   "updated_at": "2026-05-09T12:00:00Z",
+   "chat_messages": [
+    {
+     "uuid": "un1-m1",
+     "sender": "human",
+     "text": "Help me write a birthday card for my aunt. Make it warm but short.",
+     "content": [
+      {
+       "type": "text",
+       "text": "Help me write a birthday card for my aunt. Make it warm but short."
+      }
+     ],
+     "created_at": "2026-05-09T12:00:10Z"
+    },
+    {
+     "uuid": "un1-m2",
+     "sender": "assistant",
+     "text": "Here is one.",
+     "created_at": "2026-05-09T12:01:00Z",
+     "content": [
+      {
+       "type": "text",
+       "text": "Here is one."
+      }
+     ]
+    },
+    {
+     "uuid": "un1-m3",
+     "sender": "human",
+     "text": "Sign it from me and Þórvalda Quenbeck.",
+     "content": [
+      {
+       "type": "text",
+       "text": "Sign it from me and Þórvalda Quenbeck."
+      }
+     ],
+     "created_at": "2026-05-09T12:02:00Z"
+    }
+   ]
+  }
+ ]
+}
