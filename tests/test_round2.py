@@ -54,7 +54,8 @@ def test_n1_ci_no_longer_names_a_skill_the_demo_does_not_make():
 
 
 @pytest.mark.parametrize(
-    "text", ["see spokeandchain.ie/book", "crumbandco.de", "bikes.dev", "shop.fr/x", "x.eu", "mybakery.ai", "a.com.au"]
+    "text",
+    ["see spokeandchain.ie/book", "crumbandco.de", "bikes.dev", "shop.fr/x", "x.eu", "mybakery.shop", "a.com.au"],
 )
 def test_n5_bare_domains_on_more_tlds_are_redacted(text):
     from tonebank.redact import redact

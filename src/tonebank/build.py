@@ -9,7 +9,6 @@ from __future__ import annotations
 import contextlib
 import io
 import json
-import re
 import zipfile
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -76,6 +75,7 @@ class BuildReport:
     skills: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     unplaced: list[str] = field(default_factory=list)  # ticked lines of candidates.md that no skill could take
+    contents: dict[str, str] = field(default_factory=dict)  # the text of each text file that would be written
     dry_run: bool = False
 
     @property
@@ -96,34 +96,42 @@ def _sentence(text: str) -> str:
     return t if t[-1] in ".!?\"'\u201d\u2019)" else t + "."
 
 
-def _key(text: str) -> str:
-    """Two rules are the same rule when they differ only in case, punctuation and spacing."""
-    return " ".join(re.sub(r"[^\w\s]", " ", text.casefold()).split())
+def _same(text: str) -> str:
+    """What two ticked lines must share to be one rule: the same text as it is built, white space and a capital first
+    letter and a closing full stop aside. "Use - not -." and "Use & not +." are different rules."""
+    return _sentence(text)
 
 
 def collect_rules(items: list[Item], notes: list[str] | None = None) -> dict[tuple[str, str], list[Rule]]:
-    """Ticked items per (scope, writing), in the order of the file. The same rule ticked more than once is one rule."""
+    """Ticked items per (scope, writing), in the order of the file. A ticked line is never dropped, except one whose
+    text is exactly the same as another ticked line's (then it is built once, and `notes` says how many)."""
     out: dict[tuple[str, str], list[Rule]] = {}
     seen: dict[tuple[str, str], dict[str, Rule]] = {}
+    dropped: list[str] = []
     for it in items:
         if not (it.checked and it.text.strip()):
             continue
         key = (it.scope, it.writing)
-        k = _key(it.text)
-        if not k:
-            continue
+        k = _same(it.text)
         if k in seen.setdefault(key, {}):
             seen[key][k].times += it.times
+            dropped.append(k)
             continue
-        rule = Rule(_sentence(it.text), it.times)
+        rule = Rule(k, it.times)
         seen[key][k] = rule
         out.setdefault(key, []).append(rule)
     # an identical rule ticked for general writing and for one kind of writing is built once, in the widest section
     for (scope, task), rules in out.items():
         if task == "general":
             continue
-        wide = {_key(r.text) for r in out.get((scope, "general"), [])}
-        rules[:] = [r for r in rules if _key(r.text) not in wide]
+        wide = {r.text for r in out.get((scope, "general"), [])}
+        dropped += [r.text for r in rules if r.text in wide]
+        rules[:] = [r for r in rules if r.text not in wide]
+    if dropped and notes is not None:
+        notes.append(
+            f"{len(dropped)} ticked line(s) had exactly the same text as another ticked line and are built once "
+            f"(for example: {dropped[0]})"
+        )
     return {k: v for k, v in out.items() if v}
 
 
@@ -414,7 +422,7 @@ def build(
         cl_path = out_dir / CHANGELOG
         entry = f"## Build {int(state['build']) + 1} - {today}\n\n" + "\n".join(changes) + "\n"
         if notes:
-            entry += "\nTicked rules left out:\n\n" + "\n".join(f"- {n}" for n in notes) + "\n"
+            entry += "\nNotes on ticked rules:\n\n" + "\n".join(f"- {n}" for n in notes) + "\n"
         prev = ""
         if cl_path.is_file():
             try:
@@ -435,6 +443,8 @@ def build(
             report.unchanged.append(str(path))
             continue
         report.written.append(str(path))
+        if isinstance(content, str):
+            report.contents[str(path)] = content
         if not dry_run:
             atomic_write(path, content)
             if path.name == "SKILL.md":

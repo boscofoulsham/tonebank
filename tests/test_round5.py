@@ -123,11 +123,9 @@ def test_v6_harvest_without_scopes_suggests_them(tmp_path):
 
     r = run("harvest", str(src))
     assert r.returncode == 0, r.stderr
-    assert "Found 1 likely business in 12 chats: Fernhollow (6 chats)." in r.stdout or (
-        "Found one business in 12 chats (Fernhollow)" in r.stdout and "scopes are not needed" in r.stdout
-    )
+    assert "Found 1 likely business in 12 chats: Fernhollow (6 chats)." in r.stdout
     r = run("scopes", str(src), "--write")
     assert r.returncode == 0, r.stderr
-    # One business needs no scopes: the command says so and writes nothing.
-    assert "scopes are not needed" in r.stdout
-    assert not (tmp_path / "tonebank.toml").exists()
+    # one business among the chats is listed and, with --write, written: the person checks it, not the tool
+    assert "not needed" not in r.stdout and "Fernhollow" in r.stdout
+    assert "[scopes.fernhollow]" in (tmp_path / "tonebank.toml").read_text(encoding="utf-8")

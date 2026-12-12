@@ -179,9 +179,11 @@ def _scan(
                     lower[tok] += 1
             for line in text.split("\n"):
                 for m in _name_runs(line):
-                    words = m.group(0).split()
+                    words = [w.rstrip("'\u2019-") or w for w in m.group(0).split()]
                     while words and (words[0].lower() in COMMON_CAPS or words[0].lower() in _LEAD_WORDS):
                         words = words[1:]
+                    while len(words) > 1 and words[-1].lower() in COMMON_CAPS:
+                        words.pop()  # "Frumbel January", "Oxtavel Christmas": the name is the first word
                     if not words:
                         continue
                     name = " ".join(words)
@@ -275,6 +277,25 @@ def _coverage(texts: list[str], form: str) -> set[int]:
     return {i for i, t in enumerate(texts) if low in t and pat.search(t)}
 
 
+def _typed(texts: list[str], name: str) -> set[int]:
+    """Chats whose text has `name` written with its capital letters, and not as the end of a longer name ("Lanternmoth
+    Letter" is not the name "Letter")."""
+    pat = re.compile(r"(?<!\w)" + re.escape(name) + r"(?!\w)")
+    out: set[int] = set()
+    for i, t in enumerate(texts):
+        for m in pat.finditer(t):
+            before = t[: m.start()].split()[-1:]
+            if not (before and before[0][:1].isupper() and before[0][-1:].isalpha()):
+                out.add(i)
+                break
+    return out
+
+
+def _mostly_lower(word: str, lower: Counter[str], cap_mid: Counter[str]) -> bool:
+    lw = word.lower()
+    return lower[lw] >= 3 and lower[lw] >= 2 * cap_mid[lw]
+
+
 def _has(text: str, folded_name: str) -> bool:
     return re.search(r"(?<!\w)" + re.escape(folded_name) + r"(?!\w)", text) is not None
 
@@ -289,8 +310,9 @@ def _owned_by(product: str, company: str, texts: list[str]) -> bool:
 def suggest_scopes(
     convs: list[Conversation], cfg: Config | None = None, info: dict[str, str] | None = None
 ) -> list[ScopeSuggestion]:
-    """Names that recur in several chats, grouped when they turn up in the same chats. A distinctive name that is in
-    most chats is the user's one business, not a scope: nothing is suggested for it, and `info["single"]` says so."""
+    """Names that recur in several chats, grouped when they turn up in the same chats. Every name found is listed, a
+    business named in most chats too (`info["single"]` names it). The list is a suggestion: it can miss a business and
+    can hold a name that is not one."""
     convs = longest_copies(convs)  # snapshots of one chat are one chat
     n = len(convs)
     if n < 4:
@@ -298,6 +320,9 @@ def suggest_scopes(
     stats, lower, cap_mid = _scan(convs)
     stats, aliases = _merge_accents(stats)
     texts = [fold(c.title + "\n" + "\n".join(t.text for t in c.turns)) for c in convs]
+    # a name that heads chat titles only is a business when you typed it in those chats too ("Quendril listing for the
+    # flat."), not when it is a word of a generated title ("Launch plan 3")
+    bodies = ["\n".join(t.text for t in c.turns if t.role == "human") for c in convs]
     title_floor = 2
 
     title_caps: dict[str, int] = {}  # chat titles that start with the word in capitals ("Acme Studio welcome email")
@@ -317,7 +342,6 @@ def suggest_scopes(
         words = name.split()
         if (
             _is_listed(words)
-            or st.lead * 2 >= max(st.body, 1)
             or _CONTRACTION.search(name)
             or (len(words) == 1 and common_word(words[0]) and is_dictionary_word(words[0]))
         ):
@@ -328,17 +352,20 @@ def suggest_scopes(
             continue  # "Use British", "Keep it short": the start of a rule, not a business
         if st.org == 0 and all(is_dictionary_word(w) for w in words) and len(st.chats) < 3:
             continue  # an ordinary word in a couple of chats is a word
+        strong = st.titles >= 1 and st.body >= 1  # in a chat's title and in the middle of a sentence of it
         if (
             len(words) == 1
             and st.body == 0
+            and (st.titles < 2 or len(_typed(bodies, name) & st.chats) < 2 or _mostly_lower(words[0], lower, cap_mid))
             or st.org == 0
             and st.titles < 2
             and len(words) == 1
             and len(st.body_chats or ()) < floor
+            and not strong
         ):
-            continue  # only ever seen in titles or rarely: could be any capitalised word
+            continue  # seen once or twice in titles only, or rarely: could be any capitalised word
         looks_like_person = st.org == 0 and (
-            st.person * 4 >= st.total or (len(words) == 1 and words[0].lower() in FIRST_NAMES)
+            (st.person * 4 >= st.total and st.titles < 2) or (len(words) == 1 and words[0].lower() in FIRST_NAMES)
         )
         if looks_like_person:
             continue  # a person
@@ -377,7 +404,7 @@ def suggest_scopes(
             if info is not None:
                 info.setdefault("single", head0 if len(words) > 1 else name)
             continue
-        if len(cover) < (title_floor if st.titles >= 2 else floor) or len(cover) > n * MAX_SHARE:
+        if len(cover) < (1 if strong else title_floor if st.titles >= 2 else floor) or len(cover) > n * MAX_SHARE:
             continue
         kept[name] = cover
 
@@ -517,15 +544,15 @@ def suggest_scopes(
         covers.append(hit)
         out.append(ScopeSuggestion(name, kws, max(len(hit), 1), proper))
     found = _simulated(out, covers, n, dominant_cover, info, convs)
-    if found:  # a business named in most chats is still a business: it never goes missing from the suggestions
-        have = {fold(k) for sg in found for k in sg.keywords}
-        used = taken | {sg.name for sg in found}
-        for dom, cover in dominant_cover.items():
-            if fold(dom) in have or dom.lower() in known or slug(dom) in used:
-                continue
-            found.append(ScopeSuggestion(slug(dom), [dom], len(cover)))
-            used.add(slug(dom))
-        found.sort(key=lambda sg: (-sg.conversations, sg.name))
+    # a business named in most chats is still a business: it is always listed, alone or beside others
+    have = {fold(k) for sg in found for k in sg.keywords}
+    used = taken | {sg.name for sg in found}
+    for dom, cover in dominant_cover.items():
+        if fold(dom) in have or dom.lower() in known or slug(dom) in used:
+            continue
+        found.append(ScopeSuggestion(slug(dom), [dom], len(cover)))
+        used.add(slug(dom))
+    found.sort(key=lambda sg: (-sg.conversations, sg.name))
     return found
 
 
@@ -586,8 +613,14 @@ def _shortest(names: list[str]) -> list[str]:
 
 
 def describe(found: list[ScopeSuggestion], total: int) -> str:
-    names = ", ".join(f"{s.keywords[0]} ({s.conversations} chats)" for s in found)
+    names = ", ".join(f"{s.keywords[0]} ({s.conversations} chat{'s' if s.conversations != 1 else ''})" for s in found)
     return f"Found {len(found)} likely business{'es' if len(found) != 1 else ''} in {total} chats: {names}."
+
+
+SUGGESTION_NOTE = (
+    "This list is a suggestion made from capitalised names: it can miss a business (one named in only a chat or two, "
+    "or only in titles) and it can include a name that is not one. Check it with the person it is for before using it."
+)
 
 
 def toml_block(found: list[ScopeSuggestion]) -> str:

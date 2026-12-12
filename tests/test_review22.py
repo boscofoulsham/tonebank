@@ -117,12 +117,12 @@ def test_a_file_that_cannot_be_read_is_named_in_a_warning(tmp_path, capsys):
     z = tmp_path / "z.zip"
     with zipfile.ZipFile(z, "w") as zf:
         zf.writestr("conversations.json", json.dumps([claude_ai_chat("c2", MARCH)]))
-        zf.writestr("notes/brief.md", "User: Never read.\n")
+        zf.writestr("notes/pic.png", "not text")
     assert run(tmp_path, d, z)[0] == 0
     cap = capsys.readouterr()
     err = cap.err
     assert "2 warnings about files or lines that were not read" in cap.out
-    assert "empty.md" in err and "not read" in err and "inside the zip were not read" in err
+    assert "empty.md" in err and "not read" in err and "inside the zip were not read" in err and "pic.png" in err
 
 
 # ---------------------------------------------------------------- H2: titles are redacted before they are cut

@@ -409,7 +409,7 @@
   },
   {
     "uuid": "00000000-0000-4000-8000-000000000005",
-    "name": "Sourdough launch Snapboard post",
+    "name": "Sourdough launch social post",
     "summary": "",
     "created_at": "2026-05-12T09:10:00.000000Z",
     "updated_at": "2026-05-12T09:10:00.000000Z",
@@ -424,11 +424,11 @@
         "updated_at": "2026-05-12T09:10:00.000000Z",
         "attachments": [],
         "files": [],
-        "text": "Write an Snapboard post announcing our new seeded sourdough at Crumb & Co.",
+        "text": "Write a social post announcing our new seeded sourdough at Crumb & Co.",
         "content": [
           {
             "type": "text",
-            "text": "Write an Snapboard post announcing our new seeded sourdough at Crumb & Co."
+            "text": "Write a social post announcing our new seeded sourdough at Crumb & Co."
           }
         ]
       },
@@ -571,11 +571,11 @@
         "updated_at": "2026-06-02T09:10:00.000000Z",
         "attachments": [],
         "files": [],
-        "text": "Now write one for Chatterwall with the opening hours.",
+        "text": "Now write one for the newsletter with the opening hours.",
         "content": [
           {
             "type": "text",
-            "text": "Now write one for Chatterwall with the opening hours."
+            "text": "Now write one for the newsletter with the opening hours."
           }
         ]
       },

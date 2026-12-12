@@ -9,7 +9,8 @@ Format sources (checked 3 Dec 2026):
   https://docs.rs/pond-db/0.3.2/src/pond/adapter/claude_ai_export.rs.html
   It is unofficial and may change, so the parser is tolerant and skips what it does not understand.
   The help article says large exports may be split across several ZIP files, so several sources
-  can be given and conversations are de-duplicated by uuid.
+  can be given. A chat that appears in more than one file (it has the same uuid) is listed once: every copy is read and
+  a message with the same id is one occurrence.
 - Claude Code session JSONL (~/.claude/projects/<project>/<session>.jsonl): Anthropic does not publish
   a schema for it. Field names (type, message.role, message.content, isMeta, isSidechain,
   isCompactSummary, timestamp, sessionId) follow community write-ups, e.g.
@@ -19,6 +20,9 @@ Format sources (checked 3 Dec 2026):
 
 from __future__ import annotations
 
+import codecs
+import hashlib
+import io
 import json
 import os
 import re
@@ -32,10 +36,22 @@ from .models import Conversation, Turn
 
 MAX_TITLE = 200
 MAX_JSON_BYTES = 1024**3  # refuse a single conversations file bigger than 1 GiB
-_CONV_NAME = re.compile(r"^conversations(?:-\d+)?\.json$", re.I)
+# conversations.json, conversations (1).json, conversations-june.json
+_CONV_NAME = re.compile(r"^conversations.*\.json$", re.I)
+_TEXT_EXT = (".md", ".txt", ".markdown")
+MAX_ZIP_DEPTH = 3  # zips inside zips are opened this many levels down
+MAX_NAMES = 4  # file names listed in one warning
 
 _HUMAN = {"human", "user"}
 _ASSISTANT = {"assistant", "claude"}
+
+
+def colon_offset(s: str) -> str:
+    """ "2026-04-01T02:00:00+0530" and "...+05" (no colon) are ISO 8601 too, but Python 3.10 only reads "+05:30"."""
+    if ":" in s:
+        s = re.sub(r"(?<=\d)([+-]\d{2})(\d{2})$", r"\1:\2", s)
+        s = re.sub(r"(?<=\d)([+-]\d{2})$", r"\1:00", s)
+    return s
 
 
 def parse_ts(value: Any) -> datetime | None:
@@ -52,6 +68,7 @@ def parse_ts(value: Any) -> datetime | None:
     if s.endswith(("Z", "z")):
         s = s[:-1] + "+00:00"
     s = re.sub(r"\.(\d+)", lambda m: "." + (m.group(1) + "000000")[:6], s, count=1)
+    s = colon_offset(s)
     try:
         dt = datetime.fromisoformat(s)
     except ValueError:
@@ -160,74 +177,201 @@ def parse_claude_ai_data(data: Any, origin: str = "") -> tuple[list[Conversation
         turns = _clean_turns(turns)
         if not turns:
             continue
-        cid = c.get("uuid") if isinstance(c.get("uuid"), str) and c.get("uuid") else f"{origin}#{i}"
+        created = parse_ts(c.get("created_at")) or turns[0].ts
+        title_full, title_limit = _title_parts(c.get("name"), turns, f"conversation {i + 1}")
+        if isinstance(c.get("uuid"), str) and c.get("uuid"):
+            cid = c["uuid"]
+        elif created is not None:
+            # no uuid: the same chat in two files is told by its title, start time and first message
+            key = f"{title_full}|{created.isoformat()}|{turns[0].role}|{turns[0].text}"
+            cid = "chat-" + hashlib.sha1(key.encode()).hexdigest()[:16]
+        else:
+            cid = f"{origin}#{i}"
         convs.append(
             Conversation(
                 id=cid,
                 title=_title(c.get("name"), turns, f"conversation {i + 1}"),
-                created=parse_ts(c.get("created_at")) or turns[0].ts,
+                created=created,
                 turns=turns,
                 source="claude.ai",
                 origin=origin,
-                title_full=_title_parts(c.get("name"), turns, f"conversation {i + 1}")[0],
-                title_limit=_title_parts(c.get("name"), turns, f"conversation {i + 1}")[1],
+                title_full=title_full,
+                title_limit=title_limit,
             )
         )
     return convs, warnings
 
 
-def _loads(raw: bytes, origin: str) -> Any:
+def decode_text(raw: bytes, origin: str) -> tuple[str, list[str]]:
+    """Text from bytes, never losing a character silently: UTF-8 (a byte-order mark is dropped), UTF-16 with a mark,
+    else Windows-1252, else Latin-1. Returns the text and a warning when it was not UTF-8."""
+    if raw.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        try:
+            return raw.decode("utf-16"), []
+        except UnicodeDecodeError:
+            pass
     try:
-        return json.loads(raw.decode("utf-8-sig"))
-    except (UnicodeDecodeError, json.JSONDecodeError) as e:
+        return raw.decode("utf-8-sig"), []
+    except UnicodeDecodeError:
+        pass
+    try:
+        return raw.decode("cp1252"), [f"{origin}: not UTF-8 text; read as Windows-1252, check the accents and quotes"]
+    except UnicodeDecodeError:
+        return raw.decode("latin-1"), [f"{origin}: not UTF-8 text; read as Latin-1, check the accents and quotes"]
+
+
+def _loads(raw: bytes, origin: str) -> tuple[Any, list[str]]:
+    text, warnings = decode_text(raw, origin)
+    try:
+        return json.loads(text), warnings
+    except json.JSONDecodeError as e:
         raise UserError(f"{origin}: not valid JSON ({e})") from e
 
 
-def load_claude_ai(path: Path) -> tuple[list[Conversation], list[str]]:
-    """Load a claude.ai export from a .zip, an extracted folder, or a conversations.json file."""
-    raws: list[tuple[str, bytes]] = []
-    if path.is_file() and path.suffix.lower() == ".zip" and not zipfile.is_zipfile(path):
+def _hidden(name: str) -> bool:
+    return (name.startswith(".") and name not in (".", "..")) or name == "__MACOSX"
+
+
+def _walk(path: Path) -> list[Path]:
+    """Every file below `path`, in path order. Hidden files and folders (a name that starts with a dot) and __MACOSX are
+    left out without a word: they are system files."""
+    out: list[Path] = []
+    for dp, dirs, files in os.walk(path):
+        dirs[:] = sorted(d for d in dirs if not _hidden(d))
+        out += [Path(dp) / f for f in sorted(files) if not _hidden(f)]
+    return out
+
+
+def _subagent(f: Path) -> bool:
+    return "subagents" in f.parts  # logs of agents Claude Code started: their prompts were written by an agent, not you
+
+
+def _names(names: list[str]) -> str:
+    shown = ", ".join(names[:MAX_NAMES])
+    return shown + (f" and {len(names) - MAX_NAMES} more" if len(names) > MAX_NAMES else "")
+
+
+def _read_session(raw: bytes, origin: str) -> tuple[Conversation | None, list[str]]:
+    text, warnings = decode_text(raw, origin)
+    conv, bad = parse_claude_code_lines(text.splitlines(), origin)
+    if bad:
+        warnings.append(f"{origin}: skipped {bad} malformed line(s)")
+    return conv, warnings
+
+
+def _read_transcript(raw: bytes, origin: str) -> tuple[Conversation | None, list[str]]:
+    text, warnings = decode_text(raw, origin)
+    return parse_transcript_text(text, origin), warnings
+
+
+def _read_zip(
+    zf: zipfile.ZipFile, origin: str, depth: int, convs: list[Conversation], warnings: list[str], unread: list[str]
+) -> int:
+    """Everything in a zip that is in a format tonebank reads: conversations*.json, Claude Code sessions (.jsonl),
+    transcripts (.md, .txt, .markdown) and zips inside it (down to MAX_ZIP_DEPTH). Read in memory, never extracted.
+    Returns how many conversations*.json files it found."""
+    found = 0
+    for info in sorted(zf.infolist(), key=lambda i: i.filename):
+        parts = info.filename.replace("\\", "/").split("/")
+        if info.is_dir() or any(_hidden(p) for p in parts):
+            continue
+        base, low, name = parts[-1], parts[-1].lower(), f"{origin}:{info.filename}"
+        if _CONV_NAME.match(base):
+            if info.file_size > MAX_JSON_BYTES:
+                raise UserError(f"{name}: larger than 1 GiB, refusing to load")
+            found += 1
+            data, w = _loads(zf.read(info), name)
+            warnings += w
+            cs, w = parse_claude_ai_data(data, name)
+            convs += cs
+            warnings += w
+        elif low.endswith(".zip") and depth < MAX_ZIP_DEPTH and info.file_size <= MAX_JSON_BYTES:
+            try:
+                inner = zipfile.ZipFile(io.BytesIO(zf.read(info)))
+            except zipfile.BadZipFile:
+                unread.append(info.filename)
+                continue
+            with inner:
+                found += _read_zip(inner, name, depth + 1, convs, warnings, unread)
+        elif low.endswith(".jsonl") or low.endswith(_TEXT_EXT):
+            reader = _read_session if low.endswith(".jsonl") else _read_transcript
+            conv, w = reader(zf.read(info), name)
+            warnings += w
+            if conv:
+                convs.append(conv)
+            else:
+                unread.append(info.filename)
+        else:
+            unread.append(info.filename)
+    return found
+
+
+PROJECTS_NOTE = "project instructions (`prompt_template` in projects.json) are not read"
+
+
+def _zip_warnings(origin: str, unread: list[str]) -> list[str]:
+    out = []
+    if any(n.lower().rsplit("/", 1)[-1] == "projects.json" for n in unread):
+        out.append(f"{origin}: {PROJECTS_NOTE}")
+        unread = [n for n in unread if n.lower().rsplit("/", 1)[-1] != "projects.json"]
+    if unread:
+        out.append(f"{origin}: {len(unread)} file(s) inside the zip were not read ({_names(unread)})")
+    return out
+
+
+def load_zip(path: Path) -> tuple[list[Conversation], list[str]]:
+    """Read one zip: claude.ai export, and whatever else in it is in a format tonebank reads."""
+    if not zipfile.is_zipfile(path):
         raise UserError(f"{path}: not a valid zip file (is the download complete?)")
-    if path.is_dir():
-        files = sorted(p for p in path.rglob("*.json") if _CONV_NAME.match(p.name))
-        for p in files:
-            if p.stat().st_size > MAX_JSON_BYTES:
-                raise UserError(f"{p}: larger than 1 GiB, refusing to load")
-            raws.append((str(p), p.read_bytes()))
-    elif zipfile.is_zipfile(path):
-        with zipfile.ZipFile(path) as zf:
-            for info in sorted(zf.infolist(), key=lambda i: i.filename):
-                if info.is_dir() or not _CONV_NAME.match(os.path.basename(info.filename)):
-                    continue
-                if info.file_size > MAX_JSON_BYTES:
-                    raise UserError(f"{path}:{info.filename}: larger than 1 GiB, refusing to load")
-                raws.append((f"{path}:{info.filename}", zf.read(info)))  # read in memory, never extracted
-    elif path.is_file():
-        if path.stat().st_size > MAX_JSON_BYTES:
-            raise UserError(f"{path}: larger than 1 GiB, refusing to load")
-        raws.append((str(path), path.read_bytes()))
-    if not raws:
-        raise UserError(f"{path}: no conversations.json found (expected a claude.ai export zip or folder)")
     convs: list[Conversation] = []
     warnings: list[str] = []
-    for origin, raw in raws:
-        # every copy of a chat is passed on: `harvest` merges copies by message id, so a later snapshot of a chat adds
-        # its new messages instead of being dropped
-        cs, ws = parse_claude_ai_data(_loads(raw, origin), origin)
-        warnings += ws
-        convs += cs
-    if zipfile.is_zipfile(path) and path.is_file():
-        with zipfile.ZipFile(path) as zf:
-            other = sorted(
-                i.filename
-                for i in zf.infolist()
-                if not i.is_dir() and i.filename.lower().endswith((".jsonl", ".md", ".txt"))
-            )
-        if other:
-            warnings.append(
-                f"{path}: {len(other)} transcript or session file(s) inside the zip were not read ({other[0]})"
-            )
-    return convs, warnings
+    unread: list[str] = []
+    with zipfile.ZipFile(path) as zf:
+        found = _read_zip(zf, str(path), 0, convs, warnings, unread)
+    if not found and not convs:
+        raise UserError(f"{path}: no conversations.json found (expected a claude.ai export zip or folder)")
+    return convs, warnings + _zip_warnings(str(path), unread)
+
+
+def _load_json_file(path: Path) -> tuple[list[Conversation], list[str]]:
+    if path.stat().st_size > MAX_JSON_BYTES:
+        raise UserError(f"{path}: larger than 1 GiB, refusing to load")
+    data, warnings = _loads(path.read_bytes(), str(path))
+    # every copy of a chat is passed on: `harvest` merges copies by message id, so a later snapshot of a chat adds its
+    # new messages instead of being dropped
+    convs, w = parse_claude_ai_data(data, str(path))
+    return convs, warnings + w
+
+
+def load_claude_ai(path: Path) -> tuple[list[Conversation], list[str]]:
+    """Load a claude.ai export from a .zip, an extracted folder (every conversations*.json and zip inside it, at any
+    depth), or one conversations file."""
+    if path.is_dir():
+        convs: list[Conversation] = []
+        warnings: list[str] = []
+        found = False
+        for f in _walk(path):
+            if _CONV_NAME.match(f.name):
+                found = True
+                c, w = _load_json_file(f)
+            elif f.suffix.lower() == ".zip" and zipfile.is_zipfile(f):
+                try:
+                    c, w = load_zip(f)
+                except UserError:
+                    continue  # a zip that is not an export
+                found = True
+            else:
+                continue
+            convs += c
+            warnings += w
+        if not found:
+            raise UserError(f"{path}: no conversations.json found (expected a claude.ai export zip or folder)")
+        return convs, warnings
+    if path.is_file() and (path.suffix.lower() == ".zip" or zipfile.is_zipfile(path)):
+        return load_zip(path)
+    if path.is_file():
+        return _load_json_file(path)
+    raise UserError(f"{path}: no conversations.json found (expected a claude.ai export zip or folder)")
 
 
 # ---------------------------------------------------------------- Claude Code JSONL
@@ -359,14 +503,16 @@ def default_claude_code_dir() -> Path:
 
 
 def load_claude_code(path: Path) -> tuple[list[Conversation], list[str]]:
-    """Load sessions from a projects directory (<dir>/<project>/*.jsonl) or a single .jsonl file."""
+    """Load sessions from a projects directory (<dir>/<project>/<session>.jsonl, any depth), from a `.claude` folder (its
+    `projects` folder is read whenever it exists) or from a single .jsonl file. A .jsonl file that holds no session
+    (such as `history.jsonl`, the prompt history) is named in a warning."""
     if path.is_file():
         files = [path]
     elif path.is_dir():
-        files = sorted([*path.glob("*/*.jsonl"), *path.glob("*.jsonl")])
-        if not files and (path / "projects").is_dir():  # the user pointed at ~/.claude itself
-            path = path / "projects"
-            files = sorted([*path.glob("*/*.jsonl"), *path.glob("*.jsonl")])
+        root = path / "projects" if (path / "projects").is_dir() else path
+        files = [f for f in _walk(root) if f.suffix.lower() == ".jsonl"]
+        if root != path:
+            files += [f for f in sorted(path.glob("*.jsonl")) if not f.name.startswith(".")]
         if not files:
             raise UserError(
                 f"no Claude Code sessions found under {path} (expected {path}/<project>/*.jsonl; "
@@ -376,18 +522,37 @@ def load_claude_code(path: Path) -> tuple[list[Conversation], list[str]]:
         raise UserError(f"Claude Code directory not found: {path}")
     convs: list[Conversation] = []
     warnings: list[str] = []
+    unread: list[Path] = []
+    agents = [f for f in files if _subagent(f.relative_to(path) if path.is_dir() else f)]
+    files = [f for f in files if f not in agents]
     for f in files:
         try:
-            lines = f.read_text(encoding="utf-8", errors="replace").splitlines()
+            conv, w = _read_session(f.read_bytes(), str(f))
         except OSError as e:
             warnings.append(f"{f}: cannot read ({e}), skipped")
             continue
-        conv, bad = parse_claude_code_lines(lines, str(f))
-        if bad:
-            warnings.append(f"{f}: skipped {bad} malformed line(s)")
+        warnings += w
         if conv:
             convs.append(conv)
+        else:
+            unread.append(f)
+    warnings += _unread_warnings("hold no Claude Code session (history.jsonl is a prompt history)", unread, path)
+    warnings += _unread_warnings(
+        "are logs of agents that Claude Code started (written by an agent, not you)", agents, path
+    )
     return convs, warnings
+
+
+def _unread_warnings(reason: str, files: list[Path], base: Path) -> list[str]:
+    """One warning per folder for the files in it that were not read, with a few names and the count."""
+    by_dir: dict[Path, list[str]] = {}
+    for f in files:
+        by_dir.setdefault(f.parent, []).append(f.name)
+    out = [f"{d}: {len(n)} file(s) {reason}, not read ({_names(n)})" for d, n in sorted(by_dir.items())]
+    if len(out) > 8:
+        rest = sum(len(n) for d, n in sorted(by_dir.items())[7:])
+        out = out[:7] + [f"{base}: {rest} more file(s) in {len(by_dir) - 7} other folder(s) {reason}, not read"]
+    return out
 
 
 # ---------------------------------------------------------------- plain transcripts
@@ -426,60 +591,101 @@ def parse_transcript_text(text: str, origin: str) -> Conversation | None:
     )
 
 
-def _load_transcripts(path: Path) -> tuple[list[Conversation], list[str], list[str]]:
-    files = [path] if path.is_file() else sorted([*path.rglob("*.md"), *path.rglob("*.txt")], key=str)
+def load_transcripts(path: Path) -> tuple[list[Conversation], list[str]]:
+    """A transcript file, or every .md/.txt/.markdown file in a folder (any depth, any case of the extension)."""
+    files = [path] if path.is_file() else [f for f in _walk(path) if f.name.lower().endswith(_TEXT_EXT)]
     convs: list[Conversation] = []
     warnings: list[str] = []
-    unread: list[str] = []
+    unread: list[Path] = []
     for f in files:
         try:
-            conv = parse_transcript_text(f.read_text(encoding="utf-8", errors="replace"), str(f))
+            conv, w = _read_transcript(f.read_bytes(), str(f))
         except OSError as e:
             warnings.append(f"{f}: cannot read ({e}), skipped")
             continue
+        warnings += w
         if conv:
             convs.append(conv)
         else:
-            unread.append(str(f))
-    return convs, warnings, unread
-
-
-def load_transcripts(path: Path) -> tuple[list[Conversation], list[str]]:
-    convs, warnings, _ = _load_transcripts(path)
+            unread.append(f)
+    if path.is_file() and not convs:
+        raise UserError(f"{path}: no 'User:'/'Assistant:' turns found")
+    warnings += _unread_warnings("have no 'User:'/'Assistant:' turns", unread, path)
     return convs, warnings
 
 
 # ---------------------------------------------------------------- dispatch
 
 
+def _load_folder(path: Path) -> tuple[list[Conversation], list[str]]:
+    """A folder is read for everything it holds, at any depth: claude.ai export files (conversations*.json), zips,
+    Claude Code sessions (.jsonl) and transcripts (.md, .txt, .markdown), side by side. A file in none of those formats
+    is named in a warning, one per folder. Hidden files and folders and __MACOSX are not mentioned."""
+    convs: list[Conversation] = []
+    warnings: list[str] = []
+    other: list[Path] = []
+    no_session: list[Path] = []
+    no_turns: list[Path] = []
+    agents: list[Path] = []
+    for f in _walk(path):
+        low = f.name.lower()
+        try:
+            if low.endswith(".jsonl") and _subagent(f.relative_to(path)):
+                agents.append(f)
+                continue
+            if _CONV_NAME.match(f.name):
+                c, w = _load_json_file(f)
+            elif low.endswith(".zip"):
+                if not zipfile.is_zipfile(f):
+                    warnings.append(f"{f}: not a valid zip file (is the download complete?), not read")
+                    continue
+                c, w = load_zip(f)
+            elif low.endswith(".jsonl"):
+                conv, w = _read_session(f.read_bytes(), str(f))
+                c = [conv] if conv else []
+                if not conv:
+                    no_session.append(f)
+            elif low.endswith(_TEXT_EXT):
+                conv, w = _read_transcript(f.read_bytes(), str(f))
+                c = [conv] if conv else []
+                if not conv:
+                    no_turns.append(f)
+            else:
+                other.append(f)
+                continue
+        except UserError as e:
+            warnings.append(f"{e}, not read")
+            continue
+        except OSError as e:
+            warnings.append(f"{f}: cannot read ({e}), skipped")
+            continue
+        convs += c
+        warnings += w
+    warnings += _unread_warnings("hold no Claude Code session (history.jsonl is a prompt history)", no_session, path)
+    warnings += _unread_warnings("have no 'User:'/'Assistant:' turns", no_turns, path)
+    warnings += _unread_warnings(
+        "are logs of agents that Claude Code started (written by an agent, not you)", agents, path
+    )
+    projects = [f for f in other if f.name.lower() == "projects.json"]
+    for f in projects:
+        warnings.append(f"{f}: {PROJECTS_NOTE}")
+    warnings += _unread_warnings(
+        "are not an export, session or transcript", [f for f in other if f not in projects], path
+    )
+    return convs, warnings
+
+
 def load_source(path: Path) -> tuple[list[Conversation], list[str]]:
-    """Work out what `path` is and load it. A folder is read for everything it holds: claude.ai export files, Claude Code
-    sessions and transcripts, side by side."""
+    """Work out what `path` is and load it."""
     if not path.exists():
         raise UserError(f"not found: {path}")
     if path.is_dir():
-        convs: list[Conversation] = []
-        warnings: list[str] = []
-        if any(_CONV_NAME.match(p.name) for p in path.rglob("*.json")):
-            c, w = load_claude_ai(path)
-            convs += c
-            warnings += w
-        if any(path.rglob("*.jsonl")):
-            c, w = load_claude_code(path)
-            convs += c
-            warnings += w
-        c, w, unread = _load_transcripts(path)
-        convs += c
-        warnings += w
-        if unread and convs:
-            warnings.append(
-                f"{path}: {len(unread)} .md/.txt file(s) have no 'User:'/'Assistant:' turns and were not read "
-                f"(first: {unread[0]})"
-            )
+        convs, warnings = _load_folder(path)
         if not convs:
             raise UserError(
-                f"{path}: nothing recognisable (looked for conversations.json, *.jsonl, and "
-                "*.md/*.txt transcripts with 'User:'/'Assistant:' markers)"
+                f"{path}: nothing recognisable (looked for conversations*.json, zips, *.jsonl, and "
+                "*.md/*.txt/*.markdown transcripts with 'User:'/'Assistant:' markers)"
+                + (f"; {warnings[0]}" if warnings else "")
             )
         return convs, warnings
     suffix = path.suffix.lower()
@@ -488,8 +694,8 @@ def load_source(path: Path) -> tuple[list[Conversation], list[str]]:
     if suffix == ".json":
         return load_claude_ai(path)
     if suffix == ".jsonl":
-        return load_claude_code(path)
-    convs, warnings = load_transcripts(path)
-    if not convs:
-        raise UserError(f"{path}: no 'User:'/'Assistant:' turns found")
-    return convs, warnings
+        convs, warnings = load_claude_code(path)
+        if not convs:
+            raise UserError(f"{path}: no Claude Code session found in it")
+        return convs, warnings
+    return load_transcripts(path)

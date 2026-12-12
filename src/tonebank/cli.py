@@ -17,11 +17,11 @@ from .build import STATE_FILE, build, load_state
 from .config import DEFAULT_CONFIG, UNSCOPED, Config, load_config
 from .errors import UserError
 from .harvest import HarvestResult, harvest, parse_since, today
-from .models import Conversation
+from .models import Conversation, longest_copies
 from .parsers import default_claude_code_dir, load_claude_code, load_source
 from .polish import make_polisher
 from .redact import compile_names
-from .scopes import describe, suggest_scopes, toml_block, write_scopes
+from .scopes import SUGGESTION_NOTE, describe, suggest_scopes, toml_block, write_scopes
 from .stamp import atomic_write
 
 DEFAULT_OUT = "tonebank"
@@ -170,8 +170,8 @@ def build_parser() -> argparse.ArgumentParser:
     d = sub.add_parser(
         "demo",
         help="run the whole flow on the bundled invented data",
-        description="Harvest the bundled invented export, tick the lines that were said in two or more chats (a stand-in "
-        "for the reader; harvest itself ticks nothing), build them, and print the result. Needs an empty or missing --out directory.",
+        description="Harvest the bundled invented export, tick a fixed, hand-picked list of its lines (a stand-in for the "
+        "reader; harvest itself ticks nothing), build them, and print the result. Needs an empty or missing --out directory.",
         epilog=EXIT_HELP,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -229,14 +229,14 @@ def _out_dir(value: str) -> Path:
 
 
 def _print_warnings(warnings: list[str]) -> None:
-    for w in warnings[:5]:
+    for w in warnings[:15]:
         _err(f"warning: {w}")
-    if len(warnings) > 5:
-        _err(f"warning: ... and {len(warnings) - 5} more")
+    if len(warnings) > 15:
+        _err(f"warning: ... and {len(warnings) - 15} more")
 
 
 def _skipped_note(about: dict[str, str]) -> str:
-    return f" ({about['skipped']})" if about.get("skipped") else ""
+    return f" (left out: {about['skipped']})" if about.get("skipped") else ""
 
 
 def _summary(res: HarvestResult, items: list[cand.Item], names=None, warnings: int = 0) -> str:  # noqa: ANN001
@@ -273,7 +273,7 @@ def _summary(res: HarvestResult, items: list[cand.Item], names=None, warnings: i
         lines.append(f"Skipped {res.skipped_undated} message(s) with no date because --since was given.")
     if warnings:
         lines.append(
-            f"{warnings} warning{'s' if warnings != 1 else ''} about files or lines that were not read: see above."
+            f"{warnings} warning{'s' if warnings != 1 else ''} about files or lines that were not read (printed above)."
         )
     return "\n".join(lines)
 
@@ -339,28 +339,23 @@ def cmd_harvest(args: argparse.Namespace) -> int:
         )
         _print_warnings(warnings + res.warnings)
         return 0
-    say(_summary(res, items, warnings=len(warnings)))
+    _print_warnings(warnings + res.warnings)  # before the summary, which counts them
+    say(_summary(res, items, warnings=len(warnings + res.warnings)))
     if not cfg.scopes:
         about: dict[str, str] = {}
         found = suggest_scopes(convs, info=about)
-        if about.get("single") and not found:
+        n_chats = len(longest_copies(convs))
+        if found:
             say(
-                f"Found one business in {len(convs)} chats ({about['single']}), so scopes are not needed: "
-                "every rule goes into one skill." + _skipped_note(about)
+                describe(found, n_chats) + f"{_skipped_note(about)} {SUGGESTION_NOTE} Add them to tonebank.toml with "
+                f"`tonebank scopes {_source_args(args)} --write`, then harvest again, so each business gets its own "
+                "skill. If you are a freelancer and your rules are the same for every client, one skill is fine and you can skip this."
             )
-        elif about.get("skipped") and not found:
-            say("No scopes suggested: " + about["skipped"] + ". Scopes are not needed: every rule goes into one skill.")
-        elif len(found) == 1:
+        else:
             say(
-                f"Found one business in {len(convs)} chats ({found[0].keywords[0]}), so scopes are not needed: "
-                "every rule goes into one skill."
-            )
-        elif found:
-            say(
-                describe(found, len(convs)).rstrip(".")
-                + f". Add them to tonebank.toml with `tonebank scopes {_source_args(args)} --write`, "
-                "then harvest again, so each business gets its own skill. If you are a freelancer and your rules are the same "
-                "for every client, one skill is fine and you can skip this."
+                f"No business names were detected in {n_chats} chats{_skipped_note(about)}. A business named in fewer "
+                "than three chats is not found: check with the person whether they have one, and add "
+                "[scopes.<name>] to tonebank.toml by hand if so."
             )
     if note:
         say(note)
@@ -376,7 +371,6 @@ def cmd_harvest(args: argparse.Namespace) -> int:
             "Next: read the list from top to bottom and tick the lines that are rules that hold now (an agent can "
             "do it: run `tonebank guide`), then run `tonebank build`."
         )
-    _print_warnings(warnings + res.warnings)
     return 0
 
 
@@ -408,33 +402,16 @@ def cmd_scopes(args: argparse.Namespace) -> int:
             write_scopes(path, found)
         _print_warnings(warnings)
         return 0
-    if not found and about.get("single"):
-        say(
-            f"Found one business in {len(convs)} conversations ({about['single']}); it is in most of them, so scopes "
-            "are not needed: run `tonebank harvest` and every rule goes into one skill." + _skipped_note(about)
-        )
-        _print_warnings(warnings)
-        return 0
-    if not found and about.get("skipped"):
-        say(
-            "No scopes suggested: " + about["skipped"] + ". Scopes are not needed: run `tonebank harvest` and every "
-            "rule goes into one skill."
-        )
-        _print_warnings(warnings)
-        return 0
+    n_chats = len(longest_copies(convs))
     if not found:
-        say(f"No recurring business names found in {len(convs)} conversations. Add [scopes.<name>] to {path} by hand.")
-        _print_warnings(warnings)
-        return 0
-    if len(found) == 1:
         say(
-            f"Found one business in {len(convs)} conversations ({found[0].keywords[0]}), so scopes are not needed: "
-            "run `tonebank harvest` and every rule goes into one skill. Nothing was written; add "
-            "[scopes.<name>] to tonebank.toml by hand if you want a scope anyway." + _skipped_note(about)
+            f"No business names were detected in {n_chats} chats{_skipped_note(about)}. A business named in fewer than "
+            f"three chats is not found: add [scopes.<name>] to {path} by hand if there is one."
         )
         _print_warnings(warnings)
         return 0
-    say(describe(found, len(convs)))
+    say(describe(found, n_chats) + _skipped_note(about))
+    say(SUGGESTION_NOTE)
     say()
     say(toml_block(found).rstrip())
     say()
@@ -442,7 +419,7 @@ def cmd_scopes(args: argparse.Namespace) -> int:
         n = write_scopes(path, found)
         ran = (_out_dir(getattr(args, "out", "tonebank")) / "candidates.md").is_file()
         then = "then re-run `tonebank harvest --merge`" if ran else "then run `tonebank harvest`"
-        say(f"Wrote {n} scope(s) to {path}. Check the keywords, {then}.")
+        say(f"Wrote the {n} scope(s) listed above to {path}. Check the keywords, {then}.")
     else:
         say(f"Add them to {path} with `tonebank scopes {_source_args(args)} --write` (or paste the blocks above).")
     _print_warnings(warnings)
@@ -501,6 +478,7 @@ def cmd_build(args: argparse.Namespace) -> int:
                     "notes": rep.notes,
                     "unplaced": rep.unplaced,
                     "dry_run": dry,
+                    "contents": rep.contents if dry else {},
                 },
                 indent=2,
             )
@@ -521,6 +499,10 @@ def cmd_build(args: argparse.Namespace) -> int:
     verb = "Would write" if dry else "Wrote"
     for w in rep.written:
         print(f"{verb} {w}")
+        if dry and w in rep.contents:  # a dry run shows the whole text, so it can be read before anything is written
+            print(f"----- {w} -----")
+            print(rep.contents[w].rstrip("\n"))
+            print("----- end -----")
     for r in rep.removed:
         print(f"{'Would remove' if dry else 'Removed'} {r}")
     for r in rep.retired:

@@ -102,7 +102,7 @@ def test_l5_a_class_chat_is_not_a_code_chat():
         "Morning class promo post",
         None,
         [
-            Turn("human", "Write an snapboard post about the morning class."),
+            Turn("human", "Write a social post about the morning class."),
             Turn("assistant", "Join us for the morning class at seven."),
             Turn("human", 'Always use the word "ritual" when you describe the morning class.'),
         ],

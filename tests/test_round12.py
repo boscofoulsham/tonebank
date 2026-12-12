@@ -193,11 +193,12 @@ def test_one_business_in_most_chats_is_reported_as_one_business_and_no_scopes_ar
         [sys.executable, "-m", "tonebank", "harvest", str(src)], capture_output=True, text=True, cwd=tmp_path, env=env
     )
     assert r.returncode == 0, r.stderr
-    assert "scopes are not needed" in r.stdout and "tonebank scopes" not in r.stdout
+    # one business in most chats is listed like any other (the guide tells the agent to check it with the person)
+    assert "Saltcrest" in r.stdout and "not needed" not in r.stdout and "tonebank scopes" in r.stdout
     r = subprocess.run(
         [sys.executable, "-m", "tonebank", "scopes", str(src)], capture_output=True, text=True, cwd=tmp_path, env=env
     )
-    assert "scopes are not needed" in r.stdout
+    assert "Saltcrest" in r.stdout and "not needed" not in r.stdout
 
 
 # ------------------------------------------------------------------ L: phrasings

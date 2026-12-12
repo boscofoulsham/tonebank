@@ -188,6 +188,14 @@ def test_readme_numbers_are_the_measured_ones():
         res = harvest(convs, cfg)
         c, s_, ln = c + res.conversations, s_ + res.sentences, ln + len(res.lines)
     assert f"| Review 22 data (sets a, b, k) | {c} | {s_} | {ln} | 0 | 256 (every occurrence) | 0 |" in readme
+    import test_review23 as R23
+
+    c = s_ = ln = 0
+    for name in "abk":
+        convs, cfg = R23._load(name)
+        res = harvest(convs, cfg)
+        c, s_, ln = c + res.conversations, s_ + res.sentences, ln + len(res.lines)
+    assert f"| Review 23 data (sets a, b, k) | {c} | {s_} | {ln} | 0 | 202 (every occurrence) | 0 |" in readme
 
 
 def test_readme_and_guide_describe_the_present_contract_and_no_removed_features():
@@ -200,8 +208,12 @@ def test_readme_and_guide_describe_the_present_contract_and_no_removed_features(
         "--keep-all",
         "--since",
         "a34a991",
+        "ccd7bcf",
+        "19b69f9",
         "14 of 14",
         "60 of 60",
+        "13 of 13",
+        "41 of 41",
     ):
         assert word in readme, word
     for word in ("kind: ban", "kind: release", "kind: mention", "pre-tick", "--strict", "--no-examples"):

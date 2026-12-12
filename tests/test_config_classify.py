@@ -11,7 +11,7 @@ def conv(title, text):
 
 def test_task_classification():
     assert classify.classify_task(conv("x", "Write an email to my supplier, subject line please")) == "email"
-    assert classify.classify_task(conv("x", "Write an Snapboard post with a caption and hashtags")) == "social"
+    assert classify.classify_task(conv("x", "Write a social post with a caption and hashtags")) == "social"
     assert classify.classify_task(conv("x", "Fix this python function, there is a bug in the script")) == "code"
     assert classify.classify_task(conv("x", "Draft the README documentation and a policy document")) == "docs"
     assert classify.classify_task(conv("x", "Give me a packing list for Tarnholt")) == "general"

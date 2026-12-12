@@ -1,8 +1,7 @@
 """Harvest: conversations in, every sentence you wrote out, filed by scope and in time order.
 
 harvest does not read for rules and drops nothing. It lists. For each scope it writes every sentence the user wrote
-(the first message of each chat and every message that follows an assistant message; in practice every message you
-wrote), so that nothing depends on a guess about what looks like a rule. Greetings, thanks, sign-offs and replies
+(every message you wrote, the first message of a chat and each one after it), so that nothing depends on a guess about what looks like a rule. Greetings, thanks, sign-offs and replies
 such as "Yes." are listed like any other sentence, because a line like "Hi all," can itself be the rule. A coding
 agent, or you, reads the list and picks out the rules (see AGENTS.md or `tonebank guide`).
 
@@ -93,8 +92,8 @@ def sentence_spans(raw: str) -> list[tuple[int, int]]:
 
 
 def _redact(text: str, names) -> str:  # noqa: ANN001
-    """Redact a sentence of any length: white space collapsed first, long ones in chunks, re-checking the joins."""
-    text = " ".join(text.split())
+    """Redact text of any length. White space is left as it is (a no-break space inside an amount, a line break inside
+    a name); long text goes in chunks that end at white space, and each join is checked again."""
     if len(text) <= CHUNK:
         return redact(text, names)
     parts: list[str] = []
@@ -102,8 +101,10 @@ def _redact(text: str, names) -> str:  # noqa: ANN001
     while pos < len(text):
         end = min(len(text), pos + CHUNK)
         if end < len(text):
-            cut = text.rfind(" ", pos, end)
-            end = cut + 1 if cut > pos else end
+            cut = end
+            while cut > pos and not text[cut - 1].isspace():
+                cut -= 1
+            end = cut if cut > pos else end
         parts.append(redact(text[pos:end], names))
         pos = end
     out = parts[0]
@@ -118,9 +119,9 @@ def _title_of(conv: Conversation, names) -> str:  # noqa: ANN001
     """The chat title as listed: the whole title redacted first, then cut, so no half of a secret survives the cut."""
     if conv.title_full:
         return redact_cut(conv.title_full, conv.title_limit, names) + (
-            " " + _redact(conv.title_suffix, names) if conv.title_suffix else ""
+            " " + line_key(_redact(conv.title_suffix, names)) if conv.title_suffix else ""
         )
-    return _redact(conv.title, names)
+    return line_key(_redact(conv.title, names))
 
 
 def _utc(t: datetime) -> datetime:
@@ -236,8 +237,11 @@ def harvest(
             stamp, _ = message_stamp(conv, i)
             date = message_date(conv, i)
             own = turn.ts.isoformat() if turn.ts is not None else f"#{i}"
-            for pos, (a, b) in enumerate(sentence_spans(turn.text)):
-                text = line_key(_redact(turn.text[a:b].strip(), names))
+            # the whole message is redacted first and split into sentences afterwards, so a name or number that a full
+            # stop or a line break runs through ("Wendeline J. Quabbenhurst") is found whole
+            shown = _redact(turn.text, names)
+            for pos, (a, b) in enumerate(sentence_spans(shown)):
+                text = line_key(shown[a:b])
                 if not text:
                     continue
                 # the same message read twice (two export files, a resumed session) is one occurrence

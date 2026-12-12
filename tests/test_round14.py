@@ -49,16 +49,21 @@ def test_fixture_phone_numbers_and_addresses_are_in_reserved_ranges():
         text = re.sub(r"sha256=[0-9a-f]+", "sha256=", p.read_text(encoding="utf-8", errors="ignore"))
         for m in re.finditer(r"(?<![\d.])(?!0{6})(?:0\d{3,4}[ ]?\d{3}[ ]?\d{3,4}|07\d{3}[ ]?\d{6})(?![\d.])", text):
             n = m.group(0).replace(" ", "")
-            if not (n.startswith("01632960") or n.startswith("07700900")):
+            if not n.startswith(("01632960", "07700900", "01614960")):  # Ofcom drama ranges
                 bad.append((f, m.group(0)))
         for m in re.finditer(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)", text):
             dom = m.group(1).lower()
-            if dom not in (
-                "example.com",
-                "example.org",
-                "users.noreply.github.com",
-                "anthropic.com",
-            ) and not dom.endswith((".example.com", ".example.org")):
+            if (
+                dom
+                not in (
+                    "example.com",
+                    "example.org",
+                    "users.noreply.github.com",
+                    "anthropic.com",
+                )
+                and not dom.endswith((".example.com", ".example.org"))
+                and not re.fullmatch(r"[\d.]+", dom)
+            ):
                 bad.append((f, m.group(0)))
         if "example.co.uk" in text and not f.startswith("tests/test_round14"):
             bad.append((f, "example.co.uk"))

@@ -135,10 +135,10 @@ CONVS = [
     ),
     conv(
         5,
-        "Sourdough launch Snapboard post",
+        "Sourdough launch social post",
         "2026-05-12T09:10:00.000000Z",
         [
-            (H, "Write an Snapboard post announcing our new seeded sourdough at Crumb & Co."),
+            (H, "Write a social post announcing our new seeded sourdough at Crumb & Co."),
             (
                 A,
                 "Introducing our NEW seeded sourdough!!! \U0001f35e✨ Baked fresh every morning, it's the loaf you've been waiting for. Don't miss out, order now! #sourdough #bakery #freshbread",
@@ -166,7 +166,7 @@ CONVS = [
                 A,
                 "Saturday pastries are out of the oven at 8am. Cinnamon buns, almond croissants and a few cardamom knots.",
             ),
-            (H, "Now write one for Chatterwall with the opening hours."),
+            (H, "Now write one for the newsletter with the opening hours."),
             (A, "Saturday at Crumb & Co: pastries from 8am, open until 2pm."),
         ],
     ),
