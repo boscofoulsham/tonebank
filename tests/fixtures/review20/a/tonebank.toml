@@ -1,0 +1,7 @@
+redact_names = ["Corvin", "Isaura", "Delphine"]
+
+[scopes.quillmarrow]
+keywords = ["Quillmarrow"]
+
+[scopes.vantreddle]
+keywords = ["Vantreddle"]

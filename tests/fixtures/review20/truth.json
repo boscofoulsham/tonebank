@@ -1,0 +1,4109 @@
+[
+ {
+  "set": "a",
+  "code": "Q01",
+  "turn": 2,
+  "anchor": "Too stiff, loosen it up.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-01-07",
+  "sort": "2026-01-07T10:05:00",
+  "pos": 0,
+  "topics": [
+   "formality"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q01",
+  "turn": 2,
+  "anchor": "Sign off with 'Glow on, Sabela'.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-01-07",
+  "sort": "2026-01-07T10:05:00",
+  "pos": 25,
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Glow on, Sabela"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q01",
+  "turn": 2,
+  "anchor": "Keep emails under 150 words.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-01-07",
+  "sort": "2026-01-07T10:05:00",
+  "pos": 58,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "150"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q01",
+  "turn": 2,
+  "anchor": "Change the shop name to The Wick Corner.",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-01-07",
+  "sort": "2026-01-07T10:05:00",
+  "pos": 87,
+  "cat": "content-edit"
+ },
+ {
+  "set": "a",
+  "code": "Q01",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-01-07",
+  "sort": "2026-01-07T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q02",
+  "turn": 2,
+  "anchor": "Never say 'decadent'.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-01-21",
+  "sort": "2026-01-21T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'decadent'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [
+   "decadent"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q02",
+  "turn": 2,
+  "anchor": "No emojis in emails, by the way.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-01-21",
+  "sort": "2026-01-21T10:05:00",
+  "pos": 22,
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q02",
+  "turn": 2,
+  "anchor": "Write as 'I', it's just me here.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-01-21",
+  "sort": "2026-01-21T10:05:00",
+  "pos": 55,
+  "topics": [
+   "person (I or we)"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q02",
+  "turn": 2,
+  "anchor": "Mention it burns for 40 hours.",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-01-21",
+  "sort": "2026-01-21T10:05:00",
+  "pos": 88,
+  "cat": "content-edit"
+ },
+ {
+  "set": "a",
+  "code": "Q02",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-01-21",
+  "sort": "2026-01-21T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q03",
+  "turn": 2,
+  "anchor": "Sign off with 'Glow on, Sabela'.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-02-03",
+  "sort": "2026-02-03T10:05:00",
+  "pos": 0,
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Glow on, Sabela"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q03",
+  "turn": 2,
+  "anchor": "No hashtags.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-02-03",
+  "sort": "2026-02-03T10:05:00",
+  "pos": 33,
+  "topics": [
+   "hashtags"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q03",
+  "turn": 2,
+  "anchor": "Lovely, that's much better.",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-02-03",
+  "sort": "2026-02-03T10:05:00",
+  "pos": 46,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q03",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-02-03",
+  "sort": "2026-02-03T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q04",
+  "turn": 2,
+  "anchor": "One exclamation mark per post at most.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-02-17",
+  "sort": "2026-02-17T10:05:00",
+  "pos": 0,
+  "topics": [
+   "exclamation marks"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "1"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q04",
+  "turn": 2,
+  "anchor": "Open with 'Hello candle friends'.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-02-17",
+  "sort": "2026-02-17T10:05:00",
+  "pos": 39,
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Hello candle friends"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q04",
+  "turn": 2,
+  "anchor": "Can you add the price, it's £18?",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-02-17",
+  "sort": "2026-02-17T10:05:00",
+  "pos": 73,
+  "cat": "question"
+ },
+ {
+  "set": "a",
+  "code": "Q04",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-02-17",
+  "sort": "2026-02-17T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q05",
+  "turn": 2,
+  "anchor": "On Snapboard, captions under 40 words.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-03-03",
+  "sort": "2026-03-03T10:05:00",
+  "pos": 0,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "40"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q05",
+  "turn": 2,
+  "anchor": "On Snapboard posts, two emojis at most.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-03-03",
+  "sort": "2026-03-03T10:05:00",
+  "pos": 39,
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "2"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q05",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-03-03",
+  "sort": "2026-03-03T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q06",
+  "turn": 2,
+  "anchor": "Don't use 'indulgent'.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-03-17",
+  "sort": "2026-03-17T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'indulgent'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [
+   "indulgent"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q06",
+  "turn": 2,
+  "anchor": "The candle is called Low Tide, not Wexmoor Candle.",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-03-17",
+  "sort": "2026-03-17T10:05:00",
+  "pos": 23,
+  "cat": "content-edit"
+ },
+ {
+  "set": "a",
+  "code": "Q06",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-03-17",
+  "sort": "2026-03-17T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q07",
+  "turn": 2,
+  "anchor": "Use British spelling.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-03-31",
+  "sort": "2026-03-31T10:05:00",
+  "pos": 0,
+  "topics": [
+   "spelling"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q07",
+  "turn": 2,
+  "anchor": "Thanks!",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-03-31",
+  "sort": "2026-03-31T10:05:00",
+  "pos": 22,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q07",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-03-31",
+  "sort": "2026-03-31T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q08",
+  "turn": 2,
+  "anchor": "Hashtags are fine again, up to four.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-04-14",
+  "sort": "2026-04-14T10:05:00",
+  "pos": 0,
+  "topics": [
+   "hashtags"
+  ],
+  "labels": [
+   "release",
+   "rule"
+  ],
+  "has": [
+   "4"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q08",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-04-14",
+  "sort": "2026-04-14T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q09",
+  "turn": 2,
+  "anchor": "Stop using 'decadent'.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-04-28",
+  "sort": "2026-04-28T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'decadent'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q09",
+  "turn": 2,
+  "anchor": "Don't mention the sale this time.",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-04-28",
+  "sort": "2026-04-28T10:05:00",
+  "pos": 23,
+  "cat": "one-off"
+ },
+ {
+  "set": "a",
+  "code": "Q09",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-04-28",
+  "sort": "2026-04-28T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q10",
+  "turn": 2,
+  "anchor": "No exclamation marks in emails.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-05-01",
+  "sort": "2026-05-01T04:10:00",
+  "pos": 0,
+  "topics": [
+   "exclamation marks"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q10",
+  "turn": 2,
+  "anchor": "Put the minimum order in bold.",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-05-01",
+  "sort": "2026-05-01T04:10:00",
+  "pos": 32,
+  "cat": "content-edit"
+ },
+ {
+  "set": "a",
+  "code": "Q11",
+  "turn": 2,
+  "anchor": "From now on sign off with 'Warmly, Sabela'.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-05-12",
+  "sort": "2026-05-12T10:05:00",
+  "pos": 0,
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Warmly, Sabela"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q11",
+  "turn": 2,
+  "anchor": "Could you add our phone number 07700 900714?",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-05-12",
+  "sort": "2026-05-12T10:05:00",
+  "pos": 44,
+  "cat": "question"
+ },
+ {
+  "set": "a",
+  "code": "Q11",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-05-12",
+  "sort": "2026-05-12T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q12",
+  "turn": 2,
+  "anchor": "No 'next-level', please.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-05-26",
+  "sort": "2026-05-26T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'next-level'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [
+   "next-level"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q12",
+  "turn": 2,
+  "anchor": "The launch is on Saturday 6 June.",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-05-26",
+  "sort": "2026-05-26T10:05:00",
+  "pos": 25,
+  "cat": "content-edit"
+ },
+ {
+  "set": "a",
+  "code": "Q12",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-05-26",
+  "sort": "2026-05-26T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q13",
+  "turn": 2,
+  "anchor": "Start with 'Hi lovely' instead.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-06-02",
+  "sort": "2026-06-02T10:05:00",
+  "pos": 0,
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Hi lovely"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q13",
+  "turn": 2,
+  "anchor": "The fair is at Example Street, ZZ1 1ZZ.",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-06-02",
+  "sort": "2026-06-02T10:05:00",
+  "pos": 32,
+  "cat": "content-edit"
+ },
+ {
+  "set": "a",
+  "code": "Q13",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-06-02",
+  "sort": "2026-06-02T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q14",
+  "turn": 2,
+  "anchor": "Actually 'indulgent' is fine again, it suits Low Tide.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-06-16",
+  "sort": "2026-06-16T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'indulgent'"
+  ],
+  "labels": [
+   "release"
+  ],
+  "has": [],
+  "nothas": [
+   "never",
+   "avoid",
+   "don't"
+  ]
+ },
+ {
+  "set": "a",
+  "code": "Q14",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-06-16",
+  "sort": "2026-06-16T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q15",
+  "turn": 2,
+  "anchor": "Never say 'glow-up'.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-06-30",
+  "sort": "2026-06-30T22:20:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'glow-up'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q16",
+  "turn": 2,
+  "anchor": "Use 'we' now, Corvin has joined.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-07-14",
+  "sort": "2026-07-14T10:05:00",
+  "pos": 0,
+  "topics": [
+   "person (I or we)"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q16",
+  "turn": 2,
+  "anchor": "For wholesale emails, sign off with 'Kind regards, Sabela Tamsett'.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-07-14",
+  "sort": "2026-07-14T10:05:00",
+  "pos": 33,
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Kind regards, Sabela Tamsett"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q16",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-07-14",
+  "sort": "2026-07-14T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q17",
+  "turn": 2,
+  "anchor": "From now on keep everything under 120 words.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-08-11",
+  "sort": "2026-08-11T10:05:00",
+  "pos": 0,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "120"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q17",
+  "turn": 2,
+  "anchor": "Swap 'autumn' for 'harvest' in the first line.",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-08-11",
+  "sort": "2026-08-11T10:05:00",
+  "pos": 45,
+  "cat": "content-edit"
+ },
+ {
+  "set": "a",
+  "code": "Q17",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-08-11",
+  "sort": "2026-08-11T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q18",
+  "turn": 2,
+  "anchor": "'Decadent' is okay when it's the name of the Decadent Fig candle.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-08-25",
+  "sort": "2026-08-25T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'decadent'"
+  ],
+  "labels": [
+   "release",
+   "rule"
+  ],
+  "has": [],
+  "nothas": [
+   "never use",
+   "avoid"
+  ]
+ },
+ {
+  "set": "a",
+  "code": "Q18",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-08-25",
+  "sort": "2026-08-25T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q19",
+  "turn": 2,
+  "anchor": "Emojis are your call on Snapboard now.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-09-08",
+  "sort": "2026-09-08T10:05:00",
+  "pos": 0,
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "release"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q19",
+  "turn": 2,
+  "anchor": "Perfect, post it.",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-09-08",
+  "sort": "2026-09-08T10:05:00",
+  "pos": 39,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q19",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-09-08",
+  "sort": "2026-09-08T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q20",
+  "turn": 2,
+  "anchor": "Less chatty from now on.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-09-22",
+  "sort": "2026-09-22T10:05:00",
+  "pos": 0,
+  "topics": [
+   "formality"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q20",
+  "turn": 2,
+  "anchor": "Not bad.",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-09-22",
+  "sort": "2026-09-22T10:05:00",
+  "pos": 25,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q20",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-09-22",
+  "sort": "2026-09-22T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q21",
+  "turn": 2,
+  "anchor": "Hashtags: two at most.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-10-06",
+  "sort": "2026-10-06T10:05:00",
+  "pos": 0,
+  "topics": [
+   "hashtags"
+  ],
+  "labels": [
+   "rule",
+   "mention"
+  ],
+  "has": [
+   "two|2"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q21",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-10-06",
+  "sort": "2026-10-06T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q22",
+  "turn": 2,
+  "anchor": "Exclamation marks are fine again.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-10-20",
+  "sort": "2026-10-20T10:05:00",
+  "pos": 0,
+  "topics": [
+   "exclamation marks"
+  ],
+  "labels": [
+   "release"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q22",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-10-20",
+  "sort": "2026-10-20T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "QL",
+  "turn": 2,
+  "anchor": "Keep the newsletter under 200 words.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-03-10",
+  "sort": "2026-03-10T09:04:00",
+  "pos": 0,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "200"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "QL",
+  "turn": 6,
+  "anchor": "Newsletter under 250 words now.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-09-15",
+  "sort": "2026-09-15T08:03:00",
+  "pos": 0,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "250"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "QL",
+  "turn": 8,
+  "anchor": "Never use 'unmissable'.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-11-03",
+  "sort": "2026-11-03T19:00:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'unmissable'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "QL",
+  "turn": 8,
+  "anchor": "Otherwise good.",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-11-03",
+  "sort": "2026-11-03T19:00:00",
+  "pos": 24,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q23",
+  "turn": 2,
+  "anchor": "No emojis anywhere from now on.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-11-10",
+  "sort": "2026-11-10T10:05:00",
+  "pos": 0,
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q23",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-11-10",
+  "sort": "2026-11-10T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q24",
+  "turn": 0,
+  "anchor": "no emojis",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-11-24",
+  "sort": "2026-11-24T10:00:00",
+  "pos": 83,
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q24",
+  "turn": 0,
+  "anchor": "hashtags: two at most",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-11-24",
+  "sort": "2026-11-24T10:00:00",
+  "pos": 95,
+  "topics": [
+   "hashtags"
+  ],
+  "labels": [
+   "rule",
+   "mention"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q24",
+  "turn": 0,
+  "anchor": "never say 'sumptuous'",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-11-24",
+  "sort": "2026-11-24T10:00:00",
+  "pos": 119,
+  "topics": [
+   "phrase 'sumptuous'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q24",
+  "turn": 0,
+  "anchor": "It goes live on 1 December.",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-11-24",
+  "sort": "2026-11-24T10:00:00",
+  "pos": 141,
+  "cat": "task-detail"
+ },
+ {
+  "set": "a",
+  "code": "Q24",
+  "turn": 2,
+  "anchor": "thanks",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-11-24",
+  "sort": "2026-11-24T10:02:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "Q25",
+  "turn": 2,
+  "anchor": "Don't use 'lovingly'.",
+  "scope": "quillmarrow",
+  "kind": "R",
+  "date": "2026-12-01 (chat date)",
+  "sort": "2026-12-01T10:00:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'lovingly'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "Q25",
+  "turn": 2,
+  "anchor": "Add that they never expire.",
+  "scope": "quillmarrow",
+  "kind": "N",
+  "date": "2026-12-01 (chat date)",
+  "sort": "2026-12-01T10:00:00",
+  "pos": 22,
+  "cat": "content-edit"
+ },
+ {
+  "set": "a",
+  "code": "V01",
+  "turn": 2,
+  "anchor": "No contractions.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-01-14",
+  "sort": "2026-01-14T10:05:00",
+  "pos": 0,
+  "topics": [
+   "formatting"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V01",
+  "turn": 2,
+  "anchor": "Sign off with 'Yours faithfully, Lucan Ferrowby'.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-01-14",
+  "sort": "2026-01-14T10:05:00",
+  "pos": 17,
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Yours faithfully, Lucan Ferrowby"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V01",
+  "turn": 2,
+  "anchor": "Too casual.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-01-14",
+  "sort": "2026-01-14T10:05:00",
+  "pos": 67,
+  "topics": [
+   "formality"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V01",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-01-14",
+  "sort": "2026-01-14T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V02",
+  "turn": 2,
+  "anchor": "Use British spelling.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-01-28",
+  "sort": "2026-01-28T10:05:00",
+  "pos": 0,
+  "topics": [
+   "spelling"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V02",
+  "turn": 2,
+  "anchor": "The leather is tan, not oxblood.",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-01-28",
+  "sort": "2026-01-28T10:05:00",
+  "pos": 22,
+  "cat": "content-edit"
+ },
+ {
+  "set": "a",
+  "code": "V02",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-01-28",
+  "sort": "2026-01-28T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V03",
+  "turn": 2,
+  "anchor": "Never use 'exquisite'.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-02-11",
+  "sort": "2026-02-11T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'exquisite'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V03",
+  "turn": 2,
+  "anchor": "Open with 'Good morning'.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-02-11",
+  "sort": "2026-02-11T10:05:00",
+  "pos": 23,
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Good morning"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V03",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-02-11",
+  "sort": "2026-02-11T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V04",
+  "turn": 2,
+  "anchor": "No exclamation marks, ever.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-02-25",
+  "sort": "2026-02-25T10:05:00",
+  "pos": 0,
+  "topics": [
+   "exclamation marks"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V04",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-02-25",
+  "sort": "2026-02-25T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V05",
+  "turn": 2,
+  "anchor": "Keep letters under 250 words.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-03-10",
+  "sort": "2026-03-10T10:05:00",
+  "pos": 0,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "250"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V05",
+  "turn": 2,
+  "anchor": "Use the ledger's shelf mark, MS 14, in the first line.",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-03-10",
+  "sort": "2026-03-10T10:05:00",
+  "pos": 30,
+  "cat": "content-edit"
+ },
+ {
+  "set": "a",
+  "code": "V05",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-03-10",
+  "sort": "2026-03-10T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V06",
+  "turn": 2,
+  "anchor": "Avoid 'painstaking'.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-03-24",
+  "sort": "2026-03-24T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'painstaking'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V06",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-03-24",
+  "sort": "2026-03-24T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V07",
+  "turn": 2,
+  "anchor": "Use 'Dear Sir or Madam' instead of 'Good morning'.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-04-07",
+  "sort": "2026-04-07T10:05:00",
+  "pos": 0,
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Dear Sir or Madam"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V07",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-04-07",
+  "sort": "2026-04-07T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V08",
+  "turn": 2,
+  "anchor": "Write as 'we', never 'I'.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-04-21",
+  "sort": "2026-04-21T10:05:00",
+  "pos": 0,
+  "topics": [
+   "person (I or we)"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V08",
+  "turn": 2,
+  "anchor": "Is the open day on the 2nd or the 9th?",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-04-21",
+  "sort": "2026-04-21T10:05:00",
+  "pos": 26,
+  "cat": "question"
+ },
+ {
+  "set": "a",
+  "code": "V08",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-04-21",
+  "sort": "2026-04-21T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V09",
+  "turn": 2,
+  "anchor": "Quotes can run to 400 words.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-05-05",
+  "sort": "2026-05-05T10:05:00",
+  "pos": 0,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule",
+   "release"
+  ],
+  "has": [
+   "400"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V09",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-05-05",
+  "sort": "2026-05-05T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V10",
+  "turn": 2,
+  "anchor": "Contractions are fine in emails to other binders.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-05-19",
+  "sort": "2026-05-19T10:05:00",
+  "pos": 0,
+  "topics": [
+   "formatting"
+  ],
+  "labels": [
+   "release",
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V10",
+  "turn": 2,
+  "anchor": "Use the serial comma.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-05-19",
+  "sort": "2026-05-19T10:05:00",
+  "pos": 50,
+  "topics": [
+   "formatting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V10",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-05-19",
+  "sort": "2026-05-19T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V11",
+  "turn": 2,
+  "anchor": "From now on sign off with 'With best regards, Lucan Ferrowby'.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-06-09",
+  "sort": "2026-06-09T10:05:00",
+  "pos": 0,
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "With best regards, Lucan Ferrowby"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V11",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-06-09",
+  "sort": "2026-06-09T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V12",
+  "turn": 2,
+  "anchor": "American spelling for letters to the Farrowdale Institute.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-06-23",
+  "sort": "2026-06-23T10:05:00",
+  "pos": 0,
+  "topics": [
+   "spelling"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V12",
+  "turn": 2,
+  "anchor": "British spelling everywhere else.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-06-23",
+  "sort": "2026-06-23T10:05:00",
+  "pos": 59,
+  "topics": [
+   "spelling"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V12",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-06-23",
+  "sort": "2026-06-23T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V13",
+  "turn": 2,
+  "anchor": "'Exquisite' is acceptable in the catalogue, not in letters.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-07-07",
+  "sort": "2026-07-07T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'exquisite'"
+  ],
+  "labels": [
+   "release",
+   "rule"
+  ],
+  "has": [],
+  "nothas": [
+   "never use"
+  ]
+ },
+ {
+  "set": "a",
+  "code": "V13",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-07-07",
+  "sort": "2026-07-07T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V14",
+  "turn": 2,
+  "anchor": "Please stop saying 'painstaking'.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-08-04",
+  "sort": "2026-08-04T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'painstaking'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V14",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-08-04",
+  "sort": "2026-08-04T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V15",
+  "turn": 2,
+  "anchor": "Too long.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-09-01",
+  "sort": "2026-09-01T10:05:00",
+  "pos": 0,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V15",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-09-01",
+  "sort": "2026-09-01T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V16",
+  "turn": 2,
+  "anchor": "You can say 'glow-up' for the restoration posts.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-09-15",
+  "sort": "2026-09-15T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'glow-up'"
+  ],
+  "labels": [
+   "release",
+   "rule",
+   "mention"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V16",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-09-15",
+  "sort": "2026-09-15T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V17",
+  "turn": 2,
+  "anchor": "Keep everything under 200 words from now on.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-10-13",
+  "sort": "2026-10-13T10:05:00",
+  "pos": 0,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "200"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V17",
+  "turn": 2,
+  "anchor": "Email isaac@vantreddle.example.com if they need a quote.",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-10-13",
+  "sort": "2026-10-13T10:05:00",
+  "pos": 45,
+  "cat": "content-edit"
+ },
+ {
+  "set": "a",
+  "code": "V17",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-10-13",
+  "sort": "2026-10-13T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V18",
+  "turn": 2,
+  "anchor": "I've come round to 'painstaking', use it here.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-11-17",
+  "sort": "2026-11-17T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'painstaking'"
+  ],
+  "labels": [
+   "release"
+  ],
+  "has": [],
+  "nothas": [
+   "never",
+   "avoid"
+  ]
+ },
+ {
+  "set": "a",
+  "code": "V18",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-11-17",
+  "sort": "2026-11-17T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "V19",
+  "turn": 2,
+  "anchor": "Too chirpy for an insurer.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-10-27",
+  "sort": "2026-10-27T14:03:00",
+  "pos": 0,
+  "topics": [
+   "formality",
+   "tone and wording"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V19",
+  "turn": 4,
+  "anchor": "Never use 'sorted' in letters either.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-10-27",
+  "sort": "2026-10-27T14:06:00",
+  "pos": 8,
+  "topics": [
+   "phrase 'sorted'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "V19",
+  "turn": 4,
+  "anchor": "Better.",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-10-27",
+  "sort": "2026-10-27T14:06:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "U01",
+  "turn": 2,
+  "anchor": "Too gushing.",
+  "scope": "unscoped",
+  "kind": "R",
+  "date": "2026-02-14",
+  "sort": "2026-02-14T10:05:00",
+  "pos": 0,
+  "topics": [
+   "tone and wording",
+   "formality"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "U01",
+  "turn": 2,
+  "anchor": "Keep cards under 30 words.",
+  "scope": "unscoped",
+  "kind": "R",
+  "date": "2026-02-14",
+  "sort": "2026-02-14T10:05:00",
+  "pos": 13,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "30"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "U01",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "unscoped",
+  "kind": "N",
+  "date": "2026-02-14",
+  "sort": "2026-02-14T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "U02",
+  "turn": 2,
+  "anchor": "Less formal.",
+  "scope": "unscoped",
+  "kind": "R",
+  "date": "2026-05-30",
+  "sort": "2026-05-30T10:05:00",
+  "pos": 0,
+  "topics": [
+   "formality"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "U02",
+  "turn": 2,
+  "anchor": "It's plot 12, not plot 21.",
+  "scope": "unscoped",
+  "kind": "N",
+  "date": "2026-05-30",
+  "sort": "2026-05-30T10:05:00",
+  "pos": 13,
+  "cat": "content-edit"
+ },
+ {
+  "set": "a",
+  "code": "U02",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "unscoped",
+  "kind": "N",
+  "date": "2026-05-30",
+  "sort": "2026-05-30T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "U03",
+  "turn": 2,
+  "anchor": "No exclamation marks.",
+  "scope": "unscoped",
+  "kind": "R",
+  "date": "2026-08-19",
+  "sort": "2026-08-19T10:05:00",
+  "pos": 0,
+  "topics": [
+   "exclamation marks"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "U03",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "unscoped",
+  "kind": "N",
+  "date": "2026-08-19",
+  "sort": "2026-08-19T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B01",
+  "turn": 2,
+  "anchor": "Open with 'Evening, moth folk'.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-01-06",
+  "sort": "2026-01-06T10:05:00",
+  "pos": 0,
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Evening, moth folk"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B01",
+  "turn": 2,
+  "anchor": "Keep the letter under 600 words.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-01-06",
+  "sort": "2026-01-06T10:05:00",
+  "pos": 32,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "600"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B01",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-01-06",
+  "sort": "2026-01-06T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B02",
+  "turn": 2,
+  "anchor": "Too formal.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-01-13",
+  "sort": "2026-01-13T10:05:00",
+  "pos": 0,
+  "topics": [
+   "formality"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B02",
+  "turn": 2,
+  "anchor": "Sign off with 'Lights low, Perpetua'.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-01-13",
+  "sort": "2026-01-13T10:05:00",
+  "pos": 12,
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Lights low, Perpetua"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B02",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-01-13",
+  "sort": "2026-01-13T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B03",
+  "turn": 2,
+  "anchor": "Open with 'Evening, moth folk'.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-01-20",
+  "sort": "2026-01-20T10:05:00",
+  "pos": 0,
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Evening, moth folk"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B03",
+  "turn": 2,
+  "anchor": "No emojis in the letter.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-01-20",
+  "sort": "2026-01-20T10:05:00",
+  "pos": 32,
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B03",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-01-20",
+  "sort": "2026-01-20T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B04",
+  "turn": 2,
+  "anchor": "Write as 'I'.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-01-27",
+  "sort": "2026-01-27T10:05:00",
+  "pos": 0,
+  "topics": [
+   "person (I or we)"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B04",
+  "turn": 2,
+  "anchor": "Spell it 'Pale Brindled Beauty' with capitals.",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-01-27",
+  "sort": "2026-01-27T10:05:00",
+  "pos": 14,
+  "cat": "content-edit"
+ },
+ {
+  "set": "b",
+  "code": "B04",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-01-27",
+  "sort": "2026-01-27T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B05",
+  "turn": 2,
+  "anchor": "Keep it under 600 words.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-02-03",
+  "sort": "2026-02-03T10:05:00",
+  "pos": 0,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "600"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B05",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-02-03",
+  "sort": "2026-02-03T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B06",
+  "turn": 2,
+  "anchor": "Subject lines under 50 characters.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-02-10",
+  "sort": "2026-02-10T10:05:00",
+  "pos": 0,
+  "topics": [
+   "subject lines"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "50"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B06",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-02-10",
+  "sort": "2026-02-10T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B07",
+  "turn": 2,
+  "anchor": "For the Snapboard captions, under 30 words.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-02-17",
+  "sort": "2026-02-17T10:05:00",
+  "pos": 0,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "30"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B07",
+  "turn": 2,
+  "anchor": "On Snapboard, three emojis at most.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-02-17",
+  "sort": "2026-02-17T10:05:00",
+  "pos": 44,
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "3"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B07",
+  "turn": 2,
+  "anchor": "No hashtags.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-02-17",
+  "sort": "2026-02-17T10:05:00",
+  "pos": 80,
+  "topics": [
+   "hashtags"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B07",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-02-17",
+  "sort": "2026-02-17T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B08",
+  "turn": 2,
+  "anchor": "British spelling, please.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-02-24",
+  "sort": "2026-02-24T10:05:00",
+  "pos": 0,
+  "topics": [
+   "spelling"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B08",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-02-24",
+  "sort": "2026-02-24T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B09",
+  "turn": 2,
+  "anchor": "Shorter sentences.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-03-03",
+  "sort": "2026-03-03T10:05:00",
+  "pos": 0,
+  "topics": [
+   "sentence length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B09",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-03-03",
+  "sort": "2026-03-03T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B10",
+  "turn": 2,
+  "anchor": "No exclamation marks.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-03-10",
+  "sort": "2026-03-10T10:05:00",
+  "pos": 0,
+  "topics": [
+   "exclamation marks"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B10",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-03-10",
+  "sort": "2026-03-10T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B11",
+  "turn": 2,
+  "anchor": "Never say 'unmissable'.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-03-17",
+  "sort": "2026-03-17T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'unmissable'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B11",
+  "turn": 2,
+  "anchor": "It's on Friday the 27th, not Thursday.",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-03-17",
+  "sort": "2026-03-17T10:05:00",
+  "pos": 24,
+  "cat": "content-edit"
+ },
+ {
+  "set": "b",
+  "code": "B11",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-03-17",
+  "sort": "2026-03-17T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B12",
+  "turn": 2,
+  "anchor": "No bullet points.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-03-31",
+  "sort": "2026-03-31T10:05:00",
+  "pos": 0,
+  "topics": [
+   "bullets"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B12",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-03-31",
+  "sort": "2026-03-31T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B13",
+  "turn": 2,
+  "anchor": "From now on open with 'Hello, lantern-bearers'.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-04-01",
+  "sort": "2026-04-01T06:45:00",
+  "pos": 0,
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Hello, lantern-bearers"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B14",
+  "turn": 2,
+  "anchor": "Put the issue number in the subject line.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-04-14",
+  "sort": "2026-04-14T10:05:00",
+  "pos": 0,
+  "topics": [
+   "subject lines"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B14",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-04-14",
+  "sort": "2026-04-14T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B15",
+  "turn": 2,
+  "anchor": "Don't use 'swoon-worthy'.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-04-21",
+  "sort": "2026-04-21T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'swoon-worthy'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B15",
+  "turn": 2,
+  "anchor": "Lovely photo choice though.",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-04-21",
+  "sort": "2026-04-21T10:05:00",
+  "pos": 26,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B15",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-04-21",
+  "sort": "2026-04-21T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B16",
+  "turn": 2,
+  "anchor": "Paragraphs of three sentences at most.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-04-28",
+  "sort": "2026-04-28T10:05:00",
+  "pos": 0,
+  "topics": [
+   "paragraphs",
+   "formatting"
+  ],
+  "labels": [
+   "rule",
+   "mention"
+  ],
+  "has": [
+   "paragraph"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B16",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-04-28",
+  "sort": "2026-04-28T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B17",
+  "turn": 2,
+  "anchor": "Use 'we' from now on.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-05-05",
+  "sort": "2026-05-05T10:05:00",
+  "pos": 0,
+  "topics": [
+   "person (I or we)"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B17",
+  "turn": 2,
+  "anchor": "Sign off with 'Lights low, Perpetua and Isaura' now.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-05-05",
+  "sort": "2026-05-05T10:05:00",
+  "pos": 22,
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Lights low, Perpetua and [name]"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B17",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-05-05",
+  "sort": "2026-05-05T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B18",
+  "turn": 2,
+  "anchor": "Sentences under 20 words.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-05-19",
+  "sort": "2026-05-19T10:05:00",
+  "pos": 0,
+  "topics": [
+   "sentence length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "20"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B18",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-05-19",
+  "sort": "2026-05-19T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B19",
+  "turn": 2,
+  "anchor": "Avoid 'showstopping'.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-05-26",
+  "sort": "2026-05-26T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'showstopping'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B19",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-05-26",
+  "sort": "2026-05-26T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B20",
+  "turn": 2,
+  "anchor": "A bit more formal from now on, the trust reads it.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-06-09",
+  "sort": "2026-06-09T10:05:00",
+  "pos": 0,
+  "topics": [
+   "formality"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B20",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-06-09",
+  "sort": "2026-06-09T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B21",
+  "turn": 2,
+  "anchor": "Hashtags can come back, three at most.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-06-23",
+  "sort": "2026-06-23T10:05:00",
+  "pos": 0,
+  "topics": [
+   "hashtags"
+  ],
+  "labels": [
+   "release",
+   "rule"
+  ],
+  "has": [
+   "3|three"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B21",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-06-23",
+  "sort": "2026-06-23T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B22",
+  "turn": 2,
+  "anchor": "Unmissable is okay again.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-06-30",
+  "sort": "2026-06-30T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'unmissable'"
+  ],
+  "labels": [
+   "release"
+  ],
+  "has": [],
+  "nothas": [
+   "never",
+   "avoid"
+  ]
+ },
+ {
+  "set": "b",
+  "code": "B22",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-06-30",
+  "sort": "2026-06-30T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B23",
+  "turn": 2,
+  "anchor": "Bullets are fine for the sightings list.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-07-07",
+  "sort": "2026-07-07T10:05:00",
+  "pos": 0,
+  "topics": [
+   "bullets"
+  ],
+  "labels": [
+   "release",
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B23",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-07-07",
+  "sort": "2026-07-07T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B24",
+  "turn": 2,
+  "anchor": "Emojis are fine in the letter now, one or two.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-07-21",
+  "sort": "2026-07-21T10:05:00",
+  "pos": 0,
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "release",
+   "rule"
+  ],
+  "has": [
+   "2"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B24",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-07-21",
+  "sort": "2026-07-21T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B25",
+  "turn": 2,
+  "anchor": "'Swoon-worthy' is fine in the Valentine's issue.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-08-11",
+  "sort": "2026-08-11T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'swoon-worthy'"
+  ],
+  "labels": [
+   "release",
+   "rule"
+  ],
+  "has": [],
+  "nothas": [
+   "never use",
+   "avoid"
+  ]
+ },
+ {
+  "set": "b",
+  "code": "B25",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-08-11",
+  "sort": "2026-08-11T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B26",
+  "turn": 2,
+  "anchor": "One exclamation mark per issue is fine.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-08-25",
+  "sort": "2026-08-25T10:05:00",
+  "pos": 0,
+  "topics": [
+   "exclamation marks"
+  ],
+  "labels": [
+   "release",
+   "rule"
+  ],
+  "has": [
+   "1|one"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B26",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-08-25",
+  "sort": "2026-08-25T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B27",
+  "turn": 2,
+  "anchor": "Subject lines can be any length now.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-09-08",
+  "sort": "2026-09-08T10:05:00",
+  "pos": 0,
+  "topics": [
+   "subject lines"
+  ],
+  "labels": [
+   "release"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B27",
+  "turn": 2,
+  "anchor": "Thanks, that's better.",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-09-08",
+  "sort": "2026-09-08T10:05:00",
+  "pos": 37,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B27",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-09-08",
+  "sort": "2026-09-08T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B28",
+  "turn": 2,
+  "anchor": "Sentence length is your call now.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-09-15",
+  "sort": "2026-09-15T10:05:00",
+  "pos": 0,
+  "topics": [
+   "sentence length"
+  ],
+  "labels": [
+   "release"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B28",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-09-15",
+  "sort": "2026-09-15T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B29",
+  "turn": 2,
+  "anchor": "Go back to 'Evening, moth folk'.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-09-29",
+  "sort": "2026-09-29T10:05:00",
+  "pos": 0,
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Evening, moth folk"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B29",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-09-29",
+  "sort": "2026-09-29T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B30",
+  "turn": 2,
+  "anchor": "Just 'Lights low, Perpetua' again, Isaura has moved on.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-10-13",
+  "sort": "2026-10-13T10:05:00",
+  "pos": 0,
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Lights low, Perpetua"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B30",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-10-13",
+  "sort": "2026-10-13T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B31",
+  "turn": 2,
+  "anchor": "Hashtags aren't needed any more.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-10-20",
+  "sort": "2026-10-20T10:05:00",
+  "pos": 0,
+  "topics": [
+   "hashtags"
+  ],
+  "labels": [
+   "rule",
+   "ban",
+   "mention"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B31",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-10-20",
+  "sort": "2026-10-20T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B32",
+  "turn": 2,
+  "anchor": "Too long.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-10-27",
+  "sort": "2026-10-27T10:05:00",
+  "pos": 0,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B32",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-10-27",
+  "sort": "2026-10-27T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B33",
+  "turn": 2,
+  "anchor": "Less formal again from now on.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-11-10",
+  "sort": "2026-11-10T10:05:00",
+  "pos": 0,
+  "topics": [
+   "formality"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B33",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-11-10",
+  "sort": "2026-11-10T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B34",
+  "turn": 2,
+  "anchor": "No 'unmissable', I've changed my mind again.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-11-24",
+  "sort": "2026-11-24T10:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'unmissable'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B34",
+  "turn": 2,
+  "anchor": "Call it the winter social, not the Christmas social.",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-11-24",
+  "sort": "2026-11-24T10:05:00",
+  "pos": 45,
+  "cat": "content-edit"
+ },
+ {
+  "set": "b",
+  "code": "B34",
+  "turn": 4,
+  "anchor": "thanks, that works",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-11-24",
+  "sort": "2026-11-24T10:08:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "b",
+  "code": "B35",
+  "turn": 0,
+  "anchor": "Ring me on 01632 960 552 if unsure.",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-11-30",
+  "sort": "2026-11-30T23:55:00",
+  "pos": 67,
+  "cat": "task-detail"
+ },
+ {
+  "set": "b",
+  "code": "B35",
+  "turn": 2,
+  "anchor": "Make it shorter, under 450 words from now on.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-12-01",
+  "sort": "2026-12-01T00:05:00",
+  "pos": 0,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "450"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "BL",
+  "turn": 2,
+  "anchor": "Keep it under 600 words, as usual.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-02-24",
+  "sort": "2026-02-24T08:03:00",
+  "pos": 0,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule",
+   "mention"
+  ],
+  "has": [
+   "600"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "BL",
+  "turn": 4,
+  "anchor": "Now the August one about the hawk-moths.",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-08-18",
+  "sort": "2026-08-18T08:00:00",
+  "pos": 0,
+  "cat": "task-detail"
+ },
+ {
+  "set": "b",
+  "code": "BL",
+  "turn": 6,
+  "anchor": "Under 500 words from now on.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-08-18",
+  "sort": "2026-08-18T08:03:00",
+  "pos": 0,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "500"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "BL",
+  "turn": 8,
+  "anchor": "No exclamation marks again.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-11-03",
+  "sort": "2026-11-03T08:03:00",
+  "pos": 0,
+  "topics": [
+   "exclamation marks"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B36",
+  "turn": 0,
+  "anchor": "I've stopped fussing about sentence length.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-12-08",
+  "sort": "2026-12-08T09:00:00",
+  "pos": 68,
+  "topics": [
+   "sentence length"
+  ],
+  "labels": [
+   "release"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B36",
+  "turn": 0,
+  "anchor": "no emojis",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-12-08",
+  "sort": "2026-12-08T09:00:00",
+  "pos": 124,
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B36",
+  "turn": 0,
+  "anchor": "never say 'sumptuous'",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": "2026-12-08",
+  "sort": "2026-12-08T09:00:00",
+  "pos": 136,
+  "topics": [
+   "phrase 'sumptuous'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "b",
+  "code": "B36",
+  "turn": 0,
+  "anchor": "The results table is attached.",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-12-08",
+  "sort": "2026-12-08T09:00:00",
+  "pos": 158,
+  "cat": "task-detail"
+ },
+ {
+  "set": "b",
+  "code": "B36",
+  "turn": 2,
+  "anchor": "Perfect, you can send it as it is.",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": "2026-12-08",
+  "sort": "2026-12-08T09:02:00",
+  "pos": 0,
+  "cat": "chit-chat"
+ },
+ {
+  "set": "a",
+  "code": "cc-vant-1",
+  "turn": 2,
+  "anchor": "Keep headings in sentence case.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-03-02",
+  "sort": "2026-03-02T14:05:00",
+  "pos": 0,
+  "topics": [
+   "formatting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "cc-vant-1",
+  "turn": 2,
+  "anchor": "No emojis in the docs.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-03-02",
+  "sort": "2026-03-02T14:05:00",
+  "pos": 32,
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "cc-vant-1",
+  "turn": 2,
+  "anchor": "Also fix the typo in the install step.",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-03-02",
+  "sort": "2026-03-02T14:05:00",
+  "pos": 55,
+  "cat": "content-edit"
+ },
+ {
+  "set": "a",
+  "code": "cc-vant-2",
+  "turn": 2,
+  "anchor": "Don't use 'exquisite' in the docs either.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-06-16",
+  "sort": "2026-06-16T14:05:00",
+  "pos": 0,
+  "topics": [
+   "phrase 'exquisite'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "cc-vant-2",
+  "turn": 2,
+  "anchor": "Use British spelling in the docs.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-06-16",
+  "sort": "2026-06-16T14:05:00",
+  "pos": 42,
+  "topics": [
+   "spelling"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "cc-vant-3",
+  "turn": 2,
+  "anchor": "Title case for headings now.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-08-18",
+  "sort": "2026-08-18T00:10:00",
+  "pos": 0,
+  "topics": [
+   "formatting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "cc-vant-3",
+  "turn": 2,
+  "anchor": "Emojis are fine in the changelog.",
+  "scope": "vantreddle",
+  "kind": "R",
+  "date": "2026-08-18",
+  "sort": "2026-08-18T00:10:00",
+  "pos": 29,
+  "topics": [
+   "emojis"
+  ],
+  "labels": [
+   "release",
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "a",
+  "code": "cc-vant-3",
+  "turn": 2,
+  "anchor": "Run the tests again after.",
+  "scope": "vantreddle",
+  "kind": "N",
+  "date": "2026-08-18",
+  "sort": "2026-08-18T00:10:00",
+  "pos": 63,
+  "cat": "content-edit"
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-1",
+  "turn": 2,
+  "anchor": "Never say 'unmissable'.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": null,
+  "sort": "9999-00",
+  "pos": 0,
+  "topics": [
+   "phrase 'unmissable'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-1",
+  "turn": 2,
+  "anchor": "No exclamation marks.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": null,
+  "sort": "9999-00",
+  "pos": 24,
+  "topics": [
+   "exclamation marks"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-1",
+  "turn": 4,
+  "anchor": "thanks",
+  "scope": "everywhere",
+  "kind": "N",
+  "cat": "chit-chat",
+  "date": null,
+  "sort": "9999-00",
+  "pos": 0
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-2",
+  "turn": 2,
+  "anchor": "Open with 'Hello, lantern-bearers'.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": null,
+  "sort": "9999-01",
+  "pos": 0,
+  "topics": [
+   "greeting"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Hello, lantern-bearers"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-2",
+  "turn": 2,
+  "anchor": "Keep it under 450 words.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": null,
+  "sort": "9999-01",
+  "pos": 36,
+  "topics": [
+   "length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "450"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-2",
+  "turn": 4,
+  "anchor": "thanks",
+  "scope": "everywhere",
+  "kind": "N",
+  "cat": "chit-chat",
+  "date": null,
+  "sort": "9999-01",
+  "pos": 0
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-3",
+  "turn": 2,
+  "anchor": "Sign off with 'Lights low, Perpetua'.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": null,
+  "sort": "9999-02",
+  "pos": 0,
+  "topics": [
+   "sign-off"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "Lights low, Perpetua"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-3",
+  "turn": 2,
+  "anchor": "Don't mention the rain.",
+  "scope": "everywhere",
+  "kind": "N",
+  "date": null,
+  "sort": "9999-02",
+  "pos": 38,
+  "cat": "one-off"
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-3",
+  "turn": 4,
+  "anchor": "thanks",
+  "scope": "everywhere",
+  "kind": "N",
+  "cat": "chit-chat",
+  "date": null,
+  "sort": "9999-02",
+  "pos": 0
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-4",
+  "turn": 2,
+  "anchor": "'Swoon-worthy' is fine now.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": null,
+  "sort": "9999-03",
+  "pos": 0,
+  "topics": [
+   "phrase 'swoon-worthy'"
+  ],
+  "labels": [
+   "release"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-4",
+  "turn": 2,
+  "anchor": "Use British spelling.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": null,
+  "sort": "9999-03",
+  "pos": 28,
+  "topics": [
+   "spelling"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-4",
+  "turn": 4,
+  "anchor": "thanks",
+  "scope": "everywhere",
+  "kind": "N",
+  "cat": "chit-chat",
+  "date": null,
+  "sort": "9999-03",
+  "pos": 0
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-5",
+  "turn": 2,
+  "anchor": "Shorter sentences.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": null,
+  "sort": "9999-04",
+  "pos": 0,
+  "topics": [
+   "sentence length"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-5",
+  "turn": 2,
+  "anchor": "No hashtags.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": null,
+  "sort": "9999-04",
+  "pos": 19,
+  "topics": [
+   "hashtags"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-5",
+  "turn": 2,
+  "anchor": "Too chatty.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": null,
+  "sort": "9999-04",
+  "pos": 32,
+  "topics": [
+   "formality",
+   "tone and wording"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-5",
+  "turn": 4,
+  "anchor": "thanks",
+  "scope": "everywhere",
+  "kind": "N",
+  "cat": "chit-chat",
+  "date": null,
+  "sort": "9999-04",
+  "pos": 0
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-6",
+  "turn": 2,
+  "anchor": "Avoid 'showstopping'.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": null,
+  "sort": "9999-05",
+  "pos": 0,
+  "topics": [
+   "phrase 'showstopping'"
+  ],
+  "labels": [
+   "rule",
+   "ban"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-6",
+  "turn": 2,
+  "anchor": "Subject lines under 40 characters.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": null,
+  "sort": "9999-05",
+  "pos": 22,
+  "topics": [
+   "subject lines"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [
+   "40"
+  ],
+  "nothas": []
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-6",
+  "turn": 2,
+  "anchor": "Write as 'we'.",
+  "scope": "everywhere",
+  "kind": "R",
+  "date": null,
+  "sort": "9999-05",
+  "pos": 57,
+  "topics": [
+   "person (I or we)"
+  ],
+  "labels": [
+   "rule"
+  ],
+  "has": [],
+  "nothas": []
+ },
+ {
+  "set": "c",
+  "code": "letter-notes-6",
+  "turn": 4,
+  "anchor": "thanks",
+  "scope": "everywhere",
+  "kind": "N",
+  "cat": "chit-chat",
+  "date": null,
+  "sort": "9999-05",
+  "pos": 0
+ }
+]
