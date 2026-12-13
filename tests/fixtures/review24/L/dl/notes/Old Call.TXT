@@ -1,0 +1,3 @@
+User: Tressilk labels say ‘handmade’ – not ‘artisan’.
+Assistant: Understood.
+User: Write café with the accent.

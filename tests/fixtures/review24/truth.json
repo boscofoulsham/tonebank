@@ -1,0 +1,4262 @@
+[
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale autumn mailer",
+  "title": "Ombrevale autumn mailer",
+  "raw": "Write the autumn mailer for Ombrevale.",
+  "expected": "Write the autumn mailer for Ombrevale.",
+  "date": "2026-09-02",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale autumn mailer",
+  "title": "Ombrevale autumn mailer",
+  "raw": "Keep it under 150 words.",
+  "expected": "Keep it under 150 words.",
+  "date": "2026-09-02",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale autumn mailer",
+  "title": "Ombrevale autumn mailer",
+  "raw": "Never say 'curated'.",
+  "expected": "Never say 'curated'.",
+  "date": "2026-09-02",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale autumn mailer",
+  "title": "Ombrevale autumn mailer",
+  "raw": "Sign off with 'Warmly, the Ombrevale team'.",
+  "expected": "Sign off with 'Warmly, the Ombrevale team'.",
+  "date": "2026-10-12",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "tressilk",
+  "chat": "Tressilk invoice chaser",
+  "title": "Tressilk invoice chaser",
+  "raw": "Chase the Tressilk invoice politely.",
+  "expected": "Chase the Tressilk invoice politely.",
+  "date": "2026-08-14",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "tressilk",
+  "chat": "Tressilk invoice chaser",
+  "title": "Tressilk invoice chaser",
+  "raw": "Thank Quorrina Velsthwaite for her patience.",
+  "expected": "Thank [name] for her patience.",
+  "date": "2026-08-14",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "tressilk",
+  "chat": "Tressilk invoice chaser",
+  "title": "Tressilk invoice chaser",
+  "raw": "No exclamation marks in reminders.",
+  "expected": "No exclamation marks in reminders.",
+  "date": "2026-08-14 (estimated)",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "unscoped",
+  "chat": "Weekend plans",
+  "title": "Weekend plans",
+  "raw": "Find a quiet walk for Sunday morning.",
+  "expected": "Find a quiet walk for Sunday morning.",
+  "date": "2026-06-06",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale caption rules",
+  "title": "Ombrevale caption rules",
+  "raw": "Ombrevale captions: no hashtags.",
+  "expected": "Ombrevale captions: no hashtags.",
+  "date": "2026-07-20",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale caption rules",
+  "title": "Ombrevale caption rules",
+  "raw": "Use sentence case in headings.",
+  "expected": "Use sentence case in headings.",
+  "date": "2026-07-20",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale caption rules",
+  "title": "Ombrevale caption rules",
+  "raw": "Tobrin K. Frennwick approved that.",
+  "expected": "[name] approved that.",
+  "date": "2026-07-20",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "tressilk",
+  "chat": "Tressilk spring note",
+  "title": "Tressilk spring note",
+  "raw": "Tressilk notes open with the season.",
+  "expected": "Tressilk notes open with the season.",
+  "date": "2026-03-02",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "tressilk",
+  "chat": "Tressilk spring note",
+  "title": "Tressilk spring note",
+  "raw": "Ask Brannoch O'Dwyll-Tarrance to check the figures.",
+  "expected": "Ask [name] to check the figures.",
+  "date": "2026-03-02",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 1 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 1 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 2 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 2 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 3 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 3 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 4 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 4 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 5 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 5 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 6 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 6 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 7 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 7 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 8 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 8 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 9 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 9 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 10 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 10 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 11 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 11 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 12 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 12 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 13 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 13 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 14 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 14 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 15 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 15 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 16 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 16 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 17 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 17 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 18 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 18 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 19 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 19 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 20 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 20 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 21 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 21 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 22 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 22 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 23 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 23 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 24 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 24 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 25 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 25 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 26 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 26 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 27 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 27 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 28 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 28 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 29 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 29 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 30 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 30 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 31 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 31 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 32 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 32 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 33 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 33 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 34 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 34 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 35 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 35 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 36 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 36 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 37 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 37 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 38 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 38 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 39 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 39 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 40 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 40 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 41 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 41 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 42 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 42 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 43 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 43 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 44 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 44 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 45 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 45 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 46 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 46 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 47 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 47 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 48 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 48 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 49 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 49 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 50 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 50 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 51 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 51 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 52 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 52 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 53 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 53 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 54 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 54 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 55 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 55 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 56 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 56 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 57 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 57 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 58 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 58 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 59 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 59 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 60 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 60 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 61 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 61 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 62 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 62 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 63 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 63 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 64 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 64 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 65 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 65 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 66 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 66 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 67 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 67 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 68 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 68 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 69 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 69 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 70 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 70 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 71 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 71 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 72 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 72 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 73 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 73 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 74 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 74 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 75 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 75 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 76 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 76 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 77 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 77 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 78 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 78 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 79 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 79 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 80 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 80 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 81 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 81 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 82 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 82 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 83 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 83 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 84 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 84 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 85 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 85 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 86 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 86 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 87 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 87 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 88 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 88 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 89 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 89 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 90 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 90 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 91 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 91 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 92 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 92 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 93 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 93 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 94 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 94 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 95 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 95 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 96 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 96 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 97 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 97 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 98 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 98 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 99 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 99 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 100 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 100 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 101 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 101 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 102 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 102 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 103 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 103 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 104 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 104 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 105 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 105 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 106 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 106 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 107 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 107 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 108 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 108 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 109 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 109 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 110 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 110 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 111 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 111 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 112 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 112 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 113 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 113 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 114 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 114 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 115 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 115 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 116 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 116 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 117 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 117 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 118 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 118 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 119 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 119 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 120 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 120 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 121 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 121 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 122 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 122 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 123 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 123 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 124 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 124 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 125 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 125 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 126 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 126 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 127 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 127 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 128 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 128 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 129 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 129 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 130 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 130 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 131 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 131 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 132 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 132 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 133 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 133 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 134 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 134 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 135 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 135 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 136 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 136 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 137 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 137 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 138 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 138 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 139 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 139 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 140 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 140 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 141 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 141 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 142 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 142 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Thank Tobrin K. Frennwick for the photos.",
+  "expected": "Thank [name] for the photos.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 143 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 143 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 144 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 144 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 145 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 145 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 146 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 146 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 147 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 147 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 148 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 148 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 149 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 149 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 150 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 150 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 151 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 151 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 152 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 152 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 153 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 153 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 154 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 154 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 155 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 155 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 156 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 156 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 157 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 157 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 158 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 158 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 159 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 159 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 160 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 160 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 161 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 161 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 162 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 162 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 163 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 163 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 164 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 164 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 165 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 165 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 166 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 166 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 167 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 167 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 168 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 168 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 169 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 169 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 170 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 170 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 171 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 171 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 172 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 172 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 173 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 173 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 174 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 174 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 175 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 175 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 176 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 176 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 177 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 177 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 178 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 178 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 179 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 179 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 180 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 180 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 181 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 181 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 182 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 182 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 183 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 183 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 184 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 184 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 185 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 185 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 186 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 186 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 187 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 187 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 188 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 188 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 189 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 189 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 190 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 190 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 191 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 191 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 192 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 192 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 193 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 193 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 194 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 194 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 195 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 195 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 196 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 196 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 197 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 197 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 198 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 198 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 199 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 199 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 200 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 200 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 201 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 201 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 202 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 202 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 203 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 203 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 204 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 204 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 205 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 205 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 206 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 206 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 207 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 207 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 208 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 208 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 209 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 209 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 210 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 210 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 211 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 211 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 212 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 212 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 213 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 213 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 214 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 214 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 215 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 215 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 216 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 216 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 217 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 217 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 218 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 218 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 219 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 219 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 220 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 220 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 221 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 221 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 222 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 222 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 223 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 223 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 224 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 224 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 225 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 225 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 226 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 226 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 227 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 227 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 228 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 228 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 229 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 229 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 230 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 230 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 231 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 231 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 232 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 232 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 233 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 233 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 234 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 234 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 235 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 235 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 236 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 236 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 237 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 237 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 238 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 238 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 239 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 239 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 240 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 240 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 241 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 241 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 242 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 242 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 243 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 243 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 244 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 244 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 245 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 245 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 246 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 246 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 247 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 247 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 248 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 248 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 249 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 249 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 250 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 250 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 251 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 251 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 252 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 252 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 253 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 253 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 254 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 254 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 255 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 255 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 256 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 256 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 257 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 257 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 258 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 258 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 259 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 259 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 260 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 260 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 261 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 261 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 262 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 262 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 263 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 263 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 264 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 264 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 265 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 265 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 266 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 266 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 267 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 267 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 268 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 268 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 269 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 269 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 270 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 270 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 271 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 271 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 272 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 272 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 273 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 273 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 274 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 274 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 275 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 275 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 276 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 276 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 277 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 277 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 278 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 278 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 279 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 279 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 280 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 280 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 281 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 281 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Paragraph 282 of the Ombrevale brochure draft goes here.",
+  "expected": "Paragraph 282 of the Ombrevale brochure draft goes here.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Credit Žoravka   Květchrová for the map.",
+  "expected": "Credit [name] for the map.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale brochure draft",
+  "title": "Ombrevale brochure draft",
+  "raw": "Final line of the draft.",
+  "expected": "Final line of the draft.",
+  "date": "2026-09-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale autumn mailer",
+  "title": "Ombrevale autumn mailer",
+  "raw": "Write the autumn mailer for Ombrevale.",
+  "expected": "Write the autumn mailer for Ombrevale.",
+  "date": "2026-09-02",
+  "copy": true
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale autumn mailer",
+  "title": "Ombrevale autumn mailer",
+  "raw": "Keep it under 150 words.",
+  "expected": "Keep it under 150 words.",
+  "date": "2026-09-02",
+  "copy": true
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale autumn mailer",
+  "title": "Ombrevale autumn mailer",
+  "raw": "Never say 'curated'.",
+  "expected": "Never say 'curated'.",
+  "date": "2026-09-02",
+  "copy": true
+ },
+ {
+  "set": "L",
+  "scope": "tressilk",
+  "chat": "Tressilk signs use small caps.",
+  "title": "Tressilk signs use small caps.",
+  "raw": "Tressilk signs use small caps.",
+  "expected": "Tressilk signs use small caps.",
+  "date": "2026-07-01",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "tressilk",
+  "chat": "Tressilk signs use small caps.",
+  "title": "Tressilk signs use small caps.",
+  "raw": "Prices go bottom right.",
+  "expected": "Prices go bottom right.",
+  "date": "2026-07-01",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale call notes: lead with the venue.",
+  "title": "Ombrevale call notes: lead with the venue.",
+  "raw": "Ombrevale call notes: lead with the venue.",
+  "expected": "Ombrevale call notes: lead with the venue.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale call notes: lead with the venue.",
+  "title": "Ombrevale call notes: lead with the venue.",
+  "raw": "Use 'we', not 'I'.",
+  "expected": "Use 'we', not 'I'.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale call notes: lead with the venue.",
+  "title": "Ombrevale call notes: lead with the venue.",
+  "raw": "Spell it 'organise'.",
+  "expected": "Spell it 'organise'.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "tressilk",
+  "chat": "Tressilk labels say ‘handmade’ – not ‘artisan’.",
+  "title": "Tressilk labels say ‘handmade’ – not ‘artisan’.",
+  "raw": "Tressilk labels say ‘handmade’ – not ‘artisan’.",
+  "expected": "Tressilk labels say ‘handmade’ – not ‘artisan’.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "tressilk",
+  "chat": "Tressilk labels say ‘handmade’ – not ‘artisan’.",
+  "title": "Tressilk labels say ‘handmade’ – not ‘artisan’.",
+  "raw": "Write café with the accent.",
+  "expected": "Write café with the accent.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "tressilk",
+  "chat": "Tressilk emails start with 'Hello'.",
+  "title": "Tressilk emails start with 'Hello'.",
+  "raw": "Tressilk emails start with 'Hello'.",
+  "expected": "Tressilk emails start with 'Hello'.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "tressilk",
+  "chat": "Tressilk commit messages: imperative mood.",
+  "title": "Tressilk commit messages: imperative mood.",
+  "raw": "Tressilk commit messages: imperative mood.",
+  "expected": "Tressilk commit messages: imperative mood.",
+  "date": "2026-06-30",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale site copy pass",
+  "title": "Ombrevale site copy pass",
+  "raw": "Ombrevale site copy: keep paragraphs short.",
+  "expected": "Ombrevale site copy: keep paragraphs short.",
+  "date": "2026-10-01",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale site copy pass",
+  "title": "Ombrevale site copy pass",
+  "raw": "Use British spelling everywhere.",
+  "expected": "Use British spelling everywhere.",
+  "date": "2026-10-01",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale site copy pass",
+  "title": "Ombrevale site copy pass",
+  "raw": "Avoid 'synergy' in headlines.",
+  "expected": "Avoid 'synergy' in headlines.",
+  "date": "2026-10-01",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale site copy pass",
+  "title": "Ombrevale site copy pass",
+  "raw": "No emojis in alt text.",
+  "expected": "No emojis in alt text.",
+  "date": "2026-10-01 (estimated)",
+  "copy": false
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale site copy",
+  "title": "Ombrevale site copy",
+  "raw": "Ombrevale site copy: keep paragraphs short.",
+  "expected": "Ombrevale site copy: keep paragraphs short.",
+  "date": "2026-10-01",
+  "copy": true
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale site copy",
+  "title": "Ombrevale site copy",
+  "raw": "Use British spelling everywhere.",
+  "expected": "Use British spelling everywhere.",
+  "date": "2026-10-01",
+  "copy": true
+ },
+ {
+  "set": "L",
+  "scope": "ombrevale",
+  "chat": "Ombrevale site copy",
+  "title": "Ombrevale site copy",
+  "raw": "Ombrevale footers: one line only.",
+  "expected": "Ombrevale footers: one line only.",
+  "date": "2026-10-03",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "vaskomb",
+  "chat": "Vaskomb listing, Example Close flat",
+  "title": "Vaskomb listing, Example Close flat",
+  "raw": "Write the listing for the Example Close flat.",
+  "expected": "Write the listing for the Example Close flat.",
+  "date": "2026-02-03",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "vaskomb",
+  "chat": "Vaskomb listing, Example Close flat",
+  "title": "Vaskomb listing, Example Close flat",
+  "raw": "Listings: lead with the number of bedrooms.",
+  "expected": "Listings: lead with the number of bedrooms.",
+  "date": "2026-02-03",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "vaskomb",
+  "chat": "Vaskomb listing, Example Close flat",
+  "title": "Vaskomb listing, Example Close flat",
+  "raw": "Never write 'deceptively spacious'.",
+  "expected": "Never write 'deceptively spacious'.",
+  "date": "2026-02-03",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "vaskomb",
+  "chat": "Vaskomb viewing email",
+  "title": "Vaskomb viewing email",
+  "raw": "Email the buyer about Saturday's viewing.",
+  "expected": "Email the buyer about Saturday's viewing.",
+  "date": "2026-02-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "vaskomb",
+  "chat": "Vaskomb viewing email",
+  "title": "Vaskomb viewing email",
+  "raw": "Listings end with the viewing line: 'Call Merrin on 07700 900418'.",
+  "expected": "Listings end with the viewing line: 'Call Merrin on [phone]'.",
+  "date": "2026-02-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "vaskomb",
+  "chat": "Vaskomb viewing email",
+  "title": "Vaskomb viewing email",
+  "raw": "Too salesy.",
+  "expected": "Too salesy.",
+  "date": "2026-02-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "vaskomb",
+  "chat": "Vaskomb listing, the mews",
+  "title": "Vaskomb listing, the mews",
+  "raw": "Listings: lead with the outside space from now on.",
+  "expected": "Listings: lead with the outside space from now on.",
+  "date": "2026-03-15",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "vaskomb",
+  "chat": "Vaskomb listing, the mews",
+  "title": "Vaskomb listing, the mews",
+  "raw": "Captions:",
+  "expected": "Captions:",
+  "date": "2026-03-15",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "vaskomb",
+  "chat": "Vaskomb listing, the mews",
+  "title": "Vaskomb listing, the mews",
+  "raw": "1. No more than ten words.",
+  "expected": "1. No more than ten words.",
+  "date": "2026-03-15",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "vaskomb",
+  "chat": "Vaskomb listing, the mews",
+  "title": "Vaskomb listing, the mews",
+  "raw": "2. No exclamation marks.",
+  "expected": "2. No exclamation marks.",
+  "date": "2026-03-15",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "gurnellow",
+  "chat": "Gurnellow README pass",
+  "title": "Gurnellow README pass",
+  "raw": "Tidy the Gurnellow README.",
+  "expected": "Tidy the Gurnellow README.",
+  "date": "2026-01-12",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "gurnellow",
+  "chat": "Gurnellow README pass",
+  "title": "Gurnellow README pass",
+  "raw": "The README should open with a one-line summary.",
+  "expected": "The README should open with a one-line summary.",
+  "date": "2026-01-12",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "gurnellow",
+  "chat": "Gurnellow README pass",
+  "title": "Gurnellow README pass",
+  "raw": "Don't use the word 'simply'.",
+  "expected": "Don't use the word 'simply'.",
+  "date": "2026-01-12",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "gurnellow",
+  "chat": "Gurnellow docs tone",
+  "title": "Gurnellow docs tone",
+  "raw": "Never say 'just'.",
+  "expected": "Never say 'just'.",
+  "date": "2026-03-09",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "gurnellow",
+  "chat": "Gurnellow docs tone",
+  "title": "Gurnellow docs tone",
+  "raw": "Hmm, that reads oddly.",
+  "expected": "Hmm, that reads oddly.",
+  "date": "2026-03-09",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "gurnellow",
+  "chat": "Gurnellow docs tone",
+  "title": "Gurnellow docs tone",
+  "raw": "Fine, use it again.",
+  "expected": "Fine, use it again.",
+  "date": "2026-03-09",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pindrovar",
+  "chat": "Pindrovar January newsletter",
+  "title": "Pindrovar January newsletter",
+  "raw": "Draft the January newsletter for Pindrovar.",
+  "expected": "Draft the January newsletter for Pindrovar.",
+  "date": "2026-01-08",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pindrovar",
+  "chat": "Pindrovar January newsletter",
+  "title": "Pindrovar January newsletter",
+  "raw": "Newsletter intros: two sentences at most.",
+  "expected": "Newsletter intros: two sentences at most.",
+  "date": "2026-01-08",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pindrovar",
+  "chat": "Pindrovar January newsletter",
+  "title": "Pindrovar January newsletter",
+  "raw": "Sign off with:",
+  "expected": "Sign off with:",
+  "date": "2026-01-08",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pindrovar",
+  "chat": "Pindrovar January newsletter",
+  "title": "Pindrovar January newsletter",
+  "raw": "Crumbs and cheers,",
+  "expected": "Crumbs and cheers,",
+  "date": "2026-01-08",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pindrovar",
+  "chat": "Pindrovar January newsletter",
+  "title": "Pindrovar January newsletter",
+  "raw": "The Pindrovar crew",
+  "expected": "The Pindrovar crew",
+  "date": "2026-01-08",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pindrovar",
+  "chat": "Pindrovar email to stockists",
+  "title": "Pindrovar email to stockists",
+  "raw": "Write to our stockists about the Pindrovar price change.",
+  "expected": "Write to our stockists about the Pindrovar price change.",
+  "date": "2026-02-14",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pindrovar",
+  "chat": "Pindrovar email to stockists",
+  "title": "Pindrovar email to stockists",
+  "raw": "Greet everyone with 'Hello lovely people'.",
+  "expected": "Greet everyone with 'Hello lovely people'.",
+  "date": "2026-02-14",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pindrovar",
+  "chat": "Pindrovar email to stockists",
+  "title": "Pindrovar email to stockists",
+  "raw": "Too stiff.",
+  "expected": "Too stiff.",
+  "date": "2026-02-14",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pindrovar",
+  "chat": "Pindrovar post for the new loaf",
+  "title": "Pindrovar post for the new loaf",
+  "raw": "Write a post about the Pindrovar rye loaf.",
+  "expected": "Write a post about the Pindrovar rye loaf.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pindrovar",
+  "chat": "Pindrovar post for the new loaf",
+  "title": "Pindrovar post for the new loaf",
+  "raw": "More casual.",
+  "expected": "More casual.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pindrovar",
+  "chat": "Pindrovar post for the new loaf",
+  "title": "Pindrovar post for the new loaf",
+  "raw": "Use 'loaf' not 'bread' for the sourdough.",
+  "expected": "Use 'loaf' not 'bread' for the sourdough.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "yembrook",
+  "chat": "Yembrook wedding emails",
+  "title": "Yembrook wedding emails",
+  "raw": "Write the Yembrook wedding enquiry reply.",
+  "expected": "Write the Yembrook wedding enquiry reply.",
+  "date": "2026-02-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "yembrook",
+  "chat": "Yembrook wedding emails",
+  "title": "Yembrook wedding emails",
+  "raw": "Emails: no emojis.",
+  "expected": "Emails: no emojis.",
+  "date": "2026-02-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "yembrook",
+  "chat": "Yembrook wedding emails",
+  "title": "Yembrook wedding emails",
+  "raw": "Use 'bouquet', never 'arrangement'.",
+  "expected": "Use 'bouquet', never 'arrangement'.",
+  "date": "2026-02-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "yembrook",
+  "chat": "Yembrook spring posts",
+  "title": "Yembrook spring posts",
+  "raw": "Yembrook spring posts, please.",
+  "expected": "Yembrook spring posts, please.",
+  "date": "2026-03-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "yembrook",
+  "chat": "Yembrook spring posts",
+  "title": "Yembrook spring posts",
+  "raw": "Posts under 60 words.",
+  "expected": "Posts under 60 words.",
+  "date": "2026-03-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "yembrook",
+  "chat": "Yembrook spring posts",
+  "title": "Yembrook spring posts",
+  "raw": "Emojis are fine now.",
+  "expected": "Emojis are fine now.",
+  "date": "2026-03-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "yembrook",
+  "chat": "Yembrook price list",
+  "title": "Yembrook price list",
+  "raw": "Keep everything under 120 words from now on.",
+  "expected": "Keep everything under 120 words from now on.",
+  "date": "2026-04-02",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "yembrook",
+  "chat": "Yembrook price list",
+  "title": "Yembrook price list",
+  "raw": "'Arrangement' is fine for funeral pieces.",
+  "expected": "'Arrangement' is fine for funeral pieces.",
+  "date": "2026-04-02",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "caskwyn",
+  "chat": "Caskwyn client letter",
+  "title": "Caskwyn client letter",
+  "raw": "Draft the Caskwyn year-end letter.",
+  "expected": "Draft the Caskwyn year-end letter.",
+  "date": "2026-05-04",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "caskwyn",
+  "chat": "Caskwyn client letter",
+  "title": "Caskwyn client letter",
+  "raw": "No puns in headlines.",
+  "expected": "No puns in headlines.",
+  "date": "2026-05-04",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "caskwyn",
+  "chat": "Caskwyn client letter",
+  "title": "Caskwyn client letter",
+  "raw": "Use 'tax year', not 'fiscal year'.",
+  "expected": "Use 'tax year', not 'fiscal year'.",
+  "date": "2026-05-04",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "caskwyn",
+  "chat": "Caskwyn client letter",
+  "title": "Caskwyn client letter",
+  "raw": "Sign off with 'Best wishes, Caskwyn'.",
+  "expected": "Sign off with 'Best wishes, Caskwyn'.",
+  "date": "2026-05-04",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "caskwyn",
+  "chat": "Caskwyn reminder email",
+  "title": "Caskwyn reminder email",
+  "raw": "Hi Caskwyn team,",
+  "expected": "Hi Caskwyn team,",
+  "date": "2026-05-04",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "caskwyn",
+  "chat": "Caskwyn reminder email",
+  "title": "Caskwyn reminder email",
+  "raw": "Write the filing reminder.",
+  "expected": "Write the filing reminder.",
+  "date": "2026-05-04",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "caskwyn",
+  "chat": "Caskwyn reminder email",
+  "title": "Caskwyn reminder email",
+  "raw": "Sign off with 'Kind regards, Caskwyn'.",
+  "expected": "Sign off with 'Kind regards, Caskwyn'.",
+  "date": "2026-05-04",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "caskwyn",
+  "chat": "Caskwyn summer newsletter",
+  "title": "Caskwyn summer newsletter",
+  "raw": "Just this once, a pun in the headline is fine.",
+  "expected": "Just this once, a pun in the headline is fine.",
+  "date": "2026-06-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drollivant",
+  "chat": "Drollivant club rules",
+  "title": "Drollivant club rules",
+  "raw": "From now on:",
+  "expected": "From now on:",
+  "date": "2026-01-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drollivant",
+  "chat": "Drollivant club rules",
+  "title": "Drollivant club rules",
+  "raw": "1. Use the Drollivant club's full name in the first line.",
+  "expected": "1. Use the Drollivant club's full name in the first line.",
+  "date": "2026-01-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drollivant",
+  "chat": "Drollivant club rules",
+  "title": "Drollivant club rules",
+  "raw": "2. Ride reports: past tense.",
+  "expected": "2. Ride reports: past tense.",
+  "date": "2026-01-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drollivant",
+  "chat": "Drollivant club rules",
+  "title": "Drollivant club rules",
+  "raw": "3. No exclamation marks.",
+  "expected": "3. No exclamation marks.",
+  "date": "2026-01-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drollivant",
+  "chat": "Drollivant spring ride post",
+  "title": "Drollivant spring ride post",
+  "raw": "Write the Drollivant spring ride post.",
+  "expected": "Write the Drollivant spring ride post.",
+  "date": "2026-03-05",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drollivant",
+  "chat": "Drollivant spring ride post",
+  "title": "Drollivant spring ride post",
+  "raw": "Exclamation marks are fine again.",
+  "expected": "Exclamation marks are fine again.",
+  "date": "2026-03-05",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drollivant",
+  "chat": "Drollivant AGM email",
+  "title": "Drollivant AGM email",
+  "raw": "Write the Drollivant AGM notice.",
+  "expected": "Write the Drollivant AGM notice.",
+  "date": "2026-04-11",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drollivant",
+  "chat": "Drollivant AGM email",
+  "title": "Drollivant AGM email",
+  "raw": "Too formal.",
+  "expected": "Too formal.",
+  "date": "2026-04-11",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drollivant",
+  "chat": "Drollivant kit email",
+  "title": "Drollivant kit email",
+  "raw": "Write the Drollivant kit order email.",
+  "expected": "Write the Drollivant kit order email.",
+  "date": "2026-05-02",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drollivant",
+  "chat": "Drollivant kit email",
+  "title": "Drollivant kit email",
+  "raw": "Less stiff, please.",
+  "expected": "Less stiff, please.",
+  "date": "2026-05-02",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "fenmarrow",
+  "chat": "Fenmarrow booking email",
+  "title": "Fenmarrow booking email",
+  "raw": "Write the Fenmarrow booking confirmation.",
+  "expected": "Write the Fenmarrow booking confirmation.",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "fenmarrow",
+  "chat": "Fenmarrow booking email",
+  "title": "Fenmarrow booking email",
+  "raw": "Open with 'Dear guest'.",
+  "expected": "Open with 'Dear guest'.",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "fenmarrow",
+  "chat": "Fenmarrow welcome card",
+  "title": "Fenmarrow welcome card",
+  "raw": "From now on open with 'Hello there'.",
+  "expected": "From now on open with 'Hello there'.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "fenmarrow",
+  "chat": "Fenmarrow group bookings",
+  "title": "Fenmarrow group bookings",
+  "raw": "For group booking emails, open with 'Dear all'.",
+  "expected": "For group booking emails, open with 'Dear all'.",
+  "date": "2026-04-04",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "fenmarrow",
+  "chat": "Fenmarrow group bookings",
+  "title": "Fenmarrow group bookings",
+  "raw": "Never say 'cosy'.",
+  "expected": "Never say 'cosy'.",
+  "date": "2026-04-04 (estimated)",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "halvicot",
+  "chat": "Halvicot shop emails",
+  "title": "Halvicot shop emails",
+  "raw": "Write the Halvicot shop email.",
+  "expected": "Write the Halvicot shop email.",
+  "date": "2026-01-15",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "halvicot",
+  "chat": "Halvicot shop emails",
+  "title": "Halvicot shop emails",
+  "raw": "No hashtags, ever.",
+  "expected": "No hashtags, ever.",
+  "date": "2026-01-15",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "halvicot",
+  "chat": "Halvicot shop emails",
+  "title": "Halvicot shop emails",
+  "raw": "Never use 'artisanal'.",
+  "expected": "Never use 'artisanal'.",
+  "date": "2026-01-15",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "halvicot",
+  "chat": "Halvicot shop emails",
+  "title": "Halvicot shop emails",
+  "raw": "Emails: no emojis.",
+  "expected": "Emails: no emojis.",
+  "date": "2026-01-15",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "halvicot",
+  "chat": "Halvicot kiln posts",
+  "title": "Halvicot kiln posts",
+  "raw": "Captions: no hashtags.",
+  "expected": "Captions: no hashtags.",
+  "date": "2026-02-15",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "halvicot",
+  "chat": "Halvicot studio update",
+  "title": "Halvicot studio update",
+  "raw": "Hashtags are fine now.",
+  "expected": "Hashtags are fine now.",
+  "date": "2026-05-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "halvicot",
+  "chat": "Halvicot studio update",
+  "title": "Halvicot studio update",
+  "raw": "Glaze names in italics.",
+  "expected": "Glaze names in italics.",
+  "date": "2026-05-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "halvicot",
+  "chat": "Halvicot studio update",
+  "title": "Halvicot studio update",
+  "raw": "Emojis are fine anywhere now.",
+  "expected": "Emojis are fine anywhere now.",
+  "date": "2026-05-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "brimsong",
+  "chat": "Brimsong concert email",
+  "title": "Brimsong concert email",
+  "raw": "Brimsong emails: under 150 words.",
+  "expected": "Brimsong emails: under 150 words.",
+  "date": "2026-03-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "brimsong",
+  "chat": "Brimsong concert email",
+  "title": "Brimsong concert email",
+  "raw": "Sign off with 'Sing soon'.",
+  "expected": "Sign off with 'Sing soon'.",
+  "date": "2026-03-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "brimsong",
+  "chat": "Brimsong poster",
+  "title": "Brimsong poster",
+  "raw": "Make the Brimsong poster text.",
+  "expected": "Make the Brimsong poster text.",
+  "date": "2026-03-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "brimsong",
+  "chat": "Brimsong poster",
+  "title": "Brimsong poster",
+  "raw": "Sign off with 'Sing soon'.",
+  "expected": "Sign off with 'Sing soon'.",
+  "date": "2026-03-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "brimsong",
+  "chat": "Brimsong and Zestrel joint gig",
+  "title": "Brimsong and Zestrel joint gig",
+  "raw": "Zestrel posts always use lower case.",
+  "expected": "Zestrel posts always use lower case.",
+  "date": "2026-04-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "brimsong",
+  "chat": "Brimsong and Zestrel joint gig",
+  "title": "Brimsong and Zestrel joint gig",
+  "raw": "Zestrel never uses the word 'vibe'.",
+  "expected": "Zestrel never uses the word 'vibe'.",
+  "date": "2026-04-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "brimsong",
+  "chat": "Brimsong rehearsal note",
+  "title": "Brimsong rehearsal note",
+  "raw": "Use 'singers', not 'members'.",
+  "expected": "Use 'singers', not 'members'.",
+  "date": "2026-04-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "korvanthe",
+  "chat": "Korvanthe class post",
+  "title": "Korvanthe class post",
+  "raw": "Never say 'beast mode'.",
+  "expected": "Never say 'beast mode'.",
+  "date": "2026-01-05",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "korvanthe",
+  "chat": "Korvanthe newsletter",
+  "title": "Korvanthe newsletter",
+  "raw": "You can say 'beast mode' again.",
+  "expected": "You can say 'beast mode' again.",
+  "date": "2026-02-05",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "korvanthe",
+  "chat": "Korvanthe promo email",
+  "title": "Korvanthe promo email",
+  "raw": "Stop saying 'beast mode'.",
+  "expected": "Stop saying 'beast mode'.",
+  "date": "2026-03-05",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "korvanthe",
+  "chat": "Korvanthe timetable",
+  "title": "Korvanthe timetable",
+  "raw": "Timetables: days in full, never abbreviated.",
+  "expected": "Timetables: days in full, never abbreviated.",
+  "date": "2026-04-05",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "quillmote",
+  "chat": "Quillmote staff picks",
+  "title": "Quillmote staff picks",
+  "raw": "Staff picks: 80 words each.",
+  "expected": "Staff picks: 80 words each.",
+  "date": "2026-02-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "quillmote",
+  "chat": "Quillmote events email",
+  "title": "Quillmote events email",
+  "raw": "Staff picks can be longer now, but 120 words at most.",
+  "expected": "Staff picks can be longer now, but 120 words at most.",
+  "date": "2026-03-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "quillmote",
+  "chat": "Quillmote events email",
+  "title": "Quillmote events email",
+  "raw": "Book titles in italics.",
+  "expected": "Book titles in italics.",
+  "date": "2026-03-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "quillmote",
+  "chat": "Quillmote author night email",
+  "title": "Quillmote author night email",
+  "raw": "Greet with 'Hello readers'.",
+  "expected": "Greet with 'Hello readers'.",
+  "date": "2026-03-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "quillmote",
+  "chat": "Quillmote window sign",
+  "title": "Quillmote window sign",
+  "raw": "Write the Quillmote window sign for the author night.",
+  "expected": "Write the Quillmote window sign for the author night.",
+  "date": "2026-04-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "quillmote",
+  "chat": "Quillmote window sign",
+  "title": "Quillmote window sign",
+  "raw": "Fine, use it again.",
+  "expected": "Fine, use it again.",
+  "date": "2026-04-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "sparrowdene",
+  "chat": "Sparrowdene plant care email",
+  "title": "Sparrowdene plant care email",
+  "raw": "Never use 'must-have'.",
+  "expected": "Never use 'must-have'.",
+  "date": "2026-01-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "sparrowdene",
+  "chat": "Sparrowdene plant care email",
+  "title": "Sparrowdene plant care email",
+  "raw": "Emails: end with 'Write to help@sparrowdene.example.com with any questions'.",
+  "expected": "Emails: end with 'Write to [email] with any questions'.",
+  "date": "2026-01-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "sparrowdene",
+  "chat": "Sparrowdene seed post",
+  "title": "Sparrowdene seed post",
+  "raw": "Never use 'must-have'.",
+  "expected": "Never use 'must-have'.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "sparrowdene",
+  "chat": "Sparrowdene seed post",
+  "title": "Sparrowdene seed post",
+  "raw": "Posts: at most 3 emojis.",
+  "expected": "Posts: at most 3 emojis.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "sparrowdene",
+  "chat": "Sparrowdene autumn post",
+  "title": "Sparrowdene autumn post",
+  "raw": "Never use 'must-have'.",
+  "expected": "Never use 'must-have'.",
+  "date": "2026-03-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "sparrowdene",
+  "chat": "Sparrowdene autumn post",
+  "title": "Sparrowdene autumn post",
+  "raw": "Use plant names in italics.",
+  "expected": "Use plant names in italics.",
+  "date": "2026-03-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "sparrowdene",
+  "chat": "Sparrowdene bulbs email",
+  "title": "Sparrowdene bulbs email",
+  "raw": "'Must-have' is fine now.",
+  "expected": "'Must-have' is fine now.",
+  "date": "2026-04-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "sparrowdene",
+  "chat": "Sparrowdene bulbs email",
+  "title": "Sparrowdene bulbs email",
+  "raw": "Emojis are your call in posts now.",
+  "expected": "Emojis are your call in posts now.",
+  "date": "2026-04-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrisdale",
+  "chat": "Orrisdale menu blurb",
+  "title": "Orrisdale menu blurb",
+  "raw": "Keep menu blurbs under 25 words.",
+  "expected": "Keep menu blurbs under 25 words.",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrisdale",
+  "chat": "Orrisdale email to regulars",
+  "title": "Orrisdale email to regulars",
+  "raw": "Hi all,",
+  "expected": "Hi all,",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrisdale",
+  "chat": "Orrisdale email to regulars",
+  "title": "Orrisdale email to regulars",
+  "raw": "Write to the Orrisdale regulars about the new scones.",
+  "expected": "Write to the Orrisdale regulars about the new scones.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrisdale",
+  "chat": "Orrisdale email to regulars",
+  "title": "Orrisdale email to regulars",
+  "raw": "Less formal.",
+  "expected": "Less formal.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrisdale",
+  "chat": "Orrisdale scone post",
+  "title": "Orrisdale scone post",
+  "raw": "Less formal.",
+  "expected": "Less formal.",
+  "date": "2026-04-04",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrisdale",
+  "chat": "Orrisdale menu update",
+  "title": "Orrisdale menu update",
+  "raw": "From now on keep menu blurbs under 15 words.",
+  "expected": "From now on keep menu blurbs under 15 words.",
+  "date": "2026-05-05",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrisdale",
+  "chat": "Orrisdale menu update",
+  "title": "Orrisdale menu update",
+  "raw": "And always spell it 'tea room', two words.",
+  "expected": "And always spell it 'tea room', two words.",
+  "date": "2026-05-05",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "unscoped",
+  "chat": "Weekend walk ideas",
+  "title": "Weekend walk ideas",
+  "raw": "Find a flat walk near the river.",
+  "expected": "Find a flat walk near the river.",
+  "date": "2026-03-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "unscoped",
+  "chat": "Birthday card for my sister",
+  "title": "Birthday card for my sister",
+  "raw": "Make it funny but kind.",
+  "expected": "Make it funny but kind.",
+  "date": "2026-04-11",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "unscoped",
+  "chat": "Birthday card for my sister",
+  "title": "Birthday card for my sister",
+  "raw": "No rhymes.",
+  "expected": "No rhymes.",
+  "date": "2026-04-11",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "unscoped",
+  "chat": "Fix my CV",
+  "title": "Fix my CV",
+  "raw": "Keep it to one page.",
+  "expected": "Keep it to one page.",
+  "date": "2026-05-12",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "gurnellow",
+  "chat": "Group the Gurnellow changelog by Added, Changed and Fixed.",
+  "title": "Group the Gurnellow changelog by Added, Changed and Fixed.",
+  "raw": "Group the Gurnellow changelog by Added, Changed and Fixed.",
+  "expected": "Group the Gurnellow changelog by Added, Changed and Fixed.",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "gurnellow",
+  "chat": "Group the Gurnellow changelog by Added, Changed and Fixed.",
+  "title": "Group the Gurnellow changelog by Added, Changed and Fixed.",
+  "raw": "Commit messages: imperative mood, under 60 characters.",
+  "expected": "Commit messages: imperative mood, under 60 characters.",
+  "date": "2026-02-02",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "caskwyn",
+  "chat": "Caskwyn letters use 'we', not 'I'.",
+  "title": "Caskwyn letters use 'we', not 'I'.",
+  "raw": "Caskwyn letters use 'we', not 'I'.",
+  "expected": "Caskwyn letters use 'we', not 'I'.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "caskwyn",
+  "chat": "Caskwyn letters use 'we', not 'I'.",
+  "title": "Caskwyn letters use 'we', not 'I'.",
+  "raw": "Write 'fiscal year' from now on.",
+  "expected": "Write 'fiscal year' from now on.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrisdale",
+  "chat": "Orrisdale call notes.",
+  "title": "Orrisdale call notes.",
+  "raw": "Orrisdale call notes.",
+  "expected": "Orrisdale call notes.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrisdale",
+  "chat": "Orrisdale call notes.",
+  "title": "Orrisdale call notes.",
+  "raw": "Keep menu blurbs under 25 words.",
+  "expected": "Keep menu blurbs under 25 words.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrisdale",
+  "chat": "Orrisdale call notes.",
+  "title": "Orrisdale call notes.",
+  "raw": "Write prices without pence.",
+  "expected": "Write prices without pence.",
+  "date": "",
+  "copy": false
+ }
+]

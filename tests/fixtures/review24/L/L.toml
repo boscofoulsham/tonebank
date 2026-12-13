@@ -1,0 +1,7 @@
+redact_names = ["Quorrina Velsthwaite", "Brannoch O'Dwyll-Tarrance", "Žoravka Květchrová", "Eulavine Brøgsted-Vane", "Nüvelle Ostrakaß", "Ciarnavelle Mac Giollavane", "Tobrin K. Frennwick", "Åsvelde Þrymvold"]
+
+[scopes.ombrevale]
+keywords = ["Ombrevale"]
+
+[scopes.tressilk]
+keywords = ["Tressilk"]

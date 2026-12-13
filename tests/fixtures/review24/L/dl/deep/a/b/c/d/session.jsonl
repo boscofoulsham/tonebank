@@ -1,0 +1,2 @@
+{"type": "user", "uuid": "d0000000-0000-4000-8000-000000000001", "sessionId": "s-d000", "cwd": "/home/dev/tressilk-shop", "message": {"role": "user", "content": "Tressilk commit messages: imperative mood."}, "timestamp": "2026-07-01T00:30:00+01:00"}
+{"type": "assistant", "uuid": "d0000000-0000-4000-8000-000000000002", "sessionId": "s-d000", "cwd": "/home/dev/tressilk-shop", "message": {"role": "assistant", "content": [{"type": "text", "text": "OK."}]}, "timestamp": "2026-07-01T00:31:00+01:00"}
