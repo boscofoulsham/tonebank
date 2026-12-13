@@ -57,6 +57,8 @@ branch = true
 
 [tool.ruff]
 line-length = 120
+# the reviewers' data sets include files in odd encodings (UTF-16 transcripts) on purpose
+extend-exclude = ["tests/fixtures"]
 target-version = "py310"
 
 [tool.ruff.lint]

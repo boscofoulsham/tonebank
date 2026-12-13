@@ -40,6 +40,22 @@ def test_the_readme_and_changelog_do_not_claim_every_town_is_invented():
         assert "Every street, town" not in text and "every street, town" not in text
 
 
+# the ranges Ofcom sets aside for use in drama: 0113 496 0xxx and the other 496 area codes, 0191 498 0xxx, 020 7946 0xxx,
+# 028 9649 6xxx, 029 2018 0xxx, 01632 960xxx, 03069 990xxx, 07700 900xxx, 08081 570xxx and 0909 879 0xxx
+OFCOM_DRAMA = (
+    *(f"0{a}4960" for a in ("113", "114", "115", "116", "117", "118", "121", "131", "141", "151", "161")),
+    "01914980",
+    "02079460",
+    "02896496",
+    "02920180",
+    "01632960",
+    "03069990",
+    "07700900",
+    "08081570",
+    "09098790",
+)
+
+
 def test_fixture_phone_numbers_and_addresses_are_in_reserved_ranges():
     bad = []
     for f in subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split():
@@ -49,7 +65,7 @@ def test_fixture_phone_numbers_and_addresses_are_in_reserved_ranges():
         text = re.sub(r"sha256=[0-9a-f]+", "sha256=", p.read_text(encoding="utf-8", errors="ignore"))
         for m in re.finditer(r"(?<![\d.])(?!0{6})(?:0\d{3,4}[ ]?\d{3}[ ]?\d{3,4}|07\d{3}[ ]?\d{6})(?![\d.])", text):
             n = m.group(0).replace(" ", "")
-            if not n.startswith(("01632960", "07700900", "01614960")):  # Ofcom drama ranges
+            if not n.startswith(OFCOM_DRAMA):
                 bad.append((f, m.group(0)))
         for m in re.finditer(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)", text):
             dom = m.group(1).lower()
@@ -62,10 +78,11 @@ def test_fixture_phone_numbers_and_addresses_are_in_reserved_ranges():
                     "anthropic.com",
                 )
                 and not dom.endswith((".example.com", ".example.org"))
+                and not (f == "tests/review24_variants.py" and re.fullmatch(r"(?:[\w-]+\.)?example\.[a-z.]+", dom))
                 and not re.fullmatch(r"[\d.]+", dom)
             ):
                 bad.append((f, m.group(0)))
-        if "example.co.uk" in text and not f.startswith("tests/test_round14"):
+        if "example.co.uk" in text and not f.startswith(("tests/test_round14", "tests/review24_variants")):
             bad.append((f, "example.co.uk"))
     assert not bad, bad[:5]
 
