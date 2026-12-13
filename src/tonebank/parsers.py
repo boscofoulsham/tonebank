@@ -26,7 +26,9 @@ import io
 import json
 import os
 import re
+import struct
 import zipfile
+import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -149,6 +151,7 @@ def parse_claude_ai_data(data: Any, origin: str = "") -> tuple[list[Conversation
     if not isinstance(data, list):
         raise UserError(f"{origin or 'export'}: expected a list of conversations")
     convs: list[Conversation] = []
+    attached = 0
     for i, c in enumerate(data):
         if not isinstance(c, dict):
             warnings.append(f"{origin}: conversation #{i} is not an object, skipped")
@@ -169,7 +172,9 @@ def parse_claude_ai_data(data: Any, origin: str = "") -> tuple[list[Conversation
                 role = "assistant"
             else:
                 continue
-            # attachments (pasted file contents) are deliberately ignored: they are not the user's wording
+            # attachments (pasted file contents) are not the user's wording and are not read; they are counted below
+            if role == "human" and (m.get("attachments") or m.get("files")):
+                attached += 1
             uid = m.get("uuid")
             turns.append(
                 Turn(role, _message_text(m), parse_ts(m.get("created_at")), uid if isinstance(uid, str) else "")
@@ -199,6 +204,11 @@ def parse_claude_ai_data(data: Any, origin: str = "") -> tuple[list[Conversation
                 title_limit=title_limit,
             )
         )
+    if attached:
+        warnings.append(
+            f"{origin}: {attached} of your message(s) carry attachments (pasted or uploaded files); the text of "
+            "attachments is not read, only what you typed"
+        )
     return convs, warnings
 
 
@@ -208,6 +218,13 @@ def decode_text(raw: bytes, origin: str) -> tuple[str, list[str]]:
     if raw.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
         try:
             return raw.decode("utf-16"), []
+        except UnicodeDecodeError:
+            pass
+    if raw[:4096].count(0) * 4 >= len(raw[:4096]) and len(raw) >= 4:  # UTF-16 with no mark: every other byte is 0
+        sample = raw[:4096]
+        codec = "utf-16-le" if sample[1::2].count(0) > sample[0::2].count(0) else "utf-16-be"
+        try:
+            return raw.decode(codec), [f"{origin}: UTF-16 text without a byte-order mark; read as {codec}"]
         except UnicodeDecodeError:
             pass
     try:
@@ -232,11 +249,35 @@ def _hidden(name: str) -> bool:
     return (name.startswith(".") and name not in (".", "..")) or name == "__MACOSX"
 
 
-def _walk(path: Path) -> list[Path]:
+def _walk(path: Path, warnings: list[str] | None = None) -> list[Path]:
     """Every file below `path`, in path order. Hidden files and folders (a name that starts with a dot) and __MACOSX are
-    left out without a word: they are system files."""
+    left out without a word: they are system files. A link to a folder is followed; a folder that was already read (a
+    link that points back up the tree, or two links to one folder) is not read twice and is named in `warnings`, and so
+    is a folder that cannot be listed."""
     out: list[Path] = []
-    for dp, dirs, files in os.walk(path):
+    seen: dict[tuple[int, int], str] = {}
+
+    def onerror(e: OSError) -> None:
+        if warnings is not None:
+            where = e.filename if e.filename is not None else path
+            warnings.append(f"{where}: cannot list this folder ({e.strerror or e}); the files in it were not read")
+
+    for dp, dirs, files in os.walk(path, followlinks=True, onerror=onerror):
+        try:
+            st = os.stat(dp)
+            key = (st.st_dev, st.st_ino)
+        except OSError:
+            key = None
+        if key is not None and key[1] != 0:
+            if key in seen:
+                if warnings is not None:
+                    warnings.append(f"{dp}: the same folder as {seen[key]}, which is read already; not read again")
+                dirs[:] = []
+                continue
+            seen[key] = dp
+        for d in sorted(d for d in dirs if _hidden(d) and d != "__MACOSX"):
+            if warnings is not None:
+                warnings.append(f"{Path(dp) / d}: hidden folder, not read (give it as a source to read it)")
         dirs[:] = sorted(d for d in dirs if not _hidden(d))
         out += [Path(dp) / f for f in sorted(files) if not _hidden(f)]
     return out
@@ -264,6 +305,34 @@ def _read_transcript(raw: bytes, origin: str) -> tuple[Conversation | None, list
     return parse_transcript_text(text, origin), warnings
 
 
+_ZIP_ERRORS = (
+    zipfile.BadZipFile,
+    RuntimeError,
+    NotImplementedError,
+    zlib.error,
+    EOFError,
+    OSError,
+    ValueError,
+    struct.error,
+)
+
+
+def _member_error(e: Exception) -> str:
+    if isinstance(e, RuntimeError) and "encrypted" in str(e).lower():
+        return "password-protected"
+    return f"{type(e).__name__}: {e}" if str(e) else type(e).__name__
+
+
+def _zread(zf: zipfile.ZipFile, info: zipfile.ZipInfo, name: str, warnings: list[str]) -> bytes | None:
+    """The bytes of one zip member, or None with a warning when it cannot be read (corrupt, password-protected, an
+    unsupported compression): the rest of the zip is still read."""
+    try:
+        return zf.read(info)
+    except _ZIP_ERRORS as e:
+        warnings.append(f"{name}: cannot be read from the zip ({_member_error(e)}), not read")
+        return None
+
+
 def _read_zip(
     zf: zipfile.ZipFile, origin: str, depth: int, convs: list[Conversation], warnings: list[str], unread: list[str]
 ) -> int:
@@ -271,31 +340,53 @@ def _read_zip(
     transcripts (.md, .txt, .markdown) and zips inside it (down to MAX_ZIP_DEPTH). Read in memory, never extracted.
     Returns how many conversations*.json files it found."""
     found = 0
+    hidden_seen: set[str] = set()
     for info in sorted(zf.infolist(), key=lambda i: i.filename):
         parts = info.filename.replace("\\", "/").split("/")
-        if info.is_dir() or any(_hidden(p) for p in parts):
+        if info.is_dir() or "__MACOSX" in parts or _hidden(parts[-1]):
+            continue
+        hid = next((i for i, p in enumerate(parts[:-1]) if _hidden(p)), None)
+        if hid is not None:
+            top = "/".join(parts[: hid + 1])
+            if top not in hidden_seen:
+                hidden_seen.add(top)
+                warnings.append(f"{origin}:{top}: hidden folder inside the zip, not read")
             continue
         base, low, name = parts[-1], parts[-1].lower(), f"{origin}:{info.filename}"
         if _CONV_NAME.match(base):
-            if info.file_size > MAX_JSON_BYTES:
-                raise UserError(f"{name}: larger than 1 GiB, refusing to load")
             found += 1
-            data, w = _loads(zf.read(info), name)
-            warnings += w
-            cs, w = parse_claude_ai_data(data, name)
+            if info.file_size > MAX_JSON_BYTES:
+                warnings.append(f"{name}: larger than 1 GiB, not read")
+                continue
+            raw = _zread(zf, info, name, warnings)
+            if raw is None:
+                continue
+            try:
+                data, w = _loads(raw, name)
+                warnings += w
+                cs, w = parse_claude_ai_data(data, name)
+            except UserError as e:  # a broken member does not stop the rest of the zip
+                warnings.append(f"{e}, not read")
+                continue
             convs += cs
             warnings += w
         elif low.endswith(".zip") and depth < MAX_ZIP_DEPTH and info.file_size <= MAX_JSON_BYTES:
+            raw = _zread(zf, info, name, warnings)
+            if raw is None:
+                continue
             try:
-                inner = zipfile.ZipFile(io.BytesIO(zf.read(info)))
-            except zipfile.BadZipFile:
+                inner = zipfile.ZipFile(io.BytesIO(raw))
+            except _ZIP_ERRORS:
                 unread.append(info.filename)
                 continue
             with inner:
                 found += _read_zip(inner, name, depth + 1, convs, warnings, unread)
         elif low.endswith(".jsonl") or low.endswith(_TEXT_EXT):
+            raw = _zread(zf, info, name, warnings)
+            if raw is None:
+                continue
             reader = _read_session if low.endswith(".jsonl") else _read_transcript
-            conv, w = reader(zf.read(info), name)
+            conv, w = reader(raw, name)
             warnings += w
             if conv:
                 convs.append(conv)
@@ -326,9 +417,13 @@ def load_zip(path: Path) -> tuple[list[Conversation], list[str]]:
     convs: list[Conversation] = []
     warnings: list[str] = []
     unread: list[str] = []
-    with zipfile.ZipFile(path) as zf:
+    try:
+        zf_ctx = zipfile.ZipFile(path)
+    except _ZIP_ERRORS as e:
+        raise UserError(f"{path}: cannot open the zip ({_member_error(e)})") from e
+    with zf_ctx as zf:
         found = _read_zip(zf, str(path), 0, convs, warnings, unread)
-    if not found and not convs:
+    if not found and not convs and not warnings:
         raise UserError(f"{path}: no conversations.json found (expected a claude.ai export zip or folder)")
     return convs, warnings + _zip_warnings(str(path), unread)
 
@@ -350,7 +445,7 @@ def load_claude_ai(path: Path) -> tuple[list[Conversation], list[str]]:
         convs: list[Conversation] = []
         warnings: list[str] = []
         found = False
-        for f in _walk(path):
+        for f in _walk(path, warnings):
             if _CONV_NAME.match(f.name):
                 found = True
                 c, w = _load_json_file(f)
@@ -506,11 +601,12 @@ def load_claude_code(path: Path) -> tuple[list[Conversation], list[str]]:
     """Load sessions from a projects directory (<dir>/<project>/<session>.jsonl, any depth), from a `.claude` folder (its
     `projects` folder is read whenever it exists) or from a single .jsonl file. A .jsonl file that holds no session
     (such as `history.jsonl`, the prompt history) is named in a warning."""
+    warnings: list[str] = []
     if path.is_file():
         files = [path]
     elif path.is_dir():
         root = path / "projects" if (path / "projects").is_dir() else path
-        files = [f for f in _walk(root) if f.suffix.lower() == ".jsonl"]
+        files = [f for f in _walk(root, warnings) if f.suffix.lower() == ".jsonl"]
         if root != path:
             files += [f for f in sorted(path.glob("*.jsonl")) if not f.name.startswith(".")]
         if not files:
@@ -521,7 +617,6 @@ def load_claude_code(path: Path) -> tuple[list[Conversation], list[str]]:
     else:
         raise UserError(f"Claude Code directory not found: {path}")
     convs: list[Conversation] = []
-    warnings: list[str] = []
     unread: list[Path] = []
     agents = [f for f in files if _subagent(f.relative_to(path) if path.is_dir() else f)]
     files = [f for f in files if f not in agents]
@@ -558,6 +653,7 @@ def _unread_warnings(reason: str, files: list[Path], base: Path) -> list[str]:
 # ---------------------------------------------------------------- plain transcripts
 
 _MARKER = re.compile(r"^[#>*_\s]*(user|human|assistant|claude)(?:\s*(?:\*\*|__))?\s*:\s*(?:\*\*|__)?\s*(.*)$", re.I)
+_INVISIBLE_START = "\ufeff\u200b\u200c\u200d\u200e\u200f\u2060\u00ad"
 _MARKER_HEADING = re.compile(r"^\s*#{1,6}\s*(user|human|assistant|claude)\s*$", re.I)
 
 
@@ -571,8 +667,11 @@ def parse_transcript_text(text: str, origin: str) -> Conversation | None:
             turns.append(Turn(role, "\n".join(buf)))
 
     for line in text.splitlines():
-        m = _MARKER.match(line)
-        h = _MARKER_HEADING.match(line)
+        # a byte-order mark or other invisible character at the start of a line (two files joined with `cat`) must not
+        # hide the turn marker after it
+        head = line.lstrip(_INVISIBLE_START)
+        m = _MARKER.match(head)
+        h = _MARKER_HEADING.match(head)
         if m or h:
             flush()
             who = (m or h).group(1).lower()  # type: ignore[union-attr]
@@ -593,9 +692,9 @@ def parse_transcript_text(text: str, origin: str) -> Conversation | None:
 
 def load_transcripts(path: Path) -> tuple[list[Conversation], list[str]]:
     """A transcript file, or every .md/.txt/.markdown file in a folder (any depth, any case of the extension)."""
-    files = [path] if path.is_file() else [f for f in _walk(path) if f.name.lower().endswith(_TEXT_EXT)]
-    convs: list[Conversation] = []
     warnings: list[str] = []
+    files = [path] if path.is_file() else [f for f in _walk(path, warnings) if f.name.lower().endswith(_TEXT_EXT)]
+    convs: list[Conversation] = []
     unread: list[Path] = []
     for f in files:
         try:
@@ -617,6 +716,25 @@ def load_transcripts(path: Path) -> tuple[list[Conversation], list[str]]:
 # ---------------------------------------------------------------- dispatch
 
 
+SIDE_REASON = (
+    "are in a Claude Code projects folder but are not session files (tool outputs and notes, not written by you)"
+)
+
+
+def _claude_code_side(f: Path, root: Path) -> bool:
+    """True for a file in a Claude Code projects folder that is not a session `.jsonl`: anything under a `tool-results`
+    folder, anything beside a session in a folder named after it (`<project>/<session>/` next to `<session>.jsonl`), and
+    anything else below a folder called `projects`. Such files hold tool output, not what you typed, so they are never
+    read as transcripts."""
+    rel = f.relative_to(root)
+    parents = [root, *(root.joinpath(*rel.parts[: i + 1]) for i in range(len(rel.parts) - 1))]
+    if "tool-results" in rel.parts[:-1]:
+        return True
+    if any(p.name == "projects" for p in parents):
+        return True
+    return any(p.parent.joinpath(p.name + ".jsonl").is_file() for p in parents[1:])
+
+
 def _load_folder(path: Path) -> tuple[list[Conversation], list[str]]:
     """A folder is read for everything it holds, at any depth: claude.ai export files (conversations*.json), zips,
     Claude Code sessions (.jsonl) and transcripts (.md, .txt, .markdown), side by side. A file in none of those formats
@@ -627,11 +745,15 @@ def _load_folder(path: Path) -> tuple[list[Conversation], list[str]]:
     no_session: list[Path] = []
     no_turns: list[Path] = []
     agents: list[Path] = []
-    for f in _walk(path):
+    side: list[Path] = []
+    for f in _walk(path, warnings):
         low = f.name.lower()
         try:
             if low.endswith(".jsonl") and _subagent(f.relative_to(path)):
                 agents.append(f)
+                continue
+            if not low.endswith(".jsonl") and _claude_code_side(f, path):
+                side.append(f)
                 continue
             if _CONV_NAME.match(f.name):
                 c, w = _load_json_file(f)
@@ -666,6 +788,7 @@ def _load_folder(path: Path) -> tuple[list[Conversation], list[str]]:
     warnings += _unread_warnings(
         "are logs of agents that Claude Code started (written by an agent, not you)", agents, path
     )
+    warnings += _unread_warnings(SIDE_REASON, side, path)
     projects = [f for f in other if f.name.lower() == "projects.json"]
     for f in projects:
         warnings.append(f"{f}: {PROJECTS_NOTE}")

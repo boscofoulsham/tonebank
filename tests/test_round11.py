@@ -128,7 +128,7 @@ def test_l6_the_round6_reviewers_phrase_is_gone():
         if p.is_file()
         and p.suffix in (".py", ".md", ".json")
         and p.name != "test_round11.py"
-        and phrase in p.read_text(encoding="utf-8").lower()
+        and phrase in p.read_text(encoding="utf-8", errors="replace").lower()
     ]
     assert hits == []
     guard = (ROOT / "tests" / "test_examples_readme.py").read_text(encoding="utf-8")

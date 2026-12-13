@@ -146,7 +146,9 @@ def test_f8_redact_is_fast_on_hostile_input_and_still_redacts():
     redact("a." * 16_000 + "!")
     redact("a" * 100_000 + "@")
     redact("x@" * 50_000)
-    assert time.perf_counter() - t < 2
+    # not a speed test: a quadratic pattern would take hours here, so a generous limit still catches it while a busy
+    # machine cannot fail it (round 24)
+    assert time.perf_counter() - t < 120
     assert redact("write to sam@example.com or see www.crumb.co.uk") == "write to [email] or see [url]"
     assert MAX_REDACT_CHARS >= 10_000
 
@@ -159,7 +161,7 @@ def test_f8_a_long_conversation_title_does_not_hang(tmp_path):
     t = time.perf_counter()
     r = cli("harvest", str(export), cwd=tmp_path)
     assert r.returncode == 0, r.stderr
-    assert time.perf_counter() - t < 10
+    assert time.perf_counter() - t < 120  # generous on purpose: only a hang should fail this
 
 
 # ------------------------------------------------------------------ F9

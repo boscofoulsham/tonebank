@@ -7,6 +7,7 @@ does not decide between lines and does not compare them: that is the reader's jo
 from __future__ import annotations
 
 import contextlib
+import dataclasses
 import io
 import json
 import zipfile
@@ -19,7 +20,7 @@ from .candidates import Item
 from .classify import TASKS
 from .config import UNSCOPED, Config, slug
 from .errors import UserError
-from .redact import redact
+from .redact import compile_names, redact
 from .skillcheck import validate_skill
 from .stamp import PLACEHOLDER, after_stamp, atomic_write, is_unedited, stamp
 
@@ -129,7 +130,8 @@ def collect_rules(items: list[Item], notes: list[str] | None = None) -> dict[tup
         rules[:] = [r for r in rules if r.text not in wide]
     if dropped and notes is not None:
         notes.append(
-            f"{len(dropped)} ticked line(s) had exactly the same text as another ticked line and are built once "
+            f"{len(dropped)} ticked line(s) had the same text as another ticked line (white space, a first capital and a "
+            "closing full stop aside) and are built once "
             f"(for example: {dropped[0]})"
         )
     return {k: v for k, v in out.items() if v}
@@ -282,6 +284,35 @@ def scope_skill_name(scope: str) -> str:
     return f"{slug(scope, 58)}-style"
 
 
+def guard_listed_names(items: list[Item], cfg: Config, notes: list[str] | None = None) -> list[Item]:
+    """The names in `redact_names` never reach a skill, whatever got into candidates.md by hand or by a reworded line:
+    a scope whose name holds one is refused (it would become a heading, a folder and a zip name), and in a ticked line
+    each listed name is replaced by `[name]` (the line is kept). Only listed names are touched here; the rest of the
+    redaction is a net for harvest, not for the words you or your reader wrote."""
+    pat = compile_names(cfg.redact_names)
+    if pat is None:
+        return items
+    for sc in dict.fromkeys([*cfg.scopes, *(i.scope for i in items)]):
+        if pat.sub("[name]", sc) != sc:
+            raise UserError(
+                "a scope name holds a name from redact_names, so it cannot be a heading, a folder or a zip name: "
+                "rename that scope in tonebank.toml and in candidates.md"
+            )
+    out: list[Item] = []
+    changed = 0
+    for it in items:
+        if it.checked and pat.sub("[name]", it.text) != it.text:
+            it = dataclasses.replace(it, text=pat.sub("[name]", it.text))
+            changed += 1
+        out.append(it)
+    if changed and notes is not None:
+        notes.append(
+            f"{changed} ticked line(s) held a name from redact_names; each was replaced by [name] in the skill "
+            "(the line is kept: reword it in candidates.md if it reads badly)"
+        )
+    return out
+
+
 def plan_build(
     items: list[Item],
     cfg: Config,
@@ -290,6 +321,7 @@ def plan_build(
     split_by_task: bool = False,
     notes: list[str] | None = None,
 ) -> list[SkillPlan]:
+    items = guard_listed_names(items, cfg, notes)
     groups = {k: v for k, v in collect_rules(items, notes).items() if v}
     order = cfg.scope_order()
 

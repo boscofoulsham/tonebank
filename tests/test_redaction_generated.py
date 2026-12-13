@@ -46,11 +46,12 @@ def amounts() -> list[tuple[str, list[str]]]:
     for n in nums:
         for sym in "£$€¥":
             for core in (f"{sym}{n}", f"{sym} {n}", f"{n}{sym}", f"{n} {sym}"):
+                if sym == "$" and core.startswith("$") and len(n) == 1:
+                    continue  # "$5" alone could be a shell or regex group: left alone (round 24)
                 out.append((f"It costs {core} now.", [n if len(n) > 1 else core]))
-        for word in ("pounds", "quid", "dollars", "euros", "euro", "GBP", "USD", "EUR", "pence", "cents"):
+        for word in ("quid", "dollars", "euros", "euro", "GBP", "USD", "EUR", "pence", "cents"):
             out.append((f"Add {n} {word} to it.", [f"{n} {word}"]))
-        if len(n) <= 2 or n in ("12.50", "12,50", "7.5"):  # "250p" and "3,000p" could be a video size: left alone
-            out.append((f"Samples are {n}p each.", [f"{n}p"]))
+        out.append((f"It costs {n} pounds now.", [f"{n} pounds"]))  # pounds only after a word about paying
         out.append((f"Budget: GBP {n}.", [f"GBP {n}"]))
     return out
 

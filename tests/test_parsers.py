@@ -151,8 +151,8 @@ def test_oversize_member_is_refused(tmp_path, monkeypatch):
     z = tmp_path / "x.zip"
     with zipfile.ZipFile(z, "w") as zf:
         zf.writestr("conversations.json", "[" + " " * 50 + "]")
-    with pytest.raises(UserError, match="1 GiB"):
-        parsers.load_claude_ai(z)
+    convs, warnings = parsers.load_claude_ai(z)  # a zip member is a warning, not an abort (round 24)
+    assert convs == [] and any("1 GiB" in w for w in warnings)
 
 
 def test_zip_is_never_extracted(tmp_path, monkeypatch):

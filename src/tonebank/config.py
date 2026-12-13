@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .errors import UserError
+from .redact import compile_name_parts
 from .textfold import ascii_letters
 
 if sys.version_info >= (3, 11):
@@ -106,7 +107,23 @@ def parse_config(data: dict[str, Any], where: str = DEFAULT_CONFIG) -> Config:
         cfg.scopes[name] = [k.strip() for k in kws]
         if proper:
             cfg.proper_scopes.add(name)
+    check_scope_names(cfg, where)
     return cfg
+
+
+def check_scope_names(cfg: Config, where: str = DEFAULT_CONFIG) -> None:
+    """A scope name is printed in candidates.md and becomes a skill heading, folder and zip name, so a name from
+    `redact_names` cannot be one. The message does not repeat the name."""
+    pat = compile_name_parts(cfg.redact_names)
+    if pat is None:
+        return
+    for n, name in enumerate([*cfg.scopes, cfg.default_scope], 1):
+        if pat.sub("[name]", name) != name or pat.sub("[name]", slug(name)) != slug(name):
+            which = "default_scope" if n > len(cfg.scopes) else f"scope number {n} under [scopes]"
+            raise UserError(
+                f"{where}: {which} holds a name from redact_names; a scope name is written to candidates.md, "
+                "skill headings, folders and zips, so rename it"
+            )
 
 
 def load_config(path: str | Path | None) -> Config:

@@ -14,7 +14,7 @@ from pathlib import Path
 from . import __version__
 from . import candidates as cand
 from .build import STATE_FILE, build, load_state
-from .config import DEFAULT_CONFIG, UNSCOPED, Config, load_config
+from .config import DEFAULT_CONFIG, UNSCOPED, Config, check_scope_names, load_config
 from .errors import UserError
 from .harvest import HarvestResult, harvest, parse_since, today
 from .models import Conversation, longest_copies
@@ -236,7 +236,8 @@ def _print_warnings(warnings: list[str]) -> None:
 
 
 def _skipped_note(about: dict[str, str]) -> str:
-    return f" (left out: {about['skipped']})" if about.get("skipped") else ""
+    parts = [about[k] for k in ("skipped", "listed") if about.get(k)]
+    return f" (left out: {'; '.join(parts)})" if parts else ""
 
 
 def _summary(res: HarvestResult, items: list[cand.Item], names=None, warnings: int = 0) -> str:  # noqa: ANN001
@@ -289,6 +290,7 @@ def cmd_harvest(args: argparse.Namespace) -> int:
     global _NAMES
     cfg = load_config(args.config)
     cfg.redact_names += args.redact_name
+    check_scope_names(cfg, args.config or DEFAULT_CONFIG)
     _NAMES = compile_names(cfg.redact_names)
     since = parse_since(args.since) if args.since else None
     out = _out_dir(args.out)
@@ -343,7 +345,7 @@ def cmd_harvest(args: argparse.Namespace) -> int:
     say(_summary(res, items, warnings=len(warnings + res.warnings)))
     if not cfg.scopes:
         about: dict[str, str] = {}
-        found = suggest_scopes(convs, info=about)
+        found = suggest_scopes(convs, cfg, info=about)
         n_chats = len(longest_copies(convs))
         if found:
             say(

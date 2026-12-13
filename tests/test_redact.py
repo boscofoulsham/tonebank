@@ -9,7 +9,7 @@ def test_email_url_phone_money():
 
 
 def test_bare_domain():
-    assert redact("see crumbandco.example/menu now") == "see [url] now"
+    assert redact("see crumbandco.com/menu now") == "see [url] now"
 
 
 def test_money_forms():

@@ -263,7 +263,12 @@ def harvest(
             lid = line_id(scope, key, taken)
             taken.add(lid)
             guess = topic_guess(key)
-            res.lines.append(Line(lid, scope, key, [o[1] for o in occ], [o[2] for o in occ], occ[-1][0], guess))
+            # a line that was written once with a time and once without is placed by the dated time: the undated
+            # occurrence is listed (as "undated") but adds no date, so it cannot move the line after later lines
+            dated = [o for o in occ if o[0][0] == 0]
+            res.lines.append(
+                Line(lid, scope, key, [o[1] for o in occ], [o[2] for o in occ], (dated or occ)[-1][0], guess)
+            )
     order = cfg.scope_order()
     res.lines.sort(key=lambda ln: (order.index(ln.scope) if ln.scope in order else len(order), ln.scope, ln.when))
     return res

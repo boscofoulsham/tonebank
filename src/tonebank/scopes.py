@@ -29,6 +29,7 @@ from .classify import keyword_hits
 from .config import Config, slug
 from .errors import UserError
 from .models import Conversation, longest_copies
+from .redact import compile_name_parts
 from .stamp import atomic_write
 from .textfold import ascii_letters
 from .wordlists import BUSINESS_NOUNS, CLOSINGS, COMMON_CAPS, FIRST_NAMES, PLACES, PRODUCTS, is_dictionary_word
@@ -553,7 +554,33 @@ def suggest_scopes(
         found.append(ScopeSuggestion(slug(dom), [dom], len(cover)))
         used.add(slug(dom))
     found.sort(key=lambda sg: (-sg.conversations, sg.name))
-    return found
+    return drop_listed(found, cfg.redact_names if cfg else [], info)
+
+
+def drop_listed(
+    found: list[ScopeSuggestion], names: list[str], info: dict[str, str] | None = None
+) -> list[ScopeSuggestion]:
+    """Leave out every suggestion whose scope name or any keyword holds a name from `redact_names` or a word of one
+    ("Quorrina" for the listed "Quorrina Velsthwaite"; the exact name rules of redaction decide), so that a listed name is never suggested, written to tonebank.toml, or used as a heading,
+    a folder or a zip name. The name itself is never printed: `info["listed"]` only counts them."""
+    pat = compile_name_parts(names)
+    if pat is None:
+        return found
+    kept: list[ScopeSuggestion] = []
+    for sg in found:
+        if any(pat.sub("[name]", p) != p for p in (sg.name, *sg.keywords)):
+            continue
+        kept.append(sg)
+    if info is not None:
+        for k in ("single", "skipped"):
+            if k in info:
+                info[k] = pat.sub("[name]", info[k])  # the note stays, with the listed name hidden
+        left = len(found) - len(kept)
+        if left:
+            info["listed"] = (
+                f"{left} name(s) that match redact_names were left out and are not shown, so no scope is suggested for them"
+            )
+    return kept
 
 
 CLIENT_SHARE = 0.7  # a name that is mostly mentioned inside another's chats is that business's client

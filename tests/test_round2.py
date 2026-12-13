@@ -55,12 +55,32 @@ def test_n1_ci_no_longer_names_a_skill_the_demo_does_not_make():
 
 @pytest.mark.parametrize(
     "text",
-    ["see spokeandchain.ie/book", "crumbandco.de", "bikes.dev", "shop.fr/x", "x.eu", "mybakery.shop", "a.com.au"],
+    ["see spokeandchain.com/book", "crumbandco.co.uk", "bikes.example.org", "shop.org.uk/x", "x.net", "club.ac.uk"],
 )
-def test_n5_bare_domains_on_more_tlds_are_redacted(text):
+def test_n5_bare_domains_on_the_stated_endings_are_redacted(text):
     from tonebank.redact import redact
 
     assert "[url]" in redact(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "spokeandchain.ie/book",
+        "crumbandco.de",
+        "bikes.dev",
+        "shop.fr/x",
+        "x.eu",
+        "mybakery.shop",
+        "logger.info",
+        "a.io",
+    ],
+)
+def test_n5_bare_domains_on_other_endings_are_left_as_written(text):
+    """Round 24: precision first. These endings are also the last word of code identifiers; the README names the leak."""
+    from tonebank.redact import redact
+
+    assert redact(text) == text
 
 
 @pytest.mark.parametrize("text", ["v1.25 is out", "e.g. this", "ok.it fine", "see the 4.5 mm one", "Mr.Smith"])

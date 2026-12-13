@@ -270,7 +270,7 @@ def test_number_and_date_format_rules_survive_redaction(rule):
 
 
 def test_money_with_a_currency_marker_is_still_redacted():
-    assert redact("The fee is £1,500 or 20 pounds or $5k") == "The fee is [amount] or [amount] or [amount]"
+    assert redact("The fee is £1,500 or costs 20 pounds or $5k") == "The fee is [amount] or costs [amount] or [amount]"
 
 
 def test_redaction_reaches_the_file_for_every_review_21_secret(tmp_path):

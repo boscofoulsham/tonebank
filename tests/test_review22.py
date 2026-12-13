@@ -201,7 +201,6 @@ def test_text_longer_than_the_scan_limit_is_not_cut_inside_an_email():
         ("Postcode: ZZ1\t\t1ZZ.", ["1ZZ"]),
         ("The sampler costs 12,50 € now.", ["12,50"]),
         ("Postage is 4€ flat.", ["4€"]),
-        ("Samples are 50p each.", ["50p"]),
         ("Add 80 pence for the gift tag.", ["80"]),
         ("The big order was € 1.234,56 in total.", ["1.234", ",56"]),
         ("Thank " + unicodedata.normalize("NFD", NAME) + " for the order.", ["Tolliday", "Toll"]),

@@ -41,7 +41,8 @@ class Item:
 
     @property
     def date(self) -> str:
-        return self.dates[-1] if self.dates else ""
+        dated = [d for d in self.dates if d]
+        return dated[-1] if dated else ""
 
     @property
     def times(self) -> int:
@@ -80,8 +81,9 @@ def render(items: list[Item], stats: dict[str, int], scope_order: list[str]) -> 
         "A later line can change, narrow or take back an earlier one, so read from top to bottom. You can reword a ticked",
         "line (the skill then says what you wrote), add `  - writing: email` (or social, code, docs, or a word or two",
         "of your own such as newsletter) under a line that applies to one kind of writing, or add your own `- [x] Your",
-        "rule.` under a scope. A line said more than once appears once, at the place of its last time, with every date",
-        "(`(estimated)` means the message had no time of its own). `topic guess` is only a hint. Then run `tonebank build`.",
+        "rule.` under a scope. A line said more than once appears once, at the place of its last dated time, with every",
+        "date (`(estimated)` means the message had no time of its own; `undated` adds no date and does not move the line).",
+        "`topic guess` is only a hint. Then run `tonebank build`.",
         "",
     ]
     scopes = sorted({i.scope for i in items}, key=lambda s: (scope_rank(s, scope_order), s))
