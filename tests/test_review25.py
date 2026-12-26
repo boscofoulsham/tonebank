@@ -143,6 +143,7 @@ def test_a_name_across_a_line_break_is_replaced_in_lines_and_titles():
 
 def test_a_rejected_middle_does_not_hide_a_later_name():
     assert redact("Anna and Smith met Anna B. Smith", ["Anna Smith"]) == "Anna and Smith met [name]"
+    assert redact("Anna - Anna B. Smith", ["Anna Smith"]) == "Anna - [name]"
     assert redact("Anna Smith and Anna Jo Smith", ["Anna Smith", "Anna"]) == "[name] and [name]"
 
 
@@ -272,6 +273,7 @@ def test_a_clear_signal_is_still_enough(text, want):
         "Floor 14 Example Road, ZZ1 1XX",
         "Ring 09 10 11 12 13 14",
         "Use app.com and self.com",
+        "Use shop.com_port and shop.com.port and shop.com() and $shop.com",
     ],
 )
 def test_a_street_or_number_shape_in_another_sense_stays(text):
