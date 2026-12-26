@@ -66,7 +66,7 @@ KEEPERS = [
     "Call the Cat5e cable a network cable.",
     "Mention H264 and x86_64 builds.",
     "Ask for 2 GB of RAM and 500 GB of disk.",
-    "Use S3 2GB uploads for that bucket.",
+    "Use Z3 2GB uploads for that bucket.",
     "The part is a V8 4WD badge.",
     # estate agent, tour and listing wording
     "Call it a 3 Bed Terrace, not a house.",

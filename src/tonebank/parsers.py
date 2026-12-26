@@ -26,9 +26,11 @@ import io
 import json
 import os
 import re
+import stat
 import struct
 import zipfile
 import zlib
+from collections.abc import Iterable
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -212,9 +214,36 @@ def parse_claude_ai_data(data: Any, origin: str = "") -> tuple[list[Conversation
     return convs, warnings
 
 
+def _cp1252_bytes(e: UnicodeError) -> tuple[str, int]:
+    """Decoding error handler: each byte that is not UTF-8 is read as Windows-1252 (Latin-1 for the five bytes that
+    Windows-1252 leaves undefined), and decoding goes on after it."""
+    if not isinstance(e, UnicodeDecodeError):  # pragma: no cover - only used for decoding
+        raise e
+    bad = e.object[e.start : e.end]
+    return "".join(_one_byte(b) for b in bad), e.end
+
+
+def _one_byte(b: int) -> str:
+    raw = bytes([b])
+    try:
+        return raw.decode("cp1252")
+    except UnicodeDecodeError:
+        return raw.decode("latin-1")
+
+
+codecs.register_error("tonebank-cp1252", _cp1252_bytes)
+# characters of more than one byte in UTF-8, and those of them that Windows-1252 text hardly ever forms by accident:
+# accented Latin letters and signs (C2 to C5) and everything of three or four bytes
+_MULTI = re.compile(rb"[\xc2-\xdf][\x80-\xbf]|[\xe0-\xef][\x80-\xbf]{2}|[\xf0-\xf4][\x80-\xbf]{3}")
+_CLEAR = re.compile(rb"[\xc2-\xc5][\x80-\xbf]|[\xe0-\xef][\x80-\xbf]{2}|[\xf0-\xf4][\x80-\xbf]{3}")
+_HIGH = re.compile(rb"[\x80-\xff]")
+
+
 def decode_text(raw: bytes, origin: str) -> tuple[str, list[str]]:
-    """Text from bytes, never losing a character silently: UTF-8 (a byte-order mark is dropped), UTF-16 with a mark,
-    else Windows-1252, else Latin-1. Returns the text and a warning when it was not UTF-8."""
+    """Text from bytes, never losing a character silently: UTF-8 (a byte-order mark is dropped), UTF-16, and UTF-8 with
+    some bytes that are not (each of those alone is read as Windows-1252, so the rest keeps its accents and a listed
+    name in it is still found). A file with no sign of UTF-8 is read as Windows-1252 whole, else as Latin-1. Returns
+    the text and a warning when it was not clean UTF-8."""
     if raw.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
         try:
             return raw.decode("utf-16"), []
@@ -231,6 +260,12 @@ def decode_text(raw: bytes, origin: str) -> tuple[str, list[str]]:
         return raw.decode("utf-8-sig"), []
     except UnicodeDecodeError:
         pass
+    good = _MULTI.findall(raw)
+    stray = len(_HIGH.findall(raw)) - sum(map(len, good))
+    if raw.startswith(codecs.BOM_UTF8) or _CLEAR.search(raw) or len(good) > 3 * stray:
+        return raw.decode("utf-8-sig", "tonebank-cp1252"), [
+            f"{origin}: UTF-8 text with {stray} byte(s) that are not UTF-8; those were read as Windows-1252, check them"
+        ]
     try:
         return raw.decode("cp1252"), [f"{origin}: not UTF-8 text; read as Windows-1252, check the accents and quotes"]
     except UnicodeDecodeError:
@@ -253,7 +288,8 @@ def _walk(path: Path, warnings: list[str] | None = None) -> list[Path]:
     """Every file below `path`, in path order. Hidden files and folders (a name that starts with a dot) and __MACOSX are
     left out without a word: they are system files. A link to a folder is followed; a folder that was already read (a
     link that points back up the tree, or two links to one folder) is not read twice and is named in `warnings`, and so
-    is a folder that cannot be listed."""
+    is a folder that cannot be listed and anything that is not a regular file (opening a named pipe would wait for
+    ever)."""
     out: list[Path] = []
     seen: dict[tuple[int, int], str] = {}
 
@@ -279,12 +315,26 @@ def _walk(path: Path, warnings: list[str] | None = None) -> list[Path]:
             if warnings is not None:
                 warnings.append(f"{Path(dp) / d}: hidden folder, not read (give it as a source to read it)")
         dirs[:] = sorted(d for d in dirs if not _hidden(d))
-        out += [Path(dp) / f for f in sorted(files) if not _hidden(f)]
+        for f in (Path(dp) / f for f in sorted(files) if not _hidden(f)):
+            if _special(f):
+                if warnings is not None:
+                    warnings.append(f"{f}: not a regular file (a pipe, socket or device), not read")
+            else:
+                out.append(f)
     return out
 
 
-def _subagent(f: Path) -> bool:
-    return "subagents" in f.parts  # logs of agents Claude Code started: their prompts were written by an agent, not you
+def _special(f: Path) -> bool:
+    """A named pipe, socket or device. A broken link is not one: reading it fails with its own message."""
+    try:
+        mode = f.stat().st_mode
+    except OSError:
+        return False
+    return not (stat.S_ISREG(mode) or stat.S_ISDIR(mode))
+
+
+def _subagent(parts: tuple[str, ...]) -> bool:
+    return "subagents" in parts  # logs of agents Claude Code started: their prompts were written by an agent, not you
 
 
 def _names(names: list[str]) -> str:
@@ -338,9 +388,13 @@ def _read_zip(
 ) -> int:
     """Everything in a zip that is in a format tonebank reads: conversations*.json, Claude Code sessions (.jsonl),
     transcripts (.md, .txt, .markdown) and zips inside it (down to MAX_ZIP_DEPTH). Read in memory, never extracted.
+    The logs and tool output of a zipped Claude Code folder are named and not read, as in a folder on disk.
     Returns how many conversations*.json files it found."""
     found = 0
     hidden_seen: set[str] = set()
+    agents: list[str] = []
+    side: list[str] = []
+    storage = _Storage(tuple(i.filename.replace("\\", "/").split("/")) for i in zf.infolist() if not i.is_dir())
     for info in sorted(zf.infolist(), key=lambda i: i.filename):
         parts = info.filename.replace("\\", "/").split("/")
         if info.is_dir() or "__MACOSX" in parts or _hidden(parts[-1]):
@@ -353,6 +407,12 @@ def _read_zip(
                 warnings.append(f"{origin}:{top}: hidden folder inside the zip, not read")
             continue
         base, low, name = parts[-1], parts[-1].lower(), f"{origin}:{info.filename}"
+        if low.endswith(".jsonl") and _subagent(tuple(parts)):
+            agents.append(info.filename)
+            continue
+        if storage.holds(tuple(parts)):
+            side.append(info.filename)
+            continue
         if _CONV_NAME.match(base):
             found += 1
             if info.file_size > MAX_JSON_BYTES:
@@ -394,7 +454,41 @@ def _read_zip(
                 unread.append(info.filename)
         else:
             unread.append(info.filename)
+    for names, reason in ((agents, AGENT_REASON), (side, SIDE_REASON)):
+        if names:
+            warnings.append(f"{origin}: {len(names)} file(s) inside the zip {reason}, not read ({_names(names)})")
     return found
+
+
+AGENT_REASON = "are logs of agents that Claude Code started (written by an agent, not you)"
+SIDE_REASON = "are beside Claude Code sessions but are not session files (tool output and notes, not typed by you)"
+
+
+class _Storage:
+    """Which files, given as path parts, are Claude Code's own storage and not a session `.jsonl`: tool output and
+    notes, never read as transcripts. They are the files
+    - under a folder called `tool-results`;
+    - in a folder named after a session beside it (`<project>/<session>/` next to `<session>.jsonl`);
+    - below a `projects` folder that is `.claude/projects` or holds sessions (`projects/<project>/<session>.jsonl`), or
+      below a project folder with sessions as Claude Code names it (`-home-dev-site`). An export (conversations*.json,
+      .zip) that lies there is still read. Any other folder called `projects` is an ordinary folder."""
+
+    def __init__(self, files: Iterable[tuple[str, ...]]) -> None:
+        sessions = [f for f in files if f[-1].lower().endswith(".jsonl") and not _subagent(f)]
+        self._session_dirs = {(*f[:-1], f[-1][: -len(".jsonl")]) for f in sessions}
+        self._roots = {f[:-2] for f in sessions if len(f) > 2 and f[-3] == "projects"}
+        self._roots |= {f[:-1] for f in sessions if len(f) > 1 and f[-2].startswith("-")}
+
+    def holds(self, f: tuple[str, ...]) -> bool:
+        low = f[-1].lower()
+        if low.endswith(".jsonl"):
+            return False
+        above = [f[:n] for n in range(1, len(f))]
+        if "tool-results" in f[:-1] or any(d in self._session_dirs for d in above):
+            return True
+        if _CONV_NAME.match(low) or low.endswith(".zip"):
+            return False
+        return any(d in self._roots or d[-2:] == (".claude", "projects") for d in above)
 
 
 PROJECTS_NOTE = "project instructions (`prompt_template` in projects.json) are not read"
@@ -608,7 +702,7 @@ def load_claude_code(path: Path) -> tuple[list[Conversation], list[str]]:
         root = path / "projects" if (path / "projects").is_dir() else path
         files = [f for f in _walk(root, warnings) if f.suffix.lower() == ".jsonl"]
         if root != path:
-            files += [f for f in sorted(path.glob("*.jsonl")) if not f.name.startswith(".")]
+            files += [f for f in sorted(path.glob("*.jsonl")) if not f.name.startswith(".") and not _special(f)]
         if not files:
             raise UserError(
                 f"no Claude Code sessions found under {path} (expected {path}/<project>/*.jsonl; "
@@ -618,7 +712,7 @@ def load_claude_code(path: Path) -> tuple[list[Conversation], list[str]]:
         raise UserError(f"Claude Code directory not found: {path}")
     convs: list[Conversation] = []
     unread: list[Path] = []
-    agents = [f for f in files if _subagent(f.relative_to(path) if path.is_dir() else f)]
+    agents = [f for f in files if _subagent((f.relative_to(path) if path.is_dir() else f).parts)]
     files = [f for f in files if f not in agents]
     for f in files:
         try:
@@ -632,9 +726,7 @@ def load_claude_code(path: Path) -> tuple[list[Conversation], list[str]]:
         else:
             unread.append(f)
     warnings += _unread_warnings("hold no Claude Code session (history.jsonl is a prompt history)", unread, path)
-    warnings += _unread_warnings(
-        "are logs of agents that Claude Code started (written by an agent, not you)", agents, path
-    )
+    warnings += _unread_warnings(AGENT_REASON, agents, path)
     return convs, warnings
 
 
@@ -716,25 +808,6 @@ def load_transcripts(path: Path) -> tuple[list[Conversation], list[str]]:
 # ---------------------------------------------------------------- dispatch
 
 
-SIDE_REASON = (
-    "are in a Claude Code projects folder but are not session files (tool outputs and notes, not written by you)"
-)
-
-
-def _claude_code_side(f: Path, root: Path) -> bool:
-    """True for a file in a Claude Code projects folder that is not a session `.jsonl`: anything under a `tool-results`
-    folder, anything beside a session in a folder named after it (`<project>/<session>/` next to `<session>.jsonl`), and
-    anything else below a folder called `projects`. Such files hold tool output, not what you typed, so they are never
-    read as transcripts."""
-    rel = f.relative_to(root)
-    parents = [root, *(root.joinpath(*rel.parts[: i + 1]) for i in range(len(rel.parts) - 1))]
-    if "tool-results" in rel.parts[:-1]:
-        return True
-    if any(p.name == "projects" for p in parents):
-        return True
-    return any(p.parent.joinpath(p.name + ".jsonl").is_file() for p in parents[1:])
-
-
 def _load_folder(path: Path) -> tuple[list[Conversation], list[str]]:
     """A folder is read for everything it holds, at any depth: claude.ai export files (conversations*.json), zips,
     Claude Code sessions (.jsonl) and transcripts (.md, .txt, .markdown), side by side. A file in none of those formats
@@ -746,13 +819,15 @@ def _load_folder(path: Path) -> tuple[list[Conversation], list[str]]:
     no_turns: list[Path] = []
     agents: list[Path] = []
     side: list[Path] = []
-    for f in _walk(path, warnings):
+    files = _walk(path, warnings)
+    storage = _Storage(f.absolute().parts for f in files)
+    for f in files:
         low = f.name.lower()
         try:
-            if low.endswith(".jsonl") and _subagent(f.relative_to(path)):
+            if low.endswith(".jsonl") and _subagent(f.relative_to(path).parts):
                 agents.append(f)
                 continue
-            if not low.endswith(".jsonl") and _claude_code_side(f, path):
+            if storage.holds(f.absolute().parts):
                 side.append(f)
                 continue
             if _CONV_NAME.match(f.name):
@@ -785,9 +860,7 @@ def _load_folder(path: Path) -> tuple[list[Conversation], list[str]]:
         warnings += w
     warnings += _unread_warnings("hold no Claude Code session (history.jsonl is a prompt history)", no_session, path)
     warnings += _unread_warnings("have no 'User:'/'Assistant:' turns", no_turns, path)
-    warnings += _unread_warnings(
-        "are logs of agents that Claude Code started (written by an agent, not you)", agents, path
-    )
+    warnings += _unread_warnings(AGENT_REASON, agents, path)
     warnings += _unread_warnings(SIDE_REASON, side, path)
     projects = [f for f in other if f.name.lower() == "projects.json"]
     for f in projects:
@@ -802,6 +875,8 @@ def load_source(path: Path) -> tuple[list[Conversation], list[str]]:
     """Work out what `path` is and load it."""
     if not path.exists():
         raise UserError(f"not found: {path}")
+    if _special(path):
+        raise UserError(f"{path}: not a regular file (a pipe, socket or device)")
     if path.is_dir():
         convs, warnings = _load_folder(path)
         if not convs:

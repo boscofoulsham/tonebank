@@ -55,7 +55,14 @@ def test_n1_ci_no_longer_names_a_skill_the_demo_does_not_make():
 
 @pytest.mark.parametrize(
     "text",
-    ["see spokeandchain.com/book", "crumbandco.co.uk", "bikes.example.org", "shop.org.uk/x", "x.net", "club.ac.uk"],
+    [
+        "see spokeandchain.com/book",
+        "crumbandco.co.uk",
+        "visit bikes.example.org",
+        "shop.org.uk/x",
+        "website: x.net",
+        "club.ac.uk",
+    ],
 )
 def test_n5_bare_domains_on_the_stated_endings_are_redacted(text):
     from tonebank.redact import redact

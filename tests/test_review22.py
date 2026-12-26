@@ -272,10 +272,10 @@ def test_only_a_lower_case_bare_domain_is_a_url():
 
 
 def test_a_street_word_must_start_with_a_capital():
-    assert redact("14 Example street") == "14 Example street"
-    assert redact("14 Example Street") == "[address]"
-    assert redact("14 EXAMPLE STREET") == "[address]"
-    assert redact("3 big Park Lane") == "3 big Park Lane"
+    assert redact("at 14 Example street") == "at 14 Example street"
+    assert redact("at 14 Example Street") == "at [address]"
+    assert redact("at 14 EXAMPLE STREET") == "at [address]"
+    assert redact("at 3 big Park Lane") == "at 3 big Park Lane"
 
 
 # ---------------------------------------------------------------- M2: scopes

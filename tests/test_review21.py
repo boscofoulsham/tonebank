@@ -235,7 +235,7 @@ def test_the_same_sentence_said_twice_on_one_day_keeps_its_count_and_both_dates(
 
 def test_street_addresses_and_postcodes_are_redacted():
     assert redact("Returns go to 14 Example Street, ZZ1 1ZZ.") == "Returns go to [address], [postcode]."
-    assert redact("Post to 7a Mill Lane and 221 Baker Road") == "Post to [address] and [address]"
+    assert redact("Post to 7a Mill Lane and to 221 Example Road") == "Post to [address] and to [address]"
     assert redact("Our shop is at 3 Corner Close") == "Our shop is at [address]"
     assert redact("write to zz1 1zz") == "write to zz1 1zz"  # a postcode is matched in capitals only
     for keep in ("Use 3 short paragraphs close to the top", "Keep it to 2 sentences", "Under 40 words a post"):

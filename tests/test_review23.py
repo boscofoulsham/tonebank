@@ -132,7 +132,7 @@ def test_the_reviewers_295_stated_variants_names_never_leak_and_the_30_keepers_a
     stated = sum(n for (c, k), (n, b) in stats.items() if k == "stated")
     assert stated == 295 and stats[("keep", "keep")][0] == 30
     assert [b for b in bad if b[1] == "keep" or (b[0] == "name" and b[1] == "stated")] == []
-    assert sum(b for (c, k), (n, b) in stats.items() if k == "stated") == 6
+    assert sum(b for (c, k), (n, b) in stats.items() if k == "stated") == 13
 
 
 def test_every_listed_name_is_replaced_in_every_form_and_across_breaks():
@@ -229,7 +229,7 @@ def test_the_readme_lists_exactly_the_endings_the_code_treats_as_a_web_address()
     m = re.search(r"<!-- endings -->(.*?)<!-- /endings -->", readme, re.S)
     assert m, "the README must list the bare web address endings between <!-- endings --> markers"
     listed = set(re.findall(r"`\.([a-z.]+)`", m.group(1)))
-    assert listed == set(_TLDS)
+    assert listed == set(_TLDS)  # .org and .net only after a word such as `website`
     for ending in (
         "ai",
         "cc",

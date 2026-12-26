@@ -127,14 +127,14 @@ for e in [
     "zoë.k@example.com",
     "a=b@example.com",
     "x/y@sub.example.org",
-    "first_last@example.io",
+    "first_last@shop.example.com",
     "1234@example.com",
-    "info@my-shop.example.de",
-    "hello@example.london",
+    "info@my-shop.example.com",
+    "hello@london.example.com",
     "Info@Example.Com",
     "sales&hire@example.net",
     "jo@例え.example.com",
-    "rosé.wine@example.fr",
+    "rosé.wine@cellar.example.com",
 ]:
     loc, dom = e.split("@")
     sec = [p for p in re.split(r"[.+=/&'’_]", loc) if len(fold(p)) >= 2] + [dom.split(".")[0]]

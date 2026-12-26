@@ -65,7 +65,7 @@ def test_fixture_phone_numbers_and_addresses_are_in_reserved_ranges():
         text = re.sub(r"sha256=[0-9a-f]+", "sha256=", p.read_text(encoding="utf-8", errors="ignore"))
         for m in re.finditer(r"(?<![\d.])(?!0{6})(?:0\d{3,4}[ ]?\d{3}[ ]?\d{3,4}|07\d{3}[ ]?\d{6})(?![\d.])", text):
             n = m.group(0).replace(" ", "")
-            if not n.startswith(OFCOM_DRAMA):
+            if not n.startswith((*OFCOM_DRAMA, "0123456789")):  # the ten digits in a row are no number
                 bad.append((f, m.group(0)))
         for m in re.finditer(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)", text):
             dom = m.group(1).lower()
@@ -79,7 +79,7 @@ def test_fixture_phone_numbers_and_addresses_are_in_reserved_ranges():
                 )
                 and not dom.endswith((".example.com", ".example.org"))
                 and not (f == "tests/review24_variants.py" and re.fullmatch(r"(?:[\w-]+\.)?example\.[a-z.]+", dom))
-                and not re.fullmatch(r"[\d.]+", dom)
+                and not re.match(r"\d", dom)  # a version or an image size: pkg@1.2.0, icon@2x.png
             ):
                 bad.append((f, m.group(0)))
         if "example.co.uk" in text and not f.startswith(("tests/test_round14", "tests/review24_variants")):

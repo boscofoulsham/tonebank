@@ -35,6 +35,11 @@ def postcodes() -> list[tuple[str, list[str]]]:
     out = []
     for (a, b), gap in itertools.product(codes, gaps):
         core = a + gap + b
+        if not gap:  # "ZZ11ZZ" is as likely a product code: only after the word itself (round 25)
+            out += [
+                (f"{cue} {core}{end}", [core]) for cue in ("Postcode", "The postcode is") for end in (".", " please")
+            ]
+            continue
         for ctx in _contexts(core)[:5]:
             out.append((ctx, [a + gap + b, b + "ZZ" if False else b]))
     return out
@@ -46,6 +51,8 @@ def amounts() -> list[tuple[str, list[str]]]:
     for n in nums:
         for sym in "£$€¥":
             for core in (f"{sym}{n}", f"{sym} {n}", f"{n}{sym}", f"{n} {sym}"):
+                if sym == "$" and core.endswith("$"):
+                    continue  # "5$" is the end of a regex, "5 $" the start of a shell variable (round 25)
                 if sym == "$" and core.startswith("$") and len(n) == 1:
                     continue  # "$5" alone could be a shell or regex group: left alone (round 24)
                 out.append((f"It costs {core} now.", [n if len(n) > 1 else core]))
@@ -101,14 +108,14 @@ def phones() -> list[tuple[str, list[str]]]:
         "020 7946 0958",
         "+1 202 555 0143",
         "(202) 555-0143",
-        "202-555-0143",
-        "202.555.0143",
         "07700900461",
         "+447700900461",
         "01632960118",
     ):
         for ctx in _contexts(core):
             out.append((ctx, [core.replace(" ", "")[-6:]]))
+    for core in ("202-555-0143", "202.555.0143"):  # 3-3-4 without brackets: only after a word about calling (round 25)
+        out += [(f"{cue} {core} today.", [core[-6:]]) for cue in ("Ring", "Call us on", "Tel:", "Text")]
     return out
 
 

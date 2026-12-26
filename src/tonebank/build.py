@@ -112,7 +112,7 @@ def collect_rules(items: list[Item], notes: list[str] | None = None) -> dict[tup
     for it in items:
         if not (it.checked and it.text.strip()):
             continue
-        key = (it.scope, it.writing)
+        key = (it.scope, _clean(it.writing) or "general")
         k = _same(it.text)
         if k in seen.setdefault(key, {}):
             seen[key][k].times += it.times
@@ -189,6 +189,7 @@ def description_for(scope: str, task: str, cfg: Config, tasks: list[str] | None 
         if len(head) + len(" (mentions: " + ", ".join([*chosen, k]) + ").") <= MAX_DESCRIPTION:
             chosen.append(k)
     d = head + (f" (mentions: {', '.join(chosen)})." if chosen else ".")
+    d = _clean(d)
     if len(d) > MAX_DESCRIPTION:
         d = d[: MAX_DESCRIPTION - 3].rsplit(" ", 1)[0] + "..."
     return d
@@ -298,6 +299,11 @@ def guard_listed_names(items: list[Item], cfg: Config, notes: list[str] | None =
                 "a scope name holds a name from redact_names, so it cannot be a heading, a folder or a zip name: "
                 "rename that scope in tonebank.toml and in candidates.md"
             )
+    if any(i.checked and pat.sub("[name]", i.writing) != i.writing for i in items):
+        raise UserError(
+            "a `writing:` line under a ticked line holds a name from redact_names; it would become a heading, and a "
+            "folder and zip name with --split-by-task: change that line in candidates.md"
+        )
     out: list[Item] = []
     changed = 0
     for it in items:

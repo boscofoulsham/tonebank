@@ -25,7 +25,8 @@ def ascii_letters(s: str) -> str:
     """`s` with accents removed and non-decomposing Latin letters transliterated ("Østby" -> "Ostby")."""
     if s.isascii():
         return s
-    return _COMBINING.sub("", unicodedata.normalize("NFKD", s.translate(_TABLE)))
+    # the table twice: "Ǿ" only becomes a letter of the table ("Ø" and an accent) once it is taken apart
+    return _COMBINING.sub("", unicodedata.normalize("NFKD", s.translate(_TABLE)).translate(_TABLE))
 
 
 # the other ways a name with these letters is commonly typed without them: German ae/oe/ue, Nordic aa/oe/ae, and the

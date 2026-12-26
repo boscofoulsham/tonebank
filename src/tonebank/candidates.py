@@ -74,7 +74,7 @@ def render(items: list[Item], stats: dict[str, int], scope_order: list[str]) -> 
         "",
         "Every sentence you wrote, by scope, oldest first, exactly as you wrote it, except that some personal details are",
         "replaced by [placeholders]. The names you listed are always replaced. Emails, phone numbers, web addresses, UK",
-        "postcodes in capitals, street lines (such as 12 Mill Lane) and amounts with a currency sign or word are replaced",
+        "postcodes in capitals, street lines (such as at 12 Mill Lane) and amounts with a currency sign or word are replaced",
         "on a best-effort basis: some forms get past, so read every line for personal details before you tick it, and",
         "read the built skill before you upload it. tonebank has not read the list for rules and has ticked nothing: you",
         "do (or the coding agent helping you: `tonebank guide`). Pick out the lines that state a rule that holds now and tick them `- [x]`.",
