@@ -125,7 +125,7 @@ def test_readme_has_required_sections_and_links():
         "## License",
     ):
         assert h in readme, h
-    assert "Try it before it's published" in readme
+    assert "not on PyPI yet" not in readme
     assert (
         len(re.findall(r"github\.com/anthropics/claude-code/issues/\d+|news\.ycombinator\.com/item\?id=\d+", readme))
         >= 2

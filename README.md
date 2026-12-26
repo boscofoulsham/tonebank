@@ -216,15 +216,6 @@ For the present format ("every sentence, oldest first, nothing ticked") there ar
 
 **Using the skills in claude.ai (web).** `build` also writes `tonebank/zips/<skill-name>.zip`, one per skill. Each zip has `<skill-name>/SKILL.md` at its top level, which is the layout [Anthropic's skills guide](https://claude.com/docs/skills/how-to.md) describes. Upload it in claude.ai under Customize > Skills ([use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude.md)). Anthropic's help article says skills need code execution enabled in your claude.ai settings, so switch that on first. I could not upload to claude.ai from this workspace, so the upload step is unverified. Anthropic's pages disagree on the description limit (the specification says 1,024 characters, an older help article says 200), so tonebank keeps every description to 200 characters or fewer. Skip the zips with `--no-zip`.
 
-**Try it before it's published.** tonebank is not on PyPI yet, so `uvx tonebank` will not resolve until it is. From a clone of this repository:
-
-```bash
-uv build
-uvx --from dist/tonebank-0.1.0-py3-none-any.whl tonebank demo
-```
-
-Replace `tonebank` with `--from dist/tonebank-0.1.0-py3-none-any.whl tonebank` in any command above.
-
 ## Usage
 
 | Command | What it does |
