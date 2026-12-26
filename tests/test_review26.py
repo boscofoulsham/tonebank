@@ -336,6 +336,13 @@ def test_an_address_or_number_across_a_join_is_still_found_and_nothing_else_move
         assert _redact(text, None) == text.replace("07700 900 461", "[phone]").replace("b.q@example.com", "[email]")
 
 
+def test_a_word_far_before_a_join_is_not_cut_and_read_as_something_else():
+    filler = "plain words go here and "
+    for off in range(7770, 7800):  # the check of a join starts about 200 characters before it
+        text = f"{(filler * 400)[:off]} part_x07700900461 {filler * 40}"
+        assert _redact(text, None) == text
+
+
 # ------------------------------------------------------------------ L4, L7: what counts as Claude Code storage
 
 
@@ -353,7 +360,9 @@ def test_a_jsonl_file_of_test_data_does_not_make_a_folder_claude_code_storage(tm
     with zipfile.ZipFile(tmp_path / "p.zip", "w") as zf:
         for f in root.rglob("*.*"):
             zf.write(f, f.relative_to(tmp_path))
-    assert sorted(run(tmp_path, tmp_path / "p.zip")[1]) == ["Be brief.", "Say 'we'."]
+    (tmp_path / "o" / "candidates.md").unlink()  # so that the list can only come from the zip
+    code, lines = run(tmp_path, tmp_path / "p.zip")
+    assert code == 0 and sorted(lines) == ["Be brief.", "Say 'we'."]
 
 
 @pytest.mark.parametrize("first", [user(1, "Go."), {"type": "cost-state", "sessionId": "s1"}])
