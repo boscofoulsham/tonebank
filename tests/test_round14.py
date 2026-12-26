@@ -56,6 +56,10 @@ OFCOM_DRAMA = (
 )
 
 
+# the reviewers' lists of variants, where the ending of an example.* host is what is tested
+REVIEWER_LISTS = ("tests/review24_variants.py", "tests/fixtures/review25/R-rows.json")
+
+
 def test_fixture_phone_numbers_and_addresses_are_in_reserved_ranges():
     bad = []
     for f in subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split():
@@ -78,11 +82,11 @@ def test_fixture_phone_numbers_and_addresses_are_in_reserved_ranges():
                     "anthropic.com",
                 )
                 and not dom.endswith((".example.com", ".example.org"))
-                and not (f == "tests/review24_variants.py" and re.fullmatch(r"(?:[\w-]+\.)?example\.[a-z.]+", dom))
+                and not (f in REVIEWER_LISTS and re.fullmatch(r"(?:[\w-]+\.)?example\.[a-z.]+", dom))
                 and not re.match(r"\d", dom)  # a version or an image size: pkg@1.2.0, icon@2x.png
             ):
                 bad.append((f, m.group(0)))
-        if "example.co.uk" in text and not f.startswith(("tests/test_round14", "tests/review24_variants")):
+        if "example.co.uk" in text and f != "tests/test_round14.py" and f not in REVIEWER_LISTS:
             bad.append((f, "example.co.uk"))
     assert not bad, bad[:5]
 
