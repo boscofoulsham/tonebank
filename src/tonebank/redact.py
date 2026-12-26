@@ -90,13 +90,15 @@ _PAY_BEFORE = re.compile(_PAY + _PAY_GAP + "$", re.I)
 _FIELD = re.compile(r"^\$\s*\d{1,2}(?:\s?[\-\u2010-\u2015]\s?\$?\s*\d{1,2})?$")
 _ONE_DIGIT = re.compile(r"^\$\s*\d$")
 _YEAR_EURO = re.compile(r"^(?:19|20)\d\d\s+euro$", re.I)  # "the 2024 Euro final"
+_OPINION = re.compile(r"\b(?:my|your|his|her|our|their)\s+$", re.I)  # "just my 2 cents"
 
 
 def _money_sub(m: re.Match[str]) -> str:
     s = m.group(0)
-    if _ONE_DIGIT.match(s) or _YEAR_EURO.match(s):
+    before = m.string[max(0, m.start() - 60) : m.start()]
+    if _ONE_DIGIT.match(s) or _YEAR_EURO.match(s) or (s.lower() == "2 cents" and _OPINION.search(before)):
         return s
-    if _FIELD.match(s) and not _PAY_BEFORE.search(m.string[max(0, m.start() - 60) : m.start()]):
+    if _FIELD.match(s) and not _PAY_BEFORE.search(before):
         return s
     return "[amount]"
 
@@ -346,6 +348,13 @@ def _postcode_sub(m: re.Match[str]) -> str:
 def _marked(m: re.Match[str], placeholder: str) -> str:
     """`placeholder` for an address, with "[name]" kept before it when a listed name typed as words ran into it."""
     return f"[name] {placeholder}" if _SPACED in m.group(0) else placeholder
+
+
+def _email_sub(m: re.Match[str]) -> str:
+    # "git@host:owner/repo.git" is where a repository lives, not somebody's address
+    if m.group(0).startswith("git@") and m.string[m.end() : m.end() + 1] == ":":
+        return m.group(0)
+    return _marked(m, "[email]")
 
 
 def _domain_sub(m: re.Match[str]) -> str:
@@ -606,29 +615,42 @@ def compile_name_parts(names: Iterable[str]) -> NamePattern | None:
     return compile_names(parts)
 
 
+def mark_names(text: str, pattern: NamePattern | None) -> str:
+    """`text` with each listed name replaced by one marker character. Names go first, so that no other pattern can take
+    a part of one and leave the rest."""
+    if pattern is None:
+        return text
+    text = text.replace(_GLUED, "").replace(_SPACED, "")
+    return pattern.sub(lambda n: _SPACED if any(c.isspace() for c in n) else _GLUED, text)
+
+
+def unmark_names(text: str) -> str:
+    return text.replace(_GLUED, "[name]").replace(_SPACED, "[name]")
+
+
+def redact_patterns(text: str) -> str:
+    """The best-effort net: emails, web addresses, UK postcodes, street lines, amounts with a currency marker and phone
+    numbers, in a text whose names are marked."""
+    out = _EMAIL.sub(_email_sub, text)
+    out = _URL.sub(lambda m: _marked(m, "[url]"), out)
+    out = _DOMAIN.sub(_domain_sub, out)
+    out = _POSTCODE.sub(_postcode_sub, out)
+    out = _ADDRESS.sub(_address_sub, out)
+    out = _MONEY.sub(_money_sub, out)
+    out = _POUNDS.sub(lambda m: m.group("cue") + "[amount]", out)
+    return _PHONE.sub(_phone_sub, out)
+
+
 def redact(text: str, names: Iterable[str] | NamePattern | None = None) -> str:
-    """Replace the listed names (exact), then emails, web addresses, street lines, UK postcodes, amounts with a
-    currency marker and phone numbers (a best-effort net)."""
+    """Replace the listed names (exact), then what the best-effort net finds."""
     if len(text) > MAX_REDACT_CHARS:
         cut = MAX_REDACT_CHARS
         while cut < len(text) and cut < MAX_REDACT_CHARS + 500 and not text[cut - 1].isspace():
             cut += 1  # never cut inside an email address, a number or a name
         text = text[:cut] + " ..."
     pattern = names if isinstance(names, NamePattern) else compile_names(names or [])
-    if pattern is not None:
-        # names first, as one marker character each, so that no pattern below can take a part of one and leave the rest
-        text = text.replace(_GLUED, "").replace(_SPACED, "")
-        text = pattern.sub(lambda n: _SPACED if any(c.isspace() for c in n) else _GLUED, text)
-    out = _EMAIL.sub(lambda m: _marked(m, "[email]"), text)
-    out = _URL.sub(lambda m: _marked(m, "[url]"), out)
-    out = _DOMAIN.sub(_domain_sub, out)
-    if pattern is not None:
-        out = out.replace(_GLUED, "[name]").replace(_SPACED, "[name]")
-    out = _POSTCODE.sub(_postcode_sub, out)
-    out = _ADDRESS.sub(_address_sub, out)
-    out = _MONEY.sub(_money_sub, out)
-    out = _POUNDS.sub(lambda m: m.group("cue") + "[amount]", out)
-    return _PHONE.sub(_phone_sub, out)
+    out = redact_patterns(mark_names(text, pattern))
+    return unmark_names(out) if pattern is not None else out
 
 
 _PLACEHOLDER_START = re.compile(r"\[(?:email|phone|url|name|amount|address|postcode)\]")

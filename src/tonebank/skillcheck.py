@@ -27,7 +27,7 @@ def parse_frontmatter(text: str) -> tuple[dict[str, str], str] | None:
     if end == -1:
         return None
     meta: dict[str, str] = {}
-    for line in text[4:end].splitlines():
+    for line in text[4:end].split("\n"):
         if not line.strip() or line.startswith((" ", "\t")):
             continue
         key, sep, val = line.partition(":")

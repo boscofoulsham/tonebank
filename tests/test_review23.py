@@ -165,8 +165,8 @@ def test_long_text_is_cut_into_chunks_at_white_space_of_any_kind(monkeypatch):
     import tonebank.harvest as H
 
     seen = []
-    real = H.redact
-    monkeypatch.setattr(H, "redact", lambda t, n=None: seen.append(t) or real(t, n))
+    real = H.redact_patterns
+    monkeypatch.setattr(H, "redact_patterns", lambda t: seen.append(t) or real(t))
     text = "ab\n" * 4000
     assert H._redact(text, None).startswith("ab\nab\n")
     assert len(seen) > 2 and all(c[-1].isspace() for c in seen[:2])

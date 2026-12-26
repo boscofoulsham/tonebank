@@ -4,12 +4,23 @@ from dataclasses import dataclass
 from datetime import datetime
 
 
+def whole_characters(s: str) -> str:
+    """`s` without lone surrogates: half of an emoji, left where a program cut a text in the middle of one, cannot be
+    written to a file, so each half becomes the replacement character (U+FFFD). Two halves side by side are joined."""
+    if not any("\ud800" <= c <= "\udfff" for c in s):
+        return s
+    return s.encode("utf-16-le", "surrogatepass").decode("utf-16-le", "replace")
+
+
 @dataclass
 class Turn:
     role: str  # "human" or "assistant"
     text: str
     ts: datetime | None = None
     uid: str = ""  # the message's own id in the export, when it has one
+
+    def __post_init__(self) -> None:
+        self.text = whole_characters(self.text)
 
 
 @dataclass

@@ -73,7 +73,7 @@ def test_export_tolerates_garbage():
     assert len(convs) == 2
     assert convs[0].title.endswith("...") and len(convs[0].title) <= 63
     assert convs[1].id.startswith("f#")
-    assert len(warns) == 2
+    assert len(warns) == 3 and "message without a sender (1)" in warns[2]
 
 
 def test_export_merges_assistant_turns_never_user_messages_and_drops_empty():

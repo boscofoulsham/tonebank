@@ -135,7 +135,7 @@ def parse_all(text: str) -> tuple[list[Item], dict[str, int], list[str]]:
     stats: dict[str, int] = {}
     scope = ""
     cur: Item | None = None
-    for raw in text.splitlines():
+    for raw in re.split(r"\r?\n", text):  # not splitlines(): U+2028 can stand inside a line
         m = _STATS.match(raw)
         if m:
             for kv in m.group(1).split():

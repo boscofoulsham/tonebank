@@ -23,9 +23,9 @@ from .errors import UserError
 from .guess import topic_guess
 from .models import Conversation, Line, longest_copies
 from .parsers import parse_ts
-from .redact import compile_names, redact, redact_cut
+from .redact import compile_names, mark_names, redact, redact_cut, redact_patterns, unmark_names
 
-_SPLIT = re.compile(r"(?<=[.!?])\s+|\n+")
+_SPLIT = re.compile(r"(?<=[.!?])\s+|[\n\r\v\f\x85\u2028\u2029]+")
 _LIST_MARK = re.compile(r"^(?:\d{1,3}[.)]|[a-z][.)]|[-*•])$")
 _ABBREV = re.compile(r"(?:\b(?:e\.g|i\.e|mr|mrs|ms|dr|vs|approx|st)\.)$", re.I)
 CHUNK = 8000
@@ -93,26 +93,33 @@ def sentence_spans(raw: str) -> list[tuple[int, int]]:
 
 def _redact(text: str, names) -> str:  # noqa: ANN001
     """Redact text of any length. White space is left as it is (a no-break space inside an amount, a line break inside
-    a name); long text goes in chunks that end at white space, and each join is checked again."""
+    a name). The listed names are found in the whole text; the other patterns run on long text in chunks that end at
+    white space, and each join is checked again."""
     if len(text) <= CHUNK:
         return redact(text, names)
-    parts: list[str] = []
+    marked = mark_names(text, names)
+    out = ""
     pos = 0
-    while pos < len(text):
-        end = min(len(text), pos + CHUNK)
-        if end < len(text):
+    while pos < len(marked):
+        end = min(len(marked), pos + CHUNK)
+        if end < len(marked):
             cut = end
-            while cut > pos and not text[cut - 1].isspace():
+            while cut > pos and not marked[cut - 1].isspace():
                 cut -= 1
             end = cut if cut > pos else end
-        parts.append(redact(text[pos:end], names))
+        part = redact_patterns(marked[pos:end])
+        if out:
+            # the words on both sides of the join together, from white space to white space
+            a, b = max(0, len(out) - 200), min(len(part), 200)
+            while a > 0 and not out[a - 1].isspace():
+                a -= 1
+            while b < len(part) and not part[b].isspace():
+                b += 1
+            part = redact_patterns(out[a:] + part[:b]) + part[b:]
+            out = out[:a]
+        out += part
         pos = end
-    out = parts[0]
-    for p in parts[1:]:
-        window = out[-200:] + p[:200]
-        fixed = redact(window, names)
-        out = out[:-200] + fixed + p[200:] if len(out) > 200 else fixed + p[200:]
-    return out
+    return unmark_names(out)
 
 
 def _title_of(conv: Conversation, names) -> str:  # noqa: ANN001

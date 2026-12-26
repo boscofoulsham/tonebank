@@ -644,7 +644,7 @@ def cmd_demo(args: argparse.Namespace) -> int:
     print(f"Demo only: nobody is here to read the list, so {ticked} lines are ticked for you, chosen by hand.")
     print()
     print(f"== {cpath} (excerpt) ==")
-    lines = text.splitlines()
+    lines = text.split("\n")
     print("\n".join(lines[:14]))
     print("...")
     print("\n".join(_demo_excerpt(lines)))
