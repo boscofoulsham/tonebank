@@ -1,0 +1,7 @@
+Human: Voicemail greeting for Brackenwire. 20 seconds when read aloud. No 'your call is important to us'.
+
+Assistant: ASSISTANT TEXT HERE.
+
+Human: Slower start. Mention the café next door? Nah, leave that out – it’s confusing.
+
+Assistant: ASSISTANT TEXT HERE.

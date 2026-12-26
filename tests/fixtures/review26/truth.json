@@ -1,0 +1,1024 @@
+[
+ {
+  "scope": "tallowmere",
+  "chat": "a1",
+  "raw": "Can you draft a welcome email for people who join Tallowmere this month?",
+  "expected": "Can you draft a welcome email for people who join Tallowmere this month?",
+  "date": "2026-02-03"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a1",
+  "raw": "Keep it warm but not gushing.",
+  "expected": "Keep it warm but not gushing.",
+  "date": "2026-02-03"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a1",
+  "raw": "Around 120 words.",
+  "expected": "Around 120 words.",
+  "date": "2026-02-03"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a1",
+  "raw": "Nice.",
+  "expected": "Nice.",
+  "date": "2026-02-03"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a1",
+  "raw": "Too many exclamation marks though!",
+  "expected": "Too many exclamation marks though!",
+  "date": "2026-02-03"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a1",
+  "raw": "One per email, max.",
+  "expected": "One per email, max.",
+  "date": "2026-02-03"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a1",
+  "raw": "Also:",
+  "expected": "Also:",
+  "date": "2026-02-04"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a1",
+  "raw": "- no 'exciting news'",
+  "expected": "- no 'exciting news'",
+  "date": "2026-02-04"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a1",
+  "raw": "- no 'we're thrilled'",
+  "expected": "- no 'we're thrilled'",
+  "date": "2026-02-04"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a1",
+  "raw": "- sign off as 'The Tallowmere crew'",
+  "expected": "- sign off as 'The Tallowmere crew'",
+  "date": "2026-02-04"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a2",
+  "raw": "5 captions for Tallowmere kiln week please",
+  "expected": "5 captions for Tallowmere kiln week please",
+  "date": "2026-02-11"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a2",
+  "raw": "Lower case is fine on socials.",
+  "expected": "Lower case is fine on socials.",
+  "date": "2026-02-11"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a2",
+  "raw": "No hashtags in the caption itself, they go in the first comment.",
+  "expected": "No hashtags in the caption itself, they go in the first comment.",
+  "date": "2026-02-11"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a2",
+  "raw": "Second one is good...",
+  "expected": "Second one is good...",
+  "date": "2026-02-11"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a2",
+  "raw": "the rest sound like a brochure.",
+  "expected": "the rest sound like a brochure.",
+  "date": "2026-02-11"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a2",
+  "raw": "Drop the word 'journey' everywhere.",
+  "expected": "Drop the word 'journey' everywhere.",
+  "date": "2026-02-11"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a2",
+  "raw": "Why does it always say 'nestled'?",
+  "expected": "Why does it always say 'nestled'?",
+  "date": "2026-02-11"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a3",
+  "raw": "Someone at Tallowmere wants a refund for a class she missed.",
+  "expected": "Someone at Tallowmere wants a refund for a class she missed.",
+  "date": "2026-03-02"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a3",
+  "raw": "We don't do refunds within 48 hours, but we can offer a credit.",
+  "expected": "We don't do refunds within 48 hours, but we can offer a credit.",
+  "date": "2026-03-02"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a3",
+  "raw": "Say sorry once, not three times.",
+  "expected": "Say sorry once, not three times.",
+  "date": "2026-03-02"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a3",
+  "raw": "Better.",
+  "expected": "Better.",
+  "date": "2026-03-02"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a3",
+  "raw": "\"Unfortunately\" sounds cold.",
+  "expected": "\"Unfortunately\" sounds cold.",
+  "date": "2026-03-02"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a3",
+  "raw": "Use \"I'm afraid\" instead.",
+  "expected": "Use \"I'm afraid\" instead.",
+  "date": "2026-03-02"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a3",
+  "raw": "Perfect, send it.",
+  "expected": "Perfect, send it.",
+  "date": "2026-03-02 (estimated)"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a4",
+  "raw": "Rewrite section 2 for the Tallowmere grant form:",
+  "expected": "Rewrite section 2 for the Tallowmere grant form:",
+  "date": "2026-03-19"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a4",
+  "raw": "1. Plain English, reading age about 12.",
+  "expected": "1. Plain English, reading age about 12.",
+  "date": "2026-03-19"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a4",
+  "raw": "2. Numbers as figures (7, not seven).",
+  "expected": "2. Numbers as figures (7, not seven).",
+  "date": "2026-03-19"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a4",
+  "raw": "3) British dates: 4 March 2026, not March 4th.",
+  "expected": "3) British dates: 4 March 2026, not March 4th.",
+  "date": "2026-03-19"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a4",
+  "raw": "It has to fit in 2,000 characters including spaces.",
+  "expected": "It has to fit in 2,000 characters including spaces.",
+  "date": "2026-03-19"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a4",
+  "raw": "You've used 'stakeholders' twice.",
+  "expected": "You've used 'stakeholders' twice.",
+  "date": "2026-03-19"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a4",
+  "raw": "Say who they are, e.g. the parents and the school.",
+  "expected": "Say who they are, e.g. the parents and the school.",
+  "date": "2026-03-19"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a4",
+  "raw": "Same for 'community' tbh",
+  "expected": "Same for 'community' tbh",
+  "date": "2026-03-19"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a5",
+  "raw": "Tallowmere newsletter, autumn issue",
+  "expected": "Tallowmere newsletter, autumn issue",
+  "date": "2026-09-08"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a5",
+  "raw": "Subject line under 45 characters",
+  "expected": "Subject line under 45 characters",
+  "date": "2026-09-08"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a5",
+  "raw": "Preview text shouldn't repeat the subject",
+  "expected": "Preview text shouldn't repeat the subject",
+  "date": "2026-09-08"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a5",
+  "raw": "Love it 😍 From now on every newsletter opens with one real story, then the dates.",
+  "expected": "Love it 😍 From now on every newsletter opens with one real story, then the dates.",
+  "date": "2026-09-08"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a5",
+  "raw": "Never 'Dear all'.",
+  "expected": "Never 'Dear all'.",
+  "date": "2026-09-08"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a5",
+  "raw": "Hi folks is ok.",
+  "expected": "Hi folks is ok.",
+  "date": "2026-09-08"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b1",
+  "raw": "Brackenwire is pitching network support to a dental chain.",
+  "expected": "Brackenwire is pitching network support to a dental chain.",
+  "date": "2026-01-14"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b1",
+  "raw": "Two pages, no more.",
+  "expected": "Two pages, no more.",
+  "date": "2026-01-14"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b1",
+  "raw": "Lead with the outage last June and what it cost them in lost appointments.",
+  "expected": "Lead with the outage last June and what it cost them in lost appointments.",
+  "date": "2026-01-14"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b1",
+  "raw": "Problems:",
+  "expected": "Problems:",
+  "date": "2026-01-14"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b1",
+  "raw": "too much jargon",
+  "expected": "too much jargon",
+  "date": "2026-01-14"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b1",
+  "raw": "'leverage' is banned",
+  "expected": "'leverage' is banned",
+  "date": "2026-01-14"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b1",
+  "raw": "'solutions' is banned as well",
+  "expected": "'solutions' is banned as well",
+  "date": "2026-01-14"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b1",
+  "raw": "Prices go in a table, never in a paragraph.",
+  "expected": "Prices go in a table, never in a paragraph.",
+  "date": "2026-01-14"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b1",
+  "raw": "Put the total in bold.",
+  "expected": "Put the total in bold.",
+  "date": "2026-01-14"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b2",
+  "raw": "Brackenwire cold email, third go.",
+  "expected": "Brackenwire cold email, third go.",
+  "date": "2026-04-07"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b2",
+  "raw": "No 'I hope this finds you well', no 'just circling back', no 'quick question'.",
+  "expected": "No 'I hope this finds you well', no 'just circling back', no 'quick question'.",
+  "date": "2026-04-07"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b2",
+  "raw": "4 sentences.",
+  "expected": "4 sentences.",
+  "date": "2026-04-07"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b2",
+  "raw": "End on a question they can answer with yes or no.",
+  "expected": "End on a question they can answer with yes or no.",
+  "date": "2026-04-07"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b2",
+  "raw": "hmm",
+  "expected": "hmm",
+  "date": "2026-04-07"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b2",
+  "raw": "still sounds like a robot",
+  "expected": "still sounds like a robot",
+  "date": "2026-04-07"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b2",
+  "raw": "read it out loud and cut whatever you wouldn't say to someone's face",
+  "expected": "read it out loud and cut whatever you wouldn't say to someone's face",
+  "date": "2026-04-07"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b3",
+  "raw": "Status page for Brackenwire: we had 37 minutes of packet loss from 01:12 to 01:49 UTC.",
+  "expected": "Status page for Brackenwire: we had 37 minutes of packet loss from 01:12 to 01:49 UTC.",
+  "date": "2026-05-21"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b3",
+  "raw": "Times in 24-hour format, always with the time zone.",
+  "expected": "Times in 24-hour format, always with the time zone.",
+  "date": "2026-05-21"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b3",
+  "raw": "Say what broke, what we did, what happens next.",
+  "expected": "Say what broke, what we did, what happens next.",
+  "date": "2026-05-21"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b3",
+  "raw": "Don't say 'some users may have experienced'.",
+  "expected": "Don't say 'some users may have experienced'.",
+  "date": "2026-05-21"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b3",
+  "raw": "They did.",
+  "expected": "They did.",
+  "date": "2026-05-21"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b4",
+  "raw": "LinkedIn post: Brackenwire is hiring a second field engineer",
+  "expected": "LinkedIn post: Brackenwire is hiring a second field engineer",
+  "date": "2026-06-30"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b4",
+  "raw": "First person plural.",
+  "expected": "First person plural.",
+  "date": "2026-06-30"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b4",
+  "raw": "No one-line paragraphs, I hate that style.",
+  "expected": "No one-line paragraphs, I hate that style.",
+  "date": "2026-06-30"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b4",
+  "raw": "Emojis are fine again on LinkedIn, but one at most.",
+  "expected": "Emojis are fine again on LinkedIn, but one at most.",
+  "date": "2026-07-01"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b4",
+  "raw": "Actually make that zero.",
+  "expected": "Actually make that zero.",
+  "date": "2026-07-01"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a6",
+  "raw": "Tallowmere feedback form questions, six of them",
+  "expected": "Tallowmere feedback form questions, six of them",
+  "date": "2026-10-05"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a6",
+  "raw": "Each question under 15 words",
+  "expected": "Each question under 15 words",
+  "date": "2026-10-05"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a6",
+  "raw": "No double-barrelled questions",
+  "expected": "No double-barrelled questions",
+  "date": "2026-10-05"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a6",
+  "raw": "Scale runs 1 to 5, 5 is best",
+  "expected": "Scale runs 1 to 5, 5 is best",
+  "date": "2026-10-05"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a6",
+  "raw": "Last question is always open: 'Anything else?'",
+  "expected": "Last question is always open: 'Anything else?'",
+  "date": "2026-10-05"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a6",
+  "raw": "Thank people at the end, not the start",
+  "expected": "Thank people at the end, not the start",
+  "date": "2026-10-05"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a6",
+  "raw": "Don't ask for their age",
+  "expected": "Don't ask for their age",
+  "date": "2026-10-05"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a6",
+  "raw": "Question 3 is leading.",
+  "expected": "Question 3 is leading.",
+  "date": "2026-10-05"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a6",
+  "raw": "Reword it neutrally.",
+  "expected": "Reword it neutrally.",
+  "date": "2026-10-05"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a6",
+  "raw": "Can we lose the intro?",
+  "expected": "Can we lose the intro?",
+  "date": "2026-10-05"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a6",
+  "raw": "People skip it anyway.",
+  "expected": "People skip it anyway.",
+  "date": "2026-10-05"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a6",
+  "raw": "Too long.",
+  "expected": "Too long.",
+  "date": "2026-10-06"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a6",
+  "raw": "Shorter.",
+  "expected": "Shorter.",
+  "date": "2026-10-06"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a7",
+  "raw": "Another Tallowmere refund email.",
+  "expected": "Another Tallowmere refund email.",
+  "date": "2026-10-20"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a7",
+  "raw": "Same rules as before.",
+  "expected": "Same rules as before.",
+  "date": "2026-10-20"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a7",
+  "raw": "Shorter.",
+  "expected": "Shorter.",
+  "date": "2026-10-20"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a7",
+  "raw": "Start with the answer, then the reason.",
+  "expected": "Start with the answer, then the reason.",
+  "date": "2026-10-20"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a7",
+  "raw": "Sign off 'Warmly, Tallowmere'.",
+  "expected": "Sign off 'Warmly, Tallowmere'.",
+  "date": "2026-10-20"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a7",
+  "raw": "Hmm, 'Warmly' is a bit much.",
+  "expected": "Hmm, 'Warmly' is a bit much.",
+  "date": "2026-10-20"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "a7",
+  "raw": "Go back to 'The Tallowmere crew'.",
+  "expected": "Go back to 'The Tallowmere crew'.",
+  "date": "2026-10-20"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b5",
+  "raw": "Summarise the Brackenwire Q2 report for the board.",
+  "expected": "Summarise the Brackenwire Q2 report for the board.",
+  "date": "2026-07-15"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b5",
+  "raw": "Uptime was 99.94%, tickets were down 12%, and two engineers left.",
+  "expected": "Uptime was 99.94%, tickets were down 12%, and two engineers left.",
+  "date": "2026-07-15"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b5",
+  "raw": "Bad news first.",
+  "expected": "Bad news first.",
+  "date": "2026-07-15"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b5",
+  "raw": "No adjectives like 'robust' or 'strong'.",
+  "expected": "No adjectives like 'robust' or 'strong'.",
+  "date": "2026-07-15"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b5",
+  "raw": "Half a page.",
+  "expected": "Half a page.",
+  "date": "2026-07-15"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b5",
+  "raw": "Percentages to one decimal place",
+  "expected": "Percentages to one decimal place",
+  "date": "2026-07-15"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b5",
+  "raw": "Round 99.94 up to 99.9, obviously",
+  "expected": "Round 99.94 up to 99.9, obviously",
+  "date": "2026-07-15"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b5",
+  "raw": "Spell out Q2 the first time (April to June)",
+  "expected": "Spell out Q2 the first time (April to June)",
+  "date": "2026-07-15"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b5",
+  "raw": "who reads this:",
+  "expected": "who reads this:",
+  "date": "2026-07-15"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b5",
+  "raw": "  board, five people",
+  "expected": "board, five people",
+  "date": "2026-07-15"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b5",
+  "raw": "  none of them technical",
+  "expected": "none of them technical",
+  "date": "2026-07-15"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b6",
+  "raw": "Brackenwire is closed from 24 December to 2 January.",
+  "expected": "Brackenwire is closed from 24 December to 2 January.",
+  "date": "2026-12-18"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b6",
+  "raw": "Write the out-of-office.",
+  "expected": "Write the out-of-office.",
+  "date": "2026-12-18"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b6",
+  "raw": "No jokes about mince pies.",
+  "expected": "No jokes about mince pies.",
+  "date": "2026-12-18"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b6",
+  "raw": "Give the emergency route in the first line.",
+  "expected": "Give the emergency route in the first line.",
+  "date": "2026-12-18"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b6",
+  "raw": "Dates with the weekday.",
+  "expected": "Dates with the weekday.",
+  "date": "2026-12-18"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b6",
+  "raw": "Great.",
+  "expected": "Great.",
+  "date": "2026-12-19"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b6",
+  "raw": "Thanks!!",
+  "expected": "Thanks!!",
+  "date": "2026-12-19"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "b6",
+  "raw": "Use that tone for every out-of-office from now on.",
+  "expected": "Use that tone for every out-of-office from now on.",
+  "date": "2026-12-19"
+ },
+ {
+  "scope": "unscoped",
+  "chat": "u1",
+  "raw": "What should I pack for three days of walking?",
+  "expected": "What should I pack for three days of walking?",
+  "date": "2026-08-01"
+ },
+ {
+  "scope": "unscoped",
+  "chat": "u1",
+  "raw": "Assume rain.",
+  "expected": "Assume rain.",
+  "date": "2026-08-01"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "cc1",
+  "raw": "In the Brackenwire repo, rename `getUser` to `fetchUser` and update the README.",
+  "expected": "In the Brackenwire repo, rename `getUser` to `fetchUser` and update the README.",
+  "date": "2026-10-01"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "cc1",
+  "raw": "Commit messages: imperative, under 60 chars, no full stop.",
+  "expected": "Commit messages: imperative, under 60 chars, no full stop.",
+  "date": "2026-10-01"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "cc1",
+  "raw": "Don't touch package-lock.json.",
+  "expected": "Don't touch package-lock.json.",
+  "date": "2026-10-01"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "cc1",
+  "raw": "```",
+  "expected": "```",
+  "date": "2026-10-01"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "cc1",
+  "raw": "npm error code ELIFECYCLE",
+  "expected": "npm error code ELIFECYCLE",
+  "date": "2026-10-01"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "cc1",
+  "raw": "```",
+  "expected": "```",
+  "date": "2026-10-01"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "cc1",
+  "raw": "fix that",
+  "expected": "fix that",
+  "date": "2026-10-01"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "cc1",
+  "raw": "docs headings in sentence case please",
+  "expected": "docs headings in sentence case please",
+  "date": "2026-10-01"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "cc1",
+  "raw": "No comments that restate the code!",
+  "expected": "No comments that restate the code!",
+  "date": "2026-10-01"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "cc1",
+  "raw": "Comments say why, not what.",
+  "expected": "Comments say why, not what.",
+  "date": "2026-10-01"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "cc1",
+  "raw": "Did you run the tests?",
+  "expected": "Did you run the tests?",
+  "date": "2026-10-01"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "cc2",
+  "raw": "Error messages on the Brackenwire form should tell people what to do next.",
+  "expected": "Error messages on the Brackenwire form should tell people what to do next.",
+  "date": "2026-10-12"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "cc2",
+  "raw": "Not \"Invalid input\".",
+  "expected": "Not \"Invalid input\".",
+  "date": "2026-10-12"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "cc2",
+  "raw": "Put `<!-- more -->` after the first paragraph of each post.",
+  "expected": "Put `<!-- more -->` after the first paragraph of each post.",
+  "date": "2026-10-12"
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "cc2",
+  "raw": "Use en dashes for ranges (9–17), not hyphens.",
+  "expected": "Use en dashes for ranges (9–17), not hyphens.",
+  "date": "2026-10-12"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "cz1",
+  "raw": "Tallowmere booking page: button says 'Book a class', not 'Submit'.",
+  "expected": "Tallowmere booking page: button says 'Book a class', not 'Submit'.",
+  "date": "2026-11-02"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "cz1",
+  "raw": "Sentence case on every button.",
+  "expected": "Sentence case on every button.",
+  "date": "2026-11-02"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "cz1",
+  "raw": "the confirmation text is too long",
+  "expected": "the confirmation text is too long",
+  "date": "2026-11-02"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "cz1",
+  "raw": "two lines max",
+  "expected": "two lines max",
+  "date": "2026-11-02"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "cz1",
+  "raw": "and never say 'successfully'",
+  "expected": "and never say 'successfully'",
+  "date": "2026-11-02"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "cz1",
+  "raw": "Changelog entries start with a verb.",
+  "expected": "Changelog entries start with a verb.",
+  "date": "2026-11-02"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "cz1",
+  "raw": "Added, fixed, removed.",
+  "expected": "Added, fixed, removed.",
+  "date": "2026-11-02"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "cz1",
+  "raw": "Ok ship it",
+  "expected": "Ok ship it",
+  "date": "2026-11-02"
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "tallowmere open day.md",
+  "raw": "Poster text for the Tallowmere open day.",
+  "expected": "Poster text for the Tallowmere open day.",
+  "date": ""
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "tallowmere open day.md",
+  "raw": "Date first, then place, then what's on.",
+  "expected": "Date first, then place, then what's on.",
+  "date": ""
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "tallowmere open day.md",
+  "raw": "ALL CAPS only for the title.",
+  "expected": "ALL CAPS only for the title.",
+  "date": ""
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "tallowmere open day.md",
+  "raw": "cheers",
+  "expected": "cheers",
+  "date": ""
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "tallowmere open day.md",
+  "raw": "make the times 10am to 4pm, no dots in a.m.",
+  "expected": "make the times 10am to 4pm, no dots in a.m.",
+  "date": ""
+ },
+ {
+  "scope": "tallowmere",
+  "chat": "tallowmere open day.md",
+  "raw": "'Drop in' not 'drop-in' as a verb",
+  "expected": "'Drop in' not 'drop-in' as a verb",
+  "date": ""
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "brackenwire voicemail.txt",
+  "raw": "Voicemail greeting for Brackenwire.",
+  "expected": "Voicemail greeting for Brackenwire.",
+  "date": ""
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "brackenwire voicemail.txt",
+  "raw": "20 seconds when read aloud.",
+  "expected": "20 seconds when read aloud.",
+  "date": ""
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "brackenwire voicemail.txt",
+  "raw": "No 'your call is important to us'.",
+  "expected": "No 'your call is important to us'.",
+  "date": ""
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "brackenwire voicemail.txt",
+  "raw": "Slower start.",
+  "expected": "Slower start.",
+  "date": ""
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "brackenwire voicemail.txt",
+  "raw": "Mention the café next door?",
+  "expected": "Mention the café next door?",
+  "date": ""
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "brackenwire voicemail.txt",
+  "raw": "Nah, leave that out – it’s confusing.",
+  "expected": "Nah, leave that out – it’s confusing.",
+  "date": ""
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "brackenwire handover.markdown",
+  "raw": "Handover note for the Brackenwire night shift",
+  "expected": "Handover note for the Brackenwire night shift",
+  "date": ""
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "brackenwire handover.markdown",
+  "raw": "Bullets, not prose",
+  "expected": "Bullets, not prose",
+  "date": ""
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "brackenwire handover.markdown",
+  "raw": "Most urgent first",
+  "expected": "Most urgent first",
+  "date": ""
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "brackenwire handover.markdown",
+  "raw": "Good.",
+  "expected": "Good.",
+  "date": ""
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "brackenwire handover.markdown",
+  "raw": "Use the customer's name for the site, not our ticket code.",
+  "expected": "Use the customer's name for the site, not our ticket code.",
+  "date": ""
+ },
+ {
+  "scope": "brackenwire",
+  "chat": "brackenwire handover.markdown",
+  "raw": "Add who to ring and when.",
+  "expected": "Add who to ring and when.",
+  "date": ""
+ }
+]
