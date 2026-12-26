@@ -379,7 +379,7 @@ def test_a_folder_named_after_a_session_is_storage_outside_a_projects_folder(tmp
 
 
 @pytest.mark.parametrize(
-    "text", ["Just my 2 cents, but the intro drags.", "git clone git@github.com:brackenwire/site.git"]
+    "text", ["Just my 2 cents, but the intro drags.", "git clone git@git.example.com:brackenwire/site.git"]
 )
 def test_an_opinion_and_a_repository_stay(text):
     assert redact(text) == text
