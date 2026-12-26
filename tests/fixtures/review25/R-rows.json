@@ -1,0 +1,7668 @@
+[
+ {
+  "id": "R0001",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-space",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde Marrowkin by Friday",
+  "title": "R0001: Ysolde Marrowkin"
+ },
+ {
+  "id": "R0002",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-nbsp",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde Marrowkin by Friday",
+  "title": "R0002: Ysolde Marrowkin"
+ },
+ {
+  "id": "R0003",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-thin",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde Marrowkin by Friday",
+  "title": "R0003: Ysolde Marrowkin"
+ },
+ {
+  "id": "R0004",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-narrow-nbsp",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde Marrowkin by Friday",
+  "title": "R0004: Ysolde Marrowkin"
+ },
+ {
+  "id": "R0005",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-ideographic",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde　Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde　Marrowkin by Friday",
+  "title": "R0005: Ysolde　Marrowkin"
+ },
+ {
+  "id": "R0006",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-em-space",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde Marrowkin by Friday",
+  "title": "R0006: Ysolde Marrowkin"
+ },
+ {
+  "id": "R0007",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-tab",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde\tMarrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde\tMarrowkin by Friday",
+  "title": "R0007: Ysolde\tMarrowkin"
+ },
+ {
+  "id": "R0008",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-two-spaces",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde  Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde  Marrowkin by Friday",
+  "title": "R0008: Ysolde  Marrowkin"
+ },
+ {
+  "id": "R0009",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-newline",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde\nMarrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde\nMarrowkin by Friday",
+  "title": "R0009: Ysolde\nMarrowkin"
+ },
+ {
+  "id": "R0010",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-crlf",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde\r\nMarrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde\r\nMarrowkin by Friday",
+  "title": "R0010: Ysolde\r\nMarrowkin"
+ },
+ {
+  "id": "R0011",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-nl-indent",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde \n  Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde \n  Marrowkin by Friday",
+  "title": "R0011: Ysolde \n  Marrowkin"
+ },
+ {
+  "id": "R0012",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-hyphen",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde-Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde-Marrowkin by Friday",
+  "title": "R0012: Ysolde-Marrowkin"
+ },
+ {
+  "id": "R0013",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-nb-hyphen",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde‑Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde‑Marrowkin by Friday",
+  "title": "R0013: Ysolde‑Marrowkin"
+ },
+ {
+  "id": "R0014",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-u2010",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde‐Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde‐Marrowkin by Friday",
+  "title": "R0014: Ysolde‐Marrowkin"
+ },
+ {
+  "id": "R0015",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-en-dash",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde–Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde–Marrowkin by Friday",
+  "title": "R0015: Ysolde–Marrowkin"
+ },
+ {
+  "id": "R0016",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-em-dash",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde—Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde—Marrowkin by Friday",
+  "title": "R0016: Ysolde—Marrowkin"
+ },
+ {
+  "id": "R0017",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-minus",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde−Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde−Marrowkin by Friday",
+  "title": "R0017: Ysolde−Marrowkin"
+ },
+ {
+  "id": "R0018",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-apos",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde'Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde'Marrowkin by Friday",
+  "title": "R0018: Ysolde'Marrowkin"
+ },
+ {
+  "id": "R0019",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-curly-apos",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde’Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde’Marrowkin by Friday",
+  "title": "R0019: Ysolde’Marrowkin"
+ },
+ {
+  "id": "R0020",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-modifier-apos",
+  "name": "Ysolde Marrowkin",
+  "variant": "YsoldeʼMarrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to YsoldeʼMarrowkin by Friday",
+  "title": "R0020: YsoldeʼMarrowkin"
+ },
+ {
+  "id": "R0021",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-underscore",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde_Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde_Marrowkin by Friday",
+  "title": "R0021: Ysolde_Marrowkin"
+ },
+ {
+  "id": "R0022",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-full-stop",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde.Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde.Marrowkin by Friday",
+  "title": "R0022: Ysolde.Marrowkin"
+ },
+ {
+  "id": "R0023",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-stop-space",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde. Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde. Marrowkin by Friday",
+  "title": "R0023: Ysolde. Marrowkin"
+ },
+ {
+  "id": "R0024",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-slash",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde/Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde/Marrowkin by Friday",
+  "title": "R0024: Ysolde/Marrowkin"
+ },
+ {
+  "id": "R0025",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-plus",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde+Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde+Marrowkin by Friday",
+  "title": "R0025: Ysolde+Marrowkin"
+ },
+ {
+  "id": "R0026",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-middle-dot",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde·Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde·Marrowkin by Friday",
+  "title": "R0026: Ysolde·Marrowkin"
+ },
+ {
+  "id": "R0027",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-none",
+  "name": "Ysolde Marrowkin",
+  "variant": "YsoldeMarrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to YsoldeMarrowkin by Friday",
+  "title": "R0027: YsoldeMarrowkin"
+ },
+ {
+  "id": "R0028",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-soft-hyphen",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde­Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde­Marrowkin by Friday",
+  "title": "R0028: Ysolde­Marrowkin"
+ },
+ {
+  "id": "R0029",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-space",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline Graßweyer by Friday",
+  "title": "R0029: Ottoline Graßweyer"
+ },
+ {
+  "id": "R0030",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-nbsp",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline Graßweyer by Friday",
+  "title": "R0030: Ottoline Graßweyer"
+ },
+ {
+  "id": "R0031",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-thin",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline Graßweyer by Friday",
+  "title": "R0031: Ottoline Graßweyer"
+ },
+ {
+  "id": "R0032",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-narrow-nbsp",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline Graßweyer by Friday",
+  "title": "R0032: Ottoline Graßweyer"
+ },
+ {
+  "id": "R0033",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-ideographic",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline　Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline　Graßweyer by Friday",
+  "title": "R0033: Ottoline　Graßweyer"
+ },
+ {
+  "id": "R0034",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-em-space",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline Graßweyer by Friday",
+  "title": "R0034: Ottoline Graßweyer"
+ },
+ {
+  "id": "R0035",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-tab",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline\tGraßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline\tGraßweyer by Friday",
+  "title": "R0035: Ottoline\tGraßweyer"
+ },
+ {
+  "id": "R0036",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-two-spaces",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline  Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline  Graßweyer by Friday",
+  "title": "R0036: Ottoline  Graßweyer"
+ },
+ {
+  "id": "R0037",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-newline",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline\nGraßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline\nGraßweyer by Friday",
+  "title": "R0037: Ottoline\nGraßweyer"
+ },
+ {
+  "id": "R0038",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-crlf",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline\r\nGraßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline\r\nGraßweyer by Friday",
+  "title": "R0038: Ottoline\r\nGraßweyer"
+ },
+ {
+  "id": "R0039",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-nl-indent",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline \n  Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline \n  Graßweyer by Friday",
+  "title": "R0039: Ottoline \n  Graßweyer"
+ },
+ {
+  "id": "R0040",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-hyphen",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline-Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline-Graßweyer by Friday",
+  "title": "R0040: Ottoline-Graßweyer"
+ },
+ {
+  "id": "R0041",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-nb-hyphen",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline‑Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline‑Graßweyer by Friday",
+  "title": "R0041: Ottoline‑Graßweyer"
+ },
+ {
+  "id": "R0042",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-u2010",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline‐Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline‐Graßweyer by Friday",
+  "title": "R0042: Ottoline‐Graßweyer"
+ },
+ {
+  "id": "R0043",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-en-dash",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline–Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline–Graßweyer by Friday",
+  "title": "R0043: Ottoline–Graßweyer"
+ },
+ {
+  "id": "R0044",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-em-dash",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline—Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline—Graßweyer by Friday",
+  "title": "R0044: Ottoline—Graßweyer"
+ },
+ {
+  "id": "R0045",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-minus",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline−Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline−Graßweyer by Friday",
+  "title": "R0045: Ottoline−Graßweyer"
+ },
+ {
+  "id": "R0046",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-apos",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline'Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline'Graßweyer by Friday",
+  "title": "R0046: Ottoline'Graßweyer"
+ },
+ {
+  "id": "R0047",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-curly-apos",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline’Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline’Graßweyer by Friday",
+  "title": "R0047: Ottoline’Graßweyer"
+ },
+ {
+  "id": "R0048",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-modifier-apos",
+  "name": "Ottoline Graßweyer",
+  "variant": "OttolineʼGraßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to OttolineʼGraßweyer by Friday",
+  "title": "R0048: OttolineʼGraßweyer"
+ },
+ {
+  "id": "R0049",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-underscore",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline_Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline_Graßweyer by Friday",
+  "title": "R0049: Ottoline_Graßweyer"
+ },
+ {
+  "id": "R0050",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-full-stop",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline.Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline.Graßweyer by Friday",
+  "title": "R0050: Ottoline.Graßweyer"
+ },
+ {
+  "id": "R0051",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-stop-space",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline. Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline. Graßweyer by Friday",
+  "title": "R0051: Ottoline. Graßweyer"
+ },
+ {
+  "id": "R0052",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-slash",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline/Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline/Graßweyer by Friday",
+  "title": "R0052: Ottoline/Graßweyer"
+ },
+ {
+  "id": "R0053",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-plus",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline+Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline+Graßweyer by Friday",
+  "title": "R0053: Ottoline+Graßweyer"
+ },
+ {
+  "id": "R0054",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-middle-dot",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline·Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline·Graßweyer by Friday",
+  "title": "R0054: Ottoline·Graßweyer"
+ },
+ {
+  "id": "R0055",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-none",
+  "name": "Ottoline Graßweyer",
+  "variant": "OttolineGraßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to OttolineGraßweyer by Friday",
+  "title": "R0055: OttolineGraßweyer"
+ },
+ {
+  "id": "R0056",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-soft-hyphen",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline­Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline­Graßweyer by Friday",
+  "title": "R0056: Ottoline­Graßweyer"
+ },
+ {
+  "id": "R0057",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-space",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila Vřesňáková by Friday",
+  "title": "R0057: Ľudmila Vřesňáková"
+ },
+ {
+  "id": "R0058",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-nbsp",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila Vřesňáková by Friday",
+  "title": "R0058: Ľudmila Vřesňáková"
+ },
+ {
+  "id": "R0059",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-thin",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila Vřesňáková by Friday",
+  "title": "R0059: Ľudmila Vřesňáková"
+ },
+ {
+  "id": "R0060",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-narrow-nbsp",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila Vřesňáková by Friday",
+  "title": "R0060: Ľudmila Vřesňáková"
+ },
+ {
+  "id": "R0061",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-ideographic",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila　Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila　Vřesňáková by Friday",
+  "title": "R0061: Ľudmila　Vřesňáková"
+ },
+ {
+  "id": "R0062",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-em-space",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila Vřesňáková by Friday",
+  "title": "R0062: Ľudmila Vřesňáková"
+ },
+ {
+  "id": "R0063",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-tab",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila\tVřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila\tVřesňáková by Friday",
+  "title": "R0063: Ľudmila\tVřesňáková"
+ },
+ {
+  "id": "R0064",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-two-spaces",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila  Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila  Vřesňáková by Friday",
+  "title": "R0064: Ľudmila  Vřesňáková"
+ },
+ {
+  "id": "R0065",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-newline",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila\nVřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila\nVřesňáková by Friday",
+  "title": "R0065: Ľudmila\nVřesňáková"
+ },
+ {
+  "id": "R0066",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-crlf",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila\r\nVřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila\r\nVřesňáková by Friday",
+  "title": "R0066: Ľudmila\r\nVřesňáková"
+ },
+ {
+  "id": "R0067",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-nl-indent",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila \n  Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila \n  Vřesňáková by Friday",
+  "title": "R0067: Ľudmila \n  Vřesňáková"
+ },
+ {
+  "id": "R0068",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-hyphen",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila-Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila-Vřesňáková by Friday",
+  "title": "R0068: Ľudmila-Vřesňáková"
+ },
+ {
+  "id": "R0069",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-nb-hyphen",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila‑Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila‑Vřesňáková by Friday",
+  "title": "R0069: Ľudmila‑Vřesňáková"
+ },
+ {
+  "id": "R0070",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-u2010",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila‐Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila‐Vřesňáková by Friday",
+  "title": "R0070: Ľudmila‐Vřesňáková"
+ },
+ {
+  "id": "R0071",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-en-dash",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila–Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila–Vřesňáková by Friday",
+  "title": "R0071: Ľudmila–Vřesňáková"
+ },
+ {
+  "id": "R0072",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-em-dash",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila—Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila—Vřesňáková by Friday",
+  "title": "R0072: Ľudmila—Vřesňáková"
+ },
+ {
+  "id": "R0073",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-minus",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila−Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila−Vřesňáková by Friday",
+  "title": "R0073: Ľudmila−Vřesňáková"
+ },
+ {
+  "id": "R0074",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-apos",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila'Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila'Vřesňáková by Friday",
+  "title": "R0074: Ľudmila'Vřesňáková"
+ },
+ {
+  "id": "R0075",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-curly-apos",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila’Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila’Vřesňáková by Friday",
+  "title": "R0075: Ľudmila’Vřesňáková"
+ },
+ {
+  "id": "R0076",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-modifier-apos",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "ĽudmilaʼVřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to ĽudmilaʼVřesňáková by Friday",
+  "title": "R0076: ĽudmilaʼVřesňáková"
+ },
+ {
+  "id": "R0077",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-underscore",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila_Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila_Vřesňáková by Friday",
+  "title": "R0077: Ľudmila_Vřesňáková"
+ },
+ {
+  "id": "R0078",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-full-stop",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila.Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila.Vřesňáková by Friday",
+  "title": "R0078: Ľudmila.Vřesňáková"
+ },
+ {
+  "id": "R0079",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-stop-space",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila. Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila. Vřesňáková by Friday",
+  "title": "R0079: Ľudmila. Vřesňáková"
+ },
+ {
+  "id": "R0080",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-slash",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila/Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila/Vřesňáková by Friday",
+  "title": "R0080: Ľudmila/Vřesňáková"
+ },
+ {
+  "id": "R0081",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-plus",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila+Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila+Vřesňáková by Friday",
+  "title": "R0081: Ľudmila+Vřesňáková"
+ },
+ {
+  "id": "R0082",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-middle-dot",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila·Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila·Vřesňáková by Friday",
+  "title": "R0082: Ľudmila·Vřesňáková"
+ },
+ {
+  "id": "R0083",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-none",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "ĽudmilaVřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to ĽudmilaVřesňáková by Friday",
+  "title": "R0083: ĽudmilaVřesňáková"
+ },
+ {
+  "id": "R0084",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-soft-hyphen",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila­Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila­Vřesňáková by Friday",
+  "title": "R0084: Ľudmila­Vřesňáková"
+ },
+ {
+  "id": "R0085",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-upper",
+  "name": "Ysolde Marrowkin",
+  "variant": "YSOLDE MARROWKIN",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to YSOLDE MARROWKIN by Friday",
+  "title": "R0085: YSOLDE MARROWKIN"
+ },
+ {
+  "id": "R0086",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-lower",
+  "name": "Ysolde Marrowkin",
+  "variant": "ysolde marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to ysolde marrowkin by Friday",
+  "title": "R0086: ysolde marrowkin"
+ },
+ {
+  "id": "R0087",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-odd",
+  "name": "Ysolde Marrowkin",
+  "variant": "ySoLdE MaRrOwKiN",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to ySoLdE MaRrOwKiN by Friday",
+  "title": "R0087: ySoLdE MaRrOwKiN"
+ },
+ {
+  "id": "R0088",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "nfd",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde Marrowkin by Friday",
+  "title": "R0088: Ysolde Marrowkin"
+ },
+ {
+  "id": "R0089",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "fullwidth",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ｙｓｏｌｄｅ　Ｍａｒｒｏｗｋｉｎ",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ｙｓｏｌｄｅ　Ｍａｒｒｏｗｋｉｎ by Friday",
+  "title": "R0089: Ｙｓｏｌｄｅ　Ｍａｒｒｏｗｋｉｎ"
+ },
+ {
+  "id": "R0090",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "math-bold",
+  "name": "Ysolde Marrowkin",
+  "variant": "𝐘𝐬𝐨𝐥𝐝𝐞 𝐌𝐚𝐫𝐫𝐨𝐰𝐤𝐢𝐧",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to 𝐘𝐬𝐨𝐥𝐝𝐞 𝐌𝐚𝐫𝐫𝐨𝐰𝐤𝐢𝐧 by Friday",
+  "title": "R0090: 𝐘𝐬𝐨𝐥𝐝𝐞 𝐌𝐚𝐫𝐫𝐨𝐰𝐤𝐢𝐧"
+ },
+ {
+  "id": "R0091",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "zwsp-inside",
+  "name": "Ysolde Marrowkin",
+  "variant": "Yso​lde Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Yso​lde Marrowkin by Friday",
+  "title": "R0091: Yso​lde Marrowkin"
+ },
+ {
+  "id": "R0092",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "wj-inside",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ys⁠olde Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ys⁠olde Marrowkin by Friday",
+  "title": "R0092: Ys⁠olde Marrowkin"
+ },
+ {
+  "id": "R0093",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-underscore",
+  "name": "Ysolde Marrowkin",
+  "variant": "invoice_Ysolde_Marrowkin_v2.pdf",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to invoice_Ysolde_Marrowkin_v2.pdf by Friday",
+  "title": "R0093: invoice_Ysolde_Marrowkin_v2.pdf"
+ },
+ {
+  "id": "R0094",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-digits",
+  "name": "Ysolde Marrowkin",
+  "variant": "2026YsoldeMarrowkin1",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to 2026YsoldeMarrowkin1 by Friday",
+  "title": "R0094: 2026YsoldeMarrowkin1"
+ },
+ {
+  "id": "R0095",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-at",
+  "name": "Ysolde Marrowkin",
+  "variant": "@YsoldeMarrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to @YsoldeMarrowkin by Friday",
+  "title": "R0095: @YsoldeMarrowkin"
+ },
+ {
+  "id": "R0096",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-hash",
+  "name": "Ysolde Marrowkin",
+  "variant": "#YsoldeMarrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to #YsoldeMarrowkin by Friday",
+  "title": "R0096: #YsoldeMarrowkin"
+ },
+ {
+  "id": "R0097",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "path",
+  "name": "Ysolde Marrowkin",
+  "variant": "/srv/clients/ysolde-marrowkin/brief",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to /srv/clients/ysolde-marrowkin/brief by Friday",
+  "title": "R0097: /srv/clients/ysolde-marrowkin/brief"
+ },
+ {
+  "id": "R0098",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "quoted",
+  "name": "Ysolde Marrowkin",
+  "variant": "“Ysolde Marrowkin”",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to “Ysolde Marrowkin” by Friday",
+  "title": "R0098: “Ysolde Marrowkin”"
+ },
+ {
+  "id": "R0099",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "possessive",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde Marrowkin’s",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde Marrowkin’s by Friday",
+  "title": "R0099: Ysolde Marrowkin’s"
+ },
+ {
+  "id": "R0100",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-after",
+  "name": "Ysolde Marrowkin",
+  "variant": "sendYsoldeMarrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to sendYsoldeMarrowkin by Friday",
+  "title": "R0100: sendYsoldeMarrowkin"
+ },
+ {
+  "id": "R0101",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-before",
+  "name": "Ysolde Marrowkin",
+  "variant": "YsoldeMarrowkinInvoice",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to YsoldeMarrowkinInvoice by Friday",
+  "title": "R0101: YsoldeMarrowkinInvoice"
+ },
+ {
+  "id": "R0102",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "bracketed",
+  "name": "Ysolde Marrowkin",
+  "variant": "(Ysolde Marrowkin)",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to (Ysolde Marrowkin) by Friday",
+  "title": "R0102: (Ysolde Marrowkin)"
+ },
+ {
+  "id": "R0103",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "colon",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde Marrowkin:",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde Marrowkin: by Friday",
+  "title": "R0103: Ysolde Marrowkin:"
+ },
+ {
+  "id": "R0104",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-upper",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "TEODRIC D'OMBRESCALLE",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to TEODRIC D'OMBRESCALLE by Friday",
+  "title": "R0104: TEODRIC D'OMBRESCALLE"
+ },
+ {
+  "id": "R0105",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-lower",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "teodric d'ombrescalle",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to teodric d'ombrescalle by Friday",
+  "title": "R0105: teodric d'ombrescalle"
+ },
+ {
+  "id": "R0106",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-odd",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "tEoDrIc d'oMbReScAlLe",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to tEoDrIc d'oMbReScAlLe by Friday",
+  "title": "R0106: tEoDrIc d'oMbReScAlLe"
+ },
+ {
+  "id": "R0107",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "nfd",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "Teodric D'Ombrescalle",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to Teodric D'Ombrescalle by Friday",
+  "title": "R0107: Teodric D'Ombrescalle"
+ },
+ {
+  "id": "R0108",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "fullwidth",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "Ｔｅｏｄｒｉｃ　Ｄ＇Ｏｍｂｒｅｓｃａｌｌｅ",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to Ｔｅｏｄｒｉｃ　Ｄ＇Ｏｍｂｒｅｓｃａｌｌｅ by Friday",
+  "title": "R0108: Ｔｅｏｄｒｉｃ　Ｄ＇Ｏｍｂｒｅｓｃａｌｌｅ"
+ },
+ {
+  "id": "R0109",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "math-bold",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "𝐓𝐞𝐨𝐝𝐫𝐢𝐜 𝐃'𝐎𝐦𝐛𝐫𝐞𝐬𝐜𝐚𝐥𝐥𝐞",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to 𝐓𝐞𝐨𝐝𝐫𝐢𝐜 𝐃'𝐎𝐦𝐛𝐫𝐞𝐬𝐜𝐚𝐥𝐥𝐞 by Friday",
+  "title": "R0109: 𝐓𝐞𝐨𝐝𝐫𝐢𝐜 𝐃'𝐎𝐦𝐛𝐫𝐞𝐬𝐜𝐚𝐥𝐥𝐞"
+ },
+ {
+  "id": "R0110",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "zwsp-inside",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "Teo​dric D'Ombrescalle",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to Teo​dric D'Ombrescalle by Friday",
+  "title": "R0110: Teo​dric D'Ombrescalle"
+ },
+ {
+  "id": "R0111",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "wj-inside",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "Te⁠odric D'Ombrescalle",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to Te⁠odric D'Ombrescalle by Friday",
+  "title": "R0111: Te⁠odric D'Ombrescalle"
+ },
+ {
+  "id": "R0112",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-underscore",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "invoice_Teodric_D'Ombrescalle_v2.pdf",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to invoice_Teodric_D'Ombrescalle_v2.pdf by Friday",
+  "title": "R0112: invoice_Teodric_D'Ombrescalle_v2.pdf"
+ },
+ {
+  "id": "R0113",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-digits",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "2026TeodricD'Ombrescalle1",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to 2026TeodricD'Ombrescalle1 by Friday",
+  "title": "R0113: 2026TeodricD'Ombrescalle1"
+ },
+ {
+  "id": "R0114",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-at",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "@TeodricD'Ombrescalle",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to @TeodricD'Ombrescalle by Friday",
+  "title": "R0114: @TeodricD'Ombrescalle"
+ },
+ {
+  "id": "R0115",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-hash",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "#TeodricD'Ombrescalle",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to #TeodricD'Ombrescalle by Friday",
+  "title": "R0115: #TeodricD'Ombrescalle"
+ },
+ {
+  "id": "R0116",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "path",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "/srv/clients/teodric-d'ombrescalle/brief",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to /srv/clients/teodric-d'ombrescalle/brief by Friday",
+  "title": "R0116: /srv/clients/teodric-d'ombrescalle/brief"
+ },
+ {
+  "id": "R0117",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "quoted",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "“Teodric D'Ombrescalle”",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to “Teodric D'Ombrescalle” by Friday",
+  "title": "R0117: “Teodric D'Ombrescalle”"
+ },
+ {
+  "id": "R0118",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "possessive",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "Teodric D'Ombrescalle’s",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to Teodric D'Ombrescalle’s by Friday",
+  "title": "R0118: Teodric D'Ombrescalle’s"
+ },
+ {
+  "id": "R0119",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-after",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "sendTeodricD'Ombrescalle",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to sendTeodricD'Ombrescalle by Friday",
+  "title": "R0119: sendTeodricD'Ombrescalle"
+ },
+ {
+  "id": "R0120",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-before",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "TeodricD'OmbrescalleInvoice",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to TeodricD'OmbrescalleInvoice by Friday",
+  "title": "R0120: TeodricD'OmbrescalleInvoice"
+ },
+ {
+  "id": "R0121",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "bracketed",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "(Teodric D'Ombrescalle)",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to (Teodric D'Ombrescalle) by Friday",
+  "title": "R0121: (Teodric D'Ombrescalle)"
+ },
+ {
+  "id": "R0122",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "colon",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "Teodric D'Ombrescalle:",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to Teodric D'Ombrescalle: by Friday",
+  "title": "R0122: Teodric D'Ombrescalle:"
+ },
+ {
+  "id": "R0123",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-upper",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "ĽUDMILA VŘESŇÁKOVÁ",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to ĽUDMILA VŘESŇÁKOVÁ by Friday",
+  "title": "R0123: ĽUDMILA VŘESŇÁKOVÁ"
+ },
+ {
+  "id": "R0124",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-lower",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "ľudmila vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to ľudmila vřesňáková by Friday",
+  "title": "R0124: ľudmila vřesňáková"
+ },
+ {
+  "id": "R0125",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-odd",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "ľUdMiLa vŘeSňÁkOvÁ",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to ľUdMiLa vŘeSňÁkOvÁ by Friday",
+  "title": "R0125: ľUdMiLa vŘeSňÁkOvÁ"
+ },
+ {
+  "id": "R0126",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "nfd",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila Vřesňáková by Friday",
+  "title": "R0126: Ľudmila Vřesňáková"
+ },
+ {
+  "id": "R0127",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "fullwidth",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľｕｄｍｉｌａ　Ｖřｅｓňáｋｏｖá",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľｕｄｍｉｌａ　Ｖřｅｓňáｋｏｖá by Friday",
+  "title": "R0127: Ľｕｄｍｉｌａ　Ｖřｅｓňáｋｏｖá"
+ },
+ {
+  "id": "R0128",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "math-bold",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľ𝐮𝐝𝐦𝐢𝐥𝐚 𝐕ř𝐞𝐬ňá𝐤𝐨𝐯á",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľ𝐮𝐝𝐦𝐢𝐥𝐚 𝐕ř𝐞𝐬ňá𝐤𝐨𝐯á by Friday",
+  "title": "R0128: Ľ𝐮𝐝𝐦𝐢𝐥𝐚 𝐕ř𝐞𝐬ňá𝐤𝐨𝐯á"
+ },
+ {
+  "id": "R0129",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "zwsp-inside",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľud​mila Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľud​mila Vřesňáková by Friday",
+  "title": "R0129: Ľud​mila Vřesňáková"
+ },
+ {
+  "id": "R0130",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "wj-inside",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľu⁠dmila Vřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľu⁠dmila Vřesňáková by Friday",
+  "title": "R0130: Ľu⁠dmila Vřesňáková"
+ },
+ {
+  "id": "R0131",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-underscore",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "invoice_Ľudmila_Vřesňáková_v2.pdf",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to invoice_Ľudmila_Vřesňáková_v2.pdf by Friday",
+  "title": "R0131: invoice_Ľudmila_Vřesňáková_v2.pdf"
+ },
+ {
+  "id": "R0132",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-digits",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "2026ĽudmilaVřesňáková1",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to 2026ĽudmilaVřesňáková1 by Friday",
+  "title": "R0132: 2026ĽudmilaVřesňáková1"
+ },
+ {
+  "id": "R0133",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-at",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "@ĽudmilaVřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to @ĽudmilaVřesňáková by Friday",
+  "title": "R0133: @ĽudmilaVřesňáková"
+ },
+ {
+  "id": "R0134",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-hash",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "#ĽudmilaVřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to #ĽudmilaVřesňáková by Friday",
+  "title": "R0134: #ĽudmilaVřesňáková"
+ },
+ {
+  "id": "R0135",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "path",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "/srv/clients/ľudmila-vřesňáková/brief",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to /srv/clients/ľudmila-vřesňáková/brief by Friday",
+  "title": "R0135: /srv/clients/ľudmila-vřesňáková/brief"
+ },
+ {
+  "id": "R0136",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "quoted",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "“Ľudmila Vřesňáková”",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to “Ľudmila Vřesňáková” by Friday",
+  "title": "R0136: “Ľudmila Vřesňáková”"
+ },
+ {
+  "id": "R0137",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "possessive",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila Vřesňáková’s",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila Vřesňáková’s by Friday",
+  "title": "R0137: Ľudmila Vřesňáková’s"
+ },
+ {
+  "id": "R0138",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-after",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "sendĽudmilaVřesňáková",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to sendĽudmilaVřesňáková by Friday",
+  "title": "R0138: sendĽudmilaVřesňáková"
+ },
+ {
+  "id": "R0139",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-before",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "ĽudmilaVřesňákováInvoice",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to ĽudmilaVřesňákováInvoice by Friday",
+  "title": "R0139: ĽudmilaVřesňákováInvoice"
+ },
+ {
+  "id": "R0140",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "bracketed",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "(Ľudmila Vřesňáková)",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to (Ľudmila Vřesňáková) by Friday",
+  "title": "R0140: (Ľudmila Vřesňáková)"
+ },
+ {
+  "id": "R0141",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "colon",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ľudmila Vřesňáková:",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ľudmila Vřesňáková: by Friday",
+  "title": "R0141: Ľudmila Vřesňáková:"
+ },
+ {
+  "id": "R0142",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-upper",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "SØREN-ÅGOT HÆLVIK",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to SØREN-ÅGOT HÆLVIK by Friday",
+  "title": "R0142: SØREN-ÅGOT HÆLVIK"
+ },
+ {
+  "id": "R0143",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-lower",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "søren-ågot hælvik",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to søren-ågot hælvik by Friday",
+  "title": "R0143: søren-ågot hælvik"
+ },
+ {
+  "id": "R0144",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-odd",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "sØrEn-åGoT HæLvIk",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to sØrEn-åGoT HæLvIk by Friday",
+  "title": "R0144: sØrEn-åGoT HæLvIk"
+ },
+ {
+  "id": "R0145",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "nfd",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "Søren-Ågot Hælvik",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to Søren-Ågot Hælvik by Friday",
+  "title": "R0145: Søren-Ågot Hælvik"
+ },
+ {
+  "id": "R0146",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "fullwidth",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "Ｓøｒｅｎ－Åｇｏｔ　Ｈæｌｖｉｋ",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to Ｓøｒｅｎ－Åｇｏｔ　Ｈæｌｖｉｋ by Friday",
+  "title": "R0146: Ｓøｒｅｎ－Åｇｏｔ　Ｈæｌｖｉｋ"
+ },
+ {
+  "id": "R0147",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "math-bold",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "𝐒ø𝐫𝐞𝐧-Å𝐠𝐨𝐭 𝐇æ𝐥𝐯𝐢𝐤",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to 𝐒ø𝐫𝐞𝐧-Å𝐠𝐨𝐭 𝐇æ𝐥𝐯𝐢𝐤 by Friday",
+  "title": "R0147: 𝐒ø𝐫𝐞𝐧-Å𝐠𝐨𝐭 𝐇æ𝐥𝐯𝐢𝐤"
+ },
+ {
+  "id": "R0148",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "zwsp-inside",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "Sør​en-Ågot Hælvik",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to Sør​en-Ågot Hælvik by Friday",
+  "title": "R0148: Sør​en-Ågot Hælvik"
+ },
+ {
+  "id": "R0149",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "wj-inside",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "Sø⁠ren-Ågot Hælvik",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to Sø⁠ren-Ågot Hælvik by Friday",
+  "title": "R0149: Sø⁠ren-Ågot Hælvik"
+ },
+ {
+  "id": "R0150",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-underscore",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "invoice_Søren-Ågot_Hælvik_v2.pdf",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to invoice_Søren-Ågot_Hælvik_v2.pdf by Friday",
+  "title": "R0150: invoice_Søren-Ågot_Hælvik_v2.pdf"
+ },
+ {
+  "id": "R0151",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-digits",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "2026Søren-ÅgotHælvik1",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to 2026Søren-ÅgotHælvik1 by Friday",
+  "title": "R0151: 2026Søren-ÅgotHælvik1"
+ },
+ {
+  "id": "R0152",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-at",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "@Søren-ÅgotHælvik",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to @Søren-ÅgotHælvik by Friday",
+  "title": "R0152: @Søren-ÅgotHælvik"
+ },
+ {
+  "id": "R0153",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-hash",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "#Søren-ÅgotHælvik",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to #Søren-ÅgotHælvik by Friday",
+  "title": "R0153: #Søren-ÅgotHælvik"
+ },
+ {
+  "id": "R0154",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "path",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "/srv/clients/søren-ågot-hælvik/brief",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to /srv/clients/søren-ågot-hælvik/brief by Friday",
+  "title": "R0154: /srv/clients/søren-ågot-hælvik/brief"
+ },
+ {
+  "id": "R0155",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "quoted",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "“Søren-Ågot Hælvik”",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to “Søren-Ågot Hælvik” by Friday",
+  "title": "R0155: “Søren-Ågot Hælvik”"
+ },
+ {
+  "id": "R0156",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "possessive",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "Søren-Ågot Hælvik’s",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to Søren-Ågot Hælvik’s by Friday",
+  "title": "R0156: Søren-Ågot Hælvik’s"
+ },
+ {
+  "id": "R0157",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-after",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "sendSørenÅgotHælvik",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to sendSørenÅgotHælvik by Friday",
+  "title": "R0157: sendSørenÅgotHælvik"
+ },
+ {
+  "id": "R0158",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-before",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "SørenÅgotHælvikInvoice",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to SørenÅgotHælvikInvoice by Friday",
+  "title": "R0158: SørenÅgotHælvikInvoice"
+ },
+ {
+  "id": "R0159",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "bracketed",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "(Søren-Ågot Hælvik)",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to (Søren-Ågot Hælvik) by Friday",
+  "title": "R0159: (Søren-Ågot Hælvik)"
+ },
+ {
+  "id": "R0160",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "colon",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "Søren-Ågot Hælvik:",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to Søren-Ågot Hælvik: by Friday",
+  "title": "R0160: Søren-Ågot Hælvik:"
+ },
+ {
+  "id": "R0161",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-upper",
+  "name": "Ottoline Graßweyer",
+  "variant": "OTTOLINE GRASSWEYER",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to OTTOLINE GRASSWEYER by Friday",
+  "title": "R0161: OTTOLINE GRASSWEYER"
+ },
+ {
+  "id": "R0162",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-lower",
+  "name": "Ottoline Graßweyer",
+  "variant": "ottoline graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to ottoline graßweyer by Friday",
+  "title": "R0162: ottoline graßweyer"
+ },
+ {
+  "id": "R0163",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-odd",
+  "name": "Ottoline Graßweyer",
+  "variant": "oTtOlInE GrAßWeYeR",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to oTtOlInE GrAßWeYeR by Friday",
+  "title": "R0163: oTtOlInE GrAßWeYeR"
+ },
+ {
+  "id": "R0164",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "nfd",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline Graßweyer by Friday",
+  "title": "R0164: Ottoline Graßweyer"
+ },
+ {
+  "id": "R0165",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "fullwidth",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ｏｔｔｏｌｉｎｅ　Ｇｒａßｗｅｙｅｒ",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ｏｔｔｏｌｉｎｅ　Ｇｒａßｗｅｙｅｒ by Friday",
+  "title": "R0165: Ｏｔｔｏｌｉｎｅ　Ｇｒａßｗｅｙｅｒ"
+ },
+ {
+  "id": "R0166",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "math-bold",
+  "name": "Ottoline Graßweyer",
+  "variant": "𝐎𝐭𝐭𝐨𝐥𝐢𝐧𝐞 𝐆𝐫𝐚ß𝐰𝐞𝐲𝐞𝐫",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to 𝐎𝐭𝐭𝐨𝐥𝐢𝐧𝐞 𝐆𝐫𝐚ß𝐰𝐞𝐲𝐞𝐫 by Friday",
+  "title": "R0166: 𝐎𝐭𝐭𝐨𝐥𝐢𝐧𝐞 𝐆𝐫𝐚ß𝐰𝐞𝐲𝐞𝐫"
+ },
+ {
+  "id": "R0167",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "zwsp-inside",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ott​oline Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ott​oline Graßweyer by Friday",
+  "title": "R0167: Ott​oline Graßweyer"
+ },
+ {
+  "id": "R0168",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "wj-inside",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ot⁠toline Graßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ot⁠toline Graßweyer by Friday",
+  "title": "R0168: Ot⁠toline Graßweyer"
+ },
+ {
+  "id": "R0169",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-underscore",
+  "name": "Ottoline Graßweyer",
+  "variant": "invoice_Ottoline_Graßweyer_v2.pdf",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to invoice_Ottoline_Graßweyer_v2.pdf by Friday",
+  "title": "R0169: invoice_Ottoline_Graßweyer_v2.pdf"
+ },
+ {
+  "id": "R0170",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-digits",
+  "name": "Ottoline Graßweyer",
+  "variant": "2026OttolineGraßweyer1",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to 2026OttolineGraßweyer1 by Friday",
+  "title": "R0170: 2026OttolineGraßweyer1"
+ },
+ {
+  "id": "R0171",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-at",
+  "name": "Ottoline Graßweyer",
+  "variant": "@OttolineGraßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to @OttolineGraßweyer by Friday",
+  "title": "R0171: @OttolineGraßweyer"
+ },
+ {
+  "id": "R0172",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-hash",
+  "name": "Ottoline Graßweyer",
+  "variant": "#OttolineGraßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to #OttolineGraßweyer by Friday",
+  "title": "R0172: #OttolineGraßweyer"
+ },
+ {
+  "id": "R0173",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "path",
+  "name": "Ottoline Graßweyer",
+  "variant": "/srv/clients/ottoline-graßweyer/brief",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to /srv/clients/ottoline-graßweyer/brief by Friday",
+  "title": "R0173: /srv/clients/ottoline-graßweyer/brief"
+ },
+ {
+  "id": "R0174",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "quoted",
+  "name": "Ottoline Graßweyer",
+  "variant": "“Ottoline Graßweyer”",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to “Ottoline Graßweyer” by Friday",
+  "title": "R0174: “Ottoline Graßweyer”"
+ },
+ {
+  "id": "R0175",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "possessive",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline Graßweyer’s",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline Graßweyer’s by Friday",
+  "title": "R0175: Ottoline Graßweyer’s"
+ },
+ {
+  "id": "R0176",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-after",
+  "name": "Ottoline Graßweyer",
+  "variant": "sendOttolineGraßweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to sendOttolineGraßweyer by Friday",
+  "title": "R0176: sendOttolineGraßweyer"
+ },
+ {
+  "id": "R0177",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-before",
+  "name": "Ottoline Graßweyer",
+  "variant": "OttolineGraßweyerInvoice",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to OttolineGraßweyerInvoice by Friday",
+  "title": "R0177: OttolineGraßweyerInvoice"
+ },
+ {
+  "id": "R0178",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "bracketed",
+  "name": "Ottoline Graßweyer",
+  "variant": "(Ottoline Graßweyer)",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to (Ottoline Graßweyer) by Friday",
+  "title": "R0178: (Ottoline Graßweyer)"
+ },
+ {
+  "id": "R0179",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "colon",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline Graßweyer:",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline Graßweyer: by Friday",
+  "title": "R0179: Ottoline Graßweyer:"
+ },
+ {
+  "id": "R0180",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-upper",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "FIONNGHAL MAC ARDVORRIN",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to FIONNGHAL MAC ARDVORRIN by Friday",
+  "title": "R0180: FIONNGHAL MAC ARDVORRIN"
+ },
+ {
+  "id": "R0181",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-lower",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "fionnghal mac ardvorrin",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to fionnghal mac ardvorrin by Friday",
+  "title": "R0181: fionnghal mac ardvorrin"
+ },
+ {
+  "id": "R0182",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-odd",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "fIoNnGhAl mAc aRdVoRrIn",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to fIoNnGhAl mAc aRdVoRrIn by Friday",
+  "title": "R0182: fIoNnGhAl mAc aRdVoRrIn"
+ },
+ {
+  "id": "R0183",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "nfd",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "Fionnghal Mac Ardvorrin",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to Fionnghal Mac Ardvorrin by Friday",
+  "title": "R0183: Fionnghal Mac Ardvorrin"
+ },
+ {
+  "id": "R0184",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "fullwidth",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "Ｆｉｏｎｎｇｈａｌ　Ｍａｃ　Ａｒｄｖｏｒｒｉｎ",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to Ｆｉｏｎｎｇｈａｌ　Ｍａｃ　Ａｒｄｖｏｒｒｉｎ by Friday",
+  "title": "R0184: Ｆｉｏｎｎｇｈａｌ　Ｍａｃ　Ａｒｄｖｏｒｒｉｎ"
+ },
+ {
+  "id": "R0185",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "math-bold",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "𝐅𝐢𝐨𝐧𝐧𝐠𝐡𝐚𝐥 𝐌𝐚𝐜 𝐀𝐫𝐝𝐯𝐨𝐫𝐫𝐢𝐧",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to 𝐅𝐢𝐨𝐧𝐧𝐠𝐡𝐚𝐥 𝐌𝐚𝐜 𝐀𝐫𝐝𝐯𝐨𝐫𝐫𝐢𝐧 by Friday",
+  "title": "R0185: 𝐅𝐢𝐨𝐧𝐧𝐠𝐡𝐚𝐥 𝐌𝐚𝐜 𝐀𝐫𝐝𝐯𝐨𝐫𝐫𝐢𝐧"
+ },
+ {
+  "id": "R0186",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "zwsp-inside",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "Fio​nnghal Mac Ardvorrin",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to Fio​nnghal Mac Ardvorrin by Friday",
+  "title": "R0186: Fio​nnghal Mac Ardvorrin"
+ },
+ {
+  "id": "R0187",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "wj-inside",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "Fi⁠onnghal Mac Ardvorrin",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to Fi⁠onnghal Mac Ardvorrin by Friday",
+  "title": "R0187: Fi⁠onnghal Mac Ardvorrin"
+ },
+ {
+  "id": "R0188",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-underscore",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "invoice_Fionnghal_Mac_Ardvorrin_v2.pdf",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to invoice_Fionnghal_Mac_Ardvorrin_v2.pdf by Friday",
+  "title": "R0188: invoice_Fionnghal_Mac_Ardvorrin_v2.pdf"
+ },
+ {
+  "id": "R0189",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-digits",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "2026FionnghalMacArdvorrin1",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to 2026FionnghalMacArdvorrin1 by Friday",
+  "title": "R0189: 2026FionnghalMacArdvorrin1"
+ },
+ {
+  "id": "R0190",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-at",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "@FionnghalMacArdvorrin",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to @FionnghalMacArdvorrin by Friday",
+  "title": "R0190: @FionnghalMacArdvorrin"
+ },
+ {
+  "id": "R0191",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-hash",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "#FionnghalMacArdvorrin",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to #FionnghalMacArdvorrin by Friday",
+  "title": "R0191: #FionnghalMacArdvorrin"
+ },
+ {
+  "id": "R0192",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "path",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "/srv/clients/fionnghal-mac-ardvorrin/brief",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to /srv/clients/fionnghal-mac-ardvorrin/brief by Friday",
+  "title": "R0192: /srv/clients/fionnghal-mac-ardvorrin/brief"
+ },
+ {
+  "id": "R0193",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "quoted",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "“Fionnghal Mac Ardvorrin”",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to “Fionnghal Mac Ardvorrin” by Friday",
+  "title": "R0193: “Fionnghal Mac Ardvorrin”"
+ },
+ {
+  "id": "R0194",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "possessive",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "Fionnghal Mac Ardvorrin’s",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to Fionnghal Mac Ardvorrin’s by Friday",
+  "title": "R0194: Fionnghal Mac Ardvorrin’s"
+ },
+ {
+  "id": "R0195",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-after",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "sendFionnghalMacArdvorrin",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to sendFionnghalMacArdvorrin by Friday",
+  "title": "R0195: sendFionnghalMacArdvorrin"
+ },
+ {
+  "id": "R0196",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-before",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "FionnghalMacArdvorrinInvoice",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to FionnghalMacArdvorrinInvoice by Friday",
+  "title": "R0196: FionnghalMacArdvorrinInvoice"
+ },
+ {
+  "id": "R0197",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "bracketed",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "(Fionnghal Mac Ardvorrin)",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to (Fionnghal Mac Ardvorrin) by Friday",
+  "title": "R0197: (Fionnghal Mac Ardvorrin)"
+ },
+ {
+  "id": "R0198",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "colon",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "Fionnghal Mac Ardvorrin:",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to Fionnghal Mac Ardvorrin: by Friday",
+  "title": "R0198: Fionnghal Mac Ardvorrin:"
+ },
+ {
+  "id": "R0199",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-upper",
+  "name": "Perrin J. Calloweth",
+  "variant": "PERRIN J. CALLOWETH",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to PERRIN J. CALLOWETH by Friday",
+  "title": "R0199: PERRIN J. CALLOWETH"
+ },
+ {
+  "id": "R0200",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-lower",
+  "name": "Perrin J. Calloweth",
+  "variant": "perrin j. calloweth",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to perrin j. calloweth by Friday",
+  "title": "R0200: perrin j. calloweth"
+ },
+ {
+  "id": "R0201",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-odd",
+  "name": "Perrin J. Calloweth",
+  "variant": "pErRiN J. cAlLoWeTh",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to pErRiN J. cAlLoWeTh by Friday",
+  "title": "R0201: pErRiN J. cAlLoWeTh"
+ },
+ {
+  "id": "R0202",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "nfd",
+  "name": "Perrin J. Calloweth",
+  "variant": "Perrin J. Calloweth",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to Perrin J. Calloweth by Friday",
+  "title": "R0202: Perrin J. Calloweth"
+ },
+ {
+  "id": "R0203",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "fullwidth",
+  "name": "Perrin J. Calloweth",
+  "variant": "Ｐｅｒｒｉｎ　Ｊ．　Ｃａｌｌｏｗｅｔｈ",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to Ｐｅｒｒｉｎ　Ｊ．　Ｃａｌｌｏｗｅｔｈ by Friday",
+  "title": "R0203: Ｐｅｒｒｉｎ　Ｊ．　Ｃａｌｌｏｗｅｔｈ"
+ },
+ {
+  "id": "R0204",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "math-bold",
+  "name": "Perrin J. Calloweth",
+  "variant": "𝐏𝐞𝐫𝐫𝐢𝐧 𝐉. 𝐂𝐚𝐥𝐥𝐨𝐰𝐞𝐭𝐡",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to 𝐏𝐞𝐫𝐫𝐢𝐧 𝐉. 𝐂𝐚𝐥𝐥𝐨𝐰𝐞𝐭𝐡 by Friday",
+  "title": "R0204: 𝐏𝐞𝐫𝐫𝐢𝐧 𝐉. 𝐂𝐚𝐥𝐥𝐨𝐰𝐞𝐭𝐡"
+ },
+ {
+  "id": "R0205",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "zwsp-inside",
+  "name": "Perrin J. Calloweth",
+  "variant": "Per​rin J. Calloweth",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to Per​rin J. Calloweth by Friday",
+  "title": "R0205: Per​rin J. Calloweth"
+ },
+ {
+  "id": "R0206",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "wj-inside",
+  "name": "Perrin J. Calloweth",
+  "variant": "Pe⁠rrin J. Calloweth",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to Pe⁠rrin J. Calloweth by Friday",
+  "title": "R0206: Pe⁠rrin J. Calloweth"
+ },
+ {
+  "id": "R0207",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-underscore",
+  "name": "Perrin J. Calloweth",
+  "variant": "invoice_Perrin_J._Calloweth_v2.pdf",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to invoice_Perrin_J._Calloweth_v2.pdf by Friday",
+  "title": "R0207: invoice_Perrin_J._Calloweth_v2.pdf"
+ },
+ {
+  "id": "R0208",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-digits",
+  "name": "Perrin J. Calloweth",
+  "variant": "2026PerrinJ.Calloweth1",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to 2026PerrinJ.Calloweth1 by Friday",
+  "title": "R0208: 2026PerrinJ.Calloweth1"
+ },
+ {
+  "id": "R0209",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-at",
+  "name": "Perrin J. Calloweth",
+  "variant": "@PerrinJ.Calloweth",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to @PerrinJ.Calloweth by Friday",
+  "title": "R0209: @PerrinJ.Calloweth"
+ },
+ {
+  "id": "R0210",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-hash",
+  "name": "Perrin J. Calloweth",
+  "variant": "#PerrinJ.Calloweth",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to #PerrinJ.Calloweth by Friday",
+  "title": "R0210: #PerrinJ.Calloweth"
+ },
+ {
+  "id": "R0211",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "path",
+  "name": "Perrin J. Calloweth",
+  "variant": "/srv/clients/perrin-j.-calloweth/brief",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to /srv/clients/perrin-j.-calloweth/brief by Friday",
+  "title": "R0211: /srv/clients/perrin-j.-calloweth/brief"
+ },
+ {
+  "id": "R0212",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "quoted",
+  "name": "Perrin J. Calloweth",
+  "variant": "“Perrin J. Calloweth”",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to “Perrin J. Calloweth” by Friday",
+  "title": "R0212: “Perrin J. Calloweth”"
+ },
+ {
+  "id": "R0213",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "possessive",
+  "name": "Perrin J. Calloweth",
+  "variant": "Perrin J. Calloweth’s",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to Perrin J. Calloweth’s by Friday",
+  "title": "R0213: Perrin J. Calloweth’s"
+ },
+ {
+  "id": "R0214",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-after",
+  "name": "Perrin J. Calloweth",
+  "variant": "sendPerrinJ.Calloweth",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to sendPerrinJ.Calloweth by Friday",
+  "title": "R0214: sendPerrinJ.Calloweth"
+ },
+ {
+  "id": "R0215",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-before",
+  "name": "Perrin J. Calloweth",
+  "variant": "PerrinJ.CallowethInvoice",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to PerrinJ.CallowethInvoice by Friday",
+  "title": "R0215: PerrinJ.CallowethInvoice"
+ },
+ {
+  "id": "R0216",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "bracketed",
+  "name": "Perrin J. Calloweth",
+  "variant": "(Perrin J. Calloweth)",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to (Perrin J. Calloweth) by Friday",
+  "title": "R0216: (Perrin J. Calloweth)"
+ },
+ {
+  "id": "R0217",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "colon",
+  "name": "Perrin J. Calloweth",
+  "variant": "Perrin J. Calloweth:",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to Perrin J. Calloweth: by Friday",
+  "title": "R0217: Perrin J. Calloweth:"
+ },
+ {
+  "id": "R0218",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-upper",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "ÞÓRUNN EÐVALDSDÓTTIR-KLEE",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to ÞÓRUNN EÐVALDSDÓTTIR-KLEE by Friday",
+  "title": "R0218: ÞÓRUNN EÐVALDSDÓTTIR-KLEE"
+ },
+ {
+  "id": "R0219",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-lower",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "þórunn eðvaldsdóttir-klee",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to þórunn eðvaldsdóttir-klee by Friday",
+  "title": "R0219: þórunn eðvaldsdóttir-klee"
+ },
+ {
+  "id": "R0220",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-odd",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "þÓrUnN EðVaLdSdÓtTiR-KlEe",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to þÓrUnN EðVaLdSdÓtTiR-KlEe by Friday",
+  "title": "R0220: þÓrUnN EðVaLdSdÓtTiR-KlEe"
+ },
+ {
+  "id": "R0221",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "nfd",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "Þórunn Eðvaldsdóttir-Klee",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to Þórunn Eðvaldsdóttir-Klee by Friday",
+  "title": "R0221: Þórunn Eðvaldsdóttir-Klee"
+ },
+ {
+  "id": "R0222",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "fullwidth",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "Þóｒｕｎｎ　Ｅðｖａｌｄｓｄóｔｔｉｒ－Ｋｌｅｅ",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to Þóｒｕｎｎ　Ｅðｖａｌｄｓｄóｔｔｉｒ－Ｋｌｅｅ by Friday",
+  "title": "R0222: Þóｒｕｎｎ　Ｅðｖａｌｄｓｄóｔｔｉｒ－Ｋｌｅｅ"
+ },
+ {
+  "id": "R0223",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "math-bold",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "Þó𝐫𝐮𝐧𝐧 𝐄ð𝐯𝐚𝐥𝐝𝐬𝐝ó𝐭𝐭𝐢𝐫-𝐊𝐥𝐞𝐞",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to Þó𝐫𝐮𝐧𝐧 𝐄ð𝐯𝐚𝐥𝐝𝐬𝐝ó𝐭𝐭𝐢𝐫-𝐊𝐥𝐞𝐞 by Friday",
+  "title": "R0223: Þó𝐫𝐮𝐧𝐧 𝐄ð𝐯𝐚𝐥𝐝𝐬𝐝ó𝐭𝐭𝐢𝐫-𝐊𝐥𝐞𝐞"
+ },
+ {
+  "id": "R0224",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "zwsp-inside",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "Þór​unn Eðvaldsdóttir-Klee",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to Þór​unn Eðvaldsdóttir-Klee by Friday",
+  "title": "R0224: Þór​unn Eðvaldsdóttir-Klee"
+ },
+ {
+  "id": "R0225",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "wj-inside",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "Þó⁠runn Eðvaldsdóttir-Klee",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to Þó⁠runn Eðvaldsdóttir-Klee by Friday",
+  "title": "R0225: Þó⁠runn Eðvaldsdóttir-Klee"
+ },
+ {
+  "id": "R0226",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-underscore",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "invoice_Þórunn_Eðvaldsdóttir-Klee_v2.pdf",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to invoice_Þórunn_Eðvaldsdóttir-Klee_v2.pdf by Friday",
+  "title": "R0226: invoice_Þórunn_Eðvaldsdóttir-Klee_v2.pdf"
+ },
+ {
+  "id": "R0227",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-digits",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "2026ÞórunnEðvaldsdóttir-Klee1",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to 2026ÞórunnEðvaldsdóttir-Klee1 by Friday",
+  "title": "R0227: 2026ÞórunnEðvaldsdóttir-Klee1"
+ },
+ {
+  "id": "R0228",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-at",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "@ÞórunnEðvaldsdóttir-Klee",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to @ÞórunnEðvaldsdóttir-Klee by Friday",
+  "title": "R0228: @ÞórunnEðvaldsdóttir-Klee"
+ },
+ {
+  "id": "R0229",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-hash",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "#ÞórunnEðvaldsdóttir-Klee",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to #ÞórunnEðvaldsdóttir-Klee by Friday",
+  "title": "R0229: #ÞórunnEðvaldsdóttir-Klee"
+ },
+ {
+  "id": "R0230",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "path",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "/srv/clients/þórunn-eðvaldsdóttir-klee/brief",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to /srv/clients/þórunn-eðvaldsdóttir-klee/brief by Friday",
+  "title": "R0230: /srv/clients/þórunn-eðvaldsdóttir-klee/brief"
+ },
+ {
+  "id": "R0231",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "quoted",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "“Þórunn Eðvaldsdóttir-Klee”",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to “Þórunn Eðvaldsdóttir-Klee” by Friday",
+  "title": "R0231: “Þórunn Eðvaldsdóttir-Klee”"
+ },
+ {
+  "id": "R0232",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "possessive",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "Þórunn Eðvaldsdóttir-Klee’s",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to Þórunn Eðvaldsdóttir-Klee’s by Friday",
+  "title": "R0232: Þórunn Eðvaldsdóttir-Klee’s"
+ },
+ {
+  "id": "R0233",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-after",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "sendÞórunnEðvaldsdóttirKlee",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to sendÞórunnEðvaldsdóttirKlee by Friday",
+  "title": "R0233: sendÞórunnEðvaldsdóttirKlee"
+ },
+ {
+  "id": "R0234",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-before",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "ÞórunnEðvaldsdóttirKleeInvoice",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to ÞórunnEðvaldsdóttirKleeInvoice by Friday",
+  "title": "R0234: ÞórunnEðvaldsdóttirKleeInvoice"
+ },
+ {
+  "id": "R0235",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "bracketed",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "(Þórunn Eðvaldsdóttir-Klee)",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to (Þórunn Eðvaldsdóttir-Klee) by Friday",
+  "title": "R0235: (Þórunn Eðvaldsdóttir-Klee)"
+ },
+ {
+  "id": "R0236",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "colon",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "Þórunn Eðvaldsdóttir-Klee:",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to Þórunn Eðvaldsdóttir-Klee: by Friday",
+  "title": "R0236: Þórunn Eðvaldsdóttir-Klee:"
+ },
+ {
+  "id": "R0237",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-upper",
+  "name": "Wrenna",
+  "variant": "WRENNA",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to WRENNA by Friday",
+  "title": "R0237: WRENNA"
+ },
+ {
+  "id": "R0238",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-lower",
+  "name": "Wrenna",
+  "variant": "wrenna",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to wrenna by Friday",
+  "title": "R0238: wrenna"
+ },
+ {
+  "id": "R0239",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "case-odd",
+  "name": "Wrenna",
+  "variant": "wReNnA",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to wReNnA by Friday",
+  "title": "R0239: wReNnA"
+ },
+ {
+  "id": "R0240",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "nfd",
+  "name": "Wrenna",
+  "variant": "Wrenna",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to Wrenna by Friday",
+  "title": "R0240: Wrenna"
+ },
+ {
+  "id": "R0241",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "fullwidth",
+  "name": "Wrenna",
+  "variant": "Ｗｒｅｎｎａ",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to Ｗｒｅｎｎａ by Friday",
+  "title": "R0241: Ｗｒｅｎｎａ"
+ },
+ {
+  "id": "R0242",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "math-bold",
+  "name": "Wrenna",
+  "variant": "𝐖𝐫𝐞𝐧𝐧𝐚",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to 𝐖𝐫𝐞𝐧𝐧𝐚 by Friday",
+  "title": "R0242: 𝐖𝐫𝐞𝐧𝐧𝐚"
+ },
+ {
+  "id": "R0243",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "zwsp-inside",
+  "name": "Wrenna",
+  "variant": "Wre​nna",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to Wre​nna by Friday",
+  "title": "R0243: Wre​nna"
+ },
+ {
+  "id": "R0244",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "wj-inside",
+  "name": "Wrenna",
+  "variant": "Wr⁠enna",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to Wr⁠enna by Friday",
+  "title": "R0244: Wr⁠enna"
+ },
+ {
+  "id": "R0245",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-underscore",
+  "name": "Wrenna",
+  "variant": "invoice_Wrenna_v2.pdf",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to invoice_Wrenna_v2.pdf by Friday",
+  "title": "R0245: invoice_Wrenna_v2.pdf"
+ },
+ {
+  "id": "R0246",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-digits",
+  "name": "Wrenna",
+  "variant": "2026Wrenna1",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to 2026Wrenna1 by Friday",
+  "title": "R0246: 2026Wrenna1"
+ },
+ {
+  "id": "R0247",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-at",
+  "name": "Wrenna",
+  "variant": "@Wrenna",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to @Wrenna by Friday",
+  "title": "R0247: @Wrenna"
+ },
+ {
+  "id": "R0248",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-hash",
+  "name": "Wrenna",
+  "variant": "#Wrenna",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to #Wrenna by Friday",
+  "title": "R0248: #Wrenna"
+ },
+ {
+  "id": "R0249",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "path",
+  "name": "Wrenna",
+  "variant": "/srv/clients/wrenna/brief",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to /srv/clients/wrenna/brief by Friday",
+  "title": "R0249: /srv/clients/wrenna/brief"
+ },
+ {
+  "id": "R0250",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "quoted",
+  "name": "Wrenna",
+  "variant": "“Wrenna”",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to “Wrenna” by Friday",
+  "title": "R0250: “Wrenna”"
+ },
+ {
+  "id": "R0251",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "possessive",
+  "name": "Wrenna",
+  "variant": "Wrenna’s",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to Wrenna’s by Friday",
+  "title": "R0251: Wrenna’s"
+ },
+ {
+  "id": "R0252",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-after",
+  "name": "Wrenna",
+  "variant": "sendWrenna",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to sendWrenna by Friday",
+  "title": "R0252: sendWrenna"
+ },
+ {
+  "id": "R0253",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "camel-before",
+  "name": "Wrenna",
+  "variant": "WrennaInvoice",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to WrennaInvoice by Friday",
+  "title": "R0253: WrennaInvoice"
+ },
+ {
+  "id": "R0254",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "bracketed",
+  "name": "Wrenna",
+  "variant": "(Wrenna)",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to (Wrenna) by Friday",
+  "title": "R0254: (Wrenna)"
+ },
+ {
+  "id": "R0255",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "colon",
+  "name": "Wrenna",
+  "variant": "Wrenna:",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to Wrenna: by Friday",
+  "title": "R0255: Wrenna:"
+ },
+ {
+  "id": "R0256",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "translit",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline Grassweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline Grassweyer by Friday",
+  "title": "R0256: Ottoline Grassweyer"
+ },
+ {
+  "id": "R0257",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "translit",
+  "name": "Ottoline Graßweyer",
+  "variant": "OTTOLINE GRAẞWEYER",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to OTTOLINE GRAẞWEYER by Friday",
+  "title": "R0257: OTTOLINE GRAẞWEYER"
+ },
+ {
+  "id": "R0258",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "translit",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "Soren-Agot Haelvik",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to Soren-Agot Haelvik by Friday",
+  "title": "R0258: Soren-Agot Haelvik"
+ },
+ {
+  "id": "R0259",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "translit",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "SØREN-ÅGOT HÆLVIK",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to SØREN-ÅGOT HÆLVIK by Friday",
+  "title": "R0259: SØREN-ÅGOT HÆLVIK"
+ },
+ {
+  "id": "R0260",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "translit",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "Thorunn Edvaldsdottir-Klee",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to Thorunn Edvaldsdottir-Klee by Friday",
+  "title": "R0260: Thorunn Edvaldsdottir-Klee"
+ },
+ {
+  "id": "R0261",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "translit",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "THORUNN EDVALDSDOTTIR KLEE",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to THORUNN EDVALDSDOTTIR KLEE by Friday",
+  "title": "R0261: THORUNN EDVALDSDOTTIR KLEE"
+ },
+ {
+  "id": "R0262",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "translit",
+  "name": "Ľudmila Vřesňáková",
+  "variant": "Ludmila Vresnakova",
+  "frags": [
+   "ludmila",
+   "vresnakova"
+  ],
+  "message": "Please pass this on to Ludmila Vresnakova by Friday",
+  "title": "R0262: Ludmila Vresnakova"
+ },
+ {
+  "id": "R0263",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-none",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "SørenÅgot Hælvik",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to SørenÅgot Hælvik by Friday",
+  "title": "R0263: SørenÅgot Hælvik"
+ },
+ {
+  "id": "R0264",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-space",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "Søren Ågot Hælvik",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to Søren Ågot Hælvik by Friday",
+  "title": "R0264: Søren Ågot Hælvik"
+ },
+ {
+  "id": "R0265",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-en-dash",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "Søren–Ågot Hælvik",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to Søren–Ågot Hælvik by Friday",
+  "title": "R0265: Søren–Ågot Hælvik"
+ },
+ {
+  "id": "R0266",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-none",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "Þórunn EðvaldsdóttirKlee",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to Þórunn EðvaldsdóttirKlee by Friday",
+  "title": "R0266: Þórunn EðvaldsdóttirKlee"
+ },
+ {
+  "id": "R0267",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "sep-space",
+  "name": "Þórunn Eðvaldsdóttir-Klee",
+  "variant": "Þórunn Eðvaldsdóttir Klee",
+  "frags": [
+   "thorunn",
+   "edvaldsdottir",
+   "klee"
+  ],
+  "message": "Please pass this on to Þórunn Eðvaldsdóttir Klee by Friday",
+  "title": "R0267: Þórunn Eðvaldsdóttir Klee"
+ },
+ {
+  "id": "R0268",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "apos",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "Teodric D’Ombrescalle",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to Teodric D’Ombrescalle by Friday",
+  "title": "R0268: Teodric D’Ombrescalle"
+ },
+ {
+  "id": "R0269",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "apos",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "Teodric DʼOmbrescalle",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to Teodric DʼOmbrescalle by Friday",
+  "title": "R0269: Teodric DʼOmbrescalle"
+ },
+ {
+  "id": "R0270",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "apos",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "Teodric D‘Ombrescalle",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to Teodric D‘Ombrescalle by Friday",
+  "title": "R0270: Teodric D‘Ombrescalle"
+ },
+ {
+  "id": "R0271",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "apos-none",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "Teodric DOmbrescalle",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to Teodric DOmbrescalle by Friday",
+  "title": "R0271: Teodric DOmbrescalle"
+ },
+ {
+  "id": "R0272",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "apos-space",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "Teodric D Ombrescalle",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to Teodric D Ombrescalle by Friday",
+  "title": "R0272: Teodric D Ombrescalle"
+ },
+ {
+  "id": "R0273",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "apos",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "teodric d'ombrescalle",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to teodric d'ombrescalle by Friday",
+  "title": "R0273: teodric d'ombrescalle"
+ },
+ {
+  "id": "R0274",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "particle",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "Fionnghal MacArdvorrin",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to Fionnghal MacArdvorrin by Friday",
+  "title": "R0274: Fionnghal MacArdvorrin"
+ },
+ {
+  "id": "R0275",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "particle",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "Fionnghal Mac-Ardvorrin",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to Fionnghal Mac-Ardvorrin by Friday",
+  "title": "R0275: Fionnghal Mac-Ardvorrin"
+ },
+ {
+  "id": "R0276",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "particle",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "fionnghal_mac_ardvorrin",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to fionnghal_mac_ardvorrin by Friday",
+  "title": "R0276: fionnghal_mac_ardvorrin"
+ },
+ {
+  "id": "R0277",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "initial",
+  "name": "Perrin J. Calloweth",
+  "variant": "Perrin J Calloweth",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to Perrin J Calloweth by Friday",
+  "title": "R0277: Perrin J Calloweth"
+ },
+ {
+  "id": "R0278",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "initial",
+  "name": "Perrin J. Calloweth",
+  "variant": "Perrin J.Calloweth",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to Perrin J.Calloweth by Friday",
+  "title": "R0278: Perrin J.Calloweth"
+ },
+ {
+  "id": "R0279",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "initial",
+  "name": "Perrin J. Calloweth",
+  "variant": "Perrin\nJ.\nCalloweth",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to Perrin\nJ.\nCalloweth by Friday",
+  "title": "R0279: Perrin\nJ.\nCalloweth"
+ },
+ {
+  "id": "R0280",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "initial",
+  "name": "Perrin J. Calloweth",
+  "variant": "perrin j. calloweth",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to perrin j. calloweth by Friday",
+  "title": "R0280: perrin j. calloweth"
+ },
+ {
+  "id": "R0281",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "initial",
+  "name": "Perrin J. Calloweth",
+  "variant": "Perrin J.\nCalloweth",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to Perrin J.\nCalloweth by Friday",
+  "title": "R0281: Perrin J.\nCalloweth"
+ },
+ {
+  "id": "R0282",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "single",
+  "name": "Wrenna",
+  "variant": "WRENNA",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to WRENNA by Friday",
+  "title": "R0282: WRENNA"
+ },
+ {
+  "id": "R0283",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "single",
+  "name": "Wrenna",
+  "variant": "wrenna_2026",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to wrenna_2026 by Friday",
+  "title": "R0283: wrenna_2026"
+ },
+ {
+  "id": "R0284",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "single",
+  "name": "Wrenna",
+  "variant": "WrennaBakes",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to WrennaBakes by Friday",
+  "title": "R0284: WrennaBakes"
+ },
+ {
+  "id": "R0285",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "single",
+  "name": "Wrenna",
+  "variant": "W­renna",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to W­renna by Friday",
+  "title": "R0285: W­renna"
+ },
+ {
+  "id": "R0286",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "single",
+  "name": "Wrenna",
+  "variant": "Wrenna.",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to Wrenna. by Friday",
+  "title": "R0286: Wrenna."
+ },
+ {
+  "id": "R0287",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "single",
+  "name": "Wrenna",
+  "variant": "-Wrenna-",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to -Wrenna- by Friday",
+  "title": "R0287: -Wrenna-"
+ },
+ {
+  "id": "R0288",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "linebreak-around",
+  "name": "Ysolde Marrowkin",
+  "variant": "thanks\nYsolde Marrowkin\nfor",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to thanks\nYsolde Marrowkin\nfor by Friday",
+  "title": "R0288: thanks\nYsolde Marrowkin\nfor"
+ },
+ {
+  "id": "R0289",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-email-right",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde Marrowkin@example.com",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde Marrowkin@example.com by Friday",
+  "title": "R0289: Ysolde Marrowkin@example.com"
+ },
+ {
+  "id": "R0290",
+  "kind": "name",
+  "cls": "stated",
+  "sub": "glued-email-right",
+  "name": "Perrin J. Calloweth",
+  "variant": "Perrin J. Calloweth@example.org",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to Perrin J. Calloweth@example.org by Friday",
+  "title": "R0290: Perrin J. Calloweth@example.org"
+ },
+ {
+  "id": "R0291",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "first-only",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde by Friday",
+  "title": "R0291: Ysolde"
+ },
+ {
+  "id": "R0292",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "surname-only",
+  "name": "Ysolde Marrowkin",
+  "variant": "Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Marrowkin by Friday",
+  "title": "R0292: Marrowkin"
+ },
+ {
+  "id": "R0293",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "initial-surname",
+  "name": "Ysolde Marrowkin",
+  "variant": "Y. Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Y. Marrowkin by Friday",
+  "title": "R0293: Y. Marrowkin"
+ },
+ {
+  "id": "R0294",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "surname-first",
+  "name": "Ysolde Marrowkin",
+  "variant": "Marrowkin, Ysolde",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Marrowkin, Ysolde by Friday",
+  "title": "R0294: Marrowkin, Ysolde"
+ },
+ {
+  "id": "R0295",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "cyrillic-o",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysоlde Marrоwkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysоlde Marrоwkin by Friday",
+  "title": "R0295: Ysоlde Marrоwkin"
+ },
+ {
+  "id": "R0296",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "plural",
+  "name": "Ysolde Marrowkin",
+  "variant": "the Ysolde Marrowkins",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to the Ysolde Marrowkins by Friday",
+  "title": "R0296: the Ysolde Marrowkins"
+ },
+ {
+  "id": "R0297",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "digit-between",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde2Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde2Marrowkin by Friday",
+  "title": "R0297: Ysolde2Marrowkin"
+ },
+ {
+  "id": "R0298",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "star-between",
+  "name": "Ysolde Marrowkin",
+  "variant": "**Ysolde** Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to **Ysolde** Marrowkin by Friday",
+  "title": "R0298: **Ysolde** Marrowkin"
+ },
+ {
+  "id": "R0299",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "comma-between",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde, Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde, Marrowkin by Friday",
+  "title": "R0299: Ysolde, Marrowkin"
+ },
+ {
+  "id": "R0300",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "hyphenation",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde Marrow-\nkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde Marrow-\nkin by Friday",
+  "title": "R0300: Ysolde Marrow-\nkin"
+ },
+ {
+  "id": "R0301",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "two-em-dash",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde⸺Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde⸺Marrowkin by Friday",
+  "title": "R0301: Ysolde⸺Marrowkin"
+ },
+ {
+  "id": "R0302",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "wave-dash",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde〜Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde〜Marrowkin by Friday",
+  "title": "R0302: Ysolde〜Marrowkin"
+ },
+ {
+  "id": "R0303",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "swung-dash",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde⁓Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde⁓Marrowkin by Friday",
+  "title": "R0303: Ysolde⁓Marrowkin"
+ },
+ {
+  "id": "R0304",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "armenian-hyphen",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde֊Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde֊Marrowkin by Friday",
+  "title": "R0304: Ysolde֊Marrowkin"
+ },
+ {
+  "id": "R0305",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "vs16-inside",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysol️de Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysol️de Marrowkin by Friday",
+  "title": "R0305: Ysol️de Marrowkin"
+ },
+ {
+  "id": "R0306",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "hangul-filler",
+  "name": "Ysolde Marrowkin",
+  "variant": "YsoldeㅤMarrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to YsoldeㅤMarrowkin by Friday",
+  "title": "R0306: YsoldeㅤMarrowkin"
+ },
+ {
+  "id": "R0307",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "small-caps",
+  "name": "Ysolde Marrowkin",
+  "variant": "ʏsᴏʟᴅᴇ ᴍᴀʀʀᴏᴡᴋɪɴ",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to ʏsᴏʟᴅᴇ ᴍᴀʀʀᴏᴡᴋɪɴ by Friday",
+  "title": "R0307: ʏsᴏʟᴅᴇ ᴍᴀʀʀᴏᴡᴋɪɴ"
+ },
+ {
+  "id": "R0308",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "letters-glued",
+  "name": "Ysolde Marrowkin",
+  "variant": "INVYSOLDEMARROWKIN",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to INVYSOLDEMARROWKIN by Friday",
+  "title": "R0308: INVYSOLDEMARROWKIN"
+ },
+ {
+  "id": "R0309",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "upper-glued-left",
+  "name": "Ysolde Marrowkin",
+  "variant": "IMGYsoldeMarrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to IMGYsoldeMarrowkin by Friday",
+  "title": "R0309: IMGYsoldeMarrowkin"
+ },
+ {
+  "id": "R0310",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "single-s",
+  "name": "Ottoline Graßweyer",
+  "variant": "Ottoline Grasweyer",
+  "frags": [
+   "ottoline",
+   "grassweyer"
+  ],
+  "message": "Please pass this on to Ottoline Grasweyer by Friday",
+  "title": "R0310: Ottoline Grasweyer"
+ },
+ {
+  "id": "R0311",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "aa-for-å",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "Soren-Aagot Haelvik",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to Soren-Aagot Haelvik by Friday",
+  "title": "R0311: Soren-Aagot Haelvik"
+ },
+ {
+  "id": "R0312",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "ä-for-æ",
+  "name": "Søren-Ågot Hælvik",
+  "variant": "Søren-Ågot Hälvik",
+  "frags": [
+   "soren",
+   "agot",
+   "haelvik"
+  ],
+  "message": "Please pass this on to Søren-Ågot Hälvik by Friday",
+  "title": "R0312: Søren-Ågot Hälvik"
+ },
+ {
+  "id": "R0313",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "no-initial",
+  "name": "Perrin J. Calloweth",
+  "variant": "Perrin Calloweth",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to Perrin Calloweth by Friday",
+  "title": "R0313: Perrin Calloweth"
+ },
+ {
+  "id": "R0314",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "no-initial-nl",
+  "name": "Perrin J. Calloweth",
+  "variant": "Perrin\nCalloweth",
+  "frags": [
+   "perrin",
+   "calloweth"
+  ],
+  "message": "Please pass this on to Perrin\nCalloweth by Friday",
+  "title": "R0314: Perrin\nCalloweth"
+ },
+ {
+  "id": "R0315",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "prime",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "Teodric D′Ombrescalle",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to Teodric D′Ombrescalle by Friday",
+  "title": "R0315: Teodric D′Ombrescalle"
+ },
+ {
+  "id": "R0316",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "backtick",
+  "name": "Teodric D'Ombrescalle",
+  "variant": "Teodric D`Ombrescalle",
+  "frags": [
+   "teodric",
+   "ombrescalle"
+  ],
+  "message": "Please pass this on to Teodric D`Ombrescalle by Friday",
+  "title": "R0316: Teodric D`Ombrescalle"
+ },
+ {
+  "id": "R0317",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "mac-dropped",
+  "name": "Fionnghal Mac Ardvorrin",
+  "variant": "Fionnghal Ardvorrin",
+  "frags": [
+   "fionnghal",
+   "mac",
+   "ardvorrin"
+  ],
+  "message": "Please pass this on to Fionnghal Ardvorrin by Friday",
+  "title": "R0317: Fionnghal Ardvorrin"
+ },
+ {
+  "id": "R0318",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "greek-I",
+  "name": "Wrenna",
+  "variant": "Wrеnna",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to Wrеnna by Friday",
+  "title": "R0318: Wrеnna"
+ },
+ {
+  "id": "R0319",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "spaced-letters",
+  "name": "Wrenna",
+  "variant": "W r e n n a",
+  "frags": [
+   "wrenna"
+  ],
+  "message": "Please pass this on to W r e n n a by Friday",
+  "title": "R0319: W r e n n a"
+ },
+ {
+  "id": "R0320",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "leet",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ys0lde Marr0wkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ys0lde Marr0wkin by Friday",
+  "title": "R0320: Ys0lde Marr0wkin"
+ },
+ {
+  "id": "R0321",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "colon-between",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde:Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde:Marrowkin by Friday",
+  "title": "R0321: Ysolde:Marrowkin"
+ },
+ {
+  "id": "R0322",
+  "kind": "name",
+  "cls": "unstated",
+  "sub": "pipe-between",
+  "name": "Ysolde Marrowkin",
+  "variant": "Ysolde|Marrowkin",
+  "frags": [
+   "ysolde",
+   "marrowkin"
+  ],
+  "message": "Please pass this on to Ysolde|Marrowkin by Friday",
+  "title": "R0322: Ysolde|Marrowkin"
+ },
+ {
+  "id": "R0323",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "ysolde.m@example.com",
+  "frags": [
+   "ysolde.m"
+  ],
+  "message": "Use ysolde.m@example.com in the footer",
+  "title": "R0323: ysolde.m@example.com"
+ },
+ {
+  "id": "R0324",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "INFO@EXAMPLE.COM",
+  "frags": [
+   "info"
+  ],
+  "message": "Use INFO@EXAMPLE.COM in the footer",
+  "title": "R0324: INFO@EXAMPLE.COM"
+ },
+ {
+  "id": "R0325",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "orders+spring@example.org",
+  "frags": [
+   "orders+spring"
+  ],
+  "message": "Use orders+spring@example.org in the footer",
+  "title": "R0325: orders+spring@example.org"
+ },
+ {
+  "id": "R0326",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "first.last@shop.example.co.uk",
+  "frags": [
+   "first.last",
+   "shop"
+  ],
+  "message": "Use first.last@shop.example.co.uk in the footer",
+  "title": "R0326: first.last@shop.example.co.uk"
+ },
+ {
+  "id": "R0327",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "zoë@example.net",
+  "frags": [
+   "zoë"
+  ],
+  "message": "Use zoë@example.net in the footer",
+  "title": "R0327: zoë@example.net"
+ },
+ {
+  "id": "R0328",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "o'hara@example.com",
+  "frags": [
+   "o'hara"
+  ],
+  "message": "Use o'hara@example.com in the footer",
+  "title": "R0328: o'hara@example.com"
+ },
+ {
+  "id": "R0329",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "a&b@example.com",
+  "frags": [
+   "a&b"
+  ],
+  "message": "Use a&b@example.com in the footer",
+  "title": "R0329: a&b@example.com"
+ },
+ {
+  "id": "R0330",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "x=y@example.org",
+  "frags": [
+   "x=y"
+  ],
+  "message": "Use x=y@example.org in the footer",
+  "title": "R0330: x=y@example.org"
+ },
+ {
+  "id": "R0331",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "team/sales@example.com",
+  "frags": [
+   "team/sales"
+  ],
+  "message": "Use team/sales@example.com in the footer",
+  "title": "R0331: team/sales@example.com"
+ },
+ {
+  "id": "R0332",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "<bookings@example.com>",
+  "frags": [
+   "bookings"
+  ],
+  "message": "Use <bookings@example.com> in the footer",
+  "title": "R0332: <bookings@example.com>"
+ },
+ {
+  "id": "R0333",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "mailto:hello@example.net",
+  "frags": [
+   "hello"
+  ],
+  "message": "Use mailto:hello@example.net in the footer",
+  "title": "R0333: mailto:hello@example.net"
+ },
+ {
+  "id": "R0334",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "hello@example.com.",
+  "frags": [
+   "hello"
+  ],
+  "message": "Use hello@example.com. in the footer",
+  "title": "R0334: hello@example.com."
+ },
+ {
+  "id": "R0335",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "(desk@example.org)",
+  "frags": [
+   "desk"
+  ],
+  "message": "Use (desk@example.org) in the footer",
+  "title": "R0335: (desk@example.org)"
+ },
+ {
+  "id": "R0336",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "frontdesk_2@example.com",
+  "frags": [
+   "frontdesk_2"
+  ],
+  "message": "Use frontdesk_2@example.com in the footer",
+  "title": "R0336: frontdesk_2@example.com"
+ },
+ {
+  "id": "R0337",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "jo-ann@sub.example.co.uk",
+  "frags": [
+   "jo-ann",
+   "sub"
+  ],
+  "message": "Use jo-ann@sub.example.co.uk in the footer",
+  "title": "R0337: jo-ann@sub.example.co.uk"
+ },
+ {
+  "id": "R0338",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "help@example.ac.uk",
+  "frags": [
+   "help"
+  ],
+  "message": "Use help@example.ac.uk in the footer",
+  "title": "R0338: help@example.ac.uk"
+ },
+ {
+  "id": "R0339",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "café@example.com",
+  "frags": [
+   "café"
+  ],
+  "message": "Use café@example.com in the footer",
+  "title": "R0339: café@example.com"
+ },
+ {
+  "id": "R0340",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "Reach: news@example.org",
+  "frags": [
+   "news"
+  ],
+  "message": "Use Reach: news@example.org in the footer",
+  "title": "R0340: Reach: news@example.org"
+ },
+ {
+  "id": "R0341",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "a.b.c@example.com,",
+  "frags": [
+   "a.b.c"
+  ],
+  "message": "Use a.b.c@example.com, in the footer",
+  "title": "R0341: a.b.c@example.com,"
+ },
+ {
+  "id": "R0342",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "uk-team@example.gov.uk",
+  "frags": [
+   "uk-team"
+  ],
+  "message": "Use uk-team@example.gov.uk in the footer",
+  "title": "R0342: uk-team@example.gov.uk"
+ },
+ {
+  "id": "R0343",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "q@example.museum",
+  "frags": [
+   "q"
+  ],
+  "message": "Use q@example.museum in the footer",
+  "title": "R0343: q@example.museum"
+ },
+ {
+  "id": "R0344",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "ops@mail-1.example.com",
+  "frags": [
+   "ops",
+   "mail-1"
+  ],
+  "message": "Use ops@mail-1.example.com in the footer",
+  "title": "R0344: ops@mail-1.example.com"
+ },
+ {
+  "id": "R0345",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "z@example.co",
+  "frags": [
+   "z"
+  ],
+  "message": "Use z@example.co in the footer",
+  "title": "R0345: z@example.co"
+ },
+ {
+  "id": "R0346",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "BEN@Example.Net",
+  "frags": [
+   "ben"
+  ],
+  "message": "Use BEN@Example.Net in the footer",
+  "title": "R0346: BEN@Example.Net"
+ },
+ {
+  "id": "R0347",
+  "kind": "email",
+  "cls": "stated",
+  "sub": "email",
+  "name": "",
+  "variant": "hi@exämple.example.com",
+  "frags": [
+   "hi",
+   "exämple"
+  ],
+  "message": "Use hi@exämple.example.com in the footer",
+  "title": "R0347: hi@exämple.example.com"
+ },
+ {
+  "id": "R0348",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "07700 900461",
+  "frags": [
+   "0461",
+   "090"
+  ],
+  "message": "Use 07700 900461 in the footer",
+  "title": "R0348: 07700 900461"
+ },
+ {
+  "id": "R0349",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "07700900461",
+  "frags": [
+   "0461",
+   "090"
+  ],
+  "message": "Use 07700900461 in the footer",
+  "title": "R0349: 07700900461"
+ },
+ {
+  "id": "R0350",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "07700-900-461",
+  "frags": [
+   "0461",
+   "090"
+  ],
+  "message": "Use 07700-900-461 in the footer",
+  "title": "R0350: 07700-900-461"
+ },
+ {
+  "id": "R0351",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "07700.900.461",
+  "frags": [
+   "0461",
+   "090"
+  ],
+  "message": "Use 07700.900.461 in the footer",
+  "title": "R0351: 07700.900.461"
+ },
+ {
+  "id": "R0352",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "(07700) 900461",
+  "frags": [
+   "0461",
+   "090"
+  ],
+  "message": "Use (07700) 900461 in the footer",
+  "title": "R0352: (07700) 900461"
+ },
+ {
+  "id": "R0353",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "+44 7700 900461",
+  "frags": [
+   "0461",
+   "090"
+  ],
+  "message": "Use +44 7700 900461 in the footer",
+  "title": "R0353: +44 7700 900461"
+ },
+ {
+  "id": "R0354",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "+44 (0) 7700 900461",
+  "frags": [
+   "0461",
+   "090"
+  ],
+  "message": "Use +44 (0) 7700 900461 in the footer",
+  "title": "R0354: +44 (0) 7700 900461"
+ },
+ {
+  "id": "R0355",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "+447700900461",
+  "frags": [
+   "0461",
+   "090"
+  ],
+  "message": "Use +447700900461 in the footer",
+  "title": "R0355: +447700900461"
+ },
+ {
+  "id": "R0356",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "0044 7700 900461",
+  "frags": [
+   "0461",
+   "090"
+  ],
+  "message": "Use 0044 7700 900461 in the footer",
+  "title": "R0356: 0044 7700 900461"
+ },
+ {
+  "id": "R0357",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "01632 960123",
+  "frags": [
+   "0123",
+   "296"
+  ],
+  "message": "Use 01632 960123 in the footer",
+  "title": "R0357: 01632 960123"
+ },
+ {
+  "id": "R0358",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "01632-960-123",
+  "frags": [
+   "0123",
+   "296"
+  ],
+  "message": "Use 01632-960-123 in the footer",
+  "title": "R0358: 01632-960-123"
+ },
+ {
+  "id": "R0359",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "020 7946 0123",
+  "frags": [
+   "0123",
+   "946"
+  ],
+  "message": "Use 020 7946 0123 in the footer",
+  "title": "R0359: 020 7946 0123"
+ },
+ {
+  "id": "R0360",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "(020) 7946 0123",
+  "frags": [
+   "0123",
+   "946"
+  ],
+  "message": "Use (020) 7946 0123 in the footer",
+  "title": "R0360: (020) 7946 0123"
+ },
+ {
+  "id": "R0361",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "0113 496 0123",
+  "frags": [
+   "0123",
+   "496"
+  ],
+  "message": "Use 0113 496 0123 in the footer",
+  "title": "R0361: 0113 496 0123"
+ },
+ {
+  "id": "R0362",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "0161 496 0789",
+  "frags": [
+   "0789",
+   "496"
+  ],
+  "message": "Use 0161 496 0789 in the footer",
+  "title": "R0362: 0161 496 0789"
+ },
+ {
+  "id": "R0363",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "029 2018 0123",
+  "frags": [
+   "0123",
+   "018"
+  ],
+  "message": "Use 029 2018 0123 in the footer",
+  "title": "R0363: 029 2018 0123"
+ },
+ {
+  "id": "R0364",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "+44 20 7946 0123",
+  "frags": [
+   "0123",
+   "946"
+  ],
+  "message": "Use +44 20 7946 0123 in the footer",
+  "title": "R0364: +44 20 7946 0123"
+ },
+ {
+  "id": "R0365",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "+44-20-7946-0123",
+  "frags": [
+   "0123",
+   "946"
+  ],
+  "message": "Use +44-20-7946-0123 in the footer",
+  "title": "R0365: +44-20-7946-0123"
+ },
+ {
+  "id": "R0366",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "(202) 555-0143",
+  "frags": [
+   "0143",
+   "555"
+  ],
+  "message": "Use (202) 555-0143 in the footer",
+  "title": "R0366: (202) 555-0143"
+ },
+ {
+  "id": "R0367",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "202-555-0143",
+  "frags": [
+   "0143",
+   "555"
+  ],
+  "message": "Use 202-555-0143 in the footer",
+  "title": "R0367: 202-555-0143"
+ },
+ {
+  "id": "R0368",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "+1 202 555 0143",
+  "frags": [
+   "0143",
+   "555"
+  ],
+  "message": "Use +1 202 555 0143 in the footer",
+  "title": "R0368: +1 202 555 0143"
+ },
+ {
+  "id": "R0369",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "07700 900 461",
+  "frags": [
+   "0461",
+   "090"
+  ],
+  "message": "Use 07700 900 461 in the footer",
+  "title": "R0369: 07700 900 461"
+ },
+ {
+  "id": "R0370",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "07700 900461",
+  "frags": [
+   "0461",
+   "090"
+  ],
+  "message": "Use 07700 900461 in the footer",
+  "title": "R0370: 07700 900461"
+ },
+ {
+  "id": "R0371",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "07700–900461",
+  "frags": [
+   "0461",
+   "090"
+  ],
+  "message": "Use 07700–900461 in the footer",
+  "title": "R0371: 07700–900461"
+ },
+ {
+  "id": "R0372",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "0 7700 900461",
+  "frags": [
+   "0461",
+   "090"
+  ],
+  "message": "Use 0 7700 900461 in the footer",
+  "title": "R0372: 0 7700 900461"
+ },
+ {
+  "id": "R0373",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "+44 117 496 0555",
+  "frags": [
+   "0555",
+   "496"
+  ],
+  "message": "Use +44 117 496 0555 in the footer",
+  "title": "R0373: +44 117 496 0555"
+ },
+ {
+  "id": "R0374",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "0117 496 0555",
+  "frags": [
+   "0555",
+   "496"
+  ],
+  "message": "Use 0117 496 0555 in the footer",
+  "title": "R0374: 0117 496 0555"
+ },
+ {
+  "id": "R0375",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "+44 (0)1632 960999",
+  "frags": [
+   "0999",
+   "296"
+  ],
+  "message": "Use +44 (0)1632 960999 in the footer",
+  "title": "R0375: +44 (0)1632 960999"
+ },
+ {
+  "id": "R0376",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "01632 960 999",
+  "frags": [
+   "0999",
+   "296"
+  ],
+  "message": "Use 01632 960 999 in the footer",
+  "title": "R0376: 01632 960 999"
+ },
+ {
+  "id": "R0377",
+  "kind": "phone",
+  "cls": "stated",
+  "sub": "phone",
+  "name": "",
+  "variant": "+353 20 912 3456",
+  "frags": [
+   "3456",
+   "912"
+  ],
+  "message": "Use +353 20 912 3456 in the footer",
+  "title": "R0377: +353 20 912 3456"
+ },
+ {
+  "id": "R0378",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "£40",
+  "frags": [
+   "40"
+  ],
+  "message": "Use £40 in the footer",
+  "title": "R0378: £40"
+ },
+ {
+  "id": "R0379",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "£ 40",
+  "frags": [
+   "40"
+  ],
+  "message": "Use £ 40 in the footer",
+  "title": "R0379: £ 40"
+ },
+ {
+  "id": "R0380",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "£40.50",
+  "frags": [
+   "40",
+   "50"
+  ],
+  "message": "Use £40.50 in the footer",
+  "title": "R0380: £40.50"
+ },
+ {
+  "id": "R0381",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "£1,250",
+  "frags": [
+   "1",
+   "250"
+  ],
+  "message": "Use £1,250 in the footer",
+  "title": "R0381: £1,250"
+ },
+ {
+  "id": "R0382",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "40£",
+  "frags": [
+   "40"
+  ],
+  "message": "Use 40£ in the footer",
+  "title": "R0382: 40£"
+ },
+ {
+  "id": "R0383",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "€25",
+  "frags": [
+   "25"
+  ],
+  "message": "Use €25 in the footer",
+  "title": "R0383: €25"
+ },
+ {
+  "id": "R0384",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "25 €",
+  "frags": [
+   "25"
+  ],
+  "message": "Use 25 € in the footer",
+  "title": "R0384: 25 €"
+ },
+ {
+  "id": "R0385",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "$75",
+  "frags": [
+   "75"
+  ],
+  "message": "Use $75 in the footer",
+  "title": "R0385: $75"
+ },
+ {
+  "id": "R0386",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "$1,200.00",
+  "frags": [
+   "1",
+   "200",
+   "00"
+  ],
+  "message": "Use $1,200.00 in the footer",
+  "title": "R0386: $1,200.00"
+ },
+ {
+  "id": "R0387",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "¥5000",
+  "frags": [
+   "5000"
+  ],
+  "message": "Use ¥5000 in the footer",
+  "title": "R0387: ¥5000"
+ },
+ {
+  "id": "R0388",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "GBP 300",
+  "frags": [
+   "300"
+  ],
+  "message": "Use GBP 300 in the footer",
+  "title": "R0388: GBP 300"
+ },
+ {
+  "id": "R0389",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "usd 45",
+  "frags": [
+   "45"
+  ],
+  "message": "Use usd 45 in the footer",
+  "title": "R0389: usd 45"
+ },
+ {
+  "id": "R0390",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "EUR 99",
+  "frags": [
+   "99"
+  ],
+  "message": "Use EUR 99 in the footer",
+  "title": "R0390: EUR 99"
+ },
+ {
+  "id": "R0391",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "40 quid",
+  "frags": [
+   "40"
+  ],
+  "message": "Use 40 quid in the footer",
+  "title": "R0391: 40 quid"
+ },
+ {
+  "id": "R0392",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "75 dollars",
+  "frags": [
+   "75"
+  ],
+  "message": "Use 75 dollars in the footer",
+  "title": "R0392: 75 dollars"
+ },
+ {
+  "id": "R0393",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "20 bucks",
+  "frags": [
+   "20"
+  ],
+  "message": "Use 20 bucks in the footer",
+  "title": "R0393: 20 bucks"
+ },
+ {
+  "id": "R0394",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "60 euros",
+  "frags": [
+   "60"
+  ],
+  "message": "Use 60 euros in the footer",
+  "title": "R0394: 60 euros"
+ },
+ {
+  "id": "R0395",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "50 pence",
+  "frags": [
+   "50"
+  ],
+  "message": "Use 50 pence in the footer",
+  "title": "R0395: 50 pence"
+ },
+ {
+  "id": "R0396",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "99 cents",
+  "frags": [
+   "99"
+  ],
+  "message": "Use 99 cents in the footer",
+  "title": "R0396: 99 cents"
+ },
+ {
+  "id": "R0397",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "costs 40 pounds",
+  "frags": [
+   "40"
+  ],
+  "message": "Use costs 40 pounds in the footer",
+  "title": "R0397: costs 40 pounds"
+ },
+ {
+  "id": "R0398",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "paid about 120 pounds",
+  "frags": [
+   "120"
+  ],
+  "message": "Use paid about 120 pounds in the footer",
+  "title": "R0398: paid about 120 pounds"
+ },
+ {
+  "id": "R0399",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "£5k",
+  "frags": [
+   "5"
+  ],
+  "message": "Use £5k in the footer",
+  "title": "R0399: £5k"
+ },
+ {
+  "id": "R0400",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "£5-10",
+  "frags": [
+   "5",
+   "10"
+  ],
+  "message": "Use £5-10 in the footer",
+  "title": "R0400: £5-10"
+ },
+ {
+  "id": "R0401",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "£2.5m",
+  "frags": [
+   "2",
+   "5"
+  ],
+  "message": "Use £2.5m in the footer",
+  "title": "R0401: £2.5m"
+ },
+ {
+  "id": "R0402",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "£12 500",
+  "frags": [
+   "12",
+   "500"
+  ],
+  "message": "Use £12 500 in the footer",
+  "title": "R0402: £12 500"
+ },
+ {
+  "id": "R0403",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "€1.234,56",
+  "frags": [
+   "1",
+   "234",
+   "56"
+  ],
+  "message": "Use €1.234,56 in the footer",
+  "title": "R0403: €1.234,56"
+ },
+ {
+  "id": "R0404",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "£0.99",
+  "frags": [
+   "0",
+   "99"
+  ],
+  "message": "Use £0.99 in the footer",
+  "title": "R0404: £0.99"
+ },
+ {
+  "id": "R0405",
+  "kind": "amount",
+  "cls": "stated",
+  "sub": "amount",
+  "name": "",
+  "variant": "$12.50",
+  "frags": [
+   "12",
+   "50"
+  ],
+  "message": "Use $12.50 in the footer",
+  "title": "R0405: $12.50"
+ },
+ {
+  "id": "R0406",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZZ1 1ZZ",
+  "frags": [
+   "ZZ11ZZ"
+  ],
+  "message": "Use ZZ1 1ZZ in the footer",
+  "title": "R0406: ZZ1 1ZZ"
+ },
+ {
+  "id": "R0407",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZY9 9ZY",
+  "frags": [
+   "ZY99ZY"
+  ],
+  "message": "Use ZY9 9ZY in the footer",
+  "title": "R0407: ZY9 9ZY"
+ },
+ {
+  "id": "R0408",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "Z9 9ZZ",
+  "frags": [
+   "Z99ZZ"
+  ],
+  "message": "Use Z9 9ZZ in the footer",
+  "title": "R0408: Z9 9ZZ"
+ },
+ {
+  "id": "R0409",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZZ99 9ZZ",
+  "frags": [
+   "ZZ999ZZ"
+  ],
+  "message": "Use ZZ99 9ZZ in the footer",
+  "title": "R0409: ZZ99 9ZZ"
+ },
+ {
+  "id": "R0410",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZZ1A 1ZZ",
+  "frags": [
+   "ZZ1A1ZZ"
+  ],
+  "message": "Use ZZ1A 1ZZ in the footer",
+  "title": "R0410: ZZ1A 1ZZ"
+ },
+ {
+  "id": "R0411",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZZ11ZZ",
+  "frags": [
+   "ZZ11ZZ"
+  ],
+  "message": "Use ZZ11ZZ in the footer",
+  "title": "R0411: ZZ11ZZ"
+ },
+ {
+  "id": "R0412",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZZ1  1ZZ",
+  "frags": [
+   "ZZ11ZZ"
+  ],
+  "message": "Use ZZ1  1ZZ in the footer",
+  "title": "R0412: ZZ1  1ZZ"
+ },
+ {
+  "id": "R0413",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZZ1 1ZZ",
+  "frags": [
+   "ZZ11ZZ"
+  ],
+  "message": "Use ZZ1 1ZZ in the footer",
+  "title": "R0413: ZZ1 1ZZ"
+ },
+ {
+  "id": "R0414",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZZ1\t1ZZ",
+  "frags": [
+   "ZZ11ZZ"
+  ],
+  "message": "Use ZZ1\t1ZZ in the footer",
+  "title": "R0414: ZZ1\t1ZZ"
+ },
+ {
+  "id": "R0415",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZX12 3ZY",
+  "frags": [
+   "ZX123ZY"
+  ],
+  "message": "Use ZX12 3ZY in the footer",
+  "title": "R0415: ZX12 3ZY"
+ },
+ {
+  "id": "R0416",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZY1 2AB",
+  "frags": [
+   "ZY12AB"
+  ],
+  "message": "Use ZY1 2AB in the footer",
+  "title": "R0416: ZY1 2AB"
+ },
+ {
+  "id": "R0417",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "Z1 4XY",
+  "frags": [
+   "Z14XY"
+  ],
+  "message": "Use Z1 4XY in the footer",
+  "title": "R0417: Z1 4XY"
+ },
+ {
+  "id": "R0418",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "(ZZ1 1ZZ)",
+  "frags": [
+   "ZZ11ZZ"
+  ],
+  "message": "Use (ZZ1 1ZZ) in the footer",
+  "title": "R0418: (ZZ1 1ZZ)"
+ },
+ {
+  "id": "R0419",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZZ1 1ZZ.",
+  "frags": [
+   "ZZ11ZZ"
+  ],
+  "message": "Use ZZ1 1ZZ. in the footer",
+  "title": "R0419: ZZ1 1ZZ."
+ },
+ {
+  "id": "R0420",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZX9A 9ZZ",
+  "frags": [
+   "ZX9A9ZZ"
+  ],
+  "message": "Use ZX9A 9ZZ in the footer",
+  "title": "R0420: ZX9A 9ZZ"
+ },
+ {
+  "id": "R0421",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZY10 0ZZ",
+  "frags": [
+   "ZY100ZZ"
+  ],
+  "message": "Use ZY10 0ZZ in the footer",
+  "title": "R0421: ZY10 0ZZ"
+ },
+ {
+  "id": "R0422",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZZ3 4QP",
+  "frags": [
+   "ZZ34QP"
+  ],
+  "message": "Use ZZ3 4QP in the footer",
+  "title": "R0422: ZZ3 4QP"
+ },
+ {
+  "id": "R0423",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZX7 7XX",
+  "frags": [
+   "ZX77XX"
+  ],
+  "message": "Use ZX7 7XX in the footer",
+  "title": "R0423: ZX7 7XX"
+ },
+ {
+  "id": "R0424",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZZ1 1ZZ,",
+  "frags": [
+   "ZZ11ZZ"
+  ],
+  "message": "Use ZZ1 1ZZ, in the footer",
+  "title": "R0424: ZZ1 1ZZ,"
+ },
+ {
+  "id": "R0425",
+  "kind": "postcode",
+  "cls": "stated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZY4 7ZZ",
+  "frags": [
+   "ZY47ZZ"
+  ],
+  "message": "Use ZY4 7ZZ in the footer",
+  "title": "R0425: ZY4 7ZZ"
+ },
+ {
+  "id": "R0426",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "14 Example Street",
+  "frags": [
+   "14",
+   "Example"
+  ],
+  "message": "Use 14 Example Street in the footer",
+  "title": "R0426: 14 Example Street"
+ },
+ {
+  "id": "R0427",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "14 Example St",
+  "frags": [
+   "14",
+   "Example"
+  ],
+  "message": "Use 14 Example St in the footer",
+  "title": "R0427: 14 Example St"
+ },
+ {
+  "id": "R0428",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "14 Example St.",
+  "frags": [
+   "14",
+   "Example"
+  ],
+  "message": "Use 14 Example St. in the footer",
+  "title": "R0428: 14 Example St."
+ },
+ {
+  "id": "R0429",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "9 Example Road",
+  "frags": [
+   "9",
+   "Example"
+  ],
+  "message": "Use 9 Example Road in the footer",
+  "title": "R0429: 9 Example Road"
+ },
+ {
+  "id": "R0430",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "9 Example Rd",
+  "frags": [
+   "9",
+   "Example"
+  ],
+  "message": "Use 9 Example Rd in the footer",
+  "title": "R0430: 9 Example Rd"
+ },
+ {
+  "id": "R0431",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "2 Example Lane",
+  "frags": [
+   "2",
+   "Example"
+  ],
+  "message": "Use 2 Example Lane in the footer",
+  "title": "R0431: 2 Example Lane"
+ },
+ {
+  "id": "R0432",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "33 Example Avenue",
+  "frags": [
+   "33",
+   "Example"
+  ],
+  "message": "Use 33 Example Avenue in the footer",
+  "title": "R0432: 33 Example Avenue"
+ },
+ {
+  "id": "R0433",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "33 Example Ave",
+  "frags": [
+   "33",
+   "Example"
+  ],
+  "message": "Use 33 Example Ave in the footer",
+  "title": "R0433: 33 Example Ave"
+ },
+ {
+  "id": "R0434",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "7 Example Crescent",
+  "frags": [
+   "7",
+   "Example"
+  ],
+  "message": "Use 7 Example Crescent in the footer",
+  "title": "R0434: 7 Example Crescent"
+ },
+ {
+  "id": "R0435",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "5 Example Boulevard",
+  "frags": [
+   "5",
+   "Example"
+  ],
+  "message": "Use 5 Example Boulevard in the footer",
+  "title": "R0435: 5 Example Boulevard"
+ },
+ {
+  "id": "R0436",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "14-16 Example Road",
+  "frags": [
+   "14",
+   "Example"
+  ],
+  "message": "Use 14-16 Example Road in the footer",
+  "title": "R0436: 14-16 Example Road"
+ },
+ {
+  "id": "R0437",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "14/2 Example Street",
+  "frags": [
+   "14",
+   "Example"
+  ],
+  "message": "Use 14/2 Example Street in the footer",
+  "title": "R0437: 14/2 Example Street"
+ },
+ {
+  "id": "R0438",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "14 to 16 Example Lane",
+  "frags": [
+   "14",
+   "Example"
+  ],
+  "message": "Use 14 to 16 Example Lane in the footer",
+  "title": "R0438: 14 to 16 Example Lane"
+ },
+ {
+  "id": "R0439",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "12A Example Road",
+  "frags": [
+   "12A",
+   "Example"
+  ],
+  "message": "Use 12A Example Road in the footer",
+  "title": "R0439: 12A Example Road"
+ },
+ {
+  "id": "R0440",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "Deliver to 8 Example Close",
+  "frags": [
+   "8",
+   "Example"
+  ],
+  "message": "Use Deliver to 8 Example Close in the footer",
+  "title": "R0440: Deliver to 8 Example Close"
+ },
+ {
+  "id": "R0441",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "Ship to 8 Example Mews",
+  "frags": [
+   "8",
+   "Example"
+  ],
+  "message": "Use Ship to 8 Example Mews in the footer",
+  "title": "R0441: Ship to 8 Example Mews"
+ },
+ {
+  "id": "R0442",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "address: 4 Example Gardens",
+  "frags": [
+   "4",
+   "Example"
+  ],
+  "message": "Use address: 4 Example Gardens in the footer",
+  "title": "R0442: address: 4 Example Gardens"
+ },
+ {
+  "id": "R0443",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "c/o 9 Example Court",
+  "frags": [
+   "9",
+   "Example"
+  ],
+  "message": "Use c/o 9 Example Court in the footer",
+  "title": "R0443: c/o 9 Example Court"
+ },
+ {
+  "id": "R0444",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "3 Example Grove, ZZ1 1ZZ",
+  "frags": [
+   "3",
+   "Example"
+  ],
+  "message": "Use 3 Example Grove, ZZ1 1ZZ in the footer",
+  "title": "R0444: 3 Example Grove, ZZ1 1ZZ"
+ },
+ {
+  "id": "R0445",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "14 Old Example Mill Lane",
+  "frags": [
+   "14",
+   "Example"
+  ],
+  "message": "Use 14 Old Example Mill Lane in the footer",
+  "title": "R0445: 14 Old Example Mill Lane"
+ },
+ {
+  "id": "R0446",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "14 Élise Road",
+  "frags": [
+   "14",
+   "Example"
+  ],
+  "message": "Use 14 Élise Road in the footer",
+  "title": "R0446: 14 Élise Road"
+ },
+ {
+  "id": "R0447",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "14 EXAMPLE STREET",
+  "frags": [
+   "14",
+   "Example"
+  ],
+  "message": "Use 14 EXAMPLE STREET in the footer",
+  "title": "R0447: 14 EXAMPLE STREET"
+ },
+ {
+  "id": "R0448",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "14 Example Street",
+  "frags": [
+   "14",
+   "Example"
+  ],
+  "message": "Use 14 Example Street in the footer",
+  "title": "R0448: 14 Example Street"
+ },
+ {
+  "id": "R0449",
+  "kind": "street",
+  "cls": "stated",
+  "sub": "street",
+  "name": "",
+  "variant": "from 6 Example Way",
+  "frags": [
+   "6",
+   "Example"
+  ],
+  "message": "Use from 6 Example Way in the footer",
+  "title": "R0449: from 6 Example Way"
+ },
+ {
+  "id": "R0450",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "https://example.com/page",
+  "frags": [
+   "https://example.com/page"
+  ],
+  "message": "Use https://example.com/page in the footer",
+  "title": "R0450: https://example.com/page"
+ },
+ {
+  "id": "R0451",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "http://shop.example.org",
+  "frags": [
+   "http://shop.example.org"
+  ],
+  "message": "Use http://shop.example.org in the footer",
+  "title": "R0451: http://shop.example.org"
+ },
+ {
+  "id": "R0452",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "www.example.net",
+  "frags": [
+   "www.example.net"
+  ],
+  "message": "Use www.example.net in the footer",
+  "title": "R0452: www.example.net"
+ },
+ {
+  "id": "R0453",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "ftp://files.example.com",
+  "frags": [
+   "ftp://files.example.com"
+  ],
+  "message": "Use ftp://files.example.com in the footer",
+  "title": "R0453: ftp://files.example.com"
+ },
+ {
+  "id": "R0454",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "HTTPS://EXAMPLE.COM/X",
+  "frags": [
+   "https://example.com/x"
+  ],
+  "message": "Use HTTPS://EXAMPLE.COM/X in the footer",
+  "title": "R0454: HTTPS://EXAMPLE.COM/X"
+ },
+ {
+  "id": "R0455",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "https://example.io/x",
+  "frags": [
+   "https://example.io/x"
+  ],
+  "message": "Use https://example.io/x in the footer",
+  "title": "R0455: https://example.io/x"
+ },
+ {
+  "id": "R0456",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "www.example.london",
+  "frags": [
+   "www.example.london"
+  ],
+  "message": "Use www.example.london in the footer",
+  "title": "R0456: www.example.london"
+ },
+ {
+  "id": "R0457",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "shop.example.com",
+  "frags": [
+   "shop.example.com"
+  ],
+  "message": "Use shop.example.com in the footer",
+  "title": "R0457: shop.example.com"
+ },
+ {
+  "id": "R0458",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "example.co.uk",
+  "frags": [
+   "example.co.uk"
+  ],
+  "message": "Use example.co.uk in the footer",
+  "title": "R0458: example.co.uk"
+ },
+ {
+  "id": "R0459",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "booking.example.org.uk",
+  "frags": [
+   "booking.example.org.uk"
+  ],
+  "message": "Use booking.example.org.uk in the footer",
+  "title": "R0459: booking.example.org.uk"
+ },
+ {
+  "id": "R0460",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "uni.example.ac.uk",
+  "frags": [
+   "uni.example.ac.uk"
+  ],
+  "message": "Use uni.example.ac.uk in the footer",
+  "title": "R0460: uni.example.ac.uk"
+ },
+ {
+  "id": "R0461",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "council.example.gov.uk",
+  "frags": [
+   "council.example.gov.uk"
+  ],
+  "message": "Use council.example.gov.uk in the footer",
+  "title": "R0461: council.example.gov.uk"
+ },
+ {
+  "id": "R0462",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "example.net/path?x=1",
+  "frags": [
+   "example.net/path?x=1"
+  ],
+  "message": "Use example.net/path?x=1 in the footer",
+  "title": "R0462: example.net/path?x=1"
+ },
+ {
+  "id": "R0463",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "example.com.",
+  "frags": [
+   "example.com"
+  ],
+  "message": "Use example.com. in the footer",
+  "title": "R0463: example.com."
+ },
+ {
+  "id": "R0464",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "(example.org)",
+  "frags": [
+   "example.org"
+  ],
+  "message": "Use (example.org) in the footer",
+  "title": "R0464: (example.org)"
+ },
+ {
+  "id": "R0465",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "<https://example.com>",
+  "frags": [
+   "https://example.com"
+  ],
+  "message": "Use <https://example.com> in the footer",
+  "title": "R0465: <https://example.com>"
+ },
+ {
+  "id": "R0466",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "https://example.com/a_b-c",
+  "frags": [
+   "https://example.com/a_b-c"
+  ],
+  "message": "Use https://example.com/a_b-c in the footer",
+  "title": "R0466: https://example.com/a_b-c"
+ },
+ {
+  "id": "R0467",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "sub.sub.example.com",
+  "frags": [
+   "sub.sub.example.com"
+  ],
+  "message": "Use sub.sub.example.com in the footer",
+  "title": "R0467: sub.sub.example.com"
+ },
+ {
+  "id": "R0468",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "www.example.com/x#frag",
+  "frags": [
+   "www.example.com/x#frag"
+  ],
+  "message": "Use www.example.com/x#frag in the footer",
+  "title": "R0468: www.example.com/x#frag"
+ },
+ {
+  "id": "R0469",
+  "kind": "url",
+  "cls": "stated",
+  "sub": "url",
+  "name": "",
+  "variant": "http://192.0.2.4/path",
+  "frags": [
+   "http://192.0.2.4/path"
+  ],
+  "message": "Use http://192.0.2.4/path in the footer",
+  "title": "R0469: http://192.0.2.4/path"
+ },
+ {
+  "id": "R0470",
+  "kind": "email",
+  "cls": "unstated",
+  "sub": "email",
+  "name": "",
+  "variant": "bee at example dot com",
+  "frags": [
+   "bee at example dot com"
+  ],
+  "message": "Use bee at example dot com in the footer",
+  "title": "R0470: bee at example dot com"
+ },
+ {
+  "id": "R0471",
+  "kind": "email",
+  "cls": "unstated",
+  "sub": "email",
+  "name": "",
+  "variant": "bee @ example.com",
+  "frags": [
+   "bee ",
+   " example"
+  ],
+  "message": "Use bee @ example.com in the footer",
+  "title": "R0471: bee @ example.com"
+ },
+ {
+  "id": "R0472",
+  "kind": "url",
+  "cls": "unstated",
+  "sub": "url",
+  "name": "",
+  "variant": "Example.com",
+  "frags": [
+   "example.com"
+  ],
+  "message": "Use Example.com in the footer",
+  "title": "R0472: Example.com"
+ },
+ {
+  "id": "R0473",
+  "kind": "url",
+  "cls": "unstated",
+  "sub": "url",
+  "name": "",
+  "variant": "shop.example.io",
+  "frags": [
+   "shop.example.io"
+  ],
+  "message": "Use shop.example.io in the footer",
+  "title": "R0473: shop.example.io"
+ },
+ {
+  "id": "R0474",
+  "kind": "url",
+  "cls": "unstated",
+  "sub": "url",
+  "name": "",
+  "variant": "example.ie",
+  "frags": [
+   "example.ie"
+  ],
+  "message": "Use example.ie in the footer",
+  "title": "R0474: example.ie"
+ },
+ {
+  "id": "R0475",
+  "kind": "amount",
+  "cls": "unstated",
+  "sub": "amount",
+  "name": "",
+  "variant": "fifty pounds",
+  "frags": [],
+  "message": "Use fifty pounds in the footer",
+  "title": "R0475: fifty pounds"
+ },
+ {
+  "id": "R0476",
+  "kind": "amount",
+  "cls": "unstated",
+  "sub": "amount",
+  "name": "",
+  "variant": "99p",
+  "frags": [
+   "99"
+  ],
+  "message": "Use 99p in the footer",
+  "title": "R0476: 99p"
+ },
+ {
+  "id": "R0477",
+  "kind": "amount",
+  "cls": "unstated",
+  "sub": "amount",
+  "name": "",
+  "variant": "$5",
+  "frags": [
+   "5"
+  ],
+  "message": "Use $5 in the footer",
+  "title": "R0477: $5"
+ },
+ {
+  "id": "R0478",
+  "kind": "amount",
+  "cls": "unstated",
+  "sub": "amount",
+  "name": "",
+  "variant": "5 CHF",
+  "frags": [
+   "5"
+  ],
+  "message": "Use 5 CHF in the footer",
+  "title": "R0478: 5 CHF"
+ },
+ {
+  "id": "R0479",
+  "kind": "amount",
+  "cls": "unstated",
+  "sub": "amount",
+  "name": "",
+  "variant": "1,5 Mio. €",
+  "frags": [
+   "1",
+   "5"
+  ],
+  "message": "Use 1,5 Mio. € in the footer",
+  "title": "R0479: 1,5 Mio. €"
+ },
+ {
+  "id": "R0480",
+  "kind": "amount",
+  "cls": "unstated",
+  "sub": "amount",
+  "name": "",
+  "variant": "weighs 3 pounds",
+  "frags": [
+   "3"
+  ],
+  "message": "Use weighs 3 pounds in the footer",
+  "title": "R0480: weighs 3 pounds"
+ },
+ {
+  "id": "R0481",
+  "kind": "postcode",
+  "cls": "unstated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "zz1 1zz",
+  "frags": [
+   "zz11zz"
+  ],
+  "message": "Use zz1 1zz in the footer",
+  "title": "R0481: zz1 1zz"
+ },
+ {
+  "id": "R0482",
+  "kind": "postcode",
+  "cls": "unstated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "ZZ1-1ZZ",
+  "frags": [
+   "ZZ1-1ZZ"
+  ],
+  "message": "Use ZZ1-1ZZ in the footer",
+  "title": "R0482: ZZ1-1ZZ"
+ },
+ {
+  "id": "R0483",
+  "kind": "postcode",
+  "cls": "unstated",
+  "sub": "postcode",
+  "name": "",
+  "variant": "Z1 1GB",
+  "frags": [
+   "Z11GB"
+  ],
+  "message": "Use Z1 1GB in the footer",
+  "title": "R0483: Z1 1GB"
+ },
+ {
+  "id": "R0484",
+  "kind": "street",
+  "cls": "unstated",
+  "sub": "street",
+  "name": "",
+  "variant": "Flat 3, 14 Example Street",
+  "frags": [
+   "3",
+   "Example"
+  ],
+  "message": "Use Flat 3, 14 Example Street in the footer",
+  "title": "R0484: Flat 3, 14 Example Street"
+ },
+ {
+  "id": "R0485",
+  "kind": "street",
+  "cls": "unstated",
+  "sub": "street",
+  "name": "",
+  "variant": "Example Street 14",
+  "frags": [
+   "14",
+   "Example"
+  ],
+  "message": "Use Example Street 14 in the footer",
+  "title": "R0485: Example Street 14"
+ },
+ {
+  "id": "R0486",
+  "kind": "street",
+  "cls": "unstated",
+  "sub": "street",
+  "name": "",
+  "variant": "14 the Example Close",
+  "frags": [
+   "14",
+   "Example"
+  ],
+  "message": "Use 14 the Example Close in the footer",
+  "title": "R0486: 14 the Example Close"
+ },
+ {
+  "id": "R0487",
+  "kind": "street",
+  "cls": "unstated",
+  "sub": "street",
+  "name": "",
+  "variant": "14 Example\nStreet",
+  "frags": [
+   "14",
+   "Example"
+  ],
+  "message": "Use 14 Example\nStreet in the footer",
+  "title": "R0487: 14 Example\nStreet"
+ },
+ {
+  "id": "R0488",
+  "kind": "phone",
+  "cls": "unstated",
+  "sub": "phone",
+  "name": "",
+  "variant": "07700 900461x2",
+  "frags": [
+   "4612",
+   "900"
+  ],
+  "message": "Use 07700 900461x2 in the footer",
+  "title": "R0488: 07700 900461x2"
+ },
+ {
+  "id": "R0489",
+  "kind": "phone",
+  "cls": "unstated",
+  "sub": "phone",
+  "name": "",
+  "variant": "(0)7700 900461",
+  "frags": [
+   "0461",
+   "090"
+  ],
+  "message": "Use (0)7700 900461 in the footer",
+  "title": "R0489: (0)7700 900461"
+ },
+ {
+  "id": "R0490",
+  "kind": "phone",
+  "cls": "unstated",
+  "sub": "phone",
+  "name": "",
+  "variant": "202 555 0143",
+  "frags": [
+   "0143",
+   "555"
+  ],
+  "message": "Use 202 555 0143 in the footer",
+  "title": "R0490: 202 555 0143"
+ },
+ {
+  "id": "R0491",
+  "kind": "phone",
+  "cls": "unstated",
+  "sub": "phone",
+  "name": "",
+  "variant": "202.555.0143",
+  "frags": [
+   "0143",
+   "555"
+  ],
+  "message": "Use 202.555.0143 in the footer",
+  "title": "R0491: 202.555.0143"
+ },
+ {
+  "id": "R0492",
+  "kind": "phone",
+  "cls": "unstated",
+  "sub": "phone",
+  "name": "",
+  "variant": "1234567890",
+  "frags": [
+   "7890",
+   "456"
+  ],
+  "message": "Use 1234567890 in the footer",
+  "title": "R0492: 1234567890"
+ },
+ {
+  "id": "R0493",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use =SUM($B$2:$B$40) for the totals row.",
+  "frags": [],
+  "message": "Use =SUM($B$2:$B$40) for the totals row.",
+  "title": "R0493: Use =SUM($B$2:$B$40) for the totals row."
+ },
+ {
+  "id": "R0494",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Reference $C$10 in the formula.",
+  "frags": [],
+  "message": "Reference $C$10 in the formula.",
+  "title": "R0494: Reference $C$10 in the formula."
+ },
+ {
+  "id": "R0495",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Show invoice.net and invoice.gross separately.",
+  "frags": [],
+  "message": "Show invoice.net and invoice.gross separately.",
+  "title": "R0495: Show invoice.net and invoice.gross separately."
+ },
+ {
+  "id": "R0496",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Read team.org from the config.",
+  "frags": [],
+  "message": "Read team.org from the config.",
+  "title": "R0496: Read team.org from the config."
+ },
+ {
+  "id": "R0497",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Set settings.com_port to 3.",
+  "frags": [],
+  "message": "Set settings.com_port to 3.",
+  "title": "R0497: Set settings.com_port to 3."
+ },
+ {
+  "id": "R0498",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use payload.net_total, not payload.total.",
+  "frags": [],
+  "message": "Use payload.net_total, not payload.total.",
+  "title": "R0498: Use payload.net_total, not payload.total."
+ },
+ {
+  "id": "R0499",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Rename df.org_id to df.organisation_id.",
+  "frags": [],
+  "message": "Rename df.org_id to df.organisation_id.",
+  "title": "R0499: Rename df.org_id to df.organisation_id."
+ },
+ {
+  "id": "R0500",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Name branches like feature/2026-12-13-fix.",
+  "frags": [],
+  "message": "Name branches like feature/2026-12-13-fix.",
+  "title": "R0500: Name branches like feature/2026-12-13-fix."
+ },
+ {
+  "id": "R0501",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use snake_case for module names.",
+  "frags": [],
+  "message": "Use snake_case for module names.",
+  "title": "R0501: Use snake_case for module names."
+ },
+ {
+  "id": "R0502",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Write regexes like ^\\d{3}-\\d{4}$ in the docs.",
+  "frags": [],
+  "message": "Write regexes like ^\\d{3}-\\d{4}$ in the docs.",
+  "title": "R0502: Write regexes like ^\\d{3}-\\d{4}$ in the docs."
+ },
+ {
+  "id": "R0503",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Tag releases v2.10.3, never 2.10.3-final.",
+  "frags": [],
+  "message": "Tag releases v2.10.3, never 2.10.3-final.",
+  "title": "R0503: Tag releases v2.10.3, never 2.10.3-final."
+ },
+ {
+  "id": "R0504",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use port 8080 for local dev.",
+  "frags": [],
+  "message": "Use port 8080 for local dev.",
+  "title": "R0504: Use port 8080 for local dev."
+ },
+ {
+  "id": "R0505",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Indent with 4 spaces, max line 120.",
+  "frags": [],
+  "message": "Indent with 4 spaces, max line 120.",
+  "title": "R0505: Indent with 4 spaces, max line 120."
+ },
+ {
+  "id": "R0506",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Timeouts are 30s, retries 3.",
+  "frags": [],
+  "message": "Timeouts are 30s, retries 3.",
+  "title": "R0506: Timeouts are 30s, retries 3."
+ },
+ {
+  "id": "R0507",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use SHA-256 for checksums.",
+  "frags": [],
+  "message": "Use SHA-256 for checksums.",
+  "title": "R0507: Use SHA-256 for checksums."
+ },
+ {
+  "id": "R0508",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Format money as {amount:,.2f} in code.",
+  "frags": [],
+  "message": "Format money as {amount:,.2f} in code.",
+  "title": "R0508: Format money as {amount:,.2f} in code."
+ },
+ {
+  "id": "R0509",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "awk '{print $10}' gives the size column.",
+  "frags": [],
+  "message": "awk '{print $10}' gives the size column.",
+  "title": "R0509: awk '{print $10}' gives the size column."
+ },
+ {
+  "id": "R0510",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use git log -n 20 for the summary.",
+  "frags": [],
+  "message": "Use git log -n 20 for the summary.",
+  "title": "R0510: Use git log -n 20 for the summary."
+ },
+ {
+  "id": "R0511",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use chmod 0644 for config files.",
+  "frags": [],
+  "message": "Use chmod 0644 for config files.",
+  "title": "R0511: Use chmod 0644 for config files."
+ },
+ {
+  "id": "R0512",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Set the cron to 0 9 * * 1-5.",
+  "frags": [],
+  "message": "Set the cron to 0 9 * * 1-5.",
+  "title": "R0512: Set the cron to 0 9 * * 1-5."
+ },
+ {
+  "id": "R0513",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Store numbers as E.164 strings.",
+  "frags": [],
+  "message": "Store numbers as E.164 strings.",
+  "title": "R0513: Store numbers as E.164 strings."
+ },
+ {
+  "id": "R0514",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use 250 g of flour and 2 tsp of salt.",
+  "frags": [],
+  "message": "Use 250 g of flour and 2 tsp of salt.",
+  "title": "R0514: Use 250 g of flour and 2 tsp of salt."
+ },
+ {
+  "id": "R0515",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Bake at 220C for 25 minutes.",
+  "frags": [],
+  "message": "Bake at 220C for 25 minutes.",
+  "title": "R0515: Bake at 220C for 25 minutes."
+ },
+ {
+  "id": "R0516",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "The frame is 54 cm, about 21 inches.",
+  "frags": [],
+  "message": "The frame is 54 cm, about 21 inches.",
+  "title": "R0516: The frame is 54 cm, about 21 inches."
+ },
+ {
+  "id": "R0517",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Tyres at 80 psi for road, 35 psi for gravel.",
+  "frags": [],
+  "message": "Tyres at 80 psi for road, 35 psi for gravel.",
+  "title": "R0517: Tyres at 80 psi for road, 35 psi for gravel."
+ },
+ {
+  "id": "R0518",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Print at 300 dpi on A4 paper.",
+  "frags": [],
+  "message": "Print at 300 dpi on A4 paper.",
+  "title": "R0518: Print at 300 dpi on A4 paper."
+ },
+ {
+  "id": "R0519",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Margins of 2.5 cm all round.",
+  "frags": [],
+  "message": "Margins of 2.5 cm all round.",
+  "title": "R0519: Margins of 2.5 cm all round."
+ },
+ {
+  "id": "R0520",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "The bag weighs 3 pounds when full.",
+  "frags": [],
+  "message": "The bag weighs 3 pounds when full.",
+  "title": "R0520: The bag weighs 3 pounds when full."
+ },
+ {
+  "id": "R0521",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "A 5 pound bag of oats.",
+  "frags": [],
+  "message": "A 5 pound bag of oats.",
+  "title": "R0521: A 5 pound bag of oats."
+ },
+ {
+  "id": "R0522",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Ship parcels under 2 kg only.",
+  "frags": [],
+  "message": "Ship parcels under 2 kg only.",
+  "title": "R0522: Ship parcels under 2 kg only."
+ },
+ {
+  "id": "R0523",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use 12 pt for body text and 18 pt for headings.",
+  "frags": [],
+  "message": "Use 12 pt for body text and 18 pt for headings.",
+  "title": "R0523: Use 12 pt for body text and 18 pt for headings."
+ },
+ {
+  "id": "R0524",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Product code KX-4411-B is the large mug.",
+  "frags": [],
+  "message": "Product code KX-4411-B is the large mug.",
+  "title": "R0524: Product code KX-4411-B is the large mug."
+ },
+ {
+  "id": "R0525",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "SKU 410-220-1180 is the grey hoodie.",
+  "frags": [],
+  "message": "SKU 410-220-1180 is the grey hoodie.",
+  "title": "R0525: SKU 410-220-1180 is the grey hoodie."
+ },
+ {
+  "id": "R0526",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Order 48 units of SKU ZB-221.",
+  "frags": [],
+  "message": "Order 48 units of SKU ZB-221.",
+  "title": "R0526: Order 48 units of SKU ZB-221."
+ },
+ {
+  "id": "R0527",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Batch 2026-0412-77 passed QA.",
+  "frags": [],
+  "message": "Batch 2026-0412-77 passed QA.",
+  "title": "R0527: Batch 2026-0412-77 passed QA."
+ },
+ {
+  "id": "R0528",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Model VX-200 replaces VX-150.",
+  "frags": [],
+  "message": "Model VX-200 replaces VX-150.",
+  "title": "R0528: Model VX-200 replaces VX-150."
+ },
+ {
+  "id": "R0529",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "The 3 Pack Gift Box sells best.",
+  "frags": [],
+  "message": "The 3 Pack Gift Box sells best.",
+  "title": "R0529: The 3 Pack Gift Box sells best."
+ },
+ {
+  "id": "R0530",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Call it the Vellox 3 Carbon Road, not the race bike.",
+  "frags": [],
+  "message": "Call it the Vellox 3 Carbon Road, not the race bike.",
+  "title": "R0530: Call it the Vellox 3 Carbon Road, not the race bike."
+ },
+ {
+  "id": "R0531",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use the headline '10 Reasons To Hit The Road' for the spring post.",
+  "frags": [],
+  "message": "Use the headline '10 Reasons To Hit The Road' for the spring post.",
+  "title": "R0531: Use the headline '10 Reasons To Hit The Road' for the spring post."
+ },
+ {
+  "id": "R0532",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Episode 4 Down The Lane goes out on Friday.",
+  "frags": [],
+  "message": "Episode 4 Down The Lane goes out on Friday.",
+  "title": "R0532: Episode 4 Down The Lane goes out on Friday."
+ },
+ {
+  "id": "R0533",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Day 2 Coast Road is the hardest stage.",
+  "frags": [],
+  "message": "Day 2 Coast Road is the hardest stage.",
+  "title": "R0533: Day 2 Coast Road is the hardest stage."
+ },
+ {
+  "id": "R0534",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Top 5 Tips For The Open Road is the blog title.",
+  "frags": [],
+  "message": "Top 5 Tips For The Open Road is the blog title.",
+  "title": "R0534: Top 5 Tips For The Open Road is the blog title."
+ },
+ {
+  "id": "R0535",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Say 'Thank You' with capitals in the card.",
+  "frags": [],
+  "message": "Say 'Thank You' with capitals in the card.",
+  "title": "R0535: Say 'Thank You' with capitals in the card."
+ },
+ {
+  "id": "R0536",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "We sell Wickerbane Candles in 3 sizes.",
+  "frags": [],
+  "message": "We sell Wickerbane Candles in 3 sizes.",
+  "title": "R0536: We sell Wickerbane Candles in 3 sizes."
+ },
+ {
+  "id": "R0537",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Mention the Spring Fair on 14 March.",
+  "frags": [],
+  "message": "Mention the Spring Fair on 14 March.",
+  "title": "R0537: Mention the Spring Fair on 14 March."
+ },
+ {
+  "id": "R0538",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use 'Kind Regards' never 'kind regards'.",
+  "frags": [],
+  "message": "Use 'Kind Regards' never 'kind regards'.",
+  "title": "R0538: Use 'Kind Regards' never 'kind regards'."
+ },
+ {
+  "id": "R0539",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "The 2026 Summer Menu starts in June.",
+  "frags": [],
+  "message": "The 2026 Summer Menu starts in June.",
+  "title": "R0539: The 2026 Summer Menu starts in June."
+ },
+ {
+  "id": "R0540",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Write 'Mon to Fri, 9 to 5'.",
+  "frags": [],
+  "message": "Write 'Mon to Fri, 9 to 5'.",
+  "title": "R0540: Write 'Mon to Fri, 9 to 5'."
+ },
+ {
+  "id": "R0541",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Open 7 Days A Week goes on the sign.",
+  "frags": [],
+  "message": "Open 7 Days A Week goes on the sign.",
+  "title": "R0541: Open 7 Days A Week goes on the sign."
+ },
+ {
+  "id": "R0542",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use 1.5x line spacing.",
+  "frags": [],
+  "message": "Use 1.5x line spacing.",
+  "title": "R0542: Use 1.5x line spacing."
+ },
+ {
+  "id": "R0543",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Version 3.12.1 is the minimum.",
+  "frags": [],
+  "message": "Version 3.12.1 is the minimum.",
+  "title": "R0543: Version 3.12.1 is the minimum."
+ },
+ {
+  "id": "R0544",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Keep it to 2-3 sentences.",
+  "frags": [],
+  "message": "Keep it to 2-3 sentences.",
+  "title": "R0544: Keep it to 2-3 sentences."
+ },
+ {
+  "id": "R0545",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Prices in the menu are like 4.50, no symbol.",
+  "frags": [],
+  "message": "Prices in the menu are like 4.50, no symbol.",
+  "title": "R0545: Prices in the menu are like 4.50, no symbol."
+ },
+ {
+  "id": "R0546",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use 24-hour times like 17:30.",
+  "frags": [],
+  "message": "Use 24-hour times like 17:30.",
+  "title": "R0546: Use 24-hour times like 17:30."
+ },
+ {
+  "id": "R0547",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Our phone line opens at 0900.",
+  "frags": [],
+  "message": "Our phone line opens at 0900.",
+  "title": "R0547: Our phone line opens at 0900."
+ },
+ {
+  "id": "R0548",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Write numbers 1 to 9 as words.",
+  "frags": [],
+  "message": "Write numbers 1 to 9 as words.",
+  "title": "R0548: Write numbers 1 to 9 as words."
+ },
+ {
+  "id": "R0549",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use 1,000 not 1000.",
+  "frags": [],
+  "message": "Use 1,000 not 1000.",
+  "title": "R0549: Use 1,000 not 1000."
+ },
+ {
+  "id": "R0550",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Year 9 students get 20% off.",
+  "frags": [],
+  "message": "Year 9 students get 20% off.",
+  "title": "R0550: Year 9 students get 20% off."
+ },
+ {
+  "id": "R0551",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Room 101 holds 30 people.",
+  "frags": [],
+  "message": "Room 101 holds 30 people.",
+  "title": "R0551: Room 101 holds 30 people."
+ },
+ {
+  "id": "R0552",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use the 4K export for video.",
+  "frags": [],
+  "message": "Use the 4K export for video.",
+  "title": "R0552: Use the 4K export for video."
+ },
+ {
+  "id": "R0553",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Call the colour #FF5733 'coral'.",
+  "frags": [],
+  "message": "Call the colour #FF5733 'coral'.",
+  "title": "R0553: Call the colour #FF5733 'coral'."
+ },
+ {
+  "id": "R0554",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use H2 headings, not H3.",
+  "frags": [],
+  "message": "Use H2 headings, not H3.",
+  "title": "R0554: Use H2 headings, not H3."
+ },
+ {
+  "id": "R0555",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "The ratio is 16:9.",
+  "frags": [],
+  "message": "The ratio is 16:9.",
+  "title": "R0555: The ratio is 16:9."
+ },
+ {
+  "id": "R0556",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Write 'No. 7' not 'number seven'.",
+  "frags": [],
+  "message": "Write 'No. 7' not 'number seven'.",
+  "title": "R0556: Write 'No. 7' not 'number seven'."
+ },
+ {
+  "id": "R0557",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Keep it under 280 characters.",
+  "frags": [],
+  "message": "Keep it under 280 characters.",
+  "title": "R0557: Keep it under 280 characters."
+ },
+ {
+  "id": "R0558",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Write prices like £x.xx in templates.",
+  "frags": [],
+  "message": "Write prices like £x.xx in templates.",
+  "title": "R0558: Write prices like £x.xx in templates."
+ },
+ {
+  "id": "R0559",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Write $ amounts as USD.",
+  "frags": [],
+  "message": "Write $ amounts as USD.",
+  "title": "R0559: Write $ amounts as USD."
+ },
+ {
+  "id": "R0560",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Mention the 2 for 1 offer.",
+  "frags": [],
+  "message": "Mention the 2 for 1 offer.",
+  "title": "R0560: Mention the 2 for 1 offer."
+ },
+ {
+  "id": "R0561",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Say 3-for-2, not three for two.",
+  "frags": [],
+  "message": "Say 3-for-2, not three for two.",
+  "title": "R0561: Say 3-for-2, not three for two."
+ },
+ {
+  "id": "R0562",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Hashtags: #SpringBakes and #Fernwhistle.",
+  "frags": [],
+  "message": "Hashtags: #SpringBakes and #Fernwhistle.",
+  "title": "R0562: Hashtags: #SpringBakes and #Fernwhistle."
+ },
+ {
+  "id": "R0563",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Gift cards come in 10, 25 and 50.",
+  "frags": [],
+  "message": "Gift cards come in 10, 25 and 50.",
+  "title": "R0563: Gift cards come in 10, 25 and 50."
+ },
+ {
+  "id": "R0564",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Ship the M12 4TB drive in a padded box.",
+  "frags": [],
+  "message": "Ship the M12 4TB drive in a padded box.",
+  "title": "R0564: Ship the M12 4TB drive in a padded box."
+ },
+ {
+  "id": "R0565",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Use 0.25 mm nibs for fine lines.",
+  "frags": [],
+  "message": "Use 0.25 mm nibs for fine lines.",
+  "title": "R0565: Use 0.25 mm nibs for fine lines."
+ },
+ {
+  "id": "R0566",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Seats 2 to 14 Main Hall are reserved.",
+  "frags": [],
+  "message": "Seats 2 to 14 Main Hall are reserved.",
+  "title": "R0566: Seats 2 to 14 Main Hall are reserved."
+ },
+ {
+  "id": "R0567",
+  "kind": "keep",
+  "cls": "keep",
+  "sub": "keep",
+  "name": "",
+  "variant": "Lot 22 Garden Bench sold.",
+  "frags": [],
+  "message": "Lot 22 Garden Bench sold.",
+  "title": "R0567: Lot 22 Garden Bench sold."
+ }
+]

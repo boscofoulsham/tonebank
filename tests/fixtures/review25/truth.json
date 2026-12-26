@@ -1,0 +1,3665 @@
+[
+ {
+  "set": "M",
+  "scope": "kelpmoor",
+  "chat": "Kelpmoor spring trip email",
+  "raw": "Write the spring trip email for Kelpmoor Kayaks.",
+  "expected": "Write the spring trip email for Kelpmoor Kayaks.",
+  "date": "2026-03-02",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "kelpmoor",
+  "chat": "Kelpmoor spring trip email",
+  "raw": "Call them paddlers, never customers.",
+  "expected": "Call them paddlers, never customers.",
+  "date": "2026-03-02",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "kelpmoor",
+  "chat": "Kelpmoor spring trip email",
+  "raw": "Shorter, and no exclamation marks.",
+  "expected": "Shorter, and no exclamation marks.",
+  "date": "2026-03-02",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "kelpmoor",
+  "chat": "Kelpmoor spring trip email",
+  "raw": "Sign off with 'See you on the water, the Kelpmoor crew'.",
+  "expected": "Sign off with 'See you on the water, the Kelpmoor crew'.",
+  "date": "2026-07-01",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "kelpmoor",
+  "chat": "Kelpmoor gift voucher wording",
+  "raw": "Gift vouchers for Kelpmoor never expire, so never write an expiry date.",
+  "expected": "Gift vouchers for Kelpmoor never expire, so never write an expiry date.",
+  "date": "2025-11-20",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": null,
+  "raw": "Draft the Quenwick Studio open-day post.",
+  "expected": "Draft the Quenwick Studio open-day post.",
+  "date": "2026-06-30",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": null,
+  "raw": "Use 'studio', not 'workshop'.",
+  "expected": "Use 'studio', not 'workshop'.",
+  "date": "2026-06-30",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": null,
+  "raw": "Use this price list.",
+  "expected": "Use this price list.",
+  "date": "2026-07-02",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": null,
+  "raw": "Never put prices in posts.",
+  "expected": "Never put prices in posts.",
+  "date": "2026-07-02",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": null,
+  "raw": "Quenwick posts get two hashtags at most.",
+  "expected": "Quenwick posts get two hashtags at most.",
+  "date": "2026-07-02",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "unscoped",
+  "chat": "Birthday message for my aunt",
+  "raw": "Write a birthday message for my aunt.",
+  "expected": "Write a birthday message for my aunt.",
+  "date": "2026-05-05",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "unscoped",
+  "chat": "Birthday message for my aunt",
+  "raw": "Mention that Ysolde Marrowkin sends love too.",
+  "expected": "Mention that [name] sends love too.",
+  "date": "2026-05-05",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "unscoped",
+  "chat": "Birthday message for my aunt",
+  "raw": "Less soppy.",
+  "expected": "Less soppy.",
+  "date": "2026-05-05",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "kelpmoor",
+  "chat": "Kelpmoor spring trip email",
+  "raw": "Thanks, that's the one.",
+  "expected": "Thanks, that's the one.",
+  "date": "2026-07-01",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "",
+  "raw": "Notes from the Quenwick call.",
+  "expected": "Notes from the Quenwick call.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "",
+  "raw": "Quenwick prefers 'ceramics' to 'pottery'.",
+  "expected": "Quenwick prefers 'ceramics' to 'pottery'.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "kelpmoor",
+  "chat": "",
+  "raw": "Kelpmoor safety notices are in plain words.",
+  "expected": "Kelpmoor safety notices are in plain words.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "kelpmoor",
+  "chat": "",
+  "raw": "Never say 'adrenaline junkies'.",
+  "expected": "Never say 'adrenaline junkies'.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "",
+  "raw": "Quenwick emails start with 'Hello from the studio'.",
+  "expected": "Quenwick emails start with 'Hello from the studio'.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "",
+  "raw": "Sign them 'Quenwick'.",
+  "expected": "Sign them 'Quenwick'.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "kelpmoor",
+  "chat": "",
+  "raw": "Kelpmoor newsletters go out on Thursdays.",
+  "expected": "Kelpmoor newsletters go out on Thursdays.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "kelpmoor",
+  "chat": "",
+  "raw": "No more than four items per Kelpmoor newsletter.",
+  "expected": "No more than four items per Kelpmoor newsletter.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "kelpmoor",
+  "chat": "",
+  "raw": "Fix the Kelpmoor booking page footer.",
+  "expected": "Fix the Kelpmoor booking page footer.",
+  "date": "2026-08-02",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "kelpmoor",
+  "chat": "",
+  "raw": "Commit messages in the imperative for Kelpmoor.",
+  "expected": "Commit messages in the imperative for Kelpmoor.",
+  "date": "2026-08-02",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "kelpmoor",
+  "chat": "",
+  "raw": "Keep Kelpmoor alt text under 100 characters.",
+  "expected": "Keep Kelpmoor alt text under 100 characters.",
+  "date": "2026-08-02 (estimated)",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "",
+  "raw": "Quenwick commit subjects under 50 characters.",
+  "expected": "Quenwick commit subjects under 50 characters.",
+  "date": "2026-09-09",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "Glaze note ooooooooooooooooooooooooooooooooooooooooooooooooo.",
+  "expected": "Glaze note ooooooooooooooooooooooooooooooooooooooooooooooooo.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "Thank Ysolde Marrowkin for the loan.",
+  "expected": "Thank [name] for the loan.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "Copy Teodric D'Ombrescalle on the reply.",
+  "expected": "Copy [name] on the reply.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "Glaze note oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.",
+  "expected": "Glaze note oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "Call 07700 900461 before noon.",
+  "expected": "Call [phone] before noon.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "Write to 14 Example Street, ZZ1 1ZZ for samples.",
+  "expected": "Write to [address], [postcode] for samples.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "M",
+  "scope": "quenwick",
+  "chat": "Quenwick long draft",
+  "raw": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "expected": "The Quenwick kiln runs on Tuesdays and the glaze room stays quiet until noon each week.",
+  "date": "2026-10-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "quillanby",
+  "chat": "Quillanby late order email",
+  "raw": "Write to a customer whose Quillanby order is late.",
+  "expected": "Write to a customer whose Quillanby order is late.",
+  "date": "2026-02-03",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "quillanby",
+  "chat": "Quillanby late order email",
+  "raw": "Sign off with 'Warm wishes, the Quillanby team'.",
+  "expected": "Sign off with 'Warm wishes, the Quillanby team'.",
+  "date": "2026-02-03",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "quillanby",
+  "chat": "Quillanby newsletter",
+  "raw": "Draft the Quillanby March newsletter.",
+  "expected": "Draft the Quillanby March newsletter.",
+  "date": "2026-03-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "quillanby",
+  "chat": "Quillanby newsletter",
+  "raw": "Never use 'stationery lovers'.",
+  "expected": "Never use 'stationery lovers'.",
+  "date": "2026-03-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "quillanby",
+  "chat": "Quillanby newsletter",
+  "raw": "Spell it 'colour', not 'color'.",
+  "expected": "Spell it 'colour', not 'color'.",
+  "date": "2026-03-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "quillanby",
+  "chat": "Quillanby restock email",
+  "raw": "Quillanby restock email for the fountain pens, please.",
+  "expected": "Quillanby restock email for the fountain pens, please.",
+  "date": "2026-05-12",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "quillanby",
+  "chat": "Quillanby restock email",
+  "raw": "From now on sign off with 'Thanks, Ines at Quillanby'.",
+  "expected": "From now on sign off with 'Thanks, Ines at Quillanby'.",
+  "date": "2026-05-12",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drevelin",
+  "chat": "Drevelin bread club email",
+  "raw": "Write the Drevelin bread club email.",
+  "expected": "Write the Drevelin bread club email.",
+  "date": "2026-01-15",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drevelin",
+  "chat": "Drevelin bread club email",
+  "raw": "Put our number, 01632 960412, in every email footer.",
+  "expected": "Put our number, [phone], in every email footer.",
+  "date": "2026-01-15",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drevelin",
+  "chat": "Drevelin bread club email",
+  "raw": "Keep emails under 100 words.",
+  "expected": "Keep emails under 100 words.",
+  "date": "2026-01-15",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drevelin",
+  "chat": "Drevelin sourdough post",
+  "raw": "A post about Drevelin's new rye loaf.",
+  "expected": "A post about Drevelin's new rye loaf.",
+  "date": "2026-02-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drevelin",
+  "chat": "Drevelin sourdough post",
+  "raw": "End every post with 'Order online at drevelin.example.com'.",
+  "expected": "End every post with 'Order online at [url]'.",
+  "date": "2026-02-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drevelin",
+  "chat": "Drevelin holiday hours email",
+  "raw": "Drevelin holiday hours email, please.",
+  "expected": "Drevelin holiday hours email, please.",
+  "date": "2026-04-02",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "drevelin",
+  "chat": "Drevelin holiday hours email",
+  "raw": "Shorter.",
+  "expected": "Shorter.",
+  "date": "2026-04-02",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "tavernick",
+  "chat": "Tavernick headline ideas",
+  "raw": "Headlines for the Tavernick summer walks.",
+  "expected": "Headlines for the Tavernick summer walks.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "tavernick",
+  "chat": "Tavernick headline ideas",
+  "raw": "No puns in headlines.",
+  "expected": "No puns in headlines.",
+  "date": "2026-03-03",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "tavernick",
+  "chat": "Tavernick memorial walk notice",
+  "raw": "A notice for the Tavernick memorial walk.",
+  "expected": "A notice for the Tavernick memorial walk.",
+  "date": "2026-03-18",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "tavernick",
+  "chat": "Tavernick memorial walk notice",
+  "raw": "For memorial walks, say 'remembrance walk', never 'ghost tour'.",
+  "expected": "For memorial walks, say 'remembrance walk', never 'ghost tour'.",
+  "date": "2026-03-18",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "tavernick",
+  "chat": "Tavernick tour names",
+  "raw": "Name the new Tavernick tours.",
+  "expected": "Name the new Tavernick tours.",
+  "date": "2026-04-22",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "tavernick",
+  "chat": "Tavernick tour names",
+  "raw": "Tour titles: six words at most.",
+  "expected": "Tour titles: six words at most.",
+  "date": "2026-04-22",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "tavernick",
+  "chat": "Tavernick tour names",
+  "raw": "No exclamation marks, captions included.",
+  "expected": "No exclamation marks, captions included.",
+  "date": "2026-04-22",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "ostlerby",
+  "chat": "Ostlerby kitchen quote email",
+  "raw": "Ostlerby quote follow-up email.",
+  "expected": "Ostlerby quote follow-up email.",
+  "date": "2026-02-11",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "ostlerby",
+  "chat": "Ostlerby kitchen quote email",
+  "raw": "Use 'we', not 'I'.",
+  "expected": "Use 'we', not 'I'.",
+  "date": "2026-02-11",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "ostlerby",
+  "chat": "Ostlerby kitchen quote email",
+  "raw": "Never say 'bespoke'.",
+  "expected": "Never say 'bespoke'.",
+  "date": "2026-02-11",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "ostlerby",
+  "chat": "Ostlerby and Calvenmoor joint job",
+  "raw": "Ostlerby is fitting the doors and Calvenmoor Glass the panes.",
+  "expected": "Ostlerby is fitting the doors and Calvenmoor Glass the panes.",
+  "date": "2026-03-25",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "ostlerby",
+  "chat": "Ostlerby and Calvenmoor joint job",
+  "raw": "For Calvenmoor Glass emails, open with 'Dear client'.",
+  "expected": "For Calvenmoor Glass emails, open with 'Dear client'.",
+  "date": "2026-03-25",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "ostlerby",
+  "chat": "Ostlerby staircase page",
+  "raw": "Ostlerby staircase page copy.",
+  "expected": "Ostlerby staircase page copy.",
+  "date": "2026-05-06",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "ostlerby",
+  "chat": "Ostlerby staircase page",
+  "raw": "'Bespoke' is fine on the staircase page.",
+  "expected": "'Bespoke' is fine on the staircase page.",
+  "date": "2026-05-06",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "fernwhistle",
+  "chat": "Fernwhistle wedding enquiry reply",
+  "raw": "Reply to the Fernwhistle wedding enquiry.",
+  "expected": "Reply to the Fernwhistle wedding enquiry.",
+  "date": "2026-02-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "fernwhistle",
+  "chat": "Fernwhistle wedding enquiry reply",
+  "raw": "Never use 'blooming marvellous'.",
+  "expected": "Never use 'blooming marvellous'.",
+  "date": "2026-02-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "fernwhistle",
+  "chat": "Fernwhistle wedding enquiry reply",
+  "raw": "Sign off with 'Love, Fernwhistle'.",
+  "expected": "Sign off with 'Love, Fernwhistle'.",
+  "date": "2026-02-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "fernwhistle",
+  "chat": "Fernwhistle bouquet captions",
+  "raw": "Captions for the Fernwhistle spring bouquets.",
+  "expected": "Captions for the Fernwhistle spring bouquets.",
+  "date": "2026-03-09",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "fernwhistle",
+  "chat": "Fernwhistle bouquet captions",
+  "raw": "Keep captions under 30 words.",
+  "expected": "Keep captions under 30 words.",
+  "date": "2026-03-09",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "fernwhistle",
+  "chat": "Fernwhistle Mother's Day email",
+  "raw": "Fernwhistle email for the summer.",
+  "expected": "Fernwhistle email for the summer.",
+  "date": "2026-06-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "fernwhistle",
+  "chat": "Fernwhistle Mother's Day email",
+  "raw": "From now on sign off with 'With love, the Fernwhistle girls'.",
+  "expected": "From now on sign off with 'With love, the Fernwhistle girls'.",
+  "date": "2026-06-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "kelpmoor",
+  "chat": "Kelpmoor house rules",
+  "raw": "From now on:",
+  "expected": "From now on:",
+  "date": "2026-01-12",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "kelpmoor",
+  "chat": "Kelpmoor house rules",
+  "raw": "1. Use 'paddlers', never 'customers'.",
+  "expected": "1. Use 'paddlers', never 'customers'.",
+  "date": "2026-01-12",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "kelpmoor",
+  "chat": "Kelpmoor house rules",
+  "raw": "2. Trip reports: under 300 words.",
+  "expected": "2. Trip reports: under 300 words.",
+  "date": "2026-01-12",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "kelpmoor",
+  "chat": "Kelpmoor house rules",
+  "raw": "3. No emojis in safety notices.",
+  "expected": "3. No emojis in safety notices.",
+  "date": "2026-01-12",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "kelpmoor",
+  "chat": "Kelpmoor summer post",
+  "raw": "A Kelpmoor post about the summer sessions.",
+  "expected": "A Kelpmoor post about the summer sessions.",
+  "date": "2026-04-02",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "kelpmoor",
+  "chat": "Kelpmoor summer post",
+  "raw": "Emojis are fine now.",
+  "expected": "Emojis are fine now.",
+  "date": "2026-04-02",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "wickerbane",
+  "chat": "Wickerbane valentine email",
+  "raw": "I'm Mara and I run Wickerbane Candles.",
+  "expected": "I'm Mara and I run Wickerbane Candles.",
+  "date": "2026-02-14",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "wickerbane",
+  "chat": "Wickerbane valentine email",
+  "raw": "Write the Valentine's email.",
+  "expected": "Write the Valentine's email.",
+  "date": "2026-02-14",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "wickerbane",
+  "chat": "Wickerbane valentine email",
+  "raw": "From now on sign off with:",
+  "expected": "From now on sign off with:",
+  "date": "2026-02-14",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "wickerbane",
+  "chat": "Wickerbane valentine email",
+  "raw": "Glow on,",
+  "expected": "Glow on,",
+  "date": "2026-02-14",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "wickerbane",
+  "chat": "Wickerbane valentine email",
+  "raw": "Mara at Wickerbane",
+  "expected": "Mara at Wickerbane",
+  "date": "2026-02-14",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "wickerbane",
+  "chat": "Wickerbane spring launch",
+  "raw": "Wickerbane spring launch copy.",
+  "expected": "Wickerbane spring launch copy.",
+  "date": "2026-03-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "wickerbane",
+  "chat": "Wickerbane spring launch",
+  "raw": "Greet customers with 'Hello, candle friend'.",
+  "expected": "Greet customers with 'Hello, candle friend'.",
+  "date": "2026-03-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "wickerbane",
+  "chat": "Wickerbane spring launch",
+  "raw": "Always credit Tamsin Orrell for the photos in the footer.",
+  "expected": "Always credit Tamsin Orrell for the photos in the footer.",
+  "date": "2026-03-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pomfrith",
+  "chat": "Pomfrith flat listing",
+  "raw": "Pomfrith listing for the two-bed flat.",
+  "expected": "Pomfrith listing for the two-bed flat.",
+  "date": "2026-01-05",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pomfrith",
+  "chat": "Pomfrith flat listing",
+  "raw": "Listings: no more than 150 words.",
+  "expected": "Listings: no more than 150 words.",
+  "date": "2026-01-05",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pomfrith",
+  "chat": "Pomfrith landlord email",
+  "raw": "Email to a Pomfrith landlord.",
+  "expected": "Email to a Pomfrith landlord.",
+  "date": "2026-02-05",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pomfrith",
+  "chat": "Pomfrith landlord email",
+  "raw": "Emails under 120 words.",
+  "expected": "Emails under 120 words.",
+  "date": "2026-02-05",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pomfrith",
+  "chat": "Pomfrith landlord email",
+  "raw": "No exclamation marks.",
+  "expected": "No exclamation marks.",
+  "date": "2026-02-05",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pomfrith",
+  "chat": "Pomfrith summer update",
+  "raw": "Pomfrith summer update.",
+  "expected": "Pomfrith summer update.",
+  "date": "2026-06-05",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pomfrith",
+  "chat": "Pomfrith summer update",
+  "raw": "Keep everything under 100 words from now on.",
+  "expected": "Keep everything under 100 words from now on.",
+  "date": "2026-06-05",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pomfrith",
+  "chat": "Pomfrith open house post",
+  "raw": "Pomfrith open house post.",
+  "expected": "Pomfrith open house post.",
+  "date": "2026-07-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "pomfrith",
+  "chat": "Pomfrith open house post",
+  "raw": "Exclamation marks are back, but at most one per piece from now on.",
+  "expected": "Exclamation marks are back, but at most one per piece from now on.",
+  "date": "2026-07-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "brindlewhit",
+  "chat": "",
+  "raw": "Brindlewhit Bikes site: write commit messages in the imperative.",
+  "expected": "Brindlewhit Bikes site: write commit messages in the imperative.",
+  "date": "2026-03-04",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "brindlewhit",
+  "chat": "",
+  "raw": "The README must use British spelling.",
+  "expected": "The README must use British spelling.",
+  "date": "2026-03-04",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "brindlewhit",
+  "chat": "",
+  "raw": "No emojis in the changelog.",
+  "expected": "No emojis in the changelog.",
+  "date": "2026-03-04",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "brindlewhit",
+  "chat": "",
+  "raw": "Use 'bike', never 'cycle', on the Brindlewhit site.",
+  "expected": "Use 'bike', never 'cycle', on the Brindlewhit site.",
+  "date": "2026-03-04",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "brindlewhit",
+  "chat": "",
+  "raw": "Emojis are fine in the changelog now.",
+  "expected": "Emojis are fine in the changelog now.",
+  "date": "2026-05-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "cinderloft",
+  "chat": "Cinderloft gig email",
+  "raw": "Email about the Cinderloft gig on Saturday.",
+  "expected": "Email about the Cinderloft gig on Saturday.",
+  "date": "2026-02-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "cinderloft",
+  "chat": "Cinderloft gig email",
+  "raw": "Too stiff.",
+  "expected": "Too stiff.",
+  "date": "2026-02-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "cinderloft",
+  "chat": "Cinderloft vinyl post",
+  "raw": "A post about the Cinderloft vinyl restock.",
+  "expected": "A post about the Cinderloft vinyl restock.",
+  "date": "2026-03-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "cinderloft",
+  "chat": "Cinderloft vinyl post",
+  "raw": "More casual.",
+  "expected": "More casual.",
+  "date": "2026-03-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "cinderloft",
+  "chat": "Cinderloft vinyl post",
+  "raw": "Always write 'LP' in capitals.",
+  "expected": "Always write 'LP' in capitals.",
+  "date": "2026-03-01",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "cinderloft",
+  "chat": "Cinderloft listening night email",
+  "raw": "Email for the Cinderloft listening night.",
+  "expected": "Email for the Cinderloft listening night.",
+  "date": "2026-03-15",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "cinderloft",
+  "chat": "Cinderloft listening night email",
+  "raw": "Warmer.",
+  "expected": "Warmer.",
+  "date": "2026-03-15",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "cinderloft",
+  "chat": "Cinderloft listening night email",
+  "raw": "Just for this one, use 'gig' instead of 'show'.",
+  "expected": "Just for this one, use 'gig' instead of 'show'.",
+  "date": "2026-03-15",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "thistlemar",
+  "chat": "Thistlemar afternoon tea email",
+  "raw": "Thistlemar afternoon tea email.",
+  "expected": "Thistlemar afternoon tea email.",
+  "date": "2026-04-08",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "thistlemar",
+  "chat": "Thistlemar afternoon tea email",
+  "raw": "Sign off with 'Cheers, Thistlemar'.",
+  "expected": "Sign off with 'Cheers, Thistlemar'.",
+  "date": "2026-04-08",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "thistlemar",
+  "chat": "Thistlemar scone offer email",
+  "raw": "Thistlemar scone offer email.",
+  "expected": "Thistlemar scone offer email.",
+  "date": "2026-04-08",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "thistlemar",
+  "chat": "Thistlemar scone offer email",
+  "raw": "Sign off with 'Warmly, Thistlemar'.",
+  "expected": "Sign off with 'Warmly, Thistlemar'.",
+  "date": "2026-04-08",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "thistlemar",
+  "chat": "Thistlemar tea room post",
+  "raw": "A post for Thistlemar's tea room.",
+  "expected": "A post for Thistlemar's tea room.",
+  "date": "2026-05-02",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "thistlemar",
+  "chat": "Thistlemar tea room post",
+  "raw": "Use 'tea room', not 'tearoom'.",
+  "expected": "Use 'tea room', not 'tearoom'.",
+  "date": "2026-05-02",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "thistlemar",
+  "chat": "Thistlemar tea room post",
+  "raw": "No hashtags.",
+  "expected": "No hashtags.",
+  "date": "2026-05-02 (estimated)",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "lumbervane",
+  "chat": "Lumbervane class timetable",
+  "raw": "Lumbervane class timetable for February.",
+  "expected": "Lumbervane class timetable for February.",
+  "date": "2026-01-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "lumbervane",
+  "chat": "Lumbervane class timetable",
+  "raw": "Class timetables: use the 24-hour clock.",
+  "expected": "Class timetables: use the 24-hour clock.",
+  "date": "2026-01-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "lumbervane",
+  "chat": "Lumbervane members newsletter",
+  "raw": "Lumbervane members newsletter.",
+  "expected": "Lumbervane members newsletter.",
+  "date": "2026-02-25",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "lumbervane",
+  "chat": "Lumbervane members newsletter",
+  "raw": "Always add 'Any questions, email frontdesk@example.com' to the newsletter.",
+  "expected": "Always add 'Any questions, email [email]' to the newsletter.",
+  "date": "2026-02-25",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "lumbervane",
+  "chat": "Lumbervane promo post",
+  "raw": "Lumbervane promo post for the new rowing machines.",
+  "expected": "Lumbervane promo post for the new rowing machines.",
+  "date": "2026-03-30",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "lumbervane",
+  "chat": "Lumbervane promo post",
+  "raw": "Never say 'beast mode'.",
+  "expected": "Never say 'beast mode'.",
+  "date": "2026-03-30",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "lumbervane",
+  "chat": "Lumbervane promo post",
+  "raw": "Okay, you can use it again.",
+  "expected": "Okay, you can use it again.",
+  "date": "2026-03-30",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrowby",
+  "chat": "Orrowby press release",
+  "raw": "Orrowby press release about the poetry prize.",
+  "expected": "Orrowby press release about the poetry prize.",
+  "date": "2026-01-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrowby",
+  "chat": "Orrowby press release",
+  "raw": "Never say 'unprecedented'.",
+  "expected": "Never say 'unprecedented'.",
+  "date": "2026-01-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrowby",
+  "chat": "Orrowby press release",
+  "raw": "Book reviews under 250 words.",
+  "expected": "Book reviews under 250 words.",
+  "date": "2026-01-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrowby",
+  "chat": "Orrowby author interview",
+  "raw": "Orrowby author interview write-up.",
+  "expected": "Orrowby author interview write-up.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrowby",
+  "chat": "Orrowby author interview",
+  "raw": "'Unprecedented' is fine in direct quotes.",
+  "expected": "'Unprecedented' is fine in direct quotes.",
+  "date": "2026-02-10",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrowby",
+  "chat": "Orrowby autumn catalogue",
+  "raw": "Orrowby autumn catalogue intro.",
+  "expected": "Orrowby autumn catalogue intro.",
+  "date": "2026-05-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "orrowby",
+  "chat": "Orrowby autumn catalogue",
+  "raw": "Keep it under 400 words from now on.",
+  "expected": "Keep it under 400 words from now on.",
+  "date": "2026-05-20",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "unscoped",
+  "chat": "Thank-you note to a neighbour",
+  "raw": "Write a thank-you note to my neighbour for the plants.",
+  "expected": "Write a thank-you note to my neighbour for the plants.",
+  "date": "2026-03-12",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "unscoped",
+  "chat": "Thank-you note to a neighbour",
+  "raw": "Make it sound less formal.",
+  "expected": "Make it sound less formal.",
+  "date": "2026-03-12",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "unscoped",
+  "chat": "Wedding speech jokes",
+  "raw": "Give me three jokes for a wedding speech.",
+  "expected": "Give me three jokes for a wedding speech.",
+  "date": "2026-04-18",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "unscoped",
+  "chat": "Wedding speech jokes",
+  "raw": "No jokes about exes.",
+  "expected": "No jokes about exes.",
+  "date": "2026-04-18",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "fernwhistle",
+  "chat": "",
+  "raw": "Notes from the Fernwhistle call.",
+  "expected": "Notes from the Fernwhistle call.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "fernwhistle",
+  "chat": "",
+  "raw": "Never use 'blooming marvellous'.",
+  "expected": "Never use 'blooming marvellous'.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "fernwhistle",
+  "chat": "",
+  "raw": "Sign off with 'Love, Fernwhistle'.",
+  "expected": "Sign off with 'Love, Fernwhistle'.",
+  "date": "",
+  "copy": false
+ },
+ {
+  "set": "K",
+  "scope": "fernwhistle",
+  "chat": "",
+  "raw": "Keep captions under 20 words.",
+  "expected": "Keep captions under 20 words.",
+  "date": "",
+  "copy": false
+ }
+]

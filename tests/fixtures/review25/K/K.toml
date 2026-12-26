@@ -1,0 +1,40 @@
+redact_names = ["Ysolde Marrowkin"]
+
+[scopes.quillanby]
+keywords = ["Quillanby"]
+
+[scopes.drevelin]
+keywords = ["Drevelin"]
+
+[scopes.tavernick]
+keywords = ["Tavernick"]
+
+[scopes.ostlerby]
+keywords = ["Ostlerby"]
+
+[scopes.fernwhistle]
+keywords = ["Fernwhistle"]
+
+[scopes.kelpmoor]
+keywords = ["Kelpmoor"]
+
+[scopes.wickerbane]
+keywords = ["Wickerbane"]
+
+[scopes.pomfrith]
+keywords = ["Pomfrith"]
+
+[scopes.brindlewhit]
+keywords = ["Brindlewhit"]
+
+[scopes.cinderloft]
+keywords = ["Cinderloft"]
+
+[scopes.thistlemar]
+keywords = ["Thistlemar"]
+
+[scopes.lumbervane]
+keywords = ["Lumbervane"]
+
+[scopes.orrowby]
+keywords = ["Orrowby"]
