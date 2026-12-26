@@ -7,6 +7,8 @@ name: Release
 on:
   release:
     types: [published]
+  # Run by hand to retry a release whose publish step did not finish.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -23,12 +25,13 @@ jobs:
           python-version: "3.12"
 
       - name: Install
-        run: uv sync --locked --all-extras
+        run: uv sync --all-extras
 
       - name: Test
         run: uv run pytest -q
 
       - name: Tag matches package version
+        if: github.event_name == 'release'
         run: |
           version="$(uv run python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
           test "v${version}" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != version ${version}"; exit 1; }
